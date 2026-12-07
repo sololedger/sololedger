@@ -9,10 +9,14 @@ import tailwind from '@tailwindcss/postcss'
 
 const before = process.argv.includes('--before')
 const bundle = await build({ entryPoints: ['tests/fixtures/annualTaxHarness.tsx'], bundle: true, write: false, platform: 'browser', format: 'iife', jsx: 'automatic', tsconfig: 'tsconfig.json', plugins: [{ name: 'synthetic-profile-only', setup(b) {
+  // History imports the client even when no history session is supplied. This
+  // fixture must never initialize a real client or expose a real transport.
+  b.onResolve({ filter: /supabaseClient$/ }, () => ({ path: 'denied', namespace: 'annual-no-client' }))
+  b.onLoad({ filter: /.*/, namespace: 'annual-no-client' }, () => ({ contents: 'export const supabase=new Proxy({}, {get(){throw Error("Real Supabase access forbidden in annual tax fixture")}})' }))
   b.onResolve({ filter: /withdrawalSupplierProof$/ }, () => ({ path: 'unused', namespace: 'supplier-unused' }))
   b.onLoad({ filter: /.*/, namespace: 'supplier-unused' }, () => ({ contents: 'export async function loadWithdrawalSupplierProof(){throw Error("No suppliers in annual tax fixture")}' }))
   b.onResolve({ filter: /profileWriteGuard$/ }, () => ({ path: 'guard', namespace: 'test' }))
-  b.onLoad({ filter: /.*/, namespace: 'test' }, () => ({ contents: 'export async function verifiedProfileRpc(){return window.annualTransport}' }))
+  b.onLoad({ filter: /.*/, namespace: 'test' }, () => ({ contents: 'export async function verifyProfileWrite(ticket){if(!ticket?.userId||ticket.userId!==window.annualTransport.userId)throw Error("Synthetic owner mismatch");return "synthetic-annual-token"} export async function verifiedProfileRpc(){return window.annualTransport}' }))
   // Explicit before mode composes the existing candidate's actual cards and
   // browser-global 45% state; the production components/services run unchanged.
   if (before) {
@@ -23,9 +27,9 @@ const bundle = await build({ entryPoints: ['tests/fixtures/annualTaxHarness.tsx'
 const browser = await chromium.launch({ headless: true })
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 1000 } })
-  const errors = []
+  const errors = [], blockedRequests=[]
   page.on('pageerror', e => errors.push(e.message))
-  await page.route('**/*', r => r.request().url()==='http://kan97.invalid/' ? r.fulfill({contentType:'text/html',body:'<html lang="sv"><div id="root"></div></html>'}) : r.abort())
+  await page.route('**/*', r => r.request().url()==='http://kan97.invalid/' && r.request().method()==='GET' && r.request().isNavigationRequest() ? r.fulfill({contentType:'text/html',body:'<html lang="sv"><div id="root"></div></html>'}) : (blockedRequests.push(r.request().url()),r.abort()))
   await page.goto('http://kan97.invalid/')
   await page.evaluate(() => {
     localStorage.setItem('taxRate','55')
@@ -45,7 +49,7 @@ try {
   const css=(await postcss([tailwind({base:process.cwd()})]).process(readFileSync('src/app/globals.css','utf8'),{from:'src/app/globals.css'})).css
   await page.addStyleTag({content:css})
   await page.addScriptTag({ content: bundle.outputFiles[0].text })
-  await page.getByText('Uppskattat uttagsutrymme',{exact:true}).first().waitFor()
+  await expect(page.getByRole('region',{name:'Uttagsutrymme'}).getByText('Uppskattat',{exact:true})).toBeVisible()
   const year = await page.evaluate(() => window.annualYear)
   const slider = () => page.getByRole('slider', {name:`Uppskattad skatt och egenavgifter för ${year}`})
   const amount = () => page.locator('section[aria-label="Uttagsutrymme"] > div .text-2xl')
@@ -154,10 +158,18 @@ try {
   await expect(page.getByText('Sparad: 45 %',{exact:true})).toBeVisible()
   // The selector filters report year; withdrawal remains valued as of today.
   const asOf=await page.evaluate(()=>window.annualSeed.as_of)
-  await expect(page.locator('section[aria-label="Uttagsutrymme"]')).toContainText(`Per ${asOf}`)
+  // The compact card no longer repeats the date. Verify the same valuation date
+  // in its detailed calculation, including after changing the report year.
+  const checkValuationDate=async()=>{
+    await page.getByRole('button',{name:'Visa beräkning och underlag'}).click()
+    await page.getByRole('dialog').getByText('Beräkning och underlag',{exact:true}).click()
+    await expect(page.getByRole('dialog')).toContainText(`Beräknat per ${asOf}`)
+    await page.getByRole('button',{name:'Stäng underlaget'}).click()
+  }
+  await checkValuationDate()
   assert.equal(year,Number(asOf.slice(0,4))-1,'fixture deliberately starts in prior report year')
   await page.evaluate(y=>window.annualControls.setYear(y-1),year)
-  await expect(page.locator('section[aria-label="Uttagsutrymme"]')).toContainText(`Per ${asOf}`)
+  await checkValuationDate()
   // Production five-card composition, normal current-year screenshot scenario.
   const layoutYear=await page.evaluate(()=>window.annualLayoutYear)
   const layoutSlider=()=>page.getByRole('slider',{name:`Uppskattad skatt och egenavgifter för ${layoutYear}`})
@@ -165,7 +177,7 @@ try {
   await expect(amount()).toHaveText(/6\s*500\s*kr/)
   await expect(layoutSlider()).toHaveValue('35')
   await expect(page.getByRole('combobox',{name:'År',exact:true})).toHaveValue(String(layoutYear))
-  await expect(page.locator('section[aria-label="Uttagsutrymme"]')).toContainText(`Per ${asOf} · flera år kan ingå`)
+  await checkValuationDate()
   await expect(page.getByRole('button',{name:`Spara årsprocent för ${layoutYear}`,exact:true})).toHaveCount(0)
   await expect(page.getByRole('group',{name:'Ekonomikontroller'}).getByRole('slider')).toHaveCount(1)
   const grid=page.locator('.grid.grid-cols-2')
@@ -215,7 +227,8 @@ try {
   await expect(layoutSlider()).toHaveValue('40')
   await expect(amount()).toHaveText(/6\s*000\s*kr/)
   await page.evaluate(()=>{window.annualLayoutScenario('blocked');window.annualControls.refresh()})
-  await expect(page.getByText('Kan inte beräknas – kontroll krävs',{exact:true})).toBeVisible()
+  await expect(page.getByRole('region',{name:'Uttagsutrymme'}).getByText('Kan inte beräknas',{exact:true})).toBeVisible()
+  await expect(page.getByRole('region',{name:'Uttagsutrymme'})).toContainText('En kontroll krävs.')
   await expect(amount()).toHaveCount(0)
   await expect(page.locator('section.from-emerald-500')).toHaveCount(0)
   for(const width of [1280,390]){await page.setViewportSize({width,height:1000});await page.screenshot({path:resolve(artifacts,`overview-blocked-${width}.png`),fullPage:true})}
@@ -231,6 +244,7 @@ try {
   await page.evaluate(()=>window.annualReads[3]({data:null,error:{code:'503'}}))
   await expect(amount()).toHaveCount(0)
   assert.deepEqual(errors,[])
+  assert.deepEqual(blockedRequests,[],'no unexpected network attempts')
   if (!before) {
     const source=readFileSync('src/app/page.tsx','utf8'),auth=readFileSync('src/hooks/useAuth.ts','utf8')
     assert.doesNotMatch(source,/localStorage\.(?:getItem|setItem)\(['"]taxRate/)
