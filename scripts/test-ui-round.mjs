@@ -121,7 +121,7 @@ try{
    assert.equal(await page.evaluate(()=>window.currentForm().vatRate),0)
    await expect(vat).toHaveCount(0)
    // Favorite intentionally clears description; enter a new description as in real use.
-   await page.locator('input[type="text"]:not([aria-label])').fill('Syntetisk insättning')
+   await page.locator('label').filter({hasText:/^Beskrivning$/}).locator('..').getByRole('textbox').fill('Syntetisk insättning')
    await submit();assert.equal((await page.evaluate(()=>window.fixtureCalls.at(-1)))[1].vatRate,0)
   }
   await configure({form:{type:'egen_insattning',vatRate:25}})

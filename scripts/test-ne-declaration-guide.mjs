@@ -35,7 +35,7 @@ try {
     await page.route('**/*', route => { requests.push(route.request().url()); return route.abort() })
     await page.setContent('<html lang="sv"><meta charset="utf-8"><body><div id="root"></div></body></html>')
     await page.addStyleTag({ content: css }); await page.addScriptTag({ content: bundle.outputFiles[0].text })
-    const current = page.locator('#current'), toggle = current.getByText('Från NE-underlag till deklaration · fem steg', { exact: true })
+    const current = page.locator('#current'), toggle = current.getByText('Vägledning – från NE-underlag till deklaration', { exact: true })
     const guide = () => current.getByRole('region', { name: /Deklarationsvägledning/ })
     const amounts = scope => page.locator(scope+' .grid.grid-cols-1 > div span').evaluateAll(nodes => nodes.filter(n => !n.children.length && /kr$/.test(n.textContent.trim())).map(n => n.textContent))
     for (const scenario of ['normal', 'deviation', 'import-zero']) for (const locked of [false, true]) {
