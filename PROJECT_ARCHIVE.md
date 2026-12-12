@@ -6,7 +6,15 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 ## Archived Workstreams
 
-Historiska lägen, versionsantal och instruktioner gäller angiven tidpunkt och dåvarande branch. De är inte aktuell driftstatus eller tillstånd att köra återställning, migration eller publicering. Aktuellt arbetsläge finns i [PROJECT_STATE.md](PROJECT_STATE.md). KAN-137-underlag som hänvisas till på bevarad branch finns inte i nya utvecklingsbasen.
+Historiska lägen, versionsantal och instruktioner gäller angiven tidpunkt och dåvarande branch. De är inte aktuell driftstatus eller tillstånd att köra återställning, migration eller publicering. Aktuellt arbetsläge finns i [PROJECT_STATE.md](PROJECT_STATE.md). Historiska KAN-137-fixtures/kvitton ligger kvar på bevarad branch. Fyra verifieringsskript och körinstruktionen överfördes senare i steg D enligt nedan.
+
+## KAN-137 – lokal verktygsöverföring 2026-12-12
+
+- Steg C/C.1 godkändes med PASS. Lokal dokumentationscommit `7c10656a02f00e7b81c76f9d9f0289b548d19603` innehåller endast AGENTS.md, PROJECT_STATE.md och PROJECT_ARCHIVE.md; ren arbetskopia och samtliga 14 tidigare branchspetsar verifierades efter commit.
+- D överförde scripts/kan137-staging-session.mjs, scripts/kan137-staging-rollover.mjs, scripts/kan137-staging-safety.mjs och scripts/test-kan137-staging-safety.mjs byteidentiskt från `8a65221da6e7c785c1bc900c0ea0d2e042a3ae76`. Körinstruktionen docs/KAN-137-STAGING-REGRESSION.md överfördes med aktuell proveniens och hänvisning till bevarat historiskt testkvitto. Inga historiska fixtures behövdes; syntetiska PDF-underlag genereras av köraren.
+- Produktkoden och Edge-funktionerna är oförändrade sedan källrevisionen. KAN-148:s samtliga sju reparerade testskript är oförändrade. Esbuild och Playwright kan lösas med befintliga installerade paket; inga beroendefiler eller funktionella verktygsändringar behövdes.
+- Fyra Node-syntaxkontroller och åtta av åtta syntetiska säkerhetsprov PASS. Säkerhetssviten kördes i samma Node-process med nätverk och underprocesser blockerade, filskrivning nekad genom Node-behörigheter och en processmiljö utan tjänstekonfiguration. Noll transportförsök. Ingen browser eller databas användes. Positiva/negativa prov täcker projekt/deployment/commit, ägaridentitet, nätverksfilter, adminskydd, fullständiga räknare, oberoende förhandsvisning, bevarat kvitto/original, A före B, noll rester samt stopp vid ändrat underlag, diskfel eller osäkert utfall.
+- Säkerhetsspärrar och assertions är oförändrade genom byteidentisk överföring. Inget Staging-/Production-anrop, migrationshantering, Jira-/Kontrollcenterändring, full regression, commit eller publicering i D. D:s verktyg/dokumentändringar inväntar godkännande före commit. Ett fullständigt Staging-prov med modifierade verktyg återstår och kräver separat GO; historiskt PASS gäller fortsatt endast den genomförda körningen.
 
 ## Branchsynkronisering och Jira-städning – 2026-12-12
 
