@@ -88,7 +88,8 @@ For an approved local assignment, carry analysis, implementation, focused tests,
 
 ## Local Workspace And Git Execution
 
-- The regular local checkout is `C:\Users\Familjedator\Desktop\Sololedger-NY`. Verify the checkout and intended branch before starting work. Preserve older checkouts and unique local material under Worktree Preservation.
+- The only active local SoloLedger development checkout is `C:\Users\Familjedator\Desktop\Sololedger-NY`. Verify the checkout and intended branch before starting work. Follow Worktree Preservation when handling older checkouts and unique local material.
+- The historical archive is `C:\Users\Familjedator\Desktop\SoloLedger-Arkiv`. Its external USB copy is `D:\SoloLedger-Arkiv`. Use both for historical reference and recovery only. The local `ARKIVERINGSRAPPORT.md` records verification and cleanup. See the archive closeout in [PROJECT_ARCHIVE.md](PROJECT_ARCHIVE.md#historiska-arbetskopior--arkivering-och-bortstädning-2026-11-26).
 - The verified GitHub remote is `origin` at `https://github.com/sololedger/sololedger.git`. Use local Windows PowerShell with `git -c credential.https://github.com.username=sololedger <command>` for GitHub operations. Verify the remote and the exact refs first. Check whether a push can start automatic deployments or workflows and verify the environment and alias boundaries before any such publication.
 - In the managed Work Mode `workspace-write` profile verified in KAN-143, `CODEX_SANDBOX_NETWORK_DISABLED=1` and `.git` is read-only in the sandbox. Run local Git reads in the sandbox. For GitHub network operations and local Git operations that write to `.git`, the verified method is `exec_command` with `sandbox_permissions: "require_escalated"`, a clear reason for the scoped one-time approval, and no `prefix_rule`. Local-only commands need no GitHub account override. These execution approvals are separate from Pontus's authorization for the task.
 - Keep local development bound to `127.0.0.1` and verify the Staging target with the project's preflight. If the sandbox blocks Playwright's loopback access, the verified setup runs both the local server and Playwright outside the sandbox with the required approvals. Use the existing public smoke spec for signed-out checks. Authenticated Staging tests and writes remain subject to the existing test and approval rules.
@@ -267,6 +268,8 @@ When changing DB behavior:
 - Do not use MCP `apply_migration` for timestamped repo migrations where repo/live version identity matters. The preferred flow is: local migration -> isolated local DB verification -> review/checkpoint -> official Supabase CLI apply preserving the same version -> verify that exact version live.
 - Do not use migration repair casually. If migration history is inconsistent, diagnose the repo migration versions, remote `supabase_migrations` ledger, and stored migration SQL first; never use `--include-all` or execute historical migrations against production merely to make history align.
 
+- When an approved migration history repair must leave roles untouched, use an existing password-authenticated connection to the verified target. Use a documented CLI route that bypasses temporary login-role provisioning, and compare the affected migration history and relevant catalog state before and after.
+
 ## Accounting Rules
 
 - Accounting behavior and invariants must be verified against current code, live DB definitions, migrations, and relevant project documentation before being changed.
@@ -308,6 +311,8 @@ applicable instead of running unnecessary E2E.
 
 - Treat Supabase RLS, grants, server-side RPC validation, and server/Edge code as security boundaries.
 - Treat client-side subscription/paywall checks primarily as product/UI enforcement, not protection for bookkeeping data.
+- When adding or recreating a database function, verify its default and explicit `EXECUTE` grants and the effective rights of affected roles. Include privileges inherited through `PUBLIC` or role membership.
+- SoloLedger Kontrollcenter's approved metadata access depends on `PUBLIC EXECUTE` remaining revoked for `public.is_admin()`, `public.enforce_domestic_sales_vat_treatment()`, and `public.enforce_manual_equipment_purchase_redirect()`. If these functions or their grants change, verify that metadata roles still lack effective `EXECUTE` and that the approved direct grants to `postgres`, `anon`, `authenticated`, and `service_role` remain intact unless an explicitly approved change supersedes them.
 - Do not expose `SUPABASE_SERVICE_ROLE_KEY`, Stripe secrets, or other server secrets to client code.
 - `NEXT_PUBLIC_*` values are browser-visible.
 - Checkout and portal flows must derive the user from a verified Supabase session server-side.
@@ -328,10 +333,18 @@ applicable instead of running unnecessary E2E.
 - Reuse the established staging/E2E identifiers and local config fast path. Do not rediscover/list Supabase or Vercel, and do not rework Playwright auth, unless current state or errors indicate the stored information is stale.
 - The dedicated E2E Auth user already exists. Credentials and Playwright storage state live only in git-ignored local paths such as `.env.e2e.local` and `tests/e2e/.auth/`.
 - Test credentials and auth storage must stay out of Git, `AGENTS.md`, `PROJECT_STATE.md`, `PROJECT_ARCHIVE.md`, and Jira.
+- SoloLedger Staging has a permanent user-controlled admin account. For approved interactive admin tests, Pontus enters credentials directly in a temporary isolated browser context. Restrict access to the verified Staging target and use separate contexts for the explicitly approved synthetic users. Keep authentication out of recordings, session exports and test evidence. Confirm admin logout and close the temporary contexts after the test.
+- Exclude the permanent admin from synthetic cleanup. Before deleting each approved synthetic account, verify its exact identity, review the deletion preview, compare the counts with the saved evidence, and preserve the sanitized receipt and synthetic attachment originals. Verify Auth, database and Storage residuals before the next deletion. Stop on divergence and refer to KAN-127 for the known partial-deletion risk. For an explicitly approved future run, follow the [KAN-137 regression runbook](docs/KAN-137-STAGING-REGRESSION.md) and verify the exact approved tool and application revisions before use. Local synthetic checks do not authorize a Staging run or establish full Staging acceptance.
 - Public/read-only Playwright smoke tests may run without a dedicated Supabase test project. Authenticated/write tests require a verified test environment first.
 - PostgreSQL 17 client may be available at `C:\Program Files\PostgreSQL\17\bin\psql.exe` even when `psql` is not on PATH. Reuse the existing isolated SoloLedger local PostgreSQL test environment when appropriate instead of recreating it unnecessarily.
 - Never read, display, copy, or hash pgpass contents. Use `PGPASSFILE` only as process/session-local test configuration.
 - The production-derived local PostgreSQL database strategy remains the preferred safe DB/RPC regression environment when live data writes are not approved.
+
+## npm Dependency Security
+
+- Keep Dependabot alerts enabled. Keep automated security updates and version updates off. Apply dependency fixes through reviewed local changes and the established Staging and Production approval flow.
+- The [npm security audit workflow](.github/workflows/npm-security-audit.yml) runs weekly on the default branch and on pull requests that change the npm manifests or the workflow. It reports findings across all dependencies and fails on high or critical production findings. Keep its token read-only and use the workflow for detection and reporting.
+- When reviewing a finding, identify the dependency path and whether it affects production, the build or development. Verify both the full audit and the production-only audit after a targeted fix, and record accepted limitations.
 
 ## Jira Workflow
 

@@ -4,3 +4,5 @@ supabase/migrations/20261021120000_inventory_k1_depreciation_contract.sql text e
 supabase/migrations/20261021123000_inventory_journal_boundary.sql text eol=lf
 supabase/migrations/20261021130000_inventory_prior_year_validation.sql text eol=lf
 supabase/migrations/20261023205734_kan100_declaration_archive.sql text eol=lf
+# Preserve the mandatory KAN-145 artifact's reviewed SHA-256 on every checkout.
+supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql text eol=lf

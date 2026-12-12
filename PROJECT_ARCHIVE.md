@@ -6,6 +6,187 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 ## Archived Workstreams
 
+Historiska lägen, versionsantal och instruktioner gäller angiven tidpunkt och dåvarande branch. De är inte aktuell driftstatus eller tillstånd att köra återställning, migration eller publicering. Aktuellt arbetsläge finns i [PROJECT_STATE.md](PROJECT_STATE.md). Historiska KAN-137-fixtures/kvitton ligger kvar på bevarad branch. Fyra verifieringsskript och körinstruktionen överfördes senare i steg D enligt nedan.
+
+## KAN-145 – lokal filåterföring och obligatoriskt integritetslås 2026-12-12
+
+- D/D.1 godkändes med PASS. Verktygscheckpoint **7cfc41b9ba29c96f304b2425fed756a7d44a7e38** innehåller exakt fem KAN-137-filer och tre projektdokument; ren arbetskopia och oförändrade 14 tidigare branchspetsar verifierades. E.1:s läsande granskning godkändes med PASS.
+- E.2 återförde supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql från **041ee5c8507f36a5fd581b48c8fb17752628982d**: version **20261201072934**, 173 byte, LF och SHA256 **1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d**. SQL-innehållet är byteidentiskt. En exakt eol=lf-regel i .gitattributes bevarar filhashen vid framtida checkout. Alla 77 lokala migrationsversioner är unika.
+- KAN-124:s integritetskontroll har ett obligatoriskt, hårdkodat sökvägs-/hashlås för denna enda tidigare godkända fil. Filen ingår i kraven även när den inte finns i Git-/arbetskopielistan. Ändrat SQL, tillagd kommentar eller byte till CRLF nekas; endast originalets exakta SHA256 accepteras. Inga generella tillåtelser infördes. Basrevision 6cbba7b8437d6424de408882408583054e0bd802, Git-träd, manifesthash, 351 basfiler, gamla KAN-122/124-hashar och scopes är oförändrade. Kontrollen redovisar 352 skyddade filer och separat obligatorisk migration; den gamla generella undantagslistan är fortfarande tom.
+- Riktad syntaxkontroll och självtest PASS. Original accepterat; tre innehålls-/radslutsändringar, saknad migration, omdöpt migration och fel förväntad migrationshash nekade. 351 ändrade basfiler och 351 saknade basfiler nekade; 351 rena CRLF-varianter accepterade som tidigare; 351 blandade radslut och ensamt CR nekade; tio okända skyddade sökvägar nekade före innehållsläsning. Förfalskat manifest/basfilantal, förfalskad HEAD-bas och tre felaktiga äldre pins nekade. Självtestets mutationer gjordes i minnet, utan att ändra testfiler eller Git-objekt. Kontrollens läsande kodväg verifierades fortsatt.
+- Tidigare godkända SQL-/ACL-/historikprov från 4F.5B–D återanvändes. Ingen ny SQL, inte ens lokalt; inga DB-anslutningar, historikändringar, KAN-146-åtgärder, Jira-/Kontrollcenterändringar, full regression, commit eller publicering. Vid E.2:s slut var ändringarna en lokal kandidat i väntan på godkännande. E.3 har därefter genomförts och godkänts: commit **c3491a93b13fc448a879d6f31e7ac42ff542b298**, exakt fem godkända filer, migrationshash kontrollerad direkt ur Git, ren arbetskopia och oförändrade 14 tidigare branchspetsar. Nuvarande live-status är inte verifierad på nytt.
+- Framtida Git-återföring är inte tillstånd för SQL-omkörning. Vid ny isolerad installation kommer migrationskedjan att inkludera filen; ett nytt fullständigt installationsprov är inte gjort i E.2. Repositoryts ordinarie appbygge kör ingen migration. KAN-126:s manuellt startade isolerade replay-workflow inkluderar filen vid framtida körning; inget sådant prov startades. Externa integrationsinställningar är inte granskade. Inför hosted CLI-operationer krävs separat mål-/versions-/rättighetskontroll och godkänd exakt åtgärd; ingen historikreparation eller KAN-146-hantering följer automatiskt av filåterföringen.
+
+## KAN-137 – lokal verktygsöverföring 2026-12-12
+
+- Steg C/C.1 godkändes med PASS. Lokal dokumentationscommit `7c10656a02f00e7b81c76f9d9f0289b548d19603` innehåller endast AGENTS.md, PROJECT_STATE.md och PROJECT_ARCHIVE.md; ren arbetskopia och samtliga 14 tidigare branchspetsar verifierades efter commit.
+- D överförde scripts/kan137-staging-session.mjs, scripts/kan137-staging-rollover.mjs, scripts/kan137-staging-safety.mjs och scripts/test-kan137-staging-safety.mjs byteidentiskt från `8a65221da6e7c785c1bc900c0ea0d2e042a3ae76`. Körinstruktionen docs/KAN-137-STAGING-REGRESSION.md överfördes med aktuell proveniens och hänvisning till bevarat historiskt testkvitto. Inga historiska fixtures behövdes; syntetiska PDF-underlag genereras av köraren.
+- Produktkoden och Edge-funktionerna är oförändrade sedan källrevisionen. KAN-148:s samtliga sju reparerade testskript är oförändrade. Esbuild och Playwright kan lösas med befintliga installerade paket; inga beroendefiler eller funktionella verktygsändringar behövdes.
+- Fyra Node-syntaxkontroller och åtta av åtta syntetiska säkerhetsprov PASS. Säkerhetssviten kördes i samma Node-process med nätverk och underprocesser blockerade, filskrivning nekad genom Node-behörigheter och en processmiljö utan tjänstekonfiguration. Noll transportförsök. Ingen browser eller databas användes. Positiva/negativa prov täcker projekt/deployment/commit, ägaridentitet, nätverksfilter, adminskydd, fullständiga räknare, oberoende förhandsvisning, bevarat kvitto/original, A före B, noll rester samt stopp vid ändrat underlag, diskfel eller osäkert utfall.
+- Säkerhetsspärrar och assertions är oförändrade genom byteidentisk överföring. Inget Staging-/Production-anrop, migrationshantering, Jira-/Kontrollcenterändring, full regression, commit eller publicering i D. Vid D:s slut inväntade verktyg/dokumentändringarna godkännande före commit. D.1 har därefter genomförts och godkänts i **7cfc41b9ba29c96f304b2425fed756a7d44a7e38**. Ett fullständigt Staging-prov med modifierade verktyg återstår och kräver separat GO; historiskt PASS gäller fortsatt endast den genomförda körningen.
+
+## Branchsynkronisering och Jira-städning – 2026-12-12
+
+- Projektledaren godkände steg A och B med PASS. A inventerade 14 brancher och åtta opublicerade commits. Main/Staging har olika historik men identiska produkt-, test-, beroende- och migrationsfiler; skillnaden i publicerade träd gäller två workflows samt KAN-9-dokumentation som bara finns på main. KAN-137:s datumfix och KAN-144/147/148:s publicerade ändringar har motsvarande patchar med olika commit-ID. KAN-143:s dokumentation har identiska tillagda rader; KAN-9:s samlade produktinnehåll matchar mellan miljöerna. Ingen bred sammanslagning är beslutad.
+- B uppdaterade lokal main genom strikt fast-forward från `a7d12a8f6a6b5f1d0862645787b229c3aea04477` till `8ca933c13e319acdf4e3d90a35de4156649f9b22` och skapade `codex/branch-sync-base` exakt där. Alla 14 tidigare brancher finns kvar, totalt 15. Övriga 13 branchspetsar och alla åtta opublicerade commits är bevarade; tidigare main är förfader. För 25 258 ignorerade filer matchade namn, storlek och ändringstid före/efter, utan innehållsläsning. Arbetskopian var ren efter B. KAN-147:s låsfil och KAN-148:s sju testskript verifierades mot publicerade commits utan nya regressionstester.
+- Tidigare Git-statusfel kunde inte reproduceras i A; kontrollen av historikens sammanhängande objekt passerade. Tidigare felorsak är okänd. Manuella godkännandeförfrågningar rapporterades som noll i A/B; interna eskaleringar är en separat sak.
+- Dagens redan genomförda Jira-städning återlästes i C: [KAN-44 Done, kommentar 11765](https://sololedger.atlassian.net/browse/KAN-44?focusedCommentId=11765) är dubblett av KAN-45; genomfört och publicerat där. [KAN-120 To Do, kommentar 11766](https://sololedger.atlassian.net/browse/KAN-120?focusedCommentId=11766): CODEX_ACCOUNT_SETUP.md och CODEX_ACCOUNT_HANDOFF.md hittades inte i tidigare granskad arbetskopia/historik; leverans ej verifierad. Framtida guide ska passa aktuellt arbetssätt och Kontrollcentrets AI-kontext. [KAN-135 In Review, kommentar 11767](https://sololedger.atlassian.net/browse/KAN-135?focusedCommentId=11767): migration `20261108161158_kan135_auth_profile_trigger.sql` och testkod identifierade i `33d127c11b693025ae0e42900b83e06a9eda542b`; tidigare testutfall och miljöstatus behöver styrkas. Bevislucka, inte konstaterat driftfel. KAN-126:s syntetiska återställningsprov är separat. Inga Jira-ändringar i C.
+
+## KAN-144 – slutverifiering och avslut 2026-12-08
+
+- [KAN-144, slutkommentar 11763](https://sololedger.atlassian.net/browse/KAN-144?focusedCommentId=11763) är Done med resolution Done, återläst 12 december. Projektledaren godkände PASS inom verifierad omfattning. Den äldre pausstatusen 26 november nedan är historik.
+- Schemalagda npm security audit-körningar 30 november och [7 december, körning 2](https://github.com/sololedger/sololedger/actions/runs/47872762335) lyckades. Den senare granskade äldre `006830b3b3e9a52ffcc1c968c0974c2779767c7b` före KAN-147: ett Critical och ett High i utvecklingsberoenden, noll produktionsfynd. Success följde produktionsgränsen och innebar inte noll totalt.
+- KAN-147 rättade fynden och gav noll totalt/produktion i godkänd audit. Dependabot hade noll öppna och en stängd varning vid slutverifieringen. KAN-148 gav 106/106 PASS. Tidigare accepterade begränsningar behölls. Avslutet gjorde inga nya tester, kod-/dokumentationsändringar, commits, pushar, deploymenter eller DB-ändringar. Samtliga brancher och commits bevarades.
+
+## KAN-145 – separat Kontrollcenter 2.0.0 avslutat 2026-12-07
+
+- [KAN-145, slutkommentar 11758](https://sololedger.atlassian.net/browse/KAN-145?focusedCommentId=11758) är Done med resolution Done, återläst 12 december. Kontrollcentret är en fristående lokal leverans, inte en SoloLedger-produktrelease eller del av branchsynkroniseringen. Alla åtta beslutade etapper godkändes: inventering/design; lokal grund/snapshotlagring; kod/Git; databaskarta/miljöjämförelse; drift/backup/design/systemkarta/nyckelguider; Användare/Bokföringshälsa; Projekt/säkerhet/AI-kontext/Offline; slutkontroll/återställning/dokumentation/version/checkpoint/USB-backup.
+- Slutlig checkpoint i dess separata repo: `2583475b96a6067e39015d38b41adc54ed69a7ad`, main, ren arbetskopia, ingen remote och Git fsck PASS enligt slutkvittot. Version 2.0.0 utan beroendeändring. Kontrollcentrets arbetskopia har inte inspekterats eller ändrats i C.
+- Etapp 7F: 190/190 Node, 57/57 genomförda Playwright, 10/10 PowerShell PASS; ett historiskt signerat Staging-prov omkördes inte, accepterat. 8B: produktägaracceptans 13/13 PASS och verklig AI-överlämning granskad. 8C: isolerad återställning av kod, Git, offlineinstallation, byggning och syntetisk observation PASS. 8D: TypeScript, båda byggmål, 5/5 demoprov, version och dokumentlänkar PASS; ingen separat visuell omkörning.
+- USB-backup 7 december: 1 331 filer, 10 859 235 byte, varav program/Git 1 152 filer och lokal lagring 179. Filnamn, antal, byte, SHA-256, HEAD och Git-integritet verifierades. Inga autentiseringsuppgifter exporterades. Ny daterad kopia efter godkända förändringar; extra observationsbackup frivillig. Ingen veckorutin, Backblaze-kopia eller automatisk backup för Kontrollcentret.
+- Begränsningar: React Flow-varning accepterad; Vercel och avancerad Supabase-rotation pausade; Jira Free garanterar inte projektisolering, insamlingen är KAN-avgränsad. Tidigare käll-/täckningsbegränsningar gäller. Verkligt datorbyte och DPAPI-återetablering är inte provade. AI-export kompletterar projektens dokument och utgör aldrig ett GO. Etapp 9 kräver separat beslut. Inga ändringar av SoloLedger, andra projekt, Staging eller Production ingick i slutleveransen.
+
+## KAN-126 – godkända delmilstolpar november 2026
+
+Detta avsnitt bevarar avslutade delverifieringar, inte ett avslutat KAN-126. Aktiv plan, kvarvarande acceptans och beslutet 8 december att senarelägga praktiska prov finns i [PROJECT_STATE.md](PROJECT_STATE.md#kan-126--återställningsplan-och-planerad-paus-2026-12-08). Produktmålet och prioriteringsreglerna i AGENTS.md gäller.
+
+- **1 november, Jira-kommentar 11695:** portabel age-krypterad Production-backup, DB/Auth, Storage-metadata och 16 filer; komponent-/migrations-/filhashar och full dumpavkodning PASS. Lokal och USB-kopia identiska. Pontus bekräftade nyckelbilagan i USB-kopian av KeePass. Detta bevisar integritet/kopiering, inte öppning från annan dator/profil eller oberoende reservåtkomst.
+- **15 november, kommentar 11732:** bevarad isolerad recovery `kan126-recovery-20261112-a91f`, slutkvitto `C:/SoloLedger/KAN-126-local-test/recovery-20261112-a91f/finish-preserved-report.json`, återläst i steg A. TECHNICAL_PASS: 39 tabeller utan dataavvikelse, sekvenser oförändrade, tre semantiskt likvärdiga constraints, fem lokalt återgivna PUBLIC EXECUTE-grants, 17 filer, 33 filreferenser utan saknad/ägaravvikelse och RLS för två aktörer/fyra tabeller. Åtta containrar stoppade; resurser/historik bevarade. `appFlows=NOT_RUN`. Detta var teknisk återställning av verkligt Production-arkiv, inte full appacceptans eller det återstående sammanhängande syntetiska provet.
+- **25 november, kommentar 11741:** projektledaren godkände driftuppföljningen 16–25 november, verifierad backup till B2 10/10 dygn. GitHub-förseningar accepterades tills vidare; GitHub Actions/B2 behölls, Cloudflare pausades. Pontus hade ändrat Healthchecks tolerans till 12 timmar. Driftbeslutet ersätter äldre noteringar om inaktivt schema, men är inte slutacceptans av hela ärendet.
+- **Källor och återanvändning:** [KAN-126 med beslut och bevisreferenser](https://sololedger.atlassian.net/browse/KAN-126), backuprepots `docs/KAN126-PRODUCTION-AUTOMATION.md`, `docs/KAN-126-production-execution-runbook.md` och `docs/KAN-126-integrated-supabase-restore-acceptance.md`. Instruktionerna innehåller historiska lägen och måste sammanställas innan de kan slutaccepteras. Äldre DPAPI-prov 26 oktober är avgränsad historik enligt befintligt STATE, inte bevis på portabel full återställning. Tidigare relevanta resultat ska återanvändas utan omotiverat nytt fullständigt Production-återställningsprov.
+
+## KAN-148 – regression återställd och publicerad 2026-12-08
+
+### Avgränsning och verifierade grundorsaker
+
+KAN-147 hade 100/106 godkända testkommandon och sex reproducerade historiska begränsningar. KAN-148 återställde provens funktion utan ändring av applikationskod, bokförings-/moms-/NE-logik, databaser eller säkerhetsinställningar. Sju testrelaterade filer ändrades; det sjunde felet blev synligt först efter att integritetsspärren åter fungerade. Tidigare underkända/blockerade körningar behålls som historik, inte som godkända fullständiga prov.
+
+| Fil under scripts/ | Grundorsak och godkänd korrigering | Bevarad verifiering/säkerhet |
+|---|---|---|
+| check-kan124-product-integrity.mjs | Föråldrad referens från de30bf7 plus gamla undantag avvisade senare godkänd produktkod. Hela skillnaden granskades: 35 ändrade och 30 tillagda filer jämfört med gamla Git-trädet; efter gamla tillåtelser 31 ändringar och 26 tillägg. Windows-CRLF gav också avvikande råhashar för KAN-122/124. Referensen låstes till uttryckligen godkänd Production-bas; tillåtelselistan tömdes. Endast exakta Git-bytes eller fullständig LF→CRLF-konvertering accepteras. | Samma skyddade sökområden; okända filer avvisas före läsning; ändrade/saknade filer och förfalskad referens nekas. Ingen automatisk godkänning av HEAD/arbetskopia. KAN-122/124:s fasta innehållslås bevarade. |
+| test-annual-tax.mjs | Syntetisk guard saknade verifyProfileWrite. Ägarkontrollerad syntetisk export tillagd. En nyare historikimport nådde riktig Supabase-klient och gav process is not defined i browserfixturen; all sådan klientåtkomst spärrades i testgränsen. Kompaktkortets texter uppdaterades; värderingsdatum verifieras nu i detaljerat underlag även efter rapportårbyte. | Sparade årsprocenter/belopp, uttrycklig sparning, osparat utkast, ommontering, andra år/klienter, konflikt-/spar-/läsfel, sena svar, ägarbyte och NE-isolering kvar. Inga verkliga transporter; oväntade nätverksförsök underkänns. |
+| test-withdrawal-guidance.mjs | Äldre text efter KAN-133 och förklaring flyttad från kompaktkortet. Öppnar Beräkning och underlag och verifierar att ingen skattekontokredit/finansiering tillgodoräknas utan avstämning. | Okänt är inte noll, 21 kr, exakta skattefält, sparspärrar, pausade utkast, FAQ-retur, inaktuella revisioner och ägarbyte kvar; fyra skärmbredder PASS. |
+| test-auth-focus.mjs | page.setContent gav origin utan fungerande localStorage; isolerad .invalid-origin infördes. Efter KAN-133 ersattes dashboardmodalen av Säkert uttag-sidan; testet följer nu det verkliga buffertformuläret. | Installerad Auth-SDK:s synlighetsåterställning, samma ägares utkast, förnyad validering, inga onödiga omläsningar, skrivspärr under validering, identitetsändring, A→B/sena svar, utloggning och nekad profil kvar på 1280/390. Inga sparningar eller oväntade nätverksförsök. |
+| test-ne-declaration-guide.mjs | Exakt rubriklokator var föråldrad efter KAN-115; ändrad till Vägledning – från NE-underlag till deklaration. | 18 scenarier med normalläge/avvikelse/import-zero, låst/öppet år och tre bredder; identiska R-/B-belopp/låsvillkor, fem steg, kontextbyte, tangentbord och läsfel. Noll nätverk/skrivningar/sidfel. |
+| test-ui-round.mjs | Bred textfältsselektor träffade två fält. Väljer nu fältet i den behållare vars synliga etikett är Beskrivning. | Moms-/profilmatris, insättnings-ID:n/favoriter, osäkra underlag, datumvalidering, fakturabelopp, record/settle, återföring och layout på 1440/390 kvar. Inga fjärranrop. |
+| test-ne-ux.mjs | Arkivstängning återställer fokus via requestAnimationFrame. Nästa automatiserade Enter kunde hinna fokusera genvägen innan den väntande återställningen flyttade fokus till arkivknappen. Kontrollerad schemaläggning reproducerade detta; efter avslutad återställning fungerade genvägen. Testet inväntar nu fokuserad Spara NE-underlag efter sista Stäng, före nästa genväg. | Ingen fast väntetid eller borttagen fokusassertion. Ursprunglig rapport-/låsjämförelse, alla 32 granskningsgrupper, tangentbord, arkiv/replay, export/utskrift, ägarisolering och sena svar på fem bredder kvar. Inget applikationsfel påvisat. |
+
+Integritetsreferensens fasta värden:
+
+- Production-bas: `6cbba7b8437d6424de408882408583054e0bd802` (inte senare HEAD eller arbetskopia).
+- Git-träd: `54322902b8359a43af7b9e723b25ef408ea452d2`.
+- Manifestets 351 filer, SHA-256: `7f9739eca9f2f11b4f88c392976484d211f782d0810964c582c0d148a4c478a6` över Git-sorterade poster `sökväg + NUL + filens SHA-256 + LF`.
+- KAN-122 SHA-256: `ccea0bda6cad36470d81a1dfcf8613933eaf2c123525240ec5970863b0cf01de`; KAN-124: `b7bef556583827457303d6a129e0c618ef2de984378645b7e38d03f2d97d5e90`.
+- Positiva/negativa prov i minnet: exakta Git-bytes och rena CRLF-varianter godkända för 351 filer; ändrat och saknat innehåll, blandade radslut och extra ensamt CR nekade för samtliga 351. Tio okända sökvägar nekades före läsning. Förfalskad referens, ändrat filantal samt fel revision/träd/manifest nekades. Tom tillåtelselista och läsande kontroll verifierade.
+
+### Resultat och reproducerbart lokalt bygge
+
+- Första steg C stoppade efter 2 av 106 kommandon (1 PASS, 1 fokusfel); 104 nåddes inte. Samtidigt startat bygge kompilerade men stoppade vid /api/checkout med supabaseKey is required. Dessa resultat räknades inte om till PASS. C.1 fastställde fokusorsaken och att KAN-147:s godkända bygge hade tillfälliga syntetiska processvärden som inte satts i C.
+- Efter separat GO passerade riktat NE UX på fem bredder och **hela ordinarie npm run test:regression: 106/106 testkommandon, 0 FAIL och 0 överhoppade**. Alla tidigare blockerade prov nåddes. De två Node-testblocken rapporterade 81 + 52 PASS, 0 FAIL/skip/todo. Lokala publika browserprov 3/3 PASS. TypeScript PASS från C återanvändes enligt GO; även C.2-byggets interna TypeScript passerade. Produktionsbygge PASS.
+- Nedanstående är exakt den syntetiska byggkonfigurationen från C.1. Kör i en **separat PowerShell-process** i produktkopians rot; inga .env-filer ändras. Processvärdena har företräde framför lokala miljöfiler. Inga verkliga Supabase-/Stripe-nycklar hämtas/används. Supabase-adressen går till lokal avvisad port 1; detta är en byggkontroll, inte en driftkonfiguration. Starta inte en tjänst eller skicka API-anrop med dessa värden.
+
+```powershell
+pwsh -NoProfile -Command {
+  $env:NEXT_PUBLIC_SUPABASE_URL='http://127.0.0.1:1'
+  $env:NEXT_PUBLIC_SUPABASE_ANON_KEY='synthetic-local-anon-not-a-secret'
+  $env:SUPABASE_SERVICE_ROLE_KEY='synthetic-local-service-not-a-secret'
+  $env:STRIPE_SECRET_KEY='sk_test_synthetic'
+  $env:STRIPE_PRICE_ID='price_synthetic'
+  $env:STRIPE_WEBHOOK_SECRET='whsec_synthetic'
+  $env:NEXT_PUBLIC_SITE_URL='http://127.0.0.1:31947'
+  $env:NEXT_TELEMETRY_DISABLED='1'
+  npm run build
+  exit $LASTEXITCODE
+}
+```
+
+Byggprocessen avslutades efteråt. Regressionens lokala browserprov använde också syntetiska tjänstevärden, 127.0.0.1:31947, befintlig Playwright och avstängda skriv-E2E. Ingen kunddata/DB användes. Next.js uppdaterade automatiskt sitt markerade block i AGENTS.md under lokal serverstart; endast denna verifierade genererade skillnad återställdes. Projektreglerna bevarades; AGENTS.md ingick inte i produktcommiten.
+
+### Publicering, acceptans och bevis
+
+- Lokal/Production-commit: `8ca933c13e319acdf4e3d90a35de4156649f9b22`, direkt ovanpå godkänd `6cbba7b8437d6424de408882408583054e0bd802`, på bevarad `codex/KAN-148-regression-repair`. Endast de sju testfilerna; ingen app-/DB-diff.
+- Staging fick endast samma commit via cherry-pick: `68c5ad643adae160d5ebefe007527ba5e09759ce`, från `92eb208d3c75037aa45f98b8e095bf641e332496`, bevarad branch `codex/KAN-148-staging-regression`. Alla sju filers innehåll identiskt med Production-kandidaten. Tidigare grenskillnader i dokumentation/workflows bevarades; ingen bred sammanslagning eller force-push.
+- Staging `dpl_29e7HyLEERN5YHF1mtgjWEpbUZuU` READY, staging/Git/vanlig Preview/rätt projekt och team verifierade. Ordinarie alias `sololedger-git-staging-sololedger1.vercel.app` korrigerades med godkänd aliashelper från `dpl_34TSvkR2tZrELzfnBt7RbR5Xu1Vh` till nya deploymenten. Övriga alias oförändrade. Klienten verifierade endast Supabase Staging `fzxqiqenqjzhlyxxpvhg`. Publika UI-prov 3/3 PASS. Första extra nätverkskontrollen reagerade på Preview-toolbarens feedback.js; den identifierades och förblev blockerad. Inga andra externa försök eller skrivförsök accepterades. Produktägarens praktiska Staging-acceptans och projektledarens D.2-godkännande PASS.
+- Production publicerades efter separat GO med normal fast-forward-push endast till main, exakt `8ca933c13e319acdf4e3d90a35de4156649f9b22`. Vercel `dpl_77KgWBmQyCrtb1arckPWFgq1rV4p` READY, main/Git/Production/rätt projekt och team verifierade. Ordinarie alias `sololedger.vercel.app` korrekt. Tio levererade klientfiler verifierade endast Supabase Production `wbaxmuvudpnkvuliicuy`, utan Staging-referens. Befintliga publika UI-prov 3/3 PASS utan sidfel, oväntade nätverksförsök, inloggning eller skrivning. Staging-revision, deployment, alias och tio klientfiler var oförändrade före/efter. Produktägarens praktiska Production-acceptans och projektledarens D.3-godkännande PASS.
+- Korta projektspecifika OIDC-token användes endast i processminnet för skyddad Preview. Browserkontexterna var utloggade och fick bara göra GET mot exakt testad origin; övriga anrop blockerades. Inga inspelningar av autentisering, nyckelvärden eller kunduppgifter sparades. Inga DB-migrationer, kunddataändringar, Vercel-/miljö- eller säkerhetsinställningsändringar ingick.
+- Sanerade lokala, Git-ignorerade bevis i `coverage/`: `kan148-c2-regression.log`, `kan148-c2-build.log`, `kan148-c2-ne-ux/result.json`, `kan148-d2-before.json`, `kan148-d2-alias.json`, `kan148-d2-verification.json`, `kan148-d3-before.json`, `kan148-d3-verification.json`. Äldre C-fellogg och C.1-diagnostik bevaras. Bevisen ligger lokalt och är inte automatiskt del av en Git-checkpoint.
+
+### Arbetsmiljö, begränsningar och avslut
+
+Produktägaren rapporterar **noll manuella godkännanden sedan övergången till den dedikerade Codex-vyn, med bibehållet sandboxskydd**. Uppgiften är produktägarens observation och ska inte förväxlas med frånvaro av interna verktygseskaleringar. Sandboxens skrivskydd för .git och separata Git-/nätverksgodkännanden gällde fortsatt; säkerhetsinställningarna ändrades inte inom KAN-148. Den äldre observationen om 5–6 förfrågningar under KAN-144 behålls som historik.
+
+Historiska lintanmärkningar ligger fortsatt utanför KAN-148 (tidigare verifierade 59 fel och 5 varningar). KAN-144 och andra öppna uppdrag ändras inte. Full säker regression avser den ordinarie säkra svitens omfattning; inget nytt live-DB-/kunddataprov ingick.
+
+Dokumentationsavslutet utgår från `codex/KAN-147-documentation` på `bd4f40fb96c47c855cc7764853fcb95058b60008`, på separat lokal `codex/KAN-148-documentation`. Tidigare opublicerat underlag och samtliga brancher/commits bevaras. Denna dokumentationsbranch innehåller äldre opublicerat arbete och får inte användas som produktpushkälla. Endast PROJECT_STATE.md/PROJECT_ARCHIVE.md ändras i steg E. Ingen ny testkörning, push, deployment, DB- eller säkerhetsändring i E. [Jira KAN-148](https://sololedger.atlassian.net/browse/KAN-148?focusedCommentId=11762) är verifierat Done med resolution Done och slutkommentar **11762** efter uttryckligt GO. Övriga Jira-ärenden lämnades orörda. Vid denna historiska checkpoint återstod projektledarens slutgodkännande av steg E. Dokumentationen samordnades senare i branchsynkronisering steg C och sparades genom godkänd C.1 i **7c10656a02f00e7b81c76f9d9f0289b548d19603**.
+
+## KAN-147 – riktad säkerhetsuppdatering 2026-12-07
+
+- Ursprungliga npm-fynd: 1 Critical och 1 High, inga i produktionsurvalet. Indirekta utvecklingsberoenden: cross-spawn via ESLint 7.0.6 → 7.1.2; minimatch via eslint-config-next/typescript-eslint 11.0.1 → 11.0.10; @isaacs/nonrecursive-glob-match 1.1.0. Versionsavvikelsen godkändes i B.1. Endast riktad package-lock.json-diff, inga overrides eller ändringar av produktionsberoenden. Låsfil SHA-256 `36DE6D23F43252FC58EDBFDD9923DBF7FA0E1726A1E6BACE588210DB849BB478`. npm audit totalt och omit-dev: 0 fynd vid godkänd verifiering.
+- Basrevision Production `006830b3b3e9a52ffcc1c968c0974c2779767c7b`. Lokal säkerhetscommit och publicerad main `6cbba7b8437d6424de408882408583054e0bd802`. Separat Staging-commit `92eb208d3c75037aa45f98b8e095bf641e332496` från tidigare Staging `87b892d4f97cdb7c404fc8e524e92c76ba6697cb`. Normala pushar utan force; tidigare Staging-arbete bevarat och exkluderat från Production.
+- Reproducerbar installation, TypeScript, Windows-kontroller och produktionsbyggning PASS. ESLint 59 fel och 5 varningar, identiska med ursprunglig bas avseende filer, regler, allvarlighetsgrad och anmärkningar. 100/106 regressionstestkommandon PASS. Sex begränsningar reproducerades mot ursprunglig bas med originalberoenden och accepterades uttryckligen; inga nya regressioner identifierades inom verifierad omfattning. Proven är inte fullständiga funktionstest där de stoppats.
+- Historiska begränsningar (se [KAN-148](https://sololedger.atlassian.net/browse/KAN-148)): KAN-124-integritetskontroll blockerar CorrectionBlockedDialog.tsx som ny skyddad fil; test-annual-tax.mjs saknar verifyProfileWrite i syntetisk guard; test-withdrawal-guidance.mjs har äldre textkrav efter KAN-133; test-auth-focus.mjs nekas localStorage i page.setContent-miljö; test-ne-declaration-guide.mjs har äldre exakt rubrik efter KAN-115; test-ui-round.mjs har tvetydig textfältsselektor. Det då beslutade uppdraget slutfördes senare i KAN-148 utan att försvaga säkerhetskontroller. Befintliga lintproblem kvarstår.
+- Staging: `dpl_34TSvkR2tZrELzfnBt7RbR5Xu1Vh` READY, fast alias sololedger-git-staging-sololedger1.vercel.app, Supabase fzxqiqenqjzhlyxxpvhg. Production: `dpl_7npN6Ni7GcJt75iLsRTdZJmXu3CF` READY, alias sololedger.vercel.app, Supabase wbaxmuvudpnkvuliicuy. Båda exakta Git-revisioner verifierade. Staging oförändrad vid Production-publiceringen. Publika röktester 3/3 per miljö; Pontus praktiska inloggning och acceptans i båda miljöerna PASS.
+- D.1: Vercel API utelämnade value för den sensitive-klassificerade NEXT_PUBLIC_SUPABASE_URL. Den tidigare direkta jämförelsen gav därför falskt Production URL mismatch. Rätt metod när API-värdet saknas: verifiera deploymentidentitet, Git-revision, READY och alias; läs levererad HTML och publika JavaScript, kontrollera exakt förväntad Supabase-adress och avsaknad av motsatt miljö. Föregående Production `dpl_FZsha7SdN2VTCDNPLSqVs5eLL5Vs`, ny Production och fast alias vardera tio klientfiler: rätt Production-adress, ingen Staging-referens; aliasets filer identiska med nya deploymentens. Inga nyckelvärden eller serverkonfigurationens hemliga värden verifierades. Tre publika Production-prov PASS (hjälplänk, inloggningsvy, växling registrering/återställning), externa och icke-GET-anrop blockerade. Ingen miljöändring eller rollback.
+- Dependabot efterkontroll 2026-12-07: 0 öppna och 1 stängd, senaste kontroll 20:16 svensk tid. Tidigare High-varning vid push kvarstod inte som öppen. Ingen manuell avfärdning. npm audit-resultaten återanvändes; ingen ny testkörning under slutdokumentationen.
+- Jira KAN-147 Done, slutkommentar 11761. KAN-144 och KAN-148 oförändrade. Ingen databasändring, ytterligare paketuppdatering eller push i slutsteget. Dokumentationsgren från den senaste lokala checkpointen 041ee5c, inte en publiceringskandidat.
+
+## KAN-145 – 4F.5D godkännande och lokal checkpoint 2026-12-01
+
+Projektledaren godkände de isolerade ACL-proven, Staging med 77 matchande versioner, Production med 75 versioner och de riktade historikregistreringarna av KAN-123 och KAN-145. Funktionsdefinitioner, ACL och övriga jämförda kataloger bevarades. CLI-rollavvikelsen accepterades i det verifierade Staging-läget med passerad lösenordsgiltighet och noll sessioner. Rollen ska lämnas orörd.
+
+Kontrollcentrets godkända åtkomstmodell för metadata kräver att dess metadataroller saknar effektiv `EXECUTE` på `public.is_admin()`, `public.enforce_domestic_sales_vat_treatment()` och `public.enforce_manual_equipment_purchase_redirect()`. Migration `20261201072934` versionshanterar återkallelserna från `PUBLIC` och bevarar de tolv direkta approllstilldelningarna. Vid nya eller återskapade funktioner ska behörigheterna verifieras enligt [AGENTS.md](AGENTS.md). 4F.5D är slutdokumentation och lokal checkpoint. Verifieringsresultaten för Staging och Production kommer från 4F.5B–C.
+
+## KAN-145 – 4F.5C Production-synkronisering 2026-12-01
+
+- Arbetskopian `codex/KAN-137-staging-closeout` låg kvar på `8a65221da6e7c785c1bc900c0ea0d2e042a3ae76`. Full Git-status visade endast den förväntade KAN-145-migrationen och föregående dokumentationsändringar. Indexet var rent. Migrationens SHA-256 matchade `1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d`.
+- Staging var aktivt och hade exakt samma 77 versioner som lokalt. Samtliga tre PUBLIC EXECUTE-återkallelser och tolv direkta approllstilldelningar kvarstod. `cli_login_postgres` har LOGIN och NOINHERIT. Lösenordets giltighet upphörde 1 december kl. 08.38.01 svensk tid. Noll sessioner. Rollen saknar egna SUPERUSER-, CREATEROLE-, CREATEDB-, REPLICATION- och BYPASSRLS-attribut. Den är medlem i `postgres` utan ADMIN eller INHERIT, med rätt att växla till `postgres` via SET ROLE i en etablerad session. Ingen medlem i CLI-rollen observerades. Det kvarvarande katalogobjektet och den tidsbegränsade autentiseringen stämmer med Supabases dokumenterade livscykel. Avvikelsen bedöms acceptabel i observerat Staging-läge och rollen lämnades orörd. [Supabase CLI-roll](https://supabase.com/kb/troubleshooting/permission-denied-when-deleting-the-cli_login_postgres-role-808bae)
+- Production identifierades via kontrollplanet och projektets direkta databashost. Före körningen fanns 73 versioner. KAN-145 hade noll PUBLIC EXECUTE-poster och exakt tolv direkta EXECUTE-tilldelningar till `postgres`, `anon`, `authenticated` och `service_role`. För KAN-123 saknade PUBLIC och `anon` EXECUTE på `public.get_next_ver_nr(uuid)`. `postgres`, `authenticated` och `service_role` hade fortsatt direkt och effektiv EXECUTE. Definitionsavtrycken för alla fyra funktioner matchade Staging.
+- Supabase CLI 3.4.0 verifierades först med `migration list` via en direkt TLS-anslutning över den etablerade Production-rutten med befintlig lokal `PGPASSFILE`. Samma väg användes för `migration repair 20261103090840 20261201072934 --status applied --remote=<verifierad-direkt-URL> --yes`. CLI initierade ingen inloggningsroll. Två och endast två historikposter tillkom, vilket gav 75 versioner. Alla 73 tidigare poster matchade före och efter, liksom funktionsdefinitioner och ACL, roller och medlemskap, RLS-policyer, scheman, tabeller, kolumner, index, constraints, triggers och standardrättigheter. Migrationsfilernas SQL kördes inte. [Supabase migrationshistorik](https://supabase.com/docs/guides/deployment/database-migrations)
+- Vid separat återställnings-GO, verifiera samma Production-mål och använd samma befintliga `PGPASSFILE` med den verifierade direkta Production-URL:en och `sslmode=require`. KAN-123 avregistreras med `supabase migration repair 20261103090840 --status reverted --remote=<verifierad-direkt-URL> --yes`. KAN-145 avregistreras med `supabase migration repair 20261201072934 --status reverted --remote=<verifierad-direkt-URL> --yes`. Kör endast kommandot för den godkända posten och kontrollera att just den försvann, att övriga poster är oförändrade och att ACL och katalogavtryck kvarstår. [Supabase CLI-referens](https://supabase.com/docs/reference/cli/supabase-migration-repair)
+
+### Underlag för separat Jira-ärende om KAN-62
+
+Production saknar fortfarande `20261012123000` (`fixed_asset_gross_vat_rate`) och `20261012153000` (`fixed_asset_group_locking`). De är de enda återstående skillnaderna mot lokal och Staging-historik. Den tidigare läsande 4F.5B-utredningen fann att de äldre definitionerna av `public.book_fixed_asset_acquisition_atomic_unchecked_kan54(jsonb)` ersatts. Momshärledning och grupplåsning finns kvar i senare form. Dagens funktion följer `20261020233000_kan62_rule_contract.sql` och tillägget för avskrivningsunderlag i `20261021120000_inventory_k1_depreciation_contract.sql`, båda registrerade i Production. Senare definitioner ska bevaras. Ärendet behöver ett uttryckligt beslut om historikstatus för ersatta migrationer, med jämförelse mot de senare registrerade versionerna och dokumentation av den förväntade differensen. Återkör ingen äldre SQL. De två posterna registrerades inte och blockerar inte Kontrollcentrets etapp 4.
+
+Två engångsgodkännanden användes, ett för den läsande direktkontrollen och ett för riktad Production-reparation. Ingen ytterligare Staging-ändring, kundradsläsning, commit, push, deployment eller Jira-ändring.
+
+## KAN-145 – 4F.5B ACL-migration och Staging-historik 2026-12-01
+
+- Arbetskopian var ren på `codex/KAN-137-staging-closeout`, HEAD `8a65221da6e7c785c1bc900c0ea0d2e042a3ae76`. Supabase CLI 3.4.0 skapade `20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql`. SHA-256 `1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d`. En atomär `REVOKE ... FROM PUBLIC RESTRICT`-sats omfattar `public.is_admin()`, `public.enforce_domestic_sales_vat_treatment()` och `public.enforce_manual_equipment_purchase_redirect()`.
+- Lokalt verifierades PostgreSQL 17 i den isolerade syntetiska testdatabasen efter kontroll av databasidentitet och unik syntetmarkör. Det första provet stoppades av att databasen hade tre direkta tilldelningar. I det andra provet återskapades tre PUBLIC-poster och exakt tolv direkta tilldelningar i en transaktion med `ROLLBACK`. Migrationsfilens första körning tog bort alla tre PUBLIC-poster och bevarade de tolv direkta tilldelningarna samt fullständiga funktionsdefinitioner. Upprepad tillämpning gav samma resultat.
+- Kontrollplanet bekräftade att SoloLedger Staging var aktivt. Före körning matchade alla 76 tidigare lokala versionsnummer, och hela den avsedda ACL-effekten fanns redan. `supabase migration repair 20261201072934 --status applied --remote=<verifierat-Staging-mål> --yes` lade till exakt en historikpost utan att köra migrationens SQL. Efteråt matchade alla 77 versionsnummer och de 76 tidigare historikposternas fingeravtryck. Katalogkontrollen bekräftade noll PUBLIC-poster, tolv direkta tilldelningar till `postgres`, `anon`, `authenticated` och `service_role`, oförändrade funktionsdefinitioner och fortsatt nekad EXECUTE för metadatarollen. Katalogavtryck för funktioner, tabeller, kolumner, scheman, constraints, index, triggers, RLS-policyer, standardrättigheter och rollmedlemskap matchade. Inga kundrader lästes.
+- CLI rapporterade `Initialising login role...`. Rollkatalogens fingeravtryck ändrades och efterkontrollen visade en tidsbegränsad inloggning för den Supabase-hanterade rollen `cli_login_postgres`. Detta avviker från ändringsgränsen och stämmer med Supabases dokumenterade autentiseringsväg utan uttryckligt databaslösenord. Föreprovet sparade ett samlat rollavtryck, så en exakt differens per roll kan inte tas fram från det provet. Ingen manuell rolländring eller återställning utfördes. [Supabases dokumentation om CLI-rollen](https://supabase.com/kb/troubleshooting/permission-denied-when-deleting-the-cli_login_postgres-role-808bae)
+- Efter separat GO och verifiering av Staging-identiteten kan historikposten avregistreras med `migration repair 20261201072934 --status reverted --remote=<verifierat-Staging-mål>`. Använd en verifierad autentiseringsväg med befintligt databaslösenord via säker lokal hantering för att undvika CLI:s tillfälliga roll. Kontrollera efteråt att de tidigare 76 posterna matchar och att samma ACL och katalogfingeravtryck kvarstår. Denna återställning ändrar endast historikposten. [Supabase CLI-referens](https://supabase.com/docs/reference/cli/supabase-migration-repair)
+- Production ingick inte i körningen. De tidigare utredda Production-avvikelserna `20261012123000`, `20261012153000` och `20261103090840` kvarstod vid slutet av 4F.5B. KAN-123 hanterades i 4F.5C. Tre engångsgodkännanden användes, två för lokala prov och ett för riktad Staging-reparation. Ingen commit eller publicering.
+
+## KAN-137 – tekniskt helhetsprov godkänt 2026-11-28
+
+- **Miljö och beslut.** Pontus godkände steg 2D som PASS för det syntetiska årsskiftet 2025 → 2026. SoloLedger Staging `fzxqiqenqjzhlyxxpvhg`, Vercel Preview `dpl_H2tdUvdjmPt37wvxwQK1ksKWW934`, gren `staging`, exakt `87b892d4f97cdb7c404fc8e524e92c76ba6697cb`. [KAN-137 ligger kvar i In Review](https://sololedger.atlassian.net/browse/KAN-137?focusedCommentId=11743) inför verklig slutavstämning. KAN-138–141 bedömdes inte behöva ytterligare implementation utifrån detta prov. KAN-127 hanteras separat.
+- **Underlag och belopp.** Egen insättning 2025 10 000 kr, kundfaktura 1 250 kr, leverantörsfaktura 625 kr, förutbetald företagsförsäkring 6 000 kr och januariinsättning 200 kr. Verifierat resultat 2025 +500 kr, momsskuld 125 kr, utgående tillgångar 11 250 kr, eget kapital 10 500 kr. Januari slutade på bank 4 825 kr, resultat −6 000 kr och eget kapital 4 700 kr. Balansdifferens 0 kr båda gångerna. Moms 05/10/48/49 var 1 000/250/125/125 kr. NE R1/R6/R11 var 1 000/500/500 kr i bokföringsunderlaget.
+- **Verifiering.** Faktiska journalrader och rapportunderlag stämdes av mot förväntade konteringar. Januari kunde bokföras medan 2025 var öppet. Spärrarna för öppen momsperiod och ej avslutat kalenderår höll. Momsavslut, årslås, periodiseringsvändning, betalningar mot 1510 och 2440 samt omförsök passerade. En nekad efterhandsbokning rapporterades som ett affärsavslag i svaret trots HTTP 200. En vanlig rättelse hamnade i det öppna året och bevarade låst journal och rapporter. Januariresultatet beräknades med SoloLedgers motor på faktiska januarisaldon. Det är ett syntetiskt tekniskt prov för det verifierade bygget.
+- **Auth, arkiv och städning.** Pontus skapade två syntetiska vanliga Auth-användare och angav lösenorden själv i tre tillfälliga separata Playwright-kontexter, inklusive sin permanenta Staging-admin. Skyddad Preview nåddes med tillfällig autentisering till verifierat Vercel-mål. Inga lösenord, tokens, sessionsfiler, spårningar eller inspelningar sparades som testunderlag. Två NE-versioner, oförändrad återöppning och HTML-export verifierades. B läste eget underlag och saknade åtkomst till A:s journal, privata bilagor och NE-versioner. De två syntetiska kontona förhandsgranskades, raderades och kontrollerades ett i taget. 36 restkontroller per konto gav noll i Auth, databasen och Storage. Admin undantogs från radering, den tillfälliga adminsessionen loggades ut och fönstren stängdes.
+- **Testverktyg.** Testet behövde förbereda försäkringskategorin på de syntetiska kontona och använda ordinarie kundfordringsreglering mot 1510. Testkontrollen rättades även för räknarnamn med siffror, uttryckliga affärsavslag i framgångsrika HTTP-svar och rättelse i öppet år. `scripts/kan137-staging-session.mjs` och `scripts/kan137-staging-rollover.mjs` förblir lokala. De binder adminidentitet, kodversion och återupptagningskontroller till den genomförda körningen. Före återanvändning krävs separat GO för att göra identiteter och versioner konfigurerbara utan personuppgifter, verifiera exakt deployment före skrivning, ta fram återupptagningsbara körningskontroller och säkra att sparat underlag, matchande raderingsförhandsvisning och oberoende restkontroll faktiskt uppfyllts före nästa radering.
+- **Underlag och godkännanden.** Sanerat test- och städkvitto (`docs/testing/kan137-staging-rollover-20261128/receipt.json`, på bevarad branch `codex/KAN-137-staging-closeout`), sanerad NE-export (`docs/testing/kan137-staging-rollover-20261128/synthetic-ne-v1.html`, på bevarad branch `codex/KAN-137-staging-closeout`) och verifierade syntetiska fakturafiler finns i samma katalog. Ursprungskvitton och testexport bevaras i den git-ignorerade körningskatalogen. Engångsgodkännanden för exekvering: steg 1 och 2A 0, steg 2B 4 för läsande nätverks- och Vercelkontroller, steg 2C 1 för tomt synligt Chrome-prov, steg 2D 5 för synliga fönster, Vercel-åtkomst och omstarter. En automatisk granskning stoppade den begärda metadataläsningen i steg 2C:s analysdel. Ingen permanent regel begärdes. Nuvarande säkerhetsinställningar behålls.
+- **Verktygsuppföljning i steg 4.** Personliga konstanter ersattes med en körningskonfiguration för godkänt bygge, admin-ID och exakt två syntetiska Auth-ID:n. Köraren kräver verifierad deployment och matchande förhandsvisning mot oberoende skrivskyddad kontroll. Noll rester efter A krävs innan B kan raderas. Körningsspecifika återupptagningsvägar från det tidigare provet ersattes med engångs-ID och stopp vid osäkert utfall. Åtta isolerade kontroller passerade utan nätverk eller databas. Den modifierade versionen har ännu inte genomgått ett nytt fullständigt Staging-prov. Körinstruktioner (`docs/KAN-137-STAGING-REGRESSION.md`, på bevarad branch `codex/KAN-137-staging-closeout`)
+
+## Historiska arbetskopior – arkivering och bortstädning 2026-11-26
+
+- **Aktiv arbetsmiljö.** `C:\Users\Familjedator\Desktop\Sololedger-NY` är enda aktiva lokala utvecklingsmiljön. Den var ren före och efter bortstädningen med `ad14b79980fb316b948cf827aa7a900c8f0ea44e` som senaste commit. Den tidigare dokumentationscommiten är bevarad i historiken.
+- **Historiskt arkiv.** Lokal kopia `C:\Users\Familjedator\Desktop\SoloLedger-Arkiv` och verifierad USB-kopia `D:\SoloLedger-Arkiv`. Arkivet används för referens och återställning. USB-grundkopian matchade alla 99 953 filer med SHA-256. Kompletteringen med steg 7 och 8 verifierade ytterligare 301 nya filer och den uppdaterade huvudrapporten med SHA-256. Git-kontrollen av grundkopian verifierade 18 repon och 45 arkiverade arbetslägen. Slutnotisen från bortstädningen finns i den lokala `ARKIVERINGSRAPPORT.md`.
+- **Undantag och KAN-126.** Alla 104 arkivundantag hanterades. KAN-126-piloten har en åtkomstskyddad arbetskopia i `Steg-7-KAN-126-standalone-pilot\Skyddat\Arbetskopia`, med samtliga 25 arbetsfiler, inklusive de 18 unika lokala avvikelserna. 64 kopierade filer och Git-objekt matchade SHA-256 och `git fsck` passerade. Kodkartans två vendor-paket bevarades i steg 8 med 228 SHA-256-verifierade filer. Övriga undantag var 91 återskapbara poster och tio kataloglänkar.
+- **Bortstädning.** De 15 externa Git-arbetskopiorna togs bort och avregistrerades via Git. Därefter togs `Sololedger%20Multi%20User%20App` och `SoloLedger-KAN-89-local` bort, följt av `Sololedger Multi User App` med den historiska KAN-126-piloten. Samtliga 18 exakta originalvägar i `Steg-8-Kodkarta-vendor\UNDANTAGSSTATUS.json` bekräftades borttagna. De tio kataloglänkarnas mål följdes aldrig. Ledigt utrymme på C: ökade från 228 498 427 904 till 248 185 036 800 byte, en uppmätt skillnad på **19 686 608 896 byte**.
+- **Efterkontroll.** Det lokala arkivets fem delar och sex oförändrade kontrollfiler verifierades. Det fungerande backupsystemet är oförändrat. USB-kopian representerar arkivet till och med steg 8.
+
+## KAN-144 - npm-säkerhetsrelease och förebyggande kontroller
+
+- **Åtgärd.** Totalt 18 npm-fynd från KAN-143, varav 8 höga och 1 kritiskt. Första uppdateringen samordnade Next.js och `eslint-config-next` till `16.4.6` och lämnade 12 fynd. Riktade ändringar i bygg- och lintberoenden hanterade bland annat fynd i brace-expansion, browserslist, js-yaml och zod. Slutlig `npm audit` och `npm audit --omit=dev` gav 0 fynd. Endast `package.json` och `package-lock.json` ändrades i beroendereleasen. React, Supabase och Stripe behöll sina versioner.
+- **Staging.** Säkerhetscommits `12f59f861bb93d043ebae0ae3dbfe00fdbbdd69c` och `87b892d4f97cdb7c404fc8e524e92c76ba6697cb` ovanpå `654da2c9db23a8bf802969e6e2075181777d83e0`. Godkänd kandidat `87b892d4f97cdb7c404fc8e524e92c76ba6697cb` på Vercel `dpl_H2tdUvdjmPt37wvxwQK1ksKWW934` (READY), [ordinarie Staging-alias](https://sololedger-git-staging-sololedger1.vercel.app) och verifierat Supabase-mål `fzxqiqenqjzhlyxxpvhg`. Publika Staging-kontroller omfattade inloggning, hjälpcenter, CSS och statiska resurser.
+- **Production.** Endast de två godkända säkerhetsändringarna fördes över till Production. Commitkedja `b8d0fa041cd683730a3749cea42c2a3d4899bfa3` (föregående Production) → `a7dbbf07791740262ba340704879bd6c983879f6` → `2a59333688bf4dc07c7cd36c27ccc3e056848094`. Föregående Production-deployment `dpl_Aqr4T6m7s93MkF3hPEvq4a3eQ3HX` verifierades direkt i Vercel. Säkerhetsreleasen `dpl_GT3TeMddk5aHWAnBsNjX8p5qMqxD` nådde READY på [Production-aliaset](https://sololedger.vercel.app/). Vercels sensitive-variabel visade bara metadata före bygg. Efter uttryckligt godkännande verifierades det faktiska browser-målet `wbaxmuvudpnkvuliicuy` i levererad JavaScript. Smoke-test av publika autentiseringsvyer och statiska resurser passerade, och deklarationsarkivet svarade HTTP 401 utloggat.
+- **Lokala kontroller och accepterade begränsningar.** Ren installation, de två audit-kommandona, TypeScript och Next.js-build ingick i den godkända lokala kontrollen. Äldre lint- och testproblem kvarstod utan identifierade nya regressioner. Staging saknade ett andra godkänt syntetiskt konto för tvåkontotest och saknade Stripe-konfiguration för ett säkert test. Fryst NE-underlag i deklarationsarkivet verifierades bara delvis. Pontus accepterade begränsningarna inför Production. Inga migrationer, miljöändringar, Stripe-anrop eller databasåtgärder gjordes i Production.
+- **Förebyggande kontroll.** `006830b3b3e9a52ffcc1c968c0974c2779767c7b` publicerade enbart [npm security audit](https://github.com/sololedger/sololedger/actions/workflows/npm-security-audit.yml) till `main`. Auditflaggor, workflow-syntax och syntetiska allvarlighetsgränser verifierades lokalt. Kontrollen har `contents: read`, granskar alla beroenden och underkänns vid höga eller kritiska produktionsfynd. Veckoschemat är måndag 05.17 UTC, och pull requests triggar vid ändringar i npm-paketfilerna eller själva workflowen. GitHub registrerade workflow `430835517` som aktiv. Pushen utlöste ingen körning och manuell start saknas. Vid denna checkpoint återstod första riktiga körningen; avsnittet om slutverifieringen 8 december ovan stänger punkten.
+- **Efter publicering av workflowen.** Vercels automatiska Git-bygge `dpl_FZsha7SdN2VTCDNPLSqVs5eLL5Vs` nådde READY på det ordinarie Production-aliaset med exakt `006830b3b3e9a52ffcc1c968c0974c2779767c7b`. Tio levererade JavaScript-filer visade enbart Production-referensen ovan. Utloggat browserprov passerade för inloggning, registrering, lösenordsåterställning, bevarad hjälplänk och CSS. Staging-commit och alias förblev oförändrade.
+- **Beslut vid paus.** Pontus godkände Production och aktiverade Dependabot-varningar manuellt med automatiska säkerhetsuppdateringar avstängda. Vid pausen låg Jira KAN-144 kvar i In Progress enligt projektledarens beslut. Slutverifieringen 8 december ersätter pausstatusen. Pontus upplevde då cirka 5–6 godkännandeförfrågningar per prompt; orsaken var okänd. KAN-148 bevarar senare observation om noll manuella förfrågningar i dedikerad vy, utan ändrat sandboxskydd.
+
 ## KAN-143 – ny ordinarie lokal arbetsmiljö
 
 - **Beslut.** Pontus godkände verifieringen och valde den fristående klonen `C:\Users\Familjedator\Desktop\Sololedger-NY` som ordinarie lokal arbetsmiljö. Lokal Windows PowerShell körde Git for Windows `2.54.0.windows.1` mot `https://github.com/sololedger/sololedger.git`. Den hanterade sandlådan hade `CODEX_SANDBOX_NETWORK_DISABLED=1` och skrivskyddad `.git`. Rotorsaken till den gamla miljöns problem är okänd.
@@ -14,6 +195,14 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 - **Städning och slutläge.** Arbetskopian återgick till ren `main`. Endast testgrenen togs bort, först på GitHub med förväntad SHA som villkor och sedan lokalt med `git update-ref -d` och samma SHA. Efterkontrollen bekräftade att grenen var borta på båda ställena. GitHub `main` låg kvar på `a7d12a8f6a6b5f1d0862645787b229c3aea04477` och `staging` på `70eaf7e0e45c03cc1ee48aa2a9700fefc6f61cc3`. Production-aliaset pekade fortfarande på `dpl_2JTBm4NfgQvbCaBJiFbcCqvpuacX` och ordinarie Staging-alias på `dpl_AUJwqfWw6YwfXbtDSwak4Fng2hNW`. Inga manuella deployments eller databasändringar gjordes.
 - **Inventering.** `Sololedger%20Multi%20User%20App` saknar Git-metadata och innehåller två KAN-112-filer med reproduktionsunderlag som saknas på motsvarande plats i den gamla ordinarie kopian. `SoloLedger-KAN-89-local` är en fristående klon. Produktcommiten `af0378ae0935518346360e3492c38175e2c270d2` finns redan i både `main` och `staging`, medan den lokala dokumentationscommiten `4ea064ad13a253736af781a58a7adb55a26b37b3` saknas i Sololedger-NY. Den gamla klonen har även ändrade dokument, ospårade filer och ignorerat testunderlag. Äldre arbetskopior och granskningsunderlag bevarades.
 - **Kvarstående verifiering.** Autentiserade Staging-tester och riktiga Staging- och Production-publiceringar har ännu inte verifierats från Sololedger-NY. npm rapporterade 18 sårbarheter, varav 1 låg, 8 måttliga, 8 höga och 1 kritisk. Effekten för SoloLedger är ännu inte bedömd. Granskningen av beroenden och hanteringen av gamla arbetskopior följs upp separat.
+
+## KAN-9 – inköpsguide och bokföringshjälp, avslutat 2026-11-22
+
+- **Levererat.** Inköpsguiden klassar vanliga svenska inköp med följdfrågor och kontroller av bland annat ändamål, betalningskälla, moms, utlandsinköp och kontoplan. Tvetydiga och sammansatta inköp kräver förtydligande. Vid konflikt mellan aktuell och äldre kategori stoppas förslaget och användaren hänvisas till Kontoplan. Bokföringshjälpen skiljer primära träffar från relaterade lästips.
+- **Sista förbättringarna.** Börja om nollställer endast guiden. ”Betala för utbildning” leder genom ordinarie frågor om bland annat fortbildning och moms. ”Egen insättning” leder till relevant FAQ i en ny flik med sökfrågan kvar när artikeln kan visas med det filtret. Bokföringsutkastet bevaras.
+- **Tester.** Lokala regressions-, bokförings-, moms-, formulär- och FAQ-tester passerade för Production-kandidaten, liksom riktade Chrome-tester på dator och mobil och TypeScript. ESLint visade inga nya anmärkningar jämfört med `main`. Pontus godkände de tre sista förbättringarna i både Staging och Production. Ingen ny testomgång kördes vid dokumentationsavslutet.
+- **Release och lärdom.** Godkänd Staging var `70eaf7e0e45c03cc1ee48aa2a9700fefc6f61cc3`. Eftersom grenarna hade olika historik stoppades direkt fast-forward från Staging. Den avgränsade KAN-9-diffen applicerades på ny arbetskopia baserad på `8a8e037b9b67f2ac175feef428b2f723ad5fa27e`. Samtliga 13 KAN-9-filer matchade Staging. KAN-126-arbetsflödet bevarades och KAN-137-fixen fanns redan på `main`. Publicerad Production-commit är `c7abee2985a4eedd370cf3c85e2690ab2be175b5`. Diffen innehöll inga migrationsfiler.
+- **Slutläge.** GitHub `main` och `staging` lästes av vid dokumentationsavslutet och matchade referenserna ovan. Enligt Pontus verifierade slutläge är Vercel Production `dpl_6j3LZER7kw6bPjJgSYhFEozHwrNh` READY på [Production](https://sololedger.vercel.app/) och Jira KAN-9 är Done med resolution Done. Vercel-anslutningen kunde inte återläsa deploymenten i dokumentationssessionen. Administrerbar FAQ och kunskapsbas hanteras separat i KAN-142.
 
 ### KAN-117 – ersatt lokal kandidat och identifierad korsårslucka (2026-10-26)
 
@@ -1146,3 +1335,134 @@ från produktbasen och upprepar ingen release eller ändrar befintliga fixtures.
   Begränsningar och plats i aktuell STATE/backup-/releaserapport. Ingen automatisk restore.
 - Lokal Prepare Handoff sparas, inte pushad. Jira båda To Do/otilldelade; ingen mutation/Done.
   Pontus Production-granskning och separat avslutsbeslut kvarstår i STATE.
+
+## Historisk överlämning och verifieringsunderlag – oktober 2026
+
+Flyttat från PROJECT_STATE.md vid samordningen 12 december. Detta bevarar beslut, gränser och verifieringsbevis utan att påstå att dåvarande brancher, blockerare eller publicerade SHA är dagens läge. Ingen ny status för KAN-117 fastställs här; dess dåvarande öppna frågor får inte betraktas som lösta utan relevant senare underlag.
+
+2026-10-26 – **KAN-117 P1 lokal rättning PASS för nytt Staging-test.**
+Publicerad Staging-version eacdc5b är fortsatt BLOCKED. Production inte godkänd.
+KAN-112/KAN-113 Production PASS och Done. KAN-117 separat aktivt uppdrag.
+
+### Dåvarande KAN-117 P1 – lokal rättning av fördröjd bekräftelse
+
+- Pontus godkände lokal utredning/rättning/verifiering, inga nya fjärrskrivningar.
+  Gren codex/KAN-117-vat-period-preview; checkpoint enligt git log efter c3d84b1.
+- Rotorsak: eget40001-avslag utlöser dokumenterad omkörning i PostgREST14.18.
+  En browser-POST, ingen klientomsändning. Profilvärden som återställdes gav samma
+  gamla planavtryck och tillät fortsatt serveranrop att skapa4 perioder senare.
+  Originalets exakta antal interna omkörningar/PID är inte spårat.
+- Ny lokal migration20261026230000_kan117_final_rejection_and_plan_revision.sql
+  kräver exakta förbilder. Slutligt23514 för inaktuell plan/överlapp; profilvärden
+  och xmin läses ihop, profil-/periodrevision ingår i avtrycket. Signaturer, ägar-/
+  profillås, RLS/grants och dubblettskydd bevarade. Ingen tabell/kolumn/beräkningsändring.
+- UI/klient sparar ägarbunden lokal status före bekräftelse. Stäng visning avbryter
+  inte accepterat serverarbete. Osäkert resultat spärrar ny bekräftelse även vid
+  årbyte/återbesök tills faktiskt DB-utfall eller ny profilrevision är verifierat.
+  Ingen automatisk omsändning eller timeoutfrigivning. Osäkerhet kan kräva manuell hjälp.
+- Reproducerat rött5→9 med gammal kod, grönt5→5 efter rättning: riktiga lokala RPC:er,
+  begränsad HTTP-modell av dokumenterad PostgREST14-omkörning, frånkopplad klient,
+  återställd profil. Ingen lokal PostgREST-binär eller ny hosted-reproduktion påstås.
+- Lokal DB identitetsverifierad: sololedger_kan62_disposable_20261021,
+  127.0.0.1:5432/PG17/OID57199/unik syntheticOnly-markör.6 P1-kontroller,
+  28 befintliga DB-grupper och obligatorisk korsårsregression PASS; äldre dataavtryck lika.
+- Verifierat profil-/periodunderlag A→B→A, färsk uttrycklig bekräftelse, återförsök,
+  samtidighet och både väntande respektive redan giltigt accepterad skrivning.
+  Faktisk panel/klient med syntetisk transport1280/390 PASS: fördröjt svar, stängd vy,
+  årbyte, reload, ägarbyte, lagringsfel och okänt utfall. TypeScript/lint/invarianter,
+  build och full säker regression PASS, inklusive2 publika lokala smokeprov.
+- Färsk Staging READ ONLY:8 konton/35 periodrader (inkl4 oväntade) bevarade,
+  ledger68/schema/definitioner oförändrade. Inga nya testinloggningar eller skrivningar.
+  Eventuella kvarhängande gamla PostgREST-anrop behöver kontrolleras inför nästa
+  publicering; ingen backend terminerades. Stage-acceptans är ännu inte godkänd.
+- Rapport docs/reviews/KAN-117-DELAYED-CONFIRMATION-FIX-20261026.md och sanerat
+  kvitto docs/testing/kan117-delayed-fix-20261026.json. Tidigare Stage-fynd och
+  tidsstämplar i KAN-117-STAGING-20261026.md bevarade. Alla fixtures/auth/env bevarade.
+- Jira KAN-117 läst To Do/otilldelad, inga Jira-ändringar. Ingen fjärrmigration,
+  deployment eller push. Endast lokal kandidat/checkpoint; fysisk mobil återstår.
+- **Nästa steg:** Pontus beslutar separat om exakt kandidat för nytt Staging-test,
+  migration230000 och hantering av eventuella identifierade gamla omkörningar.
+  Ingen automatisk fortsättning eller Production-publicering.
+
+### Historisk kontoöverlämning – 2026-10-26
+
+Sökvägarna och startanvisningarna nedan hör till överlämningen i oktober. För aktuell utveckling gäller PROJECT_STATE.md och AGENTS.md.
+
+- Produktkälla L = audit-packages/KAN-100-app-release-20261024 under root
+  C:/Users/Familjedator/Desktop/Sololedger Multi User App/sololedger_multi_user.
+- Läs root/L AGENTS.md, detta STATE, KAN-112-KAN-113-PRODUCTION-RELEASE-20261026.md
+  och KAN-112-KAN-113-BACKUP-RECOVERY-20261026.md i L/docs/reviews/.
+- Kort startprompt: docs/reviews/KAN-112-KAN-113-NEXT-CHAT-20261026.md.
+- Historisk KAN-112/113-gren codex/KAN-113-year-lock-analysis; ren på120fcd8 före release/handoff.
+  Efter produktcommit e992e4f finns lokala rapportcommits; aktuell handoff-checkpoint enligt git log.
+- L-origin är lokal KAN62-kopia, INTE GitHub. Lokala main/staging-refar är äldre6ad27f1.
+  Extern GitHub https://github.com/sololedger/sololedger.git: main e992e4f, staging eacdc5b.
+- Root staging är äldre docs/verktygskopia, aldrig produktpushkälla. Alla orelaterade
+  M AGENTS/ARCHIVE/STATE och untracked audit-packages/KAN96/KAN110111-rapporter/verktyg bevarade.
+- Bevara alla worktrees, fixtures, backuper och ignorerade auth/env/coveragefiler. Ingen rensning.
+  Bara genererad .temp/cli-latest (8 byte) i L verifierad via metadata; ingen källkodsavvikelse.
+
+### Faktisk verifierad Production-release
+
+- Exakt produkt **e992e4f97e1d74c91b24947d61f1774596340bc1**, accepterad KAN112-bas1e4a32a ingår.
+  Vid Production-releasen var GitHub main/staging samma SHA; nu KAN-117 i Staging enligt ovan.
+- Vercel Production **dpl_DkAV5rsNfKxtvyijW7jG2QYY6nf9 READY**, main/production/exakt kandidat.
+  https://sololedger.vercel.app; projekt prj_chkSdedE06ppK2PlsqdtOhZfAKpT/
+  team_0Mrj7LMvSEfpbV8y5juQ5IiL. Alla Production-alias rätt; Staging/övriga alias/envmetadata bevarade.
+- Supabase Production wbaxmuvudpnkvuliicuy: **64 ledger-versioner/33 tabeller/106 funktioner**.
+  Installerat i ordning SQL20261026092741 →20261026110015 →20261026162305 via officiell CLI.
+  Exakta filhashar, tidigare definitioner/preconditions och per-steg dry-run/efterkontroller PASS.
+  Två äldre Staging-only KAN62-versioner exkluderade; ingen baseline/replay/repair/seeds/roller.
+- delete-user **ACTIVE v17, verify_jwt=true**, hämtad källa exakt kandidat; oinloggad GET401.
+- Före/efter varje steg och efter READY: **67 tidigare public/Auth/Storage-tabeller** har
+  samma fulla radantal/digester. Tidigare konton/bokföring/moms/årslås/deklarationshistorik bevarade.
+  Checklistan tom vid efterkontroll. Befintliga61 ledgerposter och övrigt schema/ACL/RLS bevarade.
+- Verklig authenticated READ ONLY checklist-läsning av2025 PASS, ägare/år/formatskydd rätt.
+  Kalenderwrapper hash09839e674ce07177d774fe23bfe1608e exakt granskad Stockholmsregel.
+  **0 pågående2026-/framtida lås/berörda användare**. Inga Production-testskrivningar eller raderingar.
+- Browser Production/Staging HTTP200,9 JS-resurser/rätt Supabase-ref/ingen korskoppling
+  eller pageerror; skyddat deklarationsindex401. Inga inloggningar/sparningar i live.
+- Historisk KAN-113 Staging-acceptans på e992e4f/dpl_3eVEv5x5fxQnHJYztofWZbEePSfn/ledger66
+  bevarad. Publicerad KAN-117 eacdc5b/ledger68 är fortsatt blockerad; lokal P1-rättning överst.
+- Jira vid releasen båda To Do/otilldelade; färskt återlästa Done 2026-10-26 efter Pontus avslut.
+  Ingen Jira-mutation gjord i denna läsande granskning.
+- Rapport docs/reviews/KAN-112-KAN-113-PRODUCTION-RELEASE-20261026.md; sanerat kvitto
+  docs/testing/kan112113-production-release-20261026/release.json. Råbevis root/audit-packages/KAN112113-release-20261026/.
+
+### Backup och faktisk lokal återställning 2026-10-26
+
+- BACKUP VERIFIED; rapport docs/reviews/KAN-112-KAN-113-BACKUP-RECOVERY-20261026.md.
+  Sanerat kvitto docs/testing/kan112113-backup-20261026/verification.json.
+- C:/SoloLedger/Backups/KAN112113-20261026/production-20261026T182848Z.zip.dpapi,
+  skapad19:28:34–19:28:48 svensk tid. Krypterad storlek1 280 502 byte, pg_dump custom inuti1 272 788 byte.
+  SHA2560365cc2b1621e4e9906b00455203bebbd462961a5e6cf6fd9685647480d04620.
+- Beprövad KAN97/98-metod: verify-full/READ ONLY, hel DB inklusive Auth/Storage-metadata,
+  ägare/ACL och separat rollexport utan rollösenord. DPAPI CurrentUser före disk,
+  bara aktuellt konto/SYSTEM. Utanför Git/synkad Desktop, inga reparse-länkar.
+- Full pg_restore-avkodning före/efter kryptering och separat process PASS.1220 TOC-poster;
+  TABLE DATA public32/auth27/storage8/vault1/realtime2/ledger1. Partitionerad realtime.messages
+  har0 partitioner och korrekt ingen egen datafil. Samtliga103 funktionsförbilder finns.
+- Ny lokal DB sololedger_kan112113_recovery_20261026,127.0.0.1:5432,PG17.11,OID66958,
+  unik markör/identitetsvakt. Verkligt återställd struktur public/Auth/ledger,61 ledgerrader
+  och opersonliga tax_rule_parameters.32 tabellkontrakt/103 funktioner/33 policyer matchar.
+- Dokumenterade lokala anpassningar: postgres-ägarmappning,37 plattformsgrants utelämnade,
+  befintliga extensions och färskt verifierad Auth-schema-USAGE. Inga globala rolländringar.
+  Syntetisk Auth-profiltrigger/ägarläsning/isolation PASS; rollback gav0 rest-rader.
+- Full återställning av riktiga kund-/Auth-rader eller Supabase-tjänster är INTE provad.
+  Storage-filbytes/extern konfiguration/nycklar ingår inte. DPAPI kräver samma Windows-profil;
+  ingen portabel/offsite-kopia. Full katastrofåterställning certifieras inte.
+- Backupkravet godkändes för denna genomförda release. Äldre managed-backup/PITR-stopp är historik.
+- Prov-DB, äldre backuper/fixtures och nya recovery-tools bredvid backupen bevaras.
+  Backupuppdraget var läsande mot hosted miljöer; den därefter godkända releasen redovisas ovan.
+
+
+### Stopp, begränsningar och handoff
+
+- KAN-112/113-releasen slutförd. KAN-117 publicerad endast i Staging, ej accepterad.
+- Ingen Production-migration/deployment/main-push/Jira Done godkänd eller gjord här.
+  Production-alias och main verifierat oförändrade; ingen Production-DB-anslutning använd.
+- Ingen automatisk restore/rollback/repair. Bevara nyare data och blockeringsbevis.
+- Retention: äldre lokala KAN-117-prov komprimerade här; detaljrapporter bevarade.
+  KAN-117 är aktivt och ska inte arkiveras som slutfört.
+- Publicerad kandidat är eacdc5b. Ny P1-kod/migration/tester/docs är lokala, inte pushade.
+  Ingen full HANDOFF READY deklareras. Nästa steg är ledarbeslut om blockeraren.
