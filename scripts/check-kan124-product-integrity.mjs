@@ -16,6 +16,9 @@ const kan122='supabase/migrations/20261031133758_kan122_closed_year_boundary.sql
 const kan122Hash='ccea0bda6cad36470d81a1dfcf8613933eaf2c123525240ec5970863b0cf01de'
 const migration='supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql'
 const kan124Hash='b7bef556583827457303d6a129e0c618ef2de984378645b7e38d03f2d97d5e90'
+// Previously reviewed KAN-145 artifact: mandatory exact LF bytes, not a general exception.
+const requiredMigration='supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql'
+const requiredMigrationHash='1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d'
 const approved=new Map()
 const scopes=['src','supabase','package.json','package-lock.json','next.config.ts','next.config.js','next.config.mjs','tsconfig.json','eslint.config.mjs','.gitignore']
 const hash=b=>createHash('sha256').update(b).digest('hex')
@@ -53,14 +56,15 @@ export function loadIntegrityContext(){
 
 export function verifyProductIntegrity({baselineFiles,currentFiles,readWorkingFile}){
  verifyBaseline(baselineFiles)
- const all=new Set([...baselineFiles.keys(),...currentFiles])
+ const all=new Set([...baselineFiles.keys(),...currentFiles,requiredMigration])
  // Reject unknown paths BEFORE reading them, including untracked protected files.
- for(const p of all)assert(baselineFiles.has(p),'Unapproved new protected file: '+p)
+ for(const p of all)assert(baselineFiles.has(p)||p===requiredMigration,'Unapproved new protected file: '+p)
  for(const p of all){
   let actual;try{actual=readWorkingFile(p)}catch{assert.fail('Missing protected product file: '+p)}
-  assert(matchesBaseline(actual,baselineFiles.get(p)),'Protected product file changed: '+p)
+  if(p===requiredMigration)assert.equal(hash(actual),requiredMigrationHash,'Required migration hash changed: '+p)
+  else assert(matchesBaseline(actual,baselineFiles.get(p)),'Protected product file changed: '+p)
  }
- return {productionRevision,productionTree,manifestHash,protectedFiles:all.size,approvedChanges:[],kan122Unchanged:true,kan124Unchanged:true}
+ return {productionRevision,productionTree,manifestHash,protectedFiles:all.size,approvedChanges:[],kan122Unchanged:true,kan124Unchanged:true,requiredMigration:{file:requiredMigration,sha256:requiredMigrationHash}}
 }
 export function checkProductIntegrity(){return verifyProductIntegrity(loadIntegrityContext())}
 
@@ -68,9 +72,15 @@ if(import.meta.url.startsWith('file:')&&process.argv[1]&&path.resolve(process.ar
  const context=loadIntegrityContext(),result=verifyProductIntegrity(context)
  if(process.argv.includes('--self-test')){
   // All mutations stay in memory; no protected files or Git objects are written.
-  const synthetic={...context,readWorkingFile:p=>context.baselineFiles.get(p)}
+  const synthetic={...context,readWorkingFile:p=>p===requiredMigration?context.readWorkingFile(p):context.baselineFiles.get(p)}
   const altered=(file,change)=>({...synthetic,readWorkingFile:p=>p===file?change(synthetic.readWorkingFile(p)):synthetic.readWorkingFile(p)})
   verifyProductIntegrity(synthetic)
+  for(const change of [b=>Buffer.concat([b,Buffer.from('\n-- changed\n')]),b=>Buffer.from(b.toString().replace('REVOKE','GRANT')),b=>Buffer.from(b.toString().replaceAll('\n','\r\n'))]){
+   assert.throws(()=>verifyProductIntegrity(altered(requiredMigration,change)),/Required migration hash changed/)
+  }
+  assert.throws(()=>verifyProductIntegrity({...synthetic,currentFiles:new Set([...context.currentFiles].filter(p=>p!==requiredMigration)),readWorkingFile:p=>{if(p===requiredMigration)throw Error('ENOENT');return synthetic.readWorkingFile(p)}}),/Missing protected product file/)
+  const renamed=requiredMigration.replace('_kan145_','_renamed_kan145_')
+  assert.throws(()=>verifyProductIntegrity({...synthetic,currentFiles:new Set([...context.currentFiles,renamed]),readWorkingFile:p=>{assert.notEqual(p,renamed,'Must not read unknown file');return synthetic.readWorkingFile(p)}}),/Unapproved new protected file/)
   let converted=0,mixed=0
   for(const [file,bytes] of context.baselineFiles){
    assert.throws(()=>verifyProductIntegrity(altered(file,b=>Buffer.concat([b,Buffer.from('\n// unauthorized edit\n')]))),/Protected product file changed/)
@@ -105,9 +115,11 @@ if(import.meta.url.startsWith('file:')&&process.argv[1]&&path.resolve(process.ar
    const module=await import('data:text/javascript;base64,'+Buffer.from(source.replace(pin,replacement)).toString('base64'))
    assert.throws(()=>module.loadIntegrityContext(),error)
   }
+  const wrongHash=await import('data:text/javascript;base64,'+Buffer.from(source.replace(requiredMigrationHash,'0'.repeat(64))).toString('base64'))
+  assert.throws(()=>wrongHash.verifyProductIntegrity(synthetic),/Required migration hash changed/)
   const checkerSource=source.slice(0,source.indexOf('\nif(import.meta.url'))
   assert.doesNotMatch(checkerSource,/fs\.(?:write|append|rename|unlink|rm|mkdir)|git[^\n]*\b(?:update-ref|commit|add|checkout|switch)\b/,'Integrity check must remain read-only')
-  console.log(JSON.stringify({status:'PASS',changedRejected:protectedFileCount,missingRejected:protectedFileCount,exactGitAccepted:true,crlfAccepted:converted,mixedRejected:mixed,newPathRejected:scopes.length,forgedBaselineRejected:true,incorrectPinsRejected:3,readOnly:true}))
+  console.log(JSON.stringify({status:'PASS',changedRejected:protectedFileCount,missingRejected:protectedFileCount,exactGitAccepted:true,crlfAccepted:converted,mixedRejected:mixed,newPathRejected:scopes.length,forgedBaselineRejected:true,incorrectPinsRejected:3,requiredMigrationAccepted:true,requiredMigrationChangesRejected:3,requiredMigrationMissingRejected:true,renamedMigrationRejectedBeforeRead:true,incorrectRequiredHashRejected:true,readOnly:true}))
  }
  console.log(JSON.stringify(result))
 }
