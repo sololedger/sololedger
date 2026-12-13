@@ -1,10 +1,10 @@
 # SoloLedger Project State
 
-## Aktuell utvecklingsbas – KAN-141 i Staging 2026-12-13
+## Aktuell utvecklingsbas – KAN-141 i Production 2026-12-13
 
 Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: Jessika ska kunna använda SoloLedger år efter år för tillförlitlig bokföring, fakturor, moms, bokslut och begripligt deklarationsunderlag. Korrekthet, spårbarhet, användarisolering och verkliga behov går först. Osäker → SoloLedger gissar inte.
 
-- Aktiv arbetsbranch: **codex/KAN-141-year-close-client** i den befintliga arbetskopian. Godkänd produktcheckpoint **96c32748acf0136a47f7201566b87919c6812397**, direkt från main **a3f335318d930abad6913ae119b4874339701d5d**. KAN-141 är nu tekniskt verifierad i Staging; praktisk produktägaracceptans återstår. Production är oförändrad. Ingen SQL-/migrationsändring, Jira- eller Kontrollcenterändring ingår.
+- Aktiv arbetsbranch: **codex/KAN-141-year-close-client** i den befintliga arbetskopian. Godkänd produktcheckpoint **96c32748acf0136a47f7201566b87919c6812397**, direkt från main **a3f335318d930abad6913ae119b4874339701d5d**. KAN-141 har godkänd Staging-acceptans 4/4 PASS och är nu tekniskt verifierad i Production; praktisk Production-acceptans återstår. Ingen SQL-/migrationsändring, Jira- eller Kontrollcenterändring ingår.
 - Projektledaren har godkänt hela etapp B med PASS inom verifierad omfattning och separat godkänt C:s lokala checkpoint/permanenta referens. Slutlig dokumentations-/kontrollcheckpoint redovisas av Git-loggen på arbetsbranchen efter produktcheckpointen. Inga ytterligare produktändringar görs i C.
 - Kundfakturans årslåskontroll har en källa, läser om vid NE-besök/år-/ägarbyte/retry och spärrar vid laddning/fel. Negativt öresavrundat 19xx-belopp spärrar över 0 kr. Absolut NE-differens över 0,01 kr spärrar och visas konsekvent i rapport/granskning/sammanfattning. Serverregler, ekonomiska beräkningar och migrationsfiler är oförändrade.
 - B.7/B.8: **106/106 kandidatregressionskommandon PASS**, 0 FAIL/skip (72 körda i B.8, 33 tidigare kommandon och ett riktat browserprov återanvända). Riktat browserprov, tre publika lokala röktester, TypeScript och produktionsbuild PASS; endast syntetiska tjänster/data. [Slutkvitto](docs/reviews/KAN-141-B8/result.json).
@@ -12,8 +12,15 @@ Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: Jessika ska
 - Permanent integritetsreferens är exakt produktcheckpointen **96c32748acf0136a47f7201566b87919c6812397**, träd **e9bd99ece096b4fb338a4595d2e9d2f1909ca78d**, manifest **9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617**. Samtliga tidigare 351 skyddade sökvägar samt obligatorisk KAN-145-migration bevaras, nu 352 basfiler. KAN-122/124/145:s separata migrationslås består. Referensen avser godkänd produktcheckpoint, inte Production-status.
 - C:s riktade verifiering: ordinarie integritet PASS utan kandidat, 352 ändrings-/raderingsprov, 351 CRLF-/blandade-radslutsprov, bevarat exakt migrationslås, 37 kandidatkontroller och browserprov med samma funktionella assertions via strikt `--baseline` PASS. Full regression återanvänds enligt GO. [C-kvitto](docs/reviews/KAN-141-C/verification.json).
 - Kandidatregistret är tomt och tidigare godkännanden återkallade. Ordinarie strikt kontroll kan nu verifiera det godkända produktinnehållet utan kandidatläge. Framtida ändringar kräver granskat exakt manifest, separat GO och tidsbegränsad post; ny permanent referens kräver alltid separat GO. [Arbetssätt](docs/PRODUCT-INTEGRITY.md).
-- Senaste dokumentation från **codex/branch-sync-closeout / 181cd4e3c2f170add8c48dfd83e88895a494a909** har återförts före dessa tillägg. Ursprunglig branch och checkpoint är oförändrade; avslutets föregående statusblock finns i [bevarat underlag](docs/reviews/KAN-141-C/preserved-closeout-state.md) och dess leveranshistoria i arkivet. Main och Staging har inte flyttats.
-- **Nästa säkra steg: invänta produktägarens praktiska Staging-acceptans och separat GO för exakt Production-release.** Ingen Production-push/deployment, DB-ändring eller Jira-ändring är godkänd. KAN-126, KAN-135, KAN-137 och KAN-146 kvarstår enligt nedan. Använd befintlig arbetskopia; inget verifierat skydd mot automatisk managed-worktree-rensning finns.
+- Senaste dokumentation från **codex/branch-sync-closeout / 181cd4e3c2f170add8c48dfd83e88895a494a909** har återförts före dessa tillägg. Ursprunglig branch och checkpoint är oförändrade; avslutets föregående statusblock finns i [bevarat underlag](docs/reviews/KAN-141-C/preserved-closeout-state.md) och dess leveranshistoria i arkivet. Detta avser dokumentationsbevarandet i C; senare publiceringar redovisas nedan.
+- **Nästa säkra steg: invänta produktägarens praktiska Production-acceptans utan dataändring.** Exakt godkänd Production-release är publicerad enligt E.2 nedan. Inga nya produkt-/DB-/Jira-ändringar eller städning av Staging-testkontot är godkända. KAN-126, KAN-135, KAN-137 och KAN-146 kvarstår enligt nedan. Använd befintlig arbetskopia; inget verifierat skydd mot automatisk managed-worktree-rensning finns.
+
+## KAN-141 E.2 - Production publicerad 2026-12-13
+
+- Staging inklusive praktisk acceptans **4/4 PASS** godkänd av projektledaren och produktägaren. Godkänd backupkontroll från **2026-12-12 kl. 17:54** återanvänd enligt GO, med accepterad schemaläggningsförsening. Ingen reservbackup eller backupändring.
+- Production/main **2294a4cc29df9ef642266e43cde1c33bb6b5a476**, normal fast-forward från a3f335318d930abad6913ae119b4874339701d5d. Vercel **dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN**, READY, Git main och Production. Produktkod/testkod/permanent referens identiska med accepterad Staging; befintliga två Production-only workflows bevarade.
+- Alla tre Production-aliasar pekar på rätt deployment. Huvudadressen ger rätt klient och Supabase Production **wbaxmuvudpnkvuliicuy** (tio JS-filer, ingen Staging-adress). Två alternativa genererade aliasar kräver befintlig Vercel SSO; deras kopplingar är verifierade, skyddet inte ändrat. **3/3 publika röktester PASS**, endast utloggade GET/HEAD utan databasanrop. Ordinarie integritet PASS, tomt kandidatregister och oförändrad permanent referens. Godkända regressioner återanvända. RPC-begränsningen från B.8 kvarstår.
+- Staging oförändrad på **da15db26d7df2c0d4ea8ba8b0d9a730241b211b5**, **dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe**, READY, samma alias. Acceptanskontot och data bevarade; ingen städning. Ingen kunddataåtkomst, SQL-/migrationsändring, faktisk årslåsning, Jira-/Kontrollcenterändring eller branchborttagning. [E.2-kvitto och läsande acceptanstest](docs/reviews/KAN-141-E2/README.md). Praktisk Production-acceptans återstår.
 
 ## KAN-141 – teknisk Staging-verifiering 2026-12-13
 
@@ -28,8 +35,8 @@ Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: Jessika ska
 
 | Miljö | Publicerad Git-revision | Vercel-deployment | Verifiering |
 |---|---|---|---|
-| Production / main | a3f335318d930abad6913ae119b4874339701d5d | dpl_j6TZEvvxMM6FbWFXieubaUXWb363 | READY, 3/3 röktester, 5/5 praktisk acceptans |
-| Staging | da15db26d7df2c0d4ea8ba8b0d9a730241b211b5 | dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe | READY, 3/3 publika röktester; praktisk KAN-141-acceptans återstår |
+| Production / main | 2294a4cc29df9ef642266e43cde1c33bb6b5a476 | dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN | READY, 3/3 publika röktester; praktisk KAN-141-acceptans återstår |
+| Staging | da15db26d7df2c0d4ea8ba8b0d9a730241b211b5 | dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe | READY, 3/3 publika röktester, praktisk acceptans 4/4 PASS |
 
 Historik från 12 december (Staging-revision/alias har därefter ersatts av KAN-141 D ovan): G.2/H.2 verifierade exakt commit, Git-branch, projekt prj_chkSdedE06ppK2PlsqdtOhZfAKpT och team team_0Mrj7LMvSEfpbV8y5juQ5IiL / sololedger1. Production-alias sololedger.vercel.app, sololedger-sololedger1.vercel.app och sololedger-git-main-sololedger1.vercel.app pekar på Production-deploymenten. Ordinarie Staging-alias sololedger-git-staging-sololedger1.vercel.app pekar på Staging-deploymenten efter verifierad korrigering med aliashelpern. Levererad klientkod verifierades mot Production **wbaxmuvudpnkvuliicuy** respektive Staging **fzxqiqenqjzhlyxxpvhg**. Production bevarades vid G.2 och Staging bevarades vid H.2. Detta återger godkända kontroller; ingen ny driftinventering görs i I.
 

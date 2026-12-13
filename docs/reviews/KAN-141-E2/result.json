@@ -1,0 +1,86 @@
+{
+  "stage": "KAN-141 E.2",
+  "status": "PASS_TECHNICAL_PRODUCTION_ACCEPTANCE_PENDING",
+  "verifiedAt": "2026-12-13T14:27:02.332Z",
+  "authorization": {
+    "productionCandidate": "2294a4cc29df9ef642266e43cde1c33bb6b5a476",
+    "acceptedStaging": "da15db26d7df2c0d4ea8ba8b0d9a730241b211b5",
+    "stagingAcceptance": "4/4 PASS per project owner/leader GO",
+    "backup": "Leader-approved 2026-12-12 17:54 with accepted scheduling delay; no new inspection, manual backup or backup changes"
+  },
+  "release": {
+    "previousProduction": "a3f335318d930abad6913ae119b4874339701d5d",
+    "productionCommit": "2294a4cc29df9ef642266e43cde1c33bb6b5a476",
+    "method": "Normal fast-forward push only main; no force",
+    "deployment": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN",
+    "deploymentURL": "sololedger-jdmaq3d7b-sololedger1.vercel.app",
+    "ready": true,
+    "branch": "main",
+    "target": "production",
+    "oidcEnvironment": "production",
+    "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL"
+  },
+  "aliases": {
+    "sololedger.vercel.app": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN",
+    "sololedger-sololedger1.vercel.app": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN",
+    "sololedger-git-main-sololedger1.vercel.app": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN"
+  },
+  "environment": {
+    "publicHost": "sololedger.vercel.app",
+    "http": 200,
+    "clientFilesRead": 10,
+    "supabaseProduction": "wbaxmuvudpnkvuliicuy.supabase.co",
+    "stagingSupabaseURLAbsent": true,
+    "secondaryAliases": "302 to vercel.com/sso-api; mapping verified, no authenticated content test",
+    "existingSSOProtection": {
+      "deploymentType": "all_except_custom_domains"
+    },
+    "protectionSettingsChanged": false,
+    "serverSecretValuesInspected": false
+  },
+  "verification": {
+    "publicSmoke": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "source": "tests/e2e/public-auth.spec.ts unchanged",
+      "safety": "Fresh signed-out contexts; only same-origin GET/HEAD, all Supabase/cross-origin requests and WebSockets blocked; no forms submitted, traces or auth state saved"
+    },
+    "ordinaryIntegrity": "PASS",
+    "candidateRegister": {},
+    "protectedReference": "96c32748acf0136a47f7201566b87919c6812397",
+    "protectedTree": "e9bd99ece096b4fb338a4595d2e9d2f1909ca78d",
+    "protectedManifestSHA256": "9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617",
+    "protectedFiles": 352,
+    "productAndTestCodeEqualToAcceptedStaging": true,
+    "onlyTreeDifferencesFromStaging": [
+      ".github/workflows/kan126-isolated-schema-replay.yml",
+      ".github/workflows/npm-security-audit.yml"
+    ],
+    "previousRegression": "Approved B/C/D results reused; no product/test changes"
+  },
+  "staging": {
+    "commit": "da15db26d7df2c0d4ea8ba8b0d9a730241b211b5",
+    "deployment": "dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe",
+    "state": "READY",
+    "alias": "sololedger-git-staging-sololedger1.vercel.app",
+    "gitAndAliasUnchanged": true,
+    "noDataWritesOrCleanup": true
+  },
+  "boundaries": {
+    "customerDataAccess": false,
+    "databaseWrites": false,
+    "schemaOrMigrationChanges": false,
+    "yearLocking": false,
+    "backupChanges": false,
+    "jiraOrControlcenterChanges": false,
+    "branchDeletion": false
+  },
+  "manualAdditionalApprovals": 0,
+  "limitations": [
+    "Full hosted RPC Auth/HTTP parity remains unverified as documented in B.8",
+    "Secondary generated aliases require existing Vercel authentication; their deployment mappings verified",
+    "Product owner Production read-only acceptance remains pending"
+  ]
+}
