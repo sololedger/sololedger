@@ -1,6 +1,6 @@
 # KAN-141 F - testdatastädning och slutdokumentation
 
-**PASS för städning och dokumenterat produktavslut. Jira uppdateras efter lokal dokumentationscheckpoint; projektledarens slutgodkännande inväntas.**
+**PASS. Städning verifierad, slutdokumentation sparad och Jira KAN-141 Done. Projektledarens slutgodkännande av steg F inväntas.**
 
 ## Levererade korrigeringar
 
@@ -20,10 +20,14 @@ Staging da15db26d7df2c0d4ea8ba8b0d9a730241b211b5, READY dpl_9y5Tz6ncJa463sntbLWP
 
 ## Avgränsad städning
 
-Endast kan141-acceptans-20261213@example.invalid, UUID ea77da75-87e3-4c78-a4a0-405f0a21c7b9, Supabase Staging fzxqiqenqjzhlyxxpvhg. Befintlig AdminPanel/delete-user-rutin används; Storage -> atomisk DB-radering -> efterkontroll -> Auth sist. Ingen direkt manuell Auth-/Storage-/bokföringsradering eller ändring av skydd. Samtliga 33 förhandsvisningsräknare matchar fristående läsande inventering. Lokal syntetisk PDF och sanerade kvitton bevaras. Efter uttrycklig bekräftelse precis före permanent radering utfördes en enda radering av exakt detta konto. UI-kvitto: kontot raderat, målraden borta. Oberoende nollkontroll: alla 36 standardräknare noll, inklusive Auth-användare/identiteter/sessioner, 31 ägartabeller, profil och Storage. Kompletterande läsning: refresh_tokens, mfa_factors och delete_user_data_atomic_lifecycle_context också noll, totalt 39 nollräknare. Sökning med både ID och e-post visar noll Auth/profil; alla Storage-buckets har noll objekt med mål-ID som ägare eller prefix. Tillfällig NE-trial finns inte kvar eftersom profilen är borttagen. Permanent admin verifierades bevarad. Admin loggade ut till inloggningsvyn och den tillfälliga fliken stängdes. Ingen annan radering eller produktändring utfördes. Jira uppdateras först efter godkänd städning och dokumentationscheckpoint.
+Endast kan141-acceptans-20261213@example.invalid, UUID ea77da75-87e3-4c78-a4a0-405f0a21c7b9, Supabase Staging fzxqiqenqjzhlyxxpvhg. Befintlig AdminPanel/delete-user-rutin används; Storage -> atomisk DB-radering -> efterkontroll -> Auth sist. Ingen direkt manuell Auth-/Storage-/bokföringsradering eller ändring av skydd. Samtliga 33 förhandsvisningsräknare matchar fristående läsande inventering. Lokal syntetisk PDF och sanerade kvitton bevaras. Efter uttrycklig bekräftelse precis före permanent radering utfördes en enda radering av exakt detta konto. UI-kvitto: kontot raderat, målraden borta. Oberoende nollkontroll: alla 36 standardräknare noll, inklusive Auth-användare/identiteter/sessioner, 31 ägartabeller, profil och Storage. Kompletterande läsning: refresh_tokens, mfa_factors och delete_user_data_atomic_lifecycle_context också noll, totalt 39 nollräknare. Sökning med både ID och e-post visar noll Auth/profil; alla Storage-buckets har noll objekt med mål-ID som ägare eller prefix. Tillfällig NE-trial finns inte kvar eftersom profilen är borttagen. Permanent admin verifierades bevarad. Admin loggade ut till inloggningsvyn och den tillfälliga fliken stängdes. Ingen annan radering eller produktändring utfördes. Efter godkänd städning och lokal dokumentationscheckpoint 6e607655821f8021b9bbe48ad2a34a630e10d3ce publicerades slutrapporten som Jira-kommentar 11769 och status/resolution Done bekräftades (transition 41).
 
 Produktmålet och arbetsprinciperna i AGENTS.md gäller; övriga projektärenden är oförändrade. Ingen Production-dataåtkomst, produktimplementation, SQL-/migrationsändring, push, deployment, backup-/Kontrollcenterändring eller branchborttagning ingår i F.
 
 ## Godkännanden och bevarat underlag
 
 Projektledarens GO för F täcker städning, lokal dokumentationscheckpoint och Jira-slutrapport/Done. Ett ytterligare manuellt godkännande krävdes av webbläsarverktygets regel precis före permanent radering; användaren svarade Ja, radera exakt detta testkonto. Den manuella admininloggningen är autentisering, inte ett extra sakgodkännande. Sanerade inventerings-, dry-run- och nollkvitton finns här. Syntetiskt PDF-original och tidigare lokala körningsbevis bevaras i git-ignorerad test-results/kan141-acceptans-20261213; filens SHA256 finns i kvittot. Inga credentialfiler eller sessionsexporter har skapats eller checkats in.
+
+## Jira-slutkvittot
+
+[Slutrapport 11769](https://sololedger.atlassian.net/browse/KAN-141?focusedCommentId=11769), status **Done**, resolution **Done**. Inga andra Jira-ärenden ändrades. Den efterföljande lokala dokumentationscheckpointen bevarar detta kvitto och redovisas av Git-loggen. Ingen push eller deployment av dokumentationen.

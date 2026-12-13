@@ -1,0 +1,13 @@
+{
+  "issue": "KAN-141",
+  "url": "https://sololedger.atlassian.net/browse/KAN-141",
+  "commentId": "11769",
+  "commentURL": "https://sololedger.atlassian.net/browse/KAN-141?focusedCommentId=11769",
+  "status": "Done",
+  "resolution": "Done",
+  "transitionId": 41,
+  "verifiedAt": "2026-12-13T14:43:09.368Z",
+  "documentCheckpointBeforeJira": "6e607655821f8021b9bbe48ad2a34a630e10d3ce",
+  "evidence": "Atlassian tool confirmed comment and actual resulting Done status. No duplicate comment or other issue changed.",
+  "projectLeaderFinalApproval": "Pending final step-F report"
+}
