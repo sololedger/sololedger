@@ -1,0 +1,8 @@
+PASS KAN-64 1440: full/none/unknown/missing x 25/0%, individual opt-out
+PASS KAN-85 1440: both IDs, favorites, category switching, hidden VAT, fail-closed stale value
+PASS KAN-67 amount header 1440: unpaid/paid/receivable/exempt, large decimal amount, one prominent total, status preserved, zero calls
+PASS KAN-67/68 1440: empty/invalid/cleared/valid-to-invalid, exact date and RPC choice, amount, undo reset, help and mobile layout; zero remote calls
+PASS KAN-64 390: full/none/unknown/missing x 25/0%, individual opt-out
+PASS KAN-85 390: both IDs, favorites, category switching, hidden VAT, fail-closed stale value
+PASS KAN-67 amount header 390: unpaid/paid/receivable/exempt, large decimal amount, one prominent total, status preserved, zero calls
+PASS KAN-67/68 390: empty/invalid/cleared/valid-to-invalid, exact date and RPC choice, amount, undo reset, help and mobile layout; zero remote calls

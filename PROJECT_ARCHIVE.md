@@ -8,6 +8,62 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 Historiska lägen, versionsantal och instruktioner gäller angiven tidpunkt och dåvarande branch. De är inte aktuell driftstatus eller tillstånd att köra återställning, migration eller publicering. Aktuellt arbetsläge finns i [PROJECT_STATE.md](PROJECT_STATE.md). Historiska KAN-137-fixtures/kvitton ligger kvar på bevarad branch. Fyra verifieringsskript och körinstruktionen överfördes senare i steg D enligt nedan.
 
+## KAN-141 – godkänd lokal analys och regression 2026-12-13
+
+- Projektledaren godkände hela etapp B med PASS inom verifierad omfattning. Tre bekräftade klientproblem rättades: kundfakturans samtidiga statuskällor/sena svar, negativt 19xx-belopp över 0 kr och NE-differens över 0,01 kr. Journal, serverregler, ekonomiska beräkningar och migrationsfiler ändrades inte.
+- Etapp B:s exakta slutmanifest: **ceb86585c15daa38eeac48b757c67026d07cdba707e2331b6be0ce9a6a6c814b**. Hela kandidatregressionen **106/106 PASS**, noll FAIL/skip. B.8 körde 72 kommandon och återanvände 33 tidigare godkända kommandon samt ett riktat bank-/NE-browserprov efter exakt hashjämförelse. Funktionellt browserprov, tre publika lokala röktester, TypeScript och syntetiskt produktionsbuild PASS. [Slutkvitto](docs/reviews/KAN-141-B8/result.json).
+- **17/17** isolerade rollback-RPC-gränsprov PASS, med kontrollerade testrester noll. Lokal inre funktion matchade exakt serverdefinitionen från steg A; lokal ytterfunktion är äldre. Full hosted Auth/HTTP-paritet är inte styrkt. [Begränsning](docs/reviews/KAN-141-B8/RPC-LIMITATION.md).
+- B.2–B.7:s stopp och misslyckade försök bevaras som historik i respektive granskningskatalog; de räknas inte som godkända fullständiga prov. Harnessfel rättades samlat i B.6. I B.8 ändrades endast en föråldrad exakt textförväntning. Alla tillfälliga kandidatgodkännanden återkallades.
+- C:s separat godkända lokala produktcheckpoint: **96c32748acf0136a47f7201566b87919c6812397**, direkt från godkänd main **a3f335318d930abad6913ae119b4874339701d5d**. Den innehåller exakt 13 granskade produkt-/kontroll-/testfiler. Därefter etableras en separat permanent kontroll-/dokumentationscheckpoint; [aktuell status](PROJECT_STATE.md) och [C-underlag](docs/reviews/KAN-141-C/README.md). Ingen push/publicering följer av lokalt PASS.
+- Ny fast referens binder produktcheckpointen: träd **e9bd99ece096b4fb338a4595d2e9d2f1909ca78d**, manifest **9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617**. Alla tidigare 351 skyddade sökvägar samt obligatorisk KAN-145-migration bevaras, nu 352 basfiler. KAN-122/124/145:s separata migrationslås består. Kandidatregistret förblir tomt. [Framtida arbetsordning](docs/PRODUCT-INTEGRITY.md).
+- Senaste dokumentation från **codex/branch-sync-closeout / 181cd4e3c2f170add8c48dfd83e88895a494a909** återfördes före C-tilläggen; originalbranchen är oförändrad. Det föregående aktuella statusblocket bevaras i [C-underlaget](docs/reviews/KAN-141-C/preserved-closeout-state.md). Övrig arkivtext är bevarad, inte omtolkad som nytt GO. Staging, Production, Jira och Kontrollcenter har inte ändrats.
+
+## Branchsynkronisering – slutleverans 2026-12-12
+
+Samlat avslutsunderlag för steg A–H, godkända med PASS inom verifierad omfattning. Produktägaren har accepterat Staging och Production med **5/5 PASS vardera**. I sparar endast PROJECT_STATE.md och PROJECT_ARCHIVE.md på lokal **codex/branch-sync-closeout**, baserad på godkänd main. Ingen push eller ytterligare deployment ingår; slutgodkännande av I inväntas efter rapporten. AGENTS.md:s produktmål och säkerhetsgränser gäller fortsatt.
+
+### Godkända checkpoints
+
+| Steg | Checkpoint / release | Innehåll |
+|---|---|---|
+| A/B | 8ca933c13e319acdf4e3d90a35de4156649f9b22 | Inventering, main fast-forward och ny utvecklingsbas |
+| C/C.1 | 7c10656a02f00e7b81c76f9d9f0289b548d19603 | Samordnade tre projektdokument |
+| D/D.1 | 7cfc41b9ba29c96f304b2425fed756a7d44a7e38 | Fyra KAN-137-verktyg, körinstruktion och dokumentation |
+| E/E.3 | c3491a93b13fc448a879d6f31e7ac42ff542b298 | Exakt KAN-145-migration, obligatorisk hashkontroll, LF-regel och dokumentation |
+| F.1.1 | a3f335318d930abad6913ae119b4874339701d5d | Dokumentationsrättning, godkänd slutkandidat och efterföljande slutverifiering |
+| G.1/G.2 | 987f630168aef85adfacd38cb7da6eae20fb881d | Avgränsad Staging-commit, förälder 68c5ad643adae160d5ebefe007527ba5e09759ce, publicerad med fast-forward |
+| H.2 | a3f335318d930abad6913ae119b4874339701d5d | Main fast-forward från 8ca933c13e319acdf4e3d90a35de4156649f9b22; endast main publicerad |
+
+Slutdiffen omfattade exakt elva godkända filer: .gitattributes; AGENTS.md; PROJECT_STATE.md; PROJECT_ARCHIVE.md; docs/KAN-137-STAGING-REGRESSION.md; scripts/check-kan124-product-integrity.mjs; scripts/kan137-staging-session.mjs; scripts/kan137-staging-rollover.mjs; scripts/kan137-staging-safety.mjs; scripts/test-kan137-staging-safety.mjs; supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql. G.1 verifierade identiska Git-objekt mot slutkandidaten för samtliga elva. Produktkod, beroenden och workflows är oförändrade relativt respektive miljöbas; KAN-147:s säkerhetsuppdateringar och KAN-148:s reparationer bevarades med E:s särskilt godkända integritetstillägg.
+
+Migrationsversion **20261201072934**, SHA256 **1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d**, 173 byte och LF bevarades. Alla **77 lokala versioner är unika**. Ingen SQL-körning, migrationsinstallation, DB-ändring eller historikreparation gjordes i synkroniseringen.
+
+### Slutverifiering och publicering
+
+- F.1:s statiska kontroller godkändes; en mindre dokumentationsavvikelse rättades i F.1.1. Därefter ordinarie regression **106/106 PASS**, TypeScript **PASS** och lokal produktionsbuild **PASS**, med godkända syntetiska processvariabler utan verkliga miljöuppgifter. D:s **8/8** isolerade säkerhetsprov och E:s positiva/negativa integritetsprov återanvändes där underlaget var oförändrat. F.2:s läsande miljökontroller och F.3:s avgränsade publiceringsplan godkändes. Inga nya tester eller externa inventeringar görs i I.
+- **Staging:** 987f630168aef85adfacd38cb7da6eae20fb881d, deployment **dpl_9XG5xrNNymyvVCmKzAQ51WCjAPG8**, READY, Git staging, Preview. Ordinarie alias **sololedger-git-staging-sololedger1.vercel.app** flyttades med etablerad helper från dpl_29e7HyLEERN5YHF1mtgjWEpbUZuU; övriga alias inklusive Production bevarades. Klientkod verifierad mot **fzxqiqenqjzhlyxxpvhg**. Publika röktester **3/3 PASS**, noll skrivande anrop. Praktisk acceptans **5/5 PASS** enligt projektledarens beslut.
+- **Production:** a3f335318d930abad6913ae119b4874339701d5d, deployment **dpl_j6TZEvvxMM6FbWFXieubaUXWb363**, READY, Git main, Production. **sololedger.vercel.app**, **sololedger-sololedger1.vercel.app** och **sololedger-git-main-sololedger1.vercel.app** pekade på nya deploymenten. Klientkod verifierad mot **wbaxmuvudpnkvuliicuy**, utan Staging-referens i kontrollerade filer. Publika röktester **3/3 PASS**, noll skrivande anrop/webbläsarfel. Praktisk acceptans **5/5 PASS** enligt GO för I. Stagings Git-revision, deployment, READY-status och alias var oförändrade efter H.2.
+- Båda deploymenterna verifierades mot exakt SHA, Git-branch, projekt **prj_chkSdedE06ppK2PlsqdtOhZfAKpT**, team **team_0Mrj7LMvSEfpbV8y5juQ5IiL / sololedger1** och rätt miljö. De tre befintliga publika autentiseringsproven återanvändes utan inloggning eller bokföring. Ingen full regression upprepades vid publicering.
+
+### Databasunderlag och kvarstående begränsningar
+
+F.2:s läsande metadata visade version **20261201072934 exakt en gång per miljö**; public.is_admin(), public.enforce_domestic_sales_vat_treatment() och public.enforce_manual_equipment_purchase_redirect() fanns. Definitionerna matchade underlaget och var lika mellan miljöerna. PUBLIC EXECUTE var återkallat; direkta grants till postgres, anon, authenticated och service_role bevarade. Metadataåtkomsten saknade effektiv EXECUTE. Detta återger F.2, inte en ny DB-kontroll i I.
+
+Staging hade **78 versioner**: alla 77 lokala plus **20261205074651 / kan145_business_report_staging_nologin**. Production hade **76**: saknade lokala **20261012123000** och **20261012153000**, med extra **20261205142326 / kan145_business_report_production_nologin**. Avvikelserna redovisades separat; **KAN-146 åtgärdades inte**. Inget automatiskt hosted migrationsflöde vid Git-publicering identifierades i F.2:s granskade integrationer/workflows; appbygget kör inga migrationer. Publiceringen krävde ingen DB-ändring. Framtida CLI-/installationsoperationer kräver separat mål-/versions-/rättighetskontroll och exakt GO. Ny fullständig installation med den återförda filen är inte provad.
+
+- **KAN-126 In Review/pausat:** sammanhängande full appåterställning, oberoende reservåtkomst, uppmätt återställningstid och slutliga instruktioner/acceptans återstår. Föreslagna 24/36-timmarsgränser och åtta timmars återställningsmål är inte slutaccepterade. Dagens backup ersätter inte dessa prov.
+- **KAN-135 In Review:** tidigare testutfall/miljöstatus behöver styrkas; bevislucka, inte identifierat driftfel. Ingen ny granskning eller Jira-ändring ingick.
+- **KAN-137 In Review:** historiskt syntetiskt årsskifte godkänt inom sin omfattning. Modifierade verktyg har inte genomgått nytt fullständigt Staging-prov. Separat slutavstämning av Jessikas fullständiga 2026-underlag, verkligt årslås, övergång till 2027 och slutligt NE-underlag återstår. Releaseacceptansen ersätter inte dessa beslut.
+- **KAN-146:** migrationshistorikavvikelser kvarstår utan reparation. Tidigare lint-/Stripe-/NE-begränsningar och worktree-rensningsrisk kvarstår enligt PROJECT_STATE.md och AGENTS.md. Kontrollcentrets separata avslutade 2.0.0-leverans är oförändrad.
+
+### Backup, bevarande och nästa arbetsbas
+
+Enligt projektledarens godkända observation **2026-12-12 kl. 19:30–19:31 svensk tid**: GitHub Actions **#49000213120 lyckad**, export- och verifieringssteg godkända, Healthchecks **Uppe** med senaste ping **17:54**, Backblaze **27 kompletta objektpar**. Ingen manuell reservkörning behövdes eller utfördes. GitHub Actions schemaläggningsförseningar är fortsatt en känd risk; dagens lyckade körning visar inte att förseningarna är lösta. Ingen schemaändring gjordes. Backupålder räknas från insamlingstid, inte ping. I återanvänder beslutet utan ny extern kontroll.
+
+De ursprungliga 14 brancherna och åtta opublicerade commitsen bevarades. Totalt **17 lokala brancher** efter I, samtliga **16 tidigare brancher** kvar. Main flyttades med fast-forward, övriga tidigare spetsar bevarades. Källbranchernas fixtures och ignorerat material har inte raderats eller överförts generellt. Ingen worktree skapades eller togs bort. Main/Staging behåller skild historik och sina befintliga workflows; ingen bred merge eller rebase gjordes.
+
+Framtida produktuppdrag börjar från aktuell main **a3f335318d930abad6913ae119b4874339701d5d** på egna Jira-brancher enligt AGENTS.md. Slutdokumentationen sparas endast lokalt på **codex/branch-sync-closeout**, inte som publicerad driftrevision. Ingen push, deployment, Jira-/Kontrollcenterändring eller backupschemaändring ingår i I. Manuella godkännandeförfrågningar i I: **0**.
+
 ## KAN-145 – lokal filåterföring och obligatoriskt integritetslås 2026-12-12
 
 - D/D.1 godkändes med PASS. Verktygscheckpoint **7cfc41b9ba29c96f304b2425fed756a7d44a7e38** innehåller exakt fem KAN-137-filer och tre projektdokument; ren arbetskopia och oförändrade 14 tidigare branchspetsar verifierades. E.1:s läsande granskning godkändes med PASS.

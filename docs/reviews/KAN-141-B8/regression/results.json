@@ -1,0 +1,885 @@
+{
+  "planned": 106,
+  "passed": 106,
+  "failed": 0,
+  "results": [
+    {
+      "index": 1,
+      "command": "node scripts/test-ne-navigation.mjs",
+      "actualArguments": [
+        "scripts/test-ne-navigation.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 95,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 2,
+      "command": "node scripts/test-ne-ux.mjs",
+      "actualArguments": [
+        "scripts/test-ne-ux.mjs",
+        "--integrity-candidate",
+        "docs/reviews/KAN-141-B6/candidate-manifest.json"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 67,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 3,
+      "command": "tsx scripts/test-help-center.ts",
+      "actualArguments": [
+        "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\node_modules\\tsx\\dist\\cli.mjs",
+        "scripts/test-help-center.ts"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 1,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 4,
+      "command": "node scripts/test-help-center-browser.mjs",
+      "actualArguments": [
+        "scripts/test-help-center-browser.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 47,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 5,
+      "command": "node scripts/test-vat-period-creation-browser.mjs",
+      "actualArguments": [
+        "scripts/test-vat-period-creation-browser.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 10,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 6,
+      "command": "node scripts/test-declaration-archive-client.mjs",
+      "actualArguments": [
+        "scripts/test-declaration-archive-client.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 7,
+      "command": "node scripts/test-kan128-attachment-ui-v2.mjs",
+      "actualArguments": [
+        "scripts/test-kan128-attachment-ui-v2.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 19,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 8,
+      "command": "node scripts/test-kan124-correction-ui.mjs",
+      "actualArguments": [
+        "scripts/test-kan124-correction-ui.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 10,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 9,
+      "command": "node scripts/test-kan122-year-lock-message.mjs",
+      "actualArguments": [
+        "scripts/test-kan122-year-lock-message.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 10,
+      "command": "node scripts/test-annual-tax.mjs",
+      "actualArguments": [
+        "scripts/test-annual-tax.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 7,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 11,
+      "command": "node scripts/test-withdrawal.ts",
+      "actualArguments": [
+        "scripts/test-withdrawal.ts"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 12,
+      "command": "node --test scripts/test-withdrawal-regressions.ts scripts/test-withdrawal-invoices.ts",
+      "actualArguments": [
+        "--test",
+        "scripts/test-withdrawal-regressions.ts",
+        "scripts/test-withdrawal-invoices.ts"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 1,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 13,
+      "command": "node scripts/test-withdrawal-conflicts.mjs",
+      "actualArguments": [
+        "scripts/test-withdrawal-conflicts.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 3,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 14,
+      "command": "node scripts/test-withdrawal-transport.mjs",
+      "actualArguments": [
+        "scripts/test-withdrawal-transport.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 1,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 15,
+      "command": "node scripts/check-withdrawal-migration.mjs",
+      "actualArguments": [
+        "scripts/check-withdrawal-migration.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 16,
+      "command": "node scripts/test-withdrawal-browser.mjs",
+      "actualArguments": [
+        "scripts/test-withdrawal-browser.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 17,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 17,
+      "command": "node scripts/test-withdrawal-presentation.ts",
+      "actualArguments": [
+        "scripts/test-withdrawal-presentation.ts"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 18,
+      "command": "node scripts/test-withdrawal-guidance.mjs",
+      "actualArguments": [
+        "scripts/test-withdrawal-guidance.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 15,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 19,
+      "command": "node scripts/test-auth-focus.mjs",
+      "actualArguments": [
+        "scripts/test-auth-focus.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 4,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 20,
+      "command": "node scripts/test-profile-context.mjs",
+      "actualArguments": [
+        "scripts/test-profile-context.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 2,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 21,
+      "command": "node scripts/test-profile-draft-domain.ts",
+      "actualArguments": [
+        "scripts/test-profile-draft-domain.ts"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 22,
+      "command": "node scripts/test-profile-drafts.mjs",
+      "actualArguments": [
+        "scripts/test-profile-drafts.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 2,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 23,
+      "command": "node scripts/test-accounting-load-ui.mjs",
+      "actualArguments": [
+        "scripts/test-accounting-load-ui.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 3,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 24,
+      "command": "node scripts/test-accounting-panel-loads.mjs",
+      "actualArguments": [
+        "scripts/test-accounting-panel-loads.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 1,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 25,
+      "command": "node scripts/test-standard-booking-attempt.ts",
+      "actualArguments": [
+        "scripts/test-standard-booking-attempt.ts"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 26,
+      "command": "node scripts/test-standard-booking-page.mjs",
+      "actualArguments": [
+        "scripts/test-standard-booking-page.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 1,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 27,
+      "command": "node scripts/test-standard-booking-amount.mjs",
+      "actualArguments": [
+        "scripts/test-standard-booking-amount.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 3,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 28,
+      "command": "node scripts/test-result-engine.ts",
+      "actualArguments": [
+        "scripts/test-result-engine.ts"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 29,
+      "command": "node scripts/test-ne-warnings.mjs",
+      "actualArguments": [
+        "scripts/test-ne-warnings.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 1,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 30,
+      "command": "node scripts/test-ne-tax-adjustments.mjs",
+      "actualArguments": [
+        "scripts/test-ne-tax-adjustments.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 5,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 31,
+      "command": "node scripts/test-ne-account-coverage.mjs",
+      "actualArguments": [
+        "scripts/test-ne-account-coverage.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 15,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 32,
+      "command": "node scripts/test-ne-chart-review.mjs",
+      "actualArguments": [
+        "scripts/test-ne-chart-review.mjs"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 6,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 33,
+      "command": "node scripts/test-ne-sales-classification.ts",
+      "actualArguments": [
+        "scripts/test-ne-sales-classification.ts"
+      ],
+      "status": "PASS_REUSED_B7",
+      "exitCode": 0,
+      "seconds": 0,
+      "evidence": "B7 same exact product/support inputs; only later test-ne-equity assertion changed"
+    },
+    {
+      "index": 34,
+      "command": "node scripts/test-ne-equity.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 4
+    },
+    {
+      "index": 35,
+      "command": "node scripts/test-ne-review.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 7
+    },
+    {
+      "index": 36,
+      "command": "node scripts/test-kan96-safety.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 4
+    },
+    {
+      "index": 37,
+      "command": "node scripts/test-ne-declaration-guide.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 30
+    },
+    {
+      "index": 38,
+      "command": "node scripts/test-ne-balance.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 39,
+      "command": "node scripts/test-ne-b14-ui.mjs",
+      "status": "PASS_REUSED_B7",
+      "evidence": "B7 targeted 24 cases x 3 widths x locked/unlocked; all inputs unchanged"
+    },
+    {
+      "index": 40,
+      "command": "node scripts/test-accounting-knowledge.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 41,
+      "command": "node scripts/test-account-category-ui.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 42,
+      "command": "node scripts/test-domestic-sales-vat-policy.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 43,
+      "command": "node scripts/test-vat-domain.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 44,
+      "command": "node scripts/test-company-profile.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 45,
+      "command": "node scripts/test-vat-profile-adapter.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 46,
+      "command": "node scripts/test-vat-treatment-decision.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 47,
+      "command": "node scripts/test-vat-journal-plan.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 48,
+      "command": "node scripts/test-vat-audit-snapshot.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 49,
+      "command": "node scripts/test-supabase-fetch-all.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 50,
+      "command": "node scripts/test-transaction-history-loader.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 51,
+      "command": "node scripts/test-transaction-history-state.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 52,
+      "command": "node scripts/test-transaction-history-filters.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 53,
+      "command": "node scripts/test-customer-invoice-filters.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 54,
+      "command": "node scripts/test-customer-invoice-vat-policy.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 55,
+      "command": "node scripts/test-bank-account-history.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 56,
+      "command": "node scripts/test-stripe-server-config.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 57,
+      "command": "node scripts/test-sie-export-completeness.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 58,
+      "command": "node scripts/test-sie-export-balances.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 59,
+      "command": "node scripts/test-vat-report-aggregation.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 60,
+      "command": "node scripts/test-vat-report-service.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 61,
+      "command": "node scripts/test-inventory-reports.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 62,
+      "command": "node scripts/test-vat-report-presentation.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 63,
+      "command": "node scripts/test-vat-transaction-preflight.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 64,
+      "command": "node scripts/test-payment-account-roles.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 65,
+      "command": "node scripts/test-payment-account-role-status.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 66,
+      "command": "node scripts/test-vat-payment-source.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 67,
+      "command": "node scripts/test-vat-runtime-booking.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 68,
+      "command": "node scripts/test-fixed-assets.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 69,
+      "command": "node scripts/test-fixed-asset-rule-contract.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 70,
+      "command": "node scripts/test-fixed-asset-service.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 71,
+      "command": "node scripts/test-fixed-asset-panel.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 5
+    },
+    {
+      "index": 72,
+      "command": "node scripts/test-inventory-trace-ui.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 4
+    },
+    {
+      "index": 73,
+      "command": "node scripts/test-transaction-form-ui.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 74,
+      "command": "node scripts/test-transaction-vat-presentation.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 75,
+      "command": "node scripts/test-ordinary-purchase-vat-ui.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 76,
+      "command": "node scripts/test-vat-lifecycle-ui.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 77,
+      "command": "node scripts/test-vat-settlement-ui.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 78,
+      "command": "node scripts/test-tax-account-movement-ui.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 79,
+      "command": "node scripts/test-dashboard-calculations.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 80,
+      "command": "tsx scripts/test-safe-withdrawal-presentation.tsx",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 2
+    },
+    {
+      "index": 81,
+      "command": "node scripts/test-dashboard-vat.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 82,
+      "command": "node scripts/test-vat-net-presentation.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 2
+    },
+    {
+      "index": 83,
+      "command": "node scripts/test-sie-vat-periods.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 84,
+      "command": "node --experimental-vm-modules scripts/test-sie-import.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 2
+    },
+    {
+      "index": 85,
+      "command": "node scripts/test-booking-category-visibility.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 86,
+      "command": "node scripts/test-supplier-year-end-reports.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 87,
+      "command": "node scripts/test-supplier-year-end-service.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 88,
+      "command": "node scripts/test-supplier-year-end-panel.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 11
+    },
+    {
+      "index": 89,
+      "command": "node --test scripts/test-withdrawal-suppliers.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 90,
+      "command": "node scripts/test-withdrawal-supplier-transport.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 91,
+      "command": "node scripts/test-year-close-date.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 92,
+      "command": "node scripts/test-year-end-checklist.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 93,
+      "command": "node scripts/test-year-end-checklist-client.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 94,
+      "command": "node scripts/test-year-end-auth.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 5
+    },
+    {
+      "index": 95,
+      "command": "node scripts/test-year-end-guide.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 229
+    },
+    {
+      "index": 96,
+      "command": "node scripts/test-kontoplan-presentation.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 97,
+      "command": "node scripts/test-transaction-attachment-groups.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 98,
+      "command": "node scripts/test-transaction-history-presentation.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 99,
+      "command": "node scripts/test-transaction-attachment-ui.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 17
+    },
+    {
+      "index": 100,
+      "command": "node scripts/test-kan129-correction-history.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 8
+    },
+    {
+      "index": 101,
+      "command": "node scripts/test-transaction-presentation-ui.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 9
+    },
+    {
+      "index": 102,
+      "command": "node scripts/test-ui-round.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 10
+    },
+    {
+      "index": 103,
+      "command": "node scripts/run-playwright-e2e.mjs tests/e2e/public-auth.spec.ts --project=chromium",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 21
+    },
+    {
+      "index": 104,
+      "command": "node scripts/test-category-visibility-ui.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 7
+    },
+    {
+      "index": 105,
+      "command": "node scripts/test-standard-booking-browser.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 81
+    },
+    {
+      "index": 106,
+      "command": "node scripts/test-kontoplan-ux.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 25
+    }
+  ]
+}

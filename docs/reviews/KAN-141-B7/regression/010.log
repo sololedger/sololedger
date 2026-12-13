@@ -1,0 +1,2 @@
+PASS five-card layout, top controls, 6500 at saved 35%, blocked neutral, explicit save/remount; screenshots: C:\Users\Familjedator\Desktop\Sololedger-NY\coverage\kan97-five-cards-1797152859769
+PASS annual tax: persisted shared rate, explicit save, no read/drag/year writes, history, remount, conflict/failure, other client, owner/late response, NE isolation

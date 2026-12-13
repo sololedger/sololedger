@@ -1,0 +1,49 @@
+{
+  "step": "KAN-141 B.2",
+  "scope": "candidate preparation only",
+  "typecheck": {
+    "status": "PASS",
+    "command": "npm run typecheck"
+  },
+  "syntax": {
+    "status": "PASS",
+    "files": [
+      "scripts/check-kan124-product-integrity.mjs",
+      "scripts/test-product-candidate-integrity.mjs",
+      "scripts/test-kan141-client.mjs",
+      "scripts/test-ne-b14-ui.mjs",
+      "scripts/test-ne-account-coverage.mjs",
+      "scripts/test-ne-ux.mjs"
+    ]
+  },
+  "ordinaryIntegrity": {
+    "status": "PASS_EXPECTED_REJECTION",
+    "exitCode": 1
+  },
+  "unapprovedCandidate": {
+    "status": "PASS_EXPECTED_REJECTION",
+    "exitCode": 1
+  },
+  "approvalRegistry": {
+    "status": "EMPTY"
+  },
+  "patchReverseCheck": {
+    "status": "PASS",
+    "mutated": false
+  },
+  "manifestHashes": {
+    "status": "PASS"
+  },
+  "candidateRegression": "NOT RUN - separate project-owner approval required",
+  "build": "NOT RUN - deferred to approved candidate verification",
+  "databaseAndNetworkAccess": "NONE",
+  "commitsPushesDeployments": "NONE",
+  "syntheticCandidateMechanism": {
+    "status": "PASS",
+    "candidateChecks": 33,
+    "strictChangedAndMissingRejected": 351,
+    "strictCrLfPreserved": true,
+    "realCandidateExecuted": false,
+    "realApprovalCreated": false
+  }
+}

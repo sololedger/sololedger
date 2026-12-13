@@ -1,0 +1,3 @@
+PASS purchase effects full/none/partial/private/blocked and mobile keyboard/touch help; screenshots test-results/inventory-ux-1797153269962
+PASS register-only retirement label/help and unchanged acquisition write path
+KAN-62 actual panel: gross/net preview, exact boundary, short life, complete group and year guard PASS (synthetic transport)

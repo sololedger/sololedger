@@ -1,5 +1,26 @@
 # SoloLedger - Arkitektur
 
+## KAN-141 – lokal årslåskontroll och integritetsreferens
+
+`page.tsx` äger en enda kundfakturakontroll för årslås. Varje NE-besök,
+ägar-/årbyte och retry får ett separat scope; tidigare svar kan inte frikänna
+eller återinföra spärr i ett senare scope. Laddning och läsfel spärrar, med
+uttryckligt återförsök. `CustomerInvoicesPanel` skriver inte längre till samma
+överordnade status; fakturaåtgärd följs av en ny läsning vid återgång till NE.
+
+`NEBilaga` använder redan öresavrundade saldon: negativt oklassificerat 19xx-
+belopp över 0 kr spärrar; absolut balansdifferens över 0,01 kr spärrar.
+`neReview` och `nePresentation` använder samma differensgräns. Inga journal-,
+RPC-, NE-/resultat-/balansberäkningar eller serverregler har ändrats.
+
+Godkänd lokal produktcheckpoint är `96c32748acf0136a47f7201566b87919c6812397`.
+Den permanenta integritetskontrollen binder exakt dess träd/manifest, med alla
+tidigare skyddade sökvägar och migrationslås bevarade. Kandidater kräver separat
+exakt, tidsbegränsat godkännande. Referensen betyder inte publicering; se
+[produktintegritet och arbetsordning](docs/PRODUCT-INTEGRITY.md) och aktuell
+[projektstatus](PROJECT_STATE.md). RPC-gränsprovets lokala ytterfunktion är äldre;
+full hosted Auth/HTTP-paritet har inte verifierats.
+
 ## KAN-117 – lokal kandidat för momsperiodskapande
 
 `get_vat_period_creation_plan(year)` läser en ägarbunden plan för enbart valt år.

@@ -1,0 +1,7 @@
+PASS actual page ordinary/periodized: lost response, full reload, immutable payload/attachment, bypass changed client gates, post-confirmation refresh failure
+PASS actual page: confirmed rejection/corrected retry/attachment reuse, storage failure before RPC, clear failure after success, corrupt storage and concurrent tab lock
+PASS actual page: local date and year defaults, January period, Swedish midnight and summer time, manual dates and existing locked-year check
+(node:25556) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/src/lib/standardBookingAttempt.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,111 @@
+
+=== SoloLedger VAT Report Presentation Tests ===
+
+PASS CASE A V1-only field presentation -> ready
+PASS CASE A -> ruta 05
+PASS CASE A -> ruta 10
+PASS CASE A -> ruta 11
+PASS CASE A -> ruta 12
+PASS CASE A -> ruta 48
+PASS CASE A -> ruta 49
+PASS CASE B VAT V2-only field presentation -> ready
+PASS CASE B -> ruta 21
+PASS CASE B -> ruta 30
+PASS CASE B -> ruta 48
+PASS CASE B -> ruta 05
+PASS CASE B -> ruta 10
+PASS CASE B -> ruta 49
+PASS CASE B -> total output VAT
+PASS CASE C mixed V1 and VAT V2 field presentation -> ready
+PASS CASE C -> ruta 05
+PASS CASE C -> ruta 10
+PASS CASE C -> ruta 21
+PASS CASE C -> ruta 30
+PASS CASE C -> shared ruta 48
+PASS CASE C -> ruta 49
+PASS CASE C -> total output VAT
+PASS CASE D malformed/missing VAT V2 -> blocked
+PASS CASE D malformed/missing VAT V2 -> no report
+PASS CASE D malformed/missing VAT V2 -> safe Swedish message
+PASS KAN-32 legacy reverse-charge presentation -> blocked
+PASS KAN-32 legacy reverse-charge presentation -> no report
+PASS KAN-32 legacy reverse-charge presentation -> safe Swedish message
+PASS customer_invoice_voucher_inconsistent: real calculation remains blocked
+PASS customer_invoice_voucher_inconsistent: no report or report amounts
+PASS customer_invoice_voucher_inconsistent: actual reason retained
+PASS customer_invoice_voucher_inconsistent: explanation/action includes kundfakturas verifikation
+PASS customer_invoice_voucher_inconsistent: explanation/action includes ofullständig eller motsägelsefull
+PASS customer_invoice_voucher_inconsistent: explanation/action includes Granska
+PASS customer_invoice_voucher_inconsistent: explanation/action includes Fakturor/Bokföring
+PASS customer_invoice_voucher_inconsistent: does not blame reverse-charge VAT
+PASS customer_invoice_vat_unsupported: real calculation remains blocked
+PASS customer_invoice_vat_unsupported: no report or report amounts
+PASS customer_invoice_vat_unsupported: actual reason retained
+PASS customer_invoice_vat_unsupported: explanation/action includes kundfakturas momsunderlag
+PASS customer_invoice_vat_unsupported: explanation/action includes kan inte hanteras säkert
+PASS customer_invoice_vat_unsupported: explanation/action includes Fakturor/Bokföring
+PASS customer_invoice_vat_unsupported: does not blame reverse-charge VAT
+PASS fixed_asset_voucher_inconsistent: real calculation remains blocked
+PASS fixed_asset_voucher_inconsistent: no report or report amounts
+PASS fixed_asset_voucher_inconsistent: actual reason retained
+PASS fixed_asset_voucher_inconsistent: explanation/action includes inventaries verifikation
+PASS fixed_asset_voucher_inconsistent: explanation/action includes Inventarier/Bokföring
+PASS fixed_asset_voucher_inconsistent: does not blame reverse-charge VAT
+PASS supplier_invoice_voucher_inconsistent: real calculation remains blocked
+PASS supplier_invoice_voucher_inconsistent: no report or report amounts
+PASS supplier_invoice_voucher_inconsistent: actual reason retained
+PASS supplier_invoice_voucher_inconsistent: explanation/action includes leverantörsskulds verifikation
+PASS supplier_invoice_voucher_inconsistent: explanation/action includes Bokslutsskulder/Bokföring
+PASS supplier_invoice_voucher_inconsistent: does not blame reverse-charge VAT
+PASS customer_invoice_voucher_inconsistent: real calculation remains blocked
+PASS customer_invoice_voucher_inconsistent: no report or report amounts
+PASS customer_invoice_voucher_inconsistent: actual reason retained
+PASS customer_invoice_voucher_inconsistent: explanation/action includes flera blockeringsorsaker
+PASS customer_invoice_voucher_inconsistent: explanation/action includes kundfakturas verifikation
+PASS customer_invoice_voucher_inconsistent: explanation/action includes inventaries verifikation
+PASS customer_invoice_voucher_inconsistent: explanation/action includes leverantörsskulds verifikation
+PASS customer_invoice_voucher_inconsistent: explanation/action includes omvänd moms
+PASS vat_v2_snapshot_missing: distinct VAT-V2 reason/action
+PASS vat_v2_snapshot_duplicate: distinct VAT-V2 reason/action
+PASS vat_v2_snapshot_unexpected: distinct VAT-V2 reason/action
+PASS vat_v2_snapshot_malformed: distinct VAT-V2 reason/action
+PASS vat_v2_snapshot_unsupported: distinct VAT-V2 reason/action
+PASS vat_v2_snapshot_inconsistent: distinct VAT-V2 reason/action
+PASS unknown/absent codes use neutral fallback without guessing
+PASS unknown/absent codes use neutral fallback without guessing
+PASS unknown/absent codes use neutral fallback without guessing
+PASS unknown/absent codes use neutral fallback without guessing
+PASS unknown/absent codes use neutral fallback without guessing
+PASS unknown/absent codes use neutral fallback without guessing
+PASS unknown/absent codes use neutral fallback without guessing
+PASS unknown/absent codes use neutral fallback without guessing
+PASS identical reasons are not repeated
+PASS different VAT-V2 codes are not hidden by a shared message: flera blockeringsorsaker
+PASS different VAT-V2 codes are not hidden by a shared message: Momsunderlag saknas
+PASS different VAT-V2 codes are not hidden by a shared message: flera momsunderlag
+PASS different VAT-V2 codes are not hidden by a shared message: stämmer inte med verifikationen
+PASS unknown reason does not hide a known cause or get silently discarded
+PASS query_failed: existing read/permission/scope wording preserved exactly
+PASS query_failed: both technical and journal reasons remain visible
+PASS query_failed: raw details/identifiers never appear in user copy
+PASS invalid_loaded_scope: existing read/permission/scope wording preserved exactly
+PASS invalid_loaded_scope: both technical and journal reasons remain visible
+PASS invalid_loaded_scope: raw details/identifiers never appear in user copy
+PASS simultaneous service/aggregation causes retain inloggat konto
+PASS simultaneous service/aggregation causes retain kunde inte hämtas
+PASS simultaneous service/aggregation causes retain kundfakturas
+PASS simultaneous service/aggregation causes retain inventaries
+PASS simultaneous service/aggregation causes retain leverantörsskulds
+PASS simultaneous service/aggregation causes retain Äldre eller importerad
+
+-----------------------------------
+Passed tests: 96
+Failed tests: 0
+-----------------------------------
+
+All VAT report presentation tests passed.
+
+(node:25308) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-report-presentation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

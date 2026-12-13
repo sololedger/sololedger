@@ -1,0 +1,30 @@
+
+=== SoloLedger NE Balance Tests ===
+
+PASS VER fixture negative 1930 is not reported as B9 asset
+PASS VER fixture does not invent B13 loan debt from 1930
+PASS VER fixture reports VAT payable in B14
+PASS VER fixture keeps B10 equity formula
+PASS VER fixture exposes unclassified negative bank balance
+PASS VER fixture balance control still catches the unresolved classification
+PASS positive bank balance is reported in B9
+PASS positive bank balance has no negative-bank warning
+PASS positive bank regression balances
+PASS mixed 19xx keeps positive bank amount in B9
+PASS mixed 19xx exposes the negative account separately
+PASS actual credit-account scenario has no bank asset
+PASS actual 2330 credit is reported in B13
+PASS actual 2330 credit has no negative-bank warning
+PASS actual 2330 credit balances
+
+-----------------------------------
+Passed tests: 15
+Failed tests: 0
+-----------------------------------
+
+NE balance tests passed.
+
+(node:26196) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-ne-balance.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

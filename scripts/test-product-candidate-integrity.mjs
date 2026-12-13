@@ -2,6 +2,7 @@
 // product candidate. Synthetic approvals exist only in isolated module copies.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {loadIntegrityContext,verifyProductIntegrity,verifyCandidateIntegrity,productionRevision} from './check-kan124-product-integrity.mjs'
 
@@ -17,7 +18,7 @@ const files=['src/app/page.tsx','src/components/CustomerInvoicesPanel.tsx','src/
 const changed=new Map(bytes)
 for(const p of files)changed.set(p,Buffer.concat([bytes.get(p),Buffer.from('\n// synthetic candidate test only\n')]))
 const support=new Map([['scripts/check-kan124-product-integrity.mjs',Buffer.from('synthetic checker')],['scripts/test-ne-ux.mjs',Buffer.from('synthetic test')]])
-const candidate={version:1,issue:'SYNTHETIC-141',baseRevision:'a3f335318d930abad6913ae119b4874339701d5d',integrityRevision:productionRevision,
+const candidate={version:1,issue:'SYNTHETIC-141',baseRevision:productionRevision,integrityRevision:productionRevision,
  files:files.map(path=>({path,beforeSha256:hash(bytes.get(path)),afterSha256:hash(changed.get(path))})),
  supportFiles:[...support].map(([path,b])=>({path,sha256:hash(b)}))}
 const encode=c=>Buffer.from(JSON.stringify(c))
@@ -53,7 +54,13 @@ await rejected('duplicate candidate path',{...candidate,files:[...candidate.file
 await rejected('unknown candidate path',{...candidate,files:[{...candidate.files[0],path:'src/unapproved.ts'}]})
 await rejected('migration cannot be candidate',{...candidate,files:[{...candidate.files[0],path:required}]})
 await rejected('bad before hash',{...candidate,files:[{...candidate.files[0],beforeSha256:'0'.repeat(64)}]})
-await rejected('forged integrity reference',{...candidate,integrityRevision:candidate.baseRevision})
+await rejected('forged integrity reference',{...candidate,integrityRevision:'0'.repeat(40)})
+await rejected('previous reference cannot authorize a new candidate',{...candidate,integrityRevision:'6cbba7b8437d6424de408882408583054e0bd802'})
+await rejected('old work base cannot supply new before hashes',{...candidate,baseRevision:'a3f335318d930abad6913ae119b4874339701d5d'})
+const treeObject=execFileSync('git',['rev-parse',productionRevision+'^{tree}'],{encoding:'utf8'}).trim()
+const blobObject=execFileSync('git',['rev-parse',productionRevision+':src/app/page.tsx'],{encoding:'utf8'}).trim()
+await rejected('tree object is not a commit base',{...candidate,baseRevision:treeObject})
+await rejected('blob object is not a commit base',{...candidate,baseRevision:blobObject})
 await rejected('unresolved base',{...candidate,baseRevision:'0'.repeat(40)})
 await rejected('no exact base',{...candidate,baseRevision:'HEAD'})
 await rejected('candidate with no files',{...candidate,files:[]})
@@ -70,7 +77,7 @@ await rejected('required migration renamed',candidate,{...working,currentFiles:n
 for(const [p,b] of original.baselineFiles){
  assert.throws(()=>verifyProductIntegrity({...context,readWorkingFile:q=>q===p?Buffer.concat([b,Buffer.from('changed')]):bytes.get(q)}));
  assert.throws(()=>verifyProductIntegrity({...context,readWorkingFile:q=>{if(q===p)throw Error('Missing');return bytes.get(q)}}));
- if(!b.includes(13)&&b.includes(10))verifyProductIntegrity({...context,readWorkingFile:q=>q===p?Buffer.from(b.toString().replaceAll('\n','\r\n')):bytes.get(q)})
+ if(p!==required&&!b.includes(13)&&b.includes(10))verifyProductIntegrity({...context,readWorkingFile:q=>q===p?Buffer.from(b.toString().replaceAll('\n','\r\n')):bytes.get(q)})
 }
 const forged=new Map(original.baselineFiles);forged.set(files[0],Buffer.from('forged baseline'))
 assert.throws(()=>api.verifyCandidateIntegrity({...working,baselineFiles:forged},encode(candidate)),/manifest changed/);passed++

@@ -1,0 +1,4 @@
+PASS modal scroll 1280: wheel, both edges, backdrop, Escape/button/unmount restoration
+PASS modal scroll 390: emulated touch, both edges, backdrop, Escape/button/unmount restoration
+PASS KAN-97 browser 1280: real card/hook, save/reuse, year filter, error/retry, A→B→A, keyboard, focus/scroll, 6500, SIE/legacy blocks, open-modal refresh/error/owner/date and layout
+PASS KAN-97 browser 390: real card/hook, save/reuse, year filter, error/retry, A→B→A, keyboard, focus/scroll, 6500, SIE/legacy blocks, open-modal refresh/error/owner/date and layout

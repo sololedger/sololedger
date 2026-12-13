@@ -1,0 +1,9 @@
+{
+  "registeredAt": "2026-12-13T09:01:42.323Z",
+  "manifestSha256": "e13cecd86b25495bb56be44851eac034dfa886fb911adebd1f50d14111ec7c54",
+  "expiresAt": "2026-12-14T09:01:42.323Z",
+  "status": "revoked",
+  "scope": "local verification only",
+  "revokedAt": "2026-12-13T09:10:09.782Z",
+  "reason": "Regression test-ne-equity.mjs expects old year-lock error wording; required test edit is outside B.6 harness file scope"
+}

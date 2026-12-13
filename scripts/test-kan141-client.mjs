@@ -1,22 +1,18 @@
-// --candidate runs product regression only after exact candidate approval.
+// --candidate requires exact candidate approval; --baseline requires ordinary
+// strict integrity against the separately approved permanent product checkpoint.
 // --harness-check bundles the same graph but mounts only a synthetic probe.
 // It never mounts Home/NE/invoice components or runs product assertions.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {createHash} from 'node:crypto'
 import {build} from 'esbuild'
 import {chromium,expect} from '@playwright/test'
 import {checkProductIntegrity} from './check-kan124-product-integrity.mjs'
 
 const technicalOnly=process.argv.length===3&&process.argv[2]==='--harness-check'
+const baselineOnly=process.argv.length===3&&process.argv[2]==='--baseline'
 if(technicalOnly){
  assert.deepEqual(JSON.parse(fs.readFileSync('scripts/product-candidate-approvals.json','utf8')),{},'Technical verification requires an empty approval registry')
- const baselineBytes=fs.readFileSync('docs/reviews/KAN-141-B3/proposed-candidate-manifest.json')
- const hash=b=>createHash('sha256').update(b).digest('hex')
- assert.equal(hash(baselineBytes),'612889c7f5a7e9c0f1113a59cdcbe6d9c07b6b383311a70645630aafa9ba144e')
- const baseline=JSON.parse(baselineBytes)
- for(const file of baseline.files)assert.equal(hash(fs.readFileSync(file.path)),file.afterSha256,'Product changed during harness preparation: '+file.path)
- for(const file of baseline.supportFiles.filter(f=>f.path!=='scripts/test-kan141-client.mjs'))assert.equal(hash(fs.readFileSync(file.path)),file.sha256,'Other support file changed: '+file.path)
+ checkProductIntegrity()
  // Check locator contracts in the unchanged product source without mounting it.
  const neSource=fs.readFileSync('src/components/NEBilaga.tsx','utf8')
  assert.equal((neSource.match(/id="ne-year-lock"/g)??[]).length,1)
@@ -27,8 +23,10 @@ if(technicalOnly){
  const invoiceSource=fs.readFileSync('src/components/CustomerInvoicesPanel.tsx','utf8')
  assert.match(invoiceSource,/expandedInvoiceId === invoice.id/)
  assert.match(invoiceSource,/obetalda fakturor är bokförda som kundfordran vid bokslut/)
+}else if(baselineOnly){
+ checkProductIntegrity()
 }else{
- assert.equal(process.argv[2],'--candidate','Use --harness-check or --candidate <approved manifest>')
+ assert.equal(process.argv[2],'--candidate','Use --harness-check, --baseline or --candidate <approved manifest>')
  assert.equal(process.argv.length,4,'Use --candidate <manifest>')
  checkProductIntegrity({candidateManifestPath:process.argv[3]})
 }

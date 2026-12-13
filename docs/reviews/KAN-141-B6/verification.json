@@ -1,0 +1,37 @@
+{
+  "status": "PASS_TECHNICAL_SCOPE_ONLY",
+  "mode": "--harness-check",
+  "syntax": "PASS",
+  "moduleResolutionAndFullBundle": "PASS",
+  "browserAndReactStartup": "PASS",
+  "syntheticDeferredSuccessFailureAndBooking": "PASS",
+  "denyOnlyExports": "PASS",
+  "mockOwnerChange": "PASS",
+  "probeSelectorsAndStaticProductLocatorContracts": "PASS",
+  "externalRequests": 0,
+  "productComponentsMounted": false,
+  "productRegressionRun": false,
+  "originalDisabledEnabledAssertions": {
+    "Disabled": {
+      "before": 8,
+      "after": 8
+    },
+    "Enabled": {
+      "before": 8,
+      "after": 8
+    }
+  },
+  "originalBoundaryAssertions": "PRESERVED",
+  "bookingSelector": "STRENGTHENED_UNIQUE",
+  "fiveProductHashes": "PASS_UNCHANGED",
+  "otherSupportHashesIncludingIntegrityGuard": "PASS_UNCHANGED",
+  "lineEndings": "LF_ONLY",
+  "approvalRegistry": "EMPTY",
+  "candidateRefusalWithoutApproval": "PASS",
+  "ordinaryIntegrityRefusal": "PASS",
+  "candidateManifestSha256": "e13cecd86b25495bb56be44851eac034dfa886fb911adebd1f50d14111ec7c54",
+  "harnessSha256": "f0a6201cc0ea1201e1e323c1766fd409b62d82742491dd942b401a7449c3dfe9",
+  "approvalStatus": "UNAPPROVED",
+  "manualApprovals": 0,
+  "commitsPushesDeployments": "NONE"
+}

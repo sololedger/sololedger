@@ -1,0 +1,2 @@
+PASS KAN-89 desktop: hide/restore, own/legacy, favorites, stale/unknown/loading, history edit, save failure
+PASS KAN-89 mobile: hide/restore, own/legacy, favorites, stale/unknown/loading, history edit, save failure

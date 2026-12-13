@@ -1,0 +1,311 @@
+{
+  "target": "sololedger_kan62_disposable_20261021",
+  "address": "127.0.0.1:5432",
+  "oid": 57199,
+  "markerVerifiedEveryTransaction": true,
+  "role": "authenticated",
+  "schemaChanges": false,
+  "rollbackEveryCase": true,
+  "localOuterWrapperOlder": true,
+  "coreMatchesCachedLiveDefinition": true,
+  "results": [
+    {
+      "kind": "bank",
+      "amount": 0,
+      "blocked": false,
+      "actual": {
+        "ok": true,
+        "result": {
+          "year": 2025,
+          "success": true,
+          "closed_at": "2026-12-13T09:09:33.976279+00:00"
+        }
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "bank",
+      "amount": 0.01,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom ett eller flera 19xx-konton har negativt saldo som inte kan placeras säkert i förenklat årsbokslut."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "bank",
+      "amount": 0.02,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom ett eller flera 19xx-konton har negativt saldo som inte kan placeras säkert i förenklat årsbokslut."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "bank",
+      "amount": 0.5,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom ett eller flera 19xx-konton har negativt saldo som inte kan placeras säkert i förenklat årsbokslut."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "bank",
+      "amount": 1,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom ett eller flera 19xx-konton har negativt saldo som inte kan placeras säkert i förenklat årsbokslut."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "bank",
+      "amount": 1.01,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom ett eller flera 19xx-konton har negativt saldo som inte kan placeras säkert i förenklat årsbokslut."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": 0.01,
+      "blocked": false,
+      "actual": {
+        "ok": true,
+        "result": {
+          "year": 2025,
+          "success": true,
+          "closed_at": "2026-12-13T09:09:35.027579+00:00"
+        }
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": 0.02,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff 0.02 kr)."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": 0.5,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff 0.50 kr)."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": 1,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff 1.00 kr)."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": 1.01,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff 1.01 kr)."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": -0.01,
+      "blocked": false,
+      "actual": {
+        "ok": true,
+        "result": {
+          "year": 2025,
+          "success": true,
+          "closed_at": "2026-12-13T09:09:35.835516+00:00"
+        }
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": -0.02,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff -0.02 kr)."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": -0.5,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff -0.50 kr)."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": -1,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff -1.00 kr)."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "diff",
+      "amount": -1.01,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff -1.01 kr)."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "mixed-bank",
+      "amount": 0.01,
+      "blocked": true,
+      "actual": {
+        "ok": false,
+        "code": "23514",
+        "message": "År 2025 kan inte låsas eftersom ett eller flera 19xx-konton har negativt saldo som inte kan placeras säkert i förenklat årsbokslut."
+      },
+      "residual": {
+        "auth": 0,
+        "profile": 0,
+        "journal": 0,
+        "locks": 0
+      },
+      "status": "PASS"
+    }
+  ]
+}

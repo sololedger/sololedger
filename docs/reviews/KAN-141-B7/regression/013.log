@@ -1,0 +1,3 @@
+PASS R3: real service → hook → card; conflict hides old amount and reloads changed annual facts
+PASS R3/R4 boundaries: temporary save error, failed reload/retry, canonical rate/prefill, owner change and unmount
+PASS R6: existing coverage invalidated and changed final-tax basis route to the relevant form

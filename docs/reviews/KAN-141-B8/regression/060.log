@@ -1,0 +1,114 @@
+
+=== SoloLedger VAT Report Service Tests ===
+
+PASS CASE A V1-only production-shaped rows -> ready
+PASS CASE A -> field 05
+PASS CASE A -> field 10
+PASS CASE A -> field 11
+PASS CASE A -> field 48
+PASS CASE A -> field 49
+PASS KAN-32 legacy/SIE reverse-charge-shaped rows -> blocked
+PASS KAN-32 legacy/SIE reverse-charge-shaped rows -> no report
+PASS KAN-32 legacy/SIE reverse-charge-shaped rows -> aggregation_blocked
+PASS KAN-32 legacy/SIE reverse-charge-shaped rows -> legacy_reverse_charge_ambiguous
+PASS KAN-32 Q3 original transaction from undone SIE batch -> blocked
+PASS KAN-32 Q3 original transaction from undone SIE batch -> no report
+PASS KAN-32 Q3 original transaction from undone SIE batch -> aggregation_blocked
+PASS KAN-32 Q3 original transaction from undone SIE batch -> legacy_reverse_charge_ambiguous
+PASS KAN-32 full-year dashboard shape with undone original and SIE undo -> blocked
+PASS KAN-32 full-year dashboard shape with undone original and SIE undo -> no report
+PASS KAN-32 full-year dashboard shape with undone original and SIE undo -> aggregation_blocked
+PASS KAN-32 full-year dashboard shape with undone original and SIE undo -> legacy_reverse_charge_ambiguous
+PASS KAN-32 other completed SIE batch still blocks -> blocked
+PASS KAN-32 other completed SIE batch still blocks -> no report
+PASS KAN-32 other completed SIE batch still blocks -> aggregation_blocked
+PASS KAN-32 other completed SIE batch still blocks -> legacy_reverse_charge_ambiguous
+PASS CASE B VAT V2-only transaction date inside period -> ready
+PASS CASE B -> field 21
+PASS CASE B -> field 30
+PASS CASE B -> field 48
+PASS CASE B -> field 05
+PASS CASE B -> field 10
+PASS CASE B -> field 49
+PASS CASE C VAT V2 snapshot created outside period -> ready
+PASS CASE C -> field 21
+PASS CASE C -> field 30
+PASS CASE C -> field 48
+PASS CASE C -> field 49
+PASS CASE D VAT V2 transaction outside period -> ready
+PASS CASE D -> field 21
+PASS CASE D -> field 30
+PASS CASE D -> field 48
+PASS CASE D -> field 10
+PASS CASE D -> field 49
+PASS CASE E VAT V2 missing snapshot -> blocked
+PASS CASE E VAT V2 missing snapshot -> no report
+PASS CASE E VAT V2 missing snapshot -> aggregation_blocked
+PASS CASE E VAT V2 missing snapshot -> vat_v2_snapshot_missing
+PASS CASE F VAT V2 duplicate snapshot -> blocked
+PASS CASE F VAT V2 duplicate snapshot -> no report
+PASS CASE F VAT V2 duplicate snapshot -> aggregation_blocked
+PASS CASE F VAT V2 duplicate snapshot -> vat_v2_snapshot_duplicate
+PASS CASE G mixed V1 and VAT V2 -> ready
+PASS CASE G -> field 05
+PASS CASE G -> field 10
+PASS CASE G -> field 21
+PASS CASE G -> field 30
+PASS CASE G -> field 48
+PASS CASE G -> field 49
+PASS CASE G2 customer invoice payment_same_year -> ready
+PASS CASE G2 -> field 05
+PASS CASE G2 -> field 10
+PASS CASE G2 -> field 49
+PASS CASE G2B customer invoice lone VAT row blocks -> blocked
+PASS CASE G2B customer invoice lone VAT row blocks -> no report
+PASS CASE G2B customer invoice lone VAT row blocks -> aggregation_blocked
+PASS CASE G2B customer invoice lone VAT row blocks -> customer_invoice_voucher_inconsistent
+PASS CASE G2C customer invoice mismatched sales base blocks -> blocked
+PASS CASE G2C customer invoice mismatched sales base blocks -> no report
+PASS CASE G2C customer invoice mismatched sales base blocks -> aggregation_blocked
+PASS CASE G2C customer invoice mismatched sales base blocks -> customer_invoice_voucher_inconsistent
+PASS CASE G3 customer invoice year_end_receivable counts once in fiscal year -> ready
+PASS CASE G3 -> field 05
+PASS CASE G3 -> field 10
+PASS CASE G3 -> field 49
+PASS CASE G4 customer invoice receivable_settlement has no new VAT next year -> ready
+PASS CASE G4 -> field 05
+PASS CASE G4 -> field 10
+PASS CASE G4 -> field 49
+PASS CASE G4B customer invoice reversal counts in reversal period -> ready
+PASS CASE G4B -> field 05
+PASS CASE G4B -> field 10
+PASS CASE G4B -> field 49
+PASS CASE G5 customer invoice input VAT blocks instead of being inferred -> blocked
+PASS CASE G5 customer invoice input VAT blocks instead of being inferred -> no report
+PASS CASE G5 customer invoice input VAT blocks instead of being inferred -> aggregation_blocked
+PASS CASE G5 customer invoice input VAT blocks instead of being inferred -> customer_invoice_vat_unsupported
+PASS CASE G5B customer invoice 265x with reverse-charge row blocks -> blocked
+PASS CASE G5B customer invoice 265x with reverse-charge row blocks -> no report
+PASS CASE G5B customer invoice 265x with reverse-charge row blocks -> aggregation_blocked
+PASS CASE G5B customer invoice 265x with reverse-charge row blocks -> customer_invoice_vat_unsupported
+PASS CASE H other tenant rows rejected -> blocked
+PASS CASE H other tenant rows rejected -> no report
+PASS CASE H other tenant rows rejected -> invalid_loaded_scope
+PASS KAN-33 1001 VAT rows -> ready
+PASS KAN-33 1001 VAT rows -> field 05
+PASS KAN-33 1001 VAT rows -> field 10
+PASS KAN-33 1001 VAT rows -> field 49
+PASS CASE I customer invoice DB loader fetches complete voucher rows
+PASS CASE I -> field 05
+PASS CASE I -> field 10
+PASS CASE I -> field 49
+PASS CASE J incomplete customer invoice DB-loaded voucher blocks
+
+-----------------------------------
+Passed tests: 99
+Failed tests: 0
+-----------------------------------
+
+All VAT report service tests passed.
+
+(node:29228) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-report-service.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

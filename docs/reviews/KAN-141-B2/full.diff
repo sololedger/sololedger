@@ -1,0 +1,778 @@
+diff --git a/scripts/check-kan124-product-integrity.mjs b/scripts/check-kan124-product-integrity.mjs
+index 2da2ddb45e937bdb4e711244351c7912539fb2ed..51492764fad41b1d779d4f6eede10f1246aba0e7 100644
+--- a/scripts/check-kan124-product-integrity.mjs
++++ b/scripts/check-kan124-product-integrity.mjs
+@@ -7,6 +7,7 @@ import path from 'node:path'
+ import {fileURLToPath} from 'node:url'
+ import {execFileSync,spawnSync} from 'node:child_process'
+ import {createHash} from 'node:crypto'
++import candidateApprovals from './product-candidate-approvals.json' with {type:'json'}
+ 
+ export const productionRevision='6cbba7b8437d6424de408882408583054e0bd802'
+ const productionTree='54322902b8359a43af7b9e723b25ef408ea452d2'
+@@ -66,9 +67,66 @@ export function verifyProductIntegrity({baselineFiles,currentFiles,readWorkingFi
+  }
+  return {productionRevision,productionTree,manifestHash,protectedFiles:all.size,approvedChanges:[],kan122Unchanged:true,kan124Unchanged:true,requiredMigration:{file:requiredMigration,sha256:requiredMigrationHash}}
+ }
+-export function checkProductIntegrity(){return verifyProductIntegrity(loadIntegrityContext())}
++// Approval is deliberately separate from the proposed manifest. This registry
++// stays empty until the project owner approves exact bytes and an expiry. A
++// manifest, CLI flag, environment variable or current HEAD cannot approve itself.
++export function verifyCandidateIntegrity(context,manifestBytes){
++ verifyBaseline(context.baselineFiles)
++ const candidate=JSON.parse(manifestBytes.toString('utf8'))
++ const approval=Object.hasOwn(candidateApprovals,candidate.issue)?candidateApprovals[candidate.issue]:null
++ assert(approval,'Candidate has no project-owner approval')
++ const digest=hash(manifestBytes)
++ assert.equal(digest,approval.manifestSha256,'Candidate manifest differs from approval')
++ assert(Number.isFinite(Date.parse(approval.expiresAt))&&Date.parse(approval.expiresAt)>Date.now(),'Candidate approval expired or missing expiry')
++ assert.equal(candidate.version,1,'Unsupported candidate manifest')
++ assert.equal(candidate.integrityRevision,productionRevision,'Candidate integrity reference changed')
++ assert.match(candidate.baseRevision,/^[a-f0-9]{40}$/,'Exact candidate base required')
++ assert.equal(execFileSync('git',['rev-parse',candidate.baseRevision+'^{commit}'],{encoding:'utf8'}).trim(),candidate.baseRevision,'Candidate base is not an exact commit')
++ assert(Array.isArray(candidate.files)&&candidate.files.length>0,'Candidate files required')
++ const changes=new Map()
++ for(const file of candidate.files){
++  assert(/^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx)$/.test(file.path),'Only existing source files may be candidates')
++  assert(context.baselineFiles.has(file.path)&&!changes.has(file.path),'Unknown or duplicate candidate path')
++  assert.match(file.beforeSha256,/^[a-f0-9]{64}$/)
++  assert.match(file.afterSha256,/^[a-f0-9]{64}$/)
++  assert.notEqual(file.beforeSha256,file.afterSha256,'Candidate must change listed file')
++  assert.equal(hash(context.baselineFiles.get(file.path)),file.beforeSha256,'Candidate before hash differs from integrity reference')
++  const before=execFileSync('git',['cat-file','blob',candidate.baseRevision+':'+file.path],{maxBuffer:10e6,windowsHide:true})
++  assert.equal(hash(before),file.beforeSha256,'Candidate before hash differs from work base')
++  changes.set(file.path,file.afterSha256)
++ }
++ // Verify the ordinary immutable reference and every migration lock first,
++ // substituting baseline bytes ONLY for exact approved candidate paths. Actual
++ // candidate bytes are checked separately below, never accepted by filename.
++ const strict=verifyProductIntegrity({...context,readWorkingFile:p=>changes.has(p)?context.baselineFiles.get(p):context.readWorkingFile(p)})
++ for(const [file,expected] of changes)assert.equal(hash(context.readWorkingFile(file)),expected,'Candidate product bytes changed: '+file)
++ assert(Array.isArray(candidate.supportFiles)&&candidate.supportFiles.length>0,'Reviewable control/test hashes required')
++ const support=new Set()
++ for(const file of candidate.supportFiles){
++  assert(/^scripts\/[A-Za-z0-9_-]+\.(?:mjs|json)$/.test(file.path)&&file.path!=='scripts/product-candidate-approvals.json','Invalid candidate support path')
++  assert(!support.has(file.path),'Duplicate support path');support.add(file.path)
++  assert.equal(hash((context.readSupportFile??(p=>fs.readFileSync(p)))(file.path)),file.sha256,'Candidate control/test bytes changed: '+file.path)
++ }
++ for(const file of ['scripts/check-kan124-product-integrity.mjs','scripts/test-ne-ux.mjs'])assert(support.has(file),'Required control/test hash missing: '+file)
++ return {...strict,mode:'candidate',issue:candidate.issue,manifestSha256:digest,expiresAt:approval.expiresAt,approvedChanges:[...changes.keys()]}
++}
++export function checkProductIntegrity(options={}){
++ const context=loadIntegrityContext()
++ return options.candidateManifestPath
++  ?verifyCandidateIntegrity(context,fs.readFileSync(options.candidateManifestPath))
++  :verifyProductIntegrity(context)
++}
+ 
+ if(import.meta.url.startsWith('file:')&&process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
++ const args=process.argv.slice(2),candidateIndex=args.indexOf('--candidate')
++ if(candidateIndex!==-1){
++  assert.equal(args.length,2,'Use only --candidate <approved manifest>')
++  assert.equal(candidateIndex,0,'Use --candidate <approved manifest>')
++  assert(args[1],'Candidate manifest path required')
++  console.log(JSON.stringify(checkProductIntegrity({candidateManifestPath:args[1]})))
++  process.exit(0)
++ }
++ assert(args.every(arg=>arg==='--self-test'),'Unknown integrity option')
+  const context=loadIntegrityContext(),result=verifyProductIntegrity(context)
+  if(process.argv.includes('--self-test')){
+   // All mutations stay in memory; no protected files or Git objects are written.
+diff --git a/scripts/test-ne-account-coverage.mjs b/scripts/test-ne-account-coverage.mjs
+index f0eb543971ee9d763881c8ea03c61bde82f41f2a..dba3b9c5f7f8acacfe1159485aee917da61fd6ef 100644
+--- a/scripts/test-ne-account-coverage.mjs
++++ b/scripts/test-ne-account-coverage.mjs
+@@ -87,7 +87,7 @@ for (const item of cases) {
+   for (const locked of [false, true]) {
+     const props = { neData: report, selectedYear: year, isYearLocked: locked, onLockYear: async () => { throw Error('No writes') } }
+     const html = renderToStaticMarkup(React.createElement(api.NEBilaga, props))
+-    const groupedBank = row => (report.unclassifiedNegativeBankBalance ?? 0) > 1 && row.period === 'cumulative' && /^19\d{2}$/.test(row.accountNumber) && (report.negativeBankBalances ?? []).some(bank => bank.accountNumber === row.accountNumber && bank.balance === row.balance)
++    const groupedBank = row => (report.unclassifiedNegativeBankBalance ?? 0) > 0 && row.period === 'cumulative' && /^19\d{2}$/.test(row.accountNumber) && (report.negativeBankBalances ?? []).some(bank => bank.accountNumber === row.accountNumber && bank.balance === row.balance)
+     assert.equal(html.includes('Konton behöver granskas före deklaration'), accountCoverage.some(row => row.status === 'review' && !groupedBank(row)))
+     for (const row of accountCoverage.filter(row => row.status === 'review')) {
+       assert(html.includes('Konto ' + row.accountNumber + ':'))
+@@ -161,7 +161,7 @@ try {
+       if (locked) await expect(page.getByText('Räkenskapsår 2026 är låst',{exact:true})).toBeVisible()
+       else await expect(page.getByRole('button',{name:'Lås räkenskapsår 2026'})).toBeVisible()
+       const report = reports[index].report
+-      const review = report.accountCoverage.filter(row => row.status === 'review' && !((report.unclassifiedNegativeBankBalance ?? 0) > 1 && row.period === 'cumulative' && /^19\d{2}$/.test(row.accountNumber) && (report.negativeBankBalances ?? []).some(bank => bank.accountNumber === row.accountNumber && bank.balance === row.balance)))
++      const review = report.accountCoverage.filter(row => row.status === 'review' && !((report.unclassifiedNegativeBankBalance ?? 0) > 0 && row.period === 'cumulative' && /^19\d{2}$/.test(row.accountNumber) && (report.negativeBankBalances ?? []).some(bank => bank.accountNumber === row.accountNumber && bank.balance === row.balance)))
+       const alert = page.getByRole('alert').filter({ hasText: 'Konton behöver granskas före deklaration' })
+       await expect(alert).toHaveCount(review.length ? 1 : 0)
+       if (review.length) {
+diff --git a/scripts/test-ne-b14-ui.mjs b/scripts/test-ne-b14-ui.mjs
+index 438824200d437623ec5e18e1a85ce3cf421aef28..b2a296533525336759fd110af78b2588cd218474 100644
+--- a/scripts/test-ne-b14-ui.mjs
++++ b/scripts/test-ne-b14-ui.mjs
+@@ -25,8 +25,12 @@ const cases=[
+  {name:'negative-bank-and-difference',balances:{'1930':-3750,'2611':-1250},result:-5000,b14:1250,b8:0,bankWarning:true,difference:true},
+  {name:'bank-only',balances:{'1930':-3750,'2611':-1250},result:-1250,b14:1250,b8:0,bankWarning:true,difference:false},
+  {name:'difference-only',balances:{'1930':1000},result:900,b14:0,b8:0,difference:true},
+- {name:'boundary-one',balances:{'1930':-1},result:-1,b14:0,b8:0},
++ {name:'boundary-one',balances:{'1930':-1},result:-1,b14:0,b8:0,bankWarning:true,difference:true},
+  {name:'boundary-over-one',balances:{'1930':-1.01},result:-1.01,b14:0,b8:0,bankWarning:true,difference:true},
++ {name:'bank-one-ore',balances:{'1930':-0.01},result:0,b14:0,b8:0,bankWarning:true},
++ {name:'bank-half-krona',balances:{'1930':-0.50},result:0,b14:0,b8:0,bankWarning:true},
++ {name:'mixed-bank',balances:{'1920':100,'1930':-0.01},result:100,b14:0,b8:0,bankWarning:true},
++ ...[0.01,0.02,0.50,1,1.01,-0.01,-0.02,-0.50,-1,-1.01].map(diff=>({name:'diff-'+diff,balances:{'1930':100},result:100-diff,b14:0,b8:0,difference:Math.abs(diff)>0.01})),
+  {name:'external-block',balances:{},result:0,b14:0,b8:0,external:'Syntetisk separat spärr'},
+  {name:'bank-difference-external',balances:{'1930':-3750,'2611':-1250},result:-5000,b14:1250,b8:0,bankWarning:true,difference:true,external:'Syntetisk separat spärr'},
+ ]
+@@ -71,11 +75,11 @@ try {
+   const current=page.locator('#current')
+   // Compare only the actual R/B report rows; the approved change removes duplicate warning amounts.
+   const amounts=scope=>page.locator(scope+' .grid.grid-cols-1 > div span').evaluateAll(nodes=>nodes.filter(n=>!n.children.length&&/kr$/.test(n.textContent.trim())).map(n=>n.textContent))
+-  for(let index=0;index<11;index++)for(const locked of [false,true]){
++  for(let index=0;index<await page.evaluate(()=>window.cases.length);index++)for(const locked of [false,true]){
+    await page.evaluate(({index,locked})=>window.configure(index,locked),{index,locked})
+    // Wait for React's update, including year-lock state.
+    if(locked)await expect(current.getByText('Räkenskapsår 2026 är låst',{exact:true})).toBeVisible()
+-   else await expect(current.getByRole('button',{name:'Lås räkenskapsår 2026'})).toBeVisible()
++   else await expect(current.getByRole('button',{name:/Lås räkenskapsår 2026$/})).toBeVisible()
+    const expectedCase=await page.evaluate(i=>window.cases[i],index)
+    assert(expectedCase)
+    assert.equal(await page.evaluate(()=>window.currentData.B14),expectedCase.b14)
+@@ -107,9 +111,12 @@ try {
+    }
+    else await expect(current.getByText('Balansräkningen balanserar – kontroll av bokförda saldon',{exact:true})).toBeVisible()
+    if(!locked){
+-    const button=current.getByRole('button',{name:'Lås räkenskapsår 2026'})
++    const button=current.getByRole('button',{name:/Lås räkenskapsår 2026$/})
+     assert.equal(await button.isDisabled(),Boolean(expectedCase.bankWarning||expectedCase.difference||expectedCase.external))
+-    if(compareHead)assert.equal(await button.isDisabled(),await page.locator('#baseline button').filter({hasText:'Lås räkenskapsår 2026'}).isDisabled(),'Same lock condition as accepted Staging')
++    if(compareHead){
++     const oldBlocked=await page.evaluate(()=>{const d=window.currentData;const diff=Math.round((d.B1+d.B2+d.B3+d.B4+d.B5+d.B6+d.B7+d.B8+d.B9-d.B10_total-d.B13-d.B14-d.B15-d.B16)*100)/100;return d.unclassifiedNegativeBankBalance>1||Math.abs(diff)>1})
++     assert.equal(await page.locator('#baseline button').filter({hasText:'Lås räkenskapsår 2026'}).isDisabled(),Boolean(oldBlocked||expectedCase.external),'Historical baseline retains old 1 kr rule; candidate follows server öre limits')
++    }
+    }
+    if(expectedCase.external&&!locked)await expect(current.getByText(expectedCase.external,{exact:true})).toBeVisible()
+    if(compareHead){
+@@ -128,7 +135,7 @@ try {
+   assert.deepEqual(await page.evaluate(()=>window.writes),[])
+   assert.deepEqual(requests,[],'No network/data access')
+   assert.deepEqual(errors,[])
+-  console.log('PASS KAN-101/KAN-69 '+width+'px: 11 normal/deviation/boundary/external cases, locked/unlocked, identical R/B amounts and lock conditions, no overflow/network/writes')
++  console.log('PASS KAN-101/KAN-69 '+width+'px: normal/deviation/öre-boundary/external cases, locked/unlocked, identical R/B amounts and lock conditions, no overflow/network/writes')
+   await page.close()
+  }
+ }finally{await browser.close()}
+diff --git a/scripts/test-ne-ux.mjs b/scripts/test-ne-ux.mjs
+index 5a51e59b17c714f8f24620ade719874fc8ae3776..8dbb91bfa4f723891fb907f7d0b0767271b87557 100644
+--- a/scripts/test-ne-ux.mjs
++++ b/scripts/test-ne-ux.mjs
+@@ -12,7 +12,11 @@ const readLegacyPreview=()=>readFile(legacyPreview).catch(error=>{if(error.code=
+ const legacyBefore=await readLegacyPreview()
+ // Keep the accepted pre-KAN-109 Production baseline after this work is committed.
+ const visualBaselineRevision='f2dbd6074697fafa4c5833a4c2e7b53615c3d405'
+-const {protectedFiles:protectedFileCount}=checkProductIntegrity()
++// Candidate mode is opt-in and still requires the separate owner's exact,
++// unexpired manifest approval. Ordinary regression remains strict.
++const candidateIndex=process.argv.indexOf('--integrity-candidate')
++if(candidateIndex!==-1)assert(process.argv[candidateIndex+1],'Candidate manifest path required')
++const {protectedFiles:protectedFileCount}=checkProductIntegrity(candidateIndex===-1?{}:{candidateManifestPath:process.argv[candidateIndex+1]})
+ await mkdir(out,{recursive:true})
+ // Product integrity uses accepted Production plus the exact KAN124 allowlist.
+ // The older visual/behavioral reference remains independent and unchanged.
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index c321b734b9b7b021b6c174e50323324144a4a33f..c86f296bdc6077e189bcf48f2aceecd1749242fb 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -272,8 +272,18 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
+   const [correctionBlocked, setCorrectionBlocked] = useState<CorrectionBlockedNotice | null>(null)
+   const [activeModal, setActiveModal] = useState<null | 'bank' | 'skatt' | 'moms' | 'resultat'>(null)
+   const [lastSubmitted, setLastSubmitted] = useState<{ type: string; amount: string; vatRate: number } | null>(null)
+-  const [customerInvoiceYearCloseBlocker, setCustomerInvoiceYearCloseBlocker] =
+-    useState<string | null>(null)
++  const [customerInvoiceCheckRevision, setCustomerInvoiceCheckRevision] = useState(0)
++  // A new visit, owner, year or retry needs its own confirmed read. Object
++  // identity also distinguishes A -> B -> A before an older response arrives.
++  const customerInvoiceCheckScope = useMemo(() => ({
++    owner: user?.id, year: selectedYear, tab: activeTab, revision: customerInvoiceCheckRevision,
++  }), [user?.id, selectedYear, activeTab, customerInvoiceCheckRevision])
++  const [customerInvoiceYearCloseCheck, setCustomerInvoiceYearCloseCheck] = useState<{
++    scope: typeof customerInvoiceCheckScope; reason: string | null; failed: boolean
++  } | null>(null)
++  const customerInvoiceYearCloseBlocker = customerInvoiceYearCloseCheck?.scope === customerInvoiceCheckScope
++    ? customerInvoiceYearCloseCheck.reason
++    : 'Kontrollerar kundfakturor inför årslåsning. Vänta tills kontrollen är klar.'
+ 
+   // SSR-säkert: tomma strängar vid server-render, fylls i av useEffect nedan
+   const [formData, setFormData] = useState({
+@@ -320,30 +330,31 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
+   useEffect(() => {
+     let cancelled = false
+ 
+-    if (!user?.id) {
+-      setCustomerInvoiceYearCloseBlocker(null)
+-      return
+-    }
++    if (!customerInvoiceCheckScope.owner || customerInvoiceCheckScope.tab !== 'ne') return
+ 
+-    getCustomerInvoices(selectedYear)
++    getCustomerInvoices(customerInvoiceCheckScope.year)
+       .then(invoices => {
+         if (cancelled) return
+         const blocker = invoices
+-          .map(invoice => customerInvoiceYearCloseBlockerFor(invoice, selectedYear))
++          .map(invoice => customerInvoiceYearCloseBlockerFor(invoice, customerInvoiceCheckScope.year))
+           .find((reason): reason is string => Boolean(reason)) ?? null
+-        setCustomerInvoiceYearCloseBlocker(blocker)
++        setCustomerInvoiceYearCloseCheck({ scope: customerInvoiceCheckScope, reason: blocker, failed: false })
+       })
+       .catch(error => {
+         console.error('Kunde inte läsa fakturor inför årslåsning:', error)
+         if (!cancelled) {
+-          setCustomerInvoiceYearCloseBlocker('Kunde inte kontrollera obetalda kundfakturor inför årslåsning.')
++          setCustomerInvoiceYearCloseCheck({
++            scope: customerInvoiceCheckScope,
++            reason: 'Kunde inte kontrollera kundfakturor inför årslåsning. Försök igen.',
++            failed: true,
++          })
+         }
+       })
+ 
+     return () => {
+       cancelled = true
+     }
+-  }, [selectedYear, user?.id])
++  }, [customerInvoiceCheckScope])
+ 
+   // Gratisgränsen gäller TOTALT över alla år, inte bara valt räkenskapsår.
+   useEffect(() => {
+@@ -1389,7 +1400,6 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
+           }
+           onUploadAttachment={handleFileUpload}
+           onBookkeepingChanged={refreshBookkeepingAfterCustomerInvoice}
+-          onYearCloseBlockerChange={setCustomerInvoiceYearCloseBlocker}
+         />
+       ) : activeTab === 'leverantorsskulder' ? (
+         <SupplierYearEndPanel key={`${user.id}:${selectedYear}:${profileContextKey}`}
+@@ -1468,6 +1478,11 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
+           <div className="sl-ne mx-auto max-w-7xl">
+           <NESectionNavigation ready={accountingDataReady} source={neData}>
+           <AccountingDataBoundary ready={accountingDataReady} error={accountingDataError} year={selectedYear} onRetry={retryAccountingData}>
++          {customerInvoiceYearCloseCheck?.scope === customerInvoiceCheckScope && customerInvoiceYearCloseCheck.failed && (
++            <button type="button" className="mb-4 underline" onClick={() => setCustomerInvoiceCheckRevision(revision => revision + 1)}>
++              Kontrollera kundfakturor igen
++            </button>
++          )}
+           <NEBilaga
+             key={`${user.id}:${selectedYear}`}
+             userId={user.id}
+diff --git a/src/components/CustomerInvoicesPanel.tsx b/src/components/CustomerInvoicesPanel.tsx
+index 74b50e3ac91350d87af3e1e3f7b18992b4a074fb..206ded057e59785d4a44fe318b8b603400596b5a 100644
+--- a/src/components/CustomerInvoicesPanel.tsx
++++ b/src/components/CustomerInvoicesPanel.tsx
+@@ -53,7 +53,6 @@ interface CustomerInvoicesPanelProps {
+   domesticSalesVatTreatment: DomesticSalesVatTreatment
+   onUploadAttachment: (file: File) => Promise<string>
+   onBookkeepingChanged: () => Promise<void>
+-  onYearCloseBlockerChange: (reason: string | null) => void
+ }
+ 
+ interface InvoiceFormState {
+@@ -113,7 +112,6 @@ export default function CustomerInvoicesPanel({
+   domesticSalesVatTreatment,
+   onUploadAttachment,
+   onBookkeepingChanged,
+-  onYearCloseBlockerChange,
+ }: CustomerInvoicesPanelProps) {
+   const [form, setForm] = useState<InvoiceFormState>(() =>
+     initialForm({ vatStatus, domesticSalesVatTreatment })
+@@ -188,10 +186,6 @@ export default function CustomerInvoicesPanel({
+     [invoices, selectedYear]
+   )
+ 
+-  useEffect(() => {
+-    onYearCloseBlockerChange(yearEndBlockers[0] ?? null)
+-  }, [onYearCloseBlockerChange, yearEndBlockers])
+-
+   const unpaidInvoices = invoices.filter(invoice => invoice.paymentStatus === 'unpaid')
+   const yearEndCandidates = invoices.filter(invoice =>
+     customerInvoiceNeedsYearEndBooking(invoice, selectedYear)
+diff --git a/src/components/NEBilaga.tsx b/src/components/NEBilaga.tsx
+index 1b50aaa756eeb8d55bc9882be2c5e52a208a03f1..83ed4c2f658465c91f6b581cc1fd3e7a4412353e 100644
+--- a/src/components/NEBilaga.tsx
++++ b/src/components/NEBilaga.tsx
+@@ -147,8 +147,9 @@ export default function NEBilaga({
+   const balansDiff = Math.round((tillgangar - kapitalOchSkulder) * 100) / 100
+   const negativeBankBalances = neData.negativeBankBalances ?? []
+   const unclassifiedNegativeBankBalance = neData.unclassifiedNegativeBankBalance ?? 0
+-  const hasBalanceDifference = Math.abs(balansDiff) > 1
+-  const hasUnclassifiedNegativeBank = unclassifiedNegativeBankBalance > 1
++  // neBalance has already rounded these amounts to öre, as the server does.
++  const hasBalanceDifference = Math.abs(balansDiff) > 0.01
++  const hasUnclassifiedNegativeBank = unclassifiedNegativeBankBalance > 0
+   const yearCloseBlocked =
+     Boolean(neData.resultClosingReview?.blocked) ||
+     hasBalanceDifference ||
+@@ -157,7 +158,7 @@ export default function NEBilaga({
+   const yearCloseBlockReason = neData.resultClosingReview?.blocked ? resultClosingMessage : hasUnclassifiedNegativeBank
+     ? 'Stäm av negativt saldo i kassa/bank innan räkenskapsåret låses.'
+     : hasBalanceDifference
+-      ? 'Balansräkningen måste balansera innan räkenskapsåret låses.'
++      ? 'Balansdifferensen överstiger 0,01 kr. Stäm av NE-underlaget innan räkenskapsåret låses.'
+       : externalYearCloseBlockReason ?? null
+   // Presentation only: negative bank accounts are already listed in the combined control.
+   // Keep full coverage/status and all blocking conditions unchanged.
+@@ -523,7 +524,7 @@ export default function NEBilaga({
+               </div>}
+               {hasBalanceDifference && <div className="py-2 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-3">
+                 <dt className="font-semibold">Balansdifferens</dt>
+-                <dd><p className="font-semibold">{fmt(balansDiff)}</p><p>Tillgångar stämmer inte med eget kapital och skulder. Stäm av bokföringen och NE-underlaget.</p></dd>
++                <dd><p className="font-semibold">{fmt(balansDiff)}</p><p>Balansdifferensen överstiger 0,01 kr. Tillgångar stämmer inte med eget kapital och skulder. Stäm av bokföringen och NE-underlaget.</p></dd>
+               </div>}
+             </dl>
+             <p className="mt-2">Granska före deklaration. Året kan inte låsas så länge någon av dessa kontroller visar en avvikelse.</p>
+diff --git a/src/lib/nePresentation.ts b/src/lib/nePresentation.ts
+index de018991a2c135b789e886fa0d00a755a767ca5f..224e9376cd8e5b7d756f2089c27aa0f4cc32a89d 100644
+--- a/src/lib/nePresentation.ts
++++ b/src/lib/nePresentation.ts
+@@ -24,7 +24,7 @@ export function neReviewSummary(source: NeSummarySource | null | undefined, read
+   if (!source.neSalesClassification?.available || source.neSalesClassification.reviewRequired) areas.add('3010')
+   if ((source.unclassifiedNegativeBankBalance ?? 0) > 0) areas.add('Kassa/bank')
+   const balanceKnown = ['B1','B2','B3','B4','B5','B6','B7','B8','B9','B10_total','B13','B14','B15','B16'].every(key => Number.isFinite(source[key as keyof NeSummarySource]))
+-  if (balanceKnown && Math.abs(calculateNeBalanceDiff(source as Parameters<typeof calculateNeBalanceDiff>[0])) > 1) areas.add('Balansräkningen')
++  if (balanceKnown && Math.abs(calculateNeBalanceDiff(source as Parameters<typeof calculateNeBalanceDiff>[0])) > 0.01) areas.add('Balansräkningen')
+   const known = balanceKnown && !!source.accountCoverage && !!source.warnings && !!source.taxReviews && !!source.neSalesClassification?.available
+   return { known, areas: [...areas], text: areas.size ? `${areas.size} ${areas.size === 1 ? 'granskningsbehov' : 'konton/rutor att granska'}` : 'Öppna för hela granskningen' }
+ }
+diff --git a/src/lib/neReview.ts b/src/lib/neReview.ts
+index c7a0756bb39ee01ba9b32037e53876a4154aaf19..d2d6c0efa8821f309581838d1d9d318b830d23ec 100644
+--- a/src/lib/neReview.ts
++++ b/src/lib/neReview.ts
+@@ -88,7 +88,7 @@ export function buildNeReview(report: ReviewReport, sales: NeReviewEntry[]): NeR
+   if (report.equityReviewRequired) reviews.push({ account: 'B10', reason: 'Kontrollera bokslutsverifikationerna. Resultatöverföringar nettas i B10; helt nollade externa resultatkonton återskapas inte till R11/R17.', next: 'Stäm av mot det externa bokslutet före deklaration.' })
+   if (report.neSalesClassification.reviewRequired) reviews.push({ account: '3010', reason: `${report.neSalesClassification.unresolvedCount} intäktsrader saknar sparat R1/R2-underlag. Fördelningen är preliminär.`, next: 'Jämför de enskilda journalraderna med försäljningsunderlaget. Dagens momsprofil avgör inte historiken.' })
+   if (report.unclassifiedNegativeBankBalance > 0) reviews.push({ account: 'Kassa/bank', reason: 'Negativt banksaldo saknar säker skuldklassificering.', next: 'Stäm av bankkontot och eventuell kredit. Vyn bokför eller klassificerar inget.' })
+-  if (Math.abs(calculateNeBalanceDiff(report)) > 1) reviews.push({ account: 'Balansräkningen', reason: 'Tillgångar matchar inte eget kapital och skulder enligt befintlig balanskontroll.', next: 'Stäm av underlaget före deklaration. En differens ska inte döljas genom omklassificering i granskningsvyn.' })
++  if (Math.abs(calculateNeBalanceDiff(report)) > 0.01) reviews.push({ account: 'Balansräkningen', reason: 'Balansdifferensen överstiger 0,01 kr. Tillgångar matchar inte eget kapital och skulder.', next: 'Stäm av underlaget före deklaration. En differens ska inte döljas genom omklassificering i granskningsvyn.' })
+   const titles: Record<string, string> = { R1: 'Momspliktiga intäkter', R2: 'Momsfria intäkter', R3: 'Bil- och bostadsförmån m.m.', R4: 'Ränteintäkter m.m.', R5: 'Varor, material och tjänster', R6: 'Övriga externa kostnader', R7: 'Anställd personal', R8: 'Räntekostnader m.m.', R9: 'Avskrivningar byggnader/mark', R10: 'Avskrivningar inventarier m.m.', R13: 'Ej avdragsgilla kostnader', R14: 'Bokförda intäkter som inte ska tas upp', B1: 'Immateriella anläggningstillgångar', B2: 'Byggnader och markanläggningar', B3: 'Mark och andra tillgångar', B4: 'Maskiner och inventarier', B5: 'Övriga anläggningstillgångar', B6: 'Varulager', B7: 'Kundfordringar', B8: 'Övriga fordringar', B9: 'Kassa och bank', B13: 'Låneskulder', B14: 'Skatteskulder', B15: 'Leverantörsskulder', B16: 'Övriga skulder' }
+   for (const group of groups) group.title = titles[group.id] ?? group.title
+   if (report.resultClosingReview?.blocked) {
+diff --git a/scripts/product-candidate-approvals.json b/scripts/product-candidate-approvals.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0967ef424bce6791893e9a57bb952f80fd536e93
+--- /dev/null
++++ b/scripts/product-candidate-approvals.json
+@@ -0,0 +1 @@
++{}
+diff --git a/scripts/test-kan141-client.mjs b/scripts/test-kan141-client.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..59a88e7a9bbb24c09e623c4f8443386ff1e0e5ea
+--- /dev/null
++++ b/scripts/test-kan141-client.mjs
+@@ -0,0 +1,77 @@
++// Real Home/NE/invoice components, synthetic transports. Run only after exact
++// candidate approval: node scripts/test-kan141-client.mjs --candidate <manifest>.
++import assert from 'node:assert/strict'
++import {build} from 'esbuild'
++import {chromium,expect} from '@playwright/test'
++import {checkProductIntegrity} from './check-kan124-product-integrity.mjs'
++
++assert.equal(process.argv[2],'--candidate','Explicit approved candidate required')
++assert.equal(process.argv.length,4,'Use --candidate <manifest>')
++checkProductIntegrity({candidateManifestPath:process.argv[3]})
++
++const forbid=`const deny=()=>{window.forbidden++;throw Error('Forbidden transport/write')};`
++const mock={
++ Layout:`export default function Layout(p){return <><nav aria-label="Testnavigation"><button onClick={()=>p.setActiveTab('fakturor')}>Fakturor</button><button onClick={()=>p.setActiveTab('ne')}>NE-bilaga</button><button onClick={()=>p.setActiveTab('dashboard')}>Bokföring</button></nav>{p.children}</>}`,
++ useAuth:`import{useSyncExternalStore}from'react';export function useAuth(){const f=useSyncExternalStore(cb=>{window.listeners.add(cb);return()=>window.listeners.delete(cb)},()=>window.fixture);return{user:{id:f.owner,email:f.owner+'@example.invalid'},profile:{id:f.owner,company_name:'Syntetiskt företag',subscription_type:'paid',role:'user',vat_status:'not_registered',domestic_sales_vat_treatment:'exempt'},profileContextKey:1,profileContextReady:true,authLoading:false,verifyProfile:async()=>f.owner}}`,
++ useAccountingData:`export const useAccountingData=()=>({accountingDataReady:true,accountingDataError:null,isYearLocked:false,transactions:[],balances:{},balanceSheetBalances:{},journalMap:{},neData:window.zeroReport,momsBreakdown:{},transactionHistoryComplete:true,kontoplan:[],kontoplanLoaded:true,kontoplanLoading:false,refreshData:async()=>{},refreshDataWithStatus:async()=>true,retryAccountingData:()=>{}});`,
++ usePaymentAccountRoleConfiguration:`export const usePaymentAccountRoleConfiguration=()=>({configuredRoles:[],loaded:true,loading:false,error:null});`,
++ subscriptionLimits:`export const FREE_TRANSACTION_LIMIT=15;export const getFreeTransactionUsage=async()=>0;export const canCreateTransactions=()=>true;`,
++ accountingService:forbid+`export const getCustomerInvoices=year=>new Promise((resolve,reject)=>window.reads.push({year,owner:window.fixture.owner,resolve,reject}));
++ export const bookCustomerInvoiceYearEndReceivable=async(id,year)=>{window.syntheticBookings++;window.invoice={...window.invoice,bookings:[{id:'synthetic-booking',bookingKind:'year_end_receivable',fiscalYear:year,bookingDate:year+'-12-31',transactionId:'synthetic-tx'}]};};
++ export const createCustomerInvoice=deny,updateCustomerInvoiceUnbooked=deny,recordCustomerInvoicePayment=deny,settleCustomerInvoiceReceivable=deny,undoCustomerInvoicePayment=deny;
++ export const isYearClosed=async()=>false;export const closeYear=deny,bookStandardBookingAttempt=deny,bookVatV2EuServiceReverseChargeTransaction=deny,createCorrectionTransaction=deny,updateTransaction=deny;`,
++ supabaseClient:forbid+`export const supabase={from:deny,rpc:deny,storage:{from:deny}};`,
++}
++const entry=`import React from'react';import{createRoot}from'react-dom/client';import{flushSync}from'react-dom';import Home from'./src/app/page';
++ import{calculateNeBalanceRows,calculateNeBalanceDiff}from'./src/lib/neBalance';import{buildNeReview}from'./src/lib/neReview';import{neReviewSummary}from'./src/lib/nePresentation';
++ const zero={...Object.fromEntries(Array.from({length:17},(_,i)=>['R'+(i+1),0])),...calculateNeBalanceRows({},0),IB_kapital:0,insattningar:0,uttag:0,warnings:[],taxReviews:[],accountCoverage:[],reviewSources:{annual:{},cumulative:{}},neSalesClassification:{available:true,reviewRequired:false,r2Reallocation:0,unresolvedCount:0,unresolvedAmount:0}};
++ window.zeroReport=zero;window.fixture={owner:'synthetic-a'};window.listeners=new Set();window.reads=[];window.forbidden=0;window.syntheticBookings=0;
++ window.invoice={id:'synthetic-invoice',invoiceNumber:'SYN-141',customerName:'Syntetisk kund',invoiceDate:'2025-12-01',serviceDate:'2025-12-01',dueDate:'2025-12-31',grossAmount:100,vatRate:0,vatTreatment:'exempt',paymentStatus:'unpaid',bookings:[]};
++ window.setOwner=owner=>flushSync(()=>{window.fixture={owner};for(const cb of window.listeners)cb()});
++ window.finish=(index,kind='current')=>{const r=window.reads[index];if(kind==='error')r.reject(Error('Syntetiskt läsfel'));else r.resolve(kind==='open'?[{...window.invoice,bookings:[]}]:kind==='empty'?[]:[structuredClone(window.invoice)]);};
++ window.boundaryProof=()=>{const out=[];for(const amount of [0,.01,.02,.5,1,1.01,-.01,-.02,-.5,-1,-1.01]){const data={...zero,...calculateNeBalanceRows({'1930':100},100-amount)};out.push({amount,diff:calculateNeBalanceDiff(data),review:buildNeReview(data,[]).reviews.some(r=>r.account==='Balansräkningen'),summary:neReviewSummary(data).areas.includes('Balansräkningen')});}return out;};
++ createRoot(document.getElementById('root')).render(<Home/>);`
++const bundle=await build({stdin:{contents:entry,resolveDir:process.cwd(),loader:'tsx'},tsconfig:'tsconfig.json',bundle:true,write:false,metafile:true,platform:'browser',format:'iife',jsx:'automatic',plugins:[{name:'kan141-synthetic',setup(b){
++ b.onResolve({filter:/.*/},a=>{const leaf=a.path.split('/').at(-1);if(mock[leaf])return{path:leaf,namespace:'synthetic'};
++  if(leaf==='AccountingAttachmentHistory')return{path:'empty',namespace:'synthetic'};
++  if(a.importer.replaceAll('\\','/').endsWith('/src/app/page.tsx')&&a.path.startsWith('@/components/')&&!['NEBilaga','CustomerInvoicesPanel','AccountingDataBoundary'].includes(leaf))return{path:'empty',namespace:'synthetic'};});
++ b.onLoad({filter:/.*/,namespace:'synthetic'},a=>({contents:mock[a.path]??'export default function Empty(p){return <>{p.children}</>}',loader:'tsx'}));
++}}]})
++assert(!Object.keys(bundle.metafile.inputs).some(p=>/^src\/lib\/(supabaseClient|accountingService)\.ts$/.test(p.replaceAll('\\','/'))),'Live services must not enter the harness')
++const browser=await chromium.launch({headless:true})
++try{
++ const page=await browser.newPage(),external=[],errors=[]
++ await page.route('**/*',r=>{if(r.request().url()==='https://kan141.test/')return r.fulfill({contentType:'text/html',body:'<div id="root"></div>'});external.push(r.request().url());return r.abort()})
++ page.on('pageerror',e=>errors.push(e.message))
++ await page.clock.install({time:new Date('2026-12-13T12:00:00Z')})
++ await page.goto('https://kan141.test/');await page.addScriptTag({content:bundle.outputFiles[0].text})
++ const nav=page.getByRole('navigation',{name:'Testnavigation'})
++ const ne=()=>nav.getByRole('button',{name:'NE-bilaga',exact:true}).click()
++ const invoices=()=>nav.getByRole('button',{name:'Fakturor',exact:true}).click()
++ const year=page.getByRole('group',{name:'Ekonomikontroller'}).getByRole('combobox')
++ const lock=page.locator('#ne-year-lock button') // scoped to the real control; independent of emoji/whitespace
++ const reads=async n=>expect.poll(()=>page.evaluate(()=>window.reads.length)).toBe(n)
++ const finish=(i,kind)=>page.evaluate(({i,kind})=>window.finish(i,kind),{i,kind})
++ await year.selectOption('2025');await ne();await reads(1);await expect(lock).toBeDisabled()
++ await finish(0,'open');await expect(lock).toBeDisabled();await expect(page.getByText(/SYN-141 är obetald/)).toBeVisible()
++ await invoices();await reads(2);await finish(1,'open')
++ await page.getByRole('button',{name:'Bokför kundfordran',exact:true}).first().click();await reads(3);await finish(2)
++ await expect.poll(()=>page.evaluate(()=>window.syntheticBookings)).toBe(1)
++ await ne();await reads(4);await expect(lock).toBeDisabled();await finish(3);await expect(lock).toBeEnabled()
++ // Leave a NE read unresolved, act in the invoice panel, then return. An old
++ // read arriving after a newer confirmed result must not reintroduce a blocker.
++ await invoices();await reads(5);await finish(4);await ne();await reads(6)
++ await invoices();await reads(7);await finish(6);await ne();await reads(8);await finish(7);await expect(lock).toBeEnabled()
++ await finish(5,'open');await expect(lock).toBeEnabled()
++ // Failure and explicit retry both keep locking disabled until success.
++ await invoices();await reads(9);await finish(8);await ne();await reads(10);await finish(9,'error');await expect(lock).toBeDisabled()
++ await page.getByRole('button',{name:'Kontrollera kundfakturor igen',exact:true}).click();await reads(11);await expect(lock).toBeDisabled();await finish(10);await expect(lock).toBeEnabled()
++ // Changing owner or year invalidates even a previously successful clearance.
++ await page.evaluate(()=>window.setOwner('synthetic-b'));await year.selectOption('2025');await ne();await reads(12);await expect(lock).toBeDisabled()
++ await page.evaluate(()=>window.setOwner('synthetic-a'));await year.selectOption('2025');await ne();await reads(13);await expect(lock).toBeDisabled();await finish(12);await expect(lock).toBeEnabled()
++ await finish(11,'error');await expect(lock).toBeEnabled()
++ await year.selectOption('2024');await reads(14);await expect(lock).toBeDisabled();await year.selectOption('2025');await reads(15);await finish(14);await expect(lock).toBeEnabled();await finish(13,'error');await expect(lock).toBeEnabled()
++ for(const p of await page.evaluate(()=>window.boundaryProof())){assert.equal(p.review,Math.abs(p.amount)>.01);assert.equal(p.summary,Math.abs(p.amount)>.01)}
++ assert.deepEqual(external,[]);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>window.forbidden),0)
++ console.log('PASS KAN-141: real invoice action -> NE, loading, delayed response, read failure/retry, owner/year isolation and review/summary öre boundaries; no live data/network/writes')
++}finally{await browser.close()}
+diff --git a/scripts/test-product-candidate-integrity.mjs b/scripts/test-product-candidate-integrity.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1616bc8fdb91d8c632b9939a299f689117faa0c5
+--- /dev/null
++++ b/scripts/test-product-candidate-integrity.mjs
+@@ -0,0 +1,78 @@
++// Synthetic in-memory candidates only. Never approves or tests the real KAN-141
++// product candidate. Synthetic approvals exist only in isolated module copies.
++import assert from 'node:assert/strict'
++import fs from 'node:fs'
++import {createHash} from 'node:crypto'
++import {loadIntegrityContext,verifyProductIntegrity,verifyCandidateIntegrity,productionRevision} from './check-kan124-product-integrity.mjs'
++
++const hash=b=>createHash('sha256').update(b).digest('hex')
++const original=loadIntegrityContext()
++const required='supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql'
++const bytes=new Map(original.baselineFiles)
++bytes.set(required,original.readWorkingFile(required))
++const context={...original,readWorkingFile:p=>{assert(bytes.has(p),'Missing protected product file: '+p);return bytes.get(p)}}
++assert(!Object.hasOwn(JSON.parse(fs.readFileSync('scripts/product-candidate-approvals.json','utf8')),'SYNTHETIC-141'),'Synthetic approvals must never be saved')
++verifyProductIntegrity(context)
++const files=['src/app/page.tsx','src/components/CustomerInvoicesPanel.tsx','src/components/NEBilaga.tsx','src/lib/neReview.ts','src/lib/nePresentation.ts']
++const changed=new Map(bytes)
++for(const p of files)changed.set(p,Buffer.concat([bytes.get(p),Buffer.from('\n// synthetic candidate test only\n')]))
++const support=new Map([['scripts/check-kan124-product-integrity.mjs',Buffer.from('synthetic checker')],['scripts/test-ne-ux.mjs',Buffer.from('synthetic test')]])
++const candidate={version:1,issue:'SYNTHETIC-141',baseRevision:'a3f335318d930abad6913ae119b4874339701d5d',integrityRevision:productionRevision,
++ files:files.map(path=>({path,beforeSha256:hash(bytes.get(path)),afterSha256:hash(changed.get(path))})),
++ supportFiles:[...support].map(([path,b])=>({path,sha256:hash(b)}))}
++const encode=c=>Buffer.from(JSON.stringify(c))
++const working={...context,readWorkingFile:p=>{assert(changed.has(p),'Missing protected product file: '+p);return changed.get(p)},readSupportFile:p=>support.get(p)}
++const source=fs.readFileSync('scripts/check-kan124-product-integrity.mjs','utf8')
++const registryImport="import candidateApprovals from './product-candidate-approvals.json' with {type:'json'}"
++assert(source.includes(registryImport))
++const future=new Date(Date.now()+3600_000).toISOString()
++let moduleId=0,passed=0
++async function checker(c=candidate,approval={manifestSha256:hash(encode(c)),expiresAt:future}){
++ const registry=approval?{[c.issue]:approval}:{}
++ return import('data:text/javascript;base64,'+Buffer.from(source.replace(registryImport,'const candidateApprovals='+JSON.stringify(registry))+'\n// synthetic module '+moduleId++).toString('base64'))
++}
++async function rejected(label,c=candidate,ctx=working,approval){
++ const api=await checker(c,approval)
++ assert.throws(()=>api.verifyCandidateIntegrity(ctx,encode(c)),undefined,label);passed++
++}
++const api=await checker()
++assert.deepEqual(api.verifyCandidateIntegrity(working,encode(candidate)).approvedChanges,files);passed++
++assert.throws(()=>verifyProductIntegrity(working),/Protected product file changed/);passed++
++assert.throws(()=>verifyCandidateIntegrity(working,encode(candidate)),/no project-owner approval/);passed++
++await rejected('revoked',candidate,working,null)
++await rejected('wrong approved digest',candidate,working,{manifestSha256:'0'.repeat(64),expiresAt:future})
++await rejected('expired',candidate,working,{manifestSha256:hash(encode(candidate)),expiresAt:'2000-01-01T00:00:00Z'})
++await rejected('no expiry',candidate,working,{manifestSha256:hash(encode(candidate))})
++const six=new Map(changed);six.set('src/lib/resultEngine.ts',Buffer.from('synthetic unauthorized change'))
++await rejected('sixth source changed',candidate,{...working,readWorkingFile:p=>six.get(p)})
++await rejected('candidate bytes changed',candidate,{...working,readWorkingFile:p=>p===files[0]?Buffer.from('wrong'):changed.get(p)})
++await rejected('partial candidate still has old file',candidate,{...working,readWorkingFile:p=>p===files[0]?bytes.get(p):changed.get(p)})
++await rejected('missing protected file',candidate,{...working,readWorkingFile:p=>{if(p===files[0])throw Error('Missing');return changed.get(p)}})
++await rejected('unknown protected path',candidate,{...working,currentFiles:new Set([...working.currentFiles,'src/unapproved.ts'])})
++await rejected('duplicate candidate path',{...candidate,files:[...candidate.files,candidate.files[0]]})
++await rejected('unknown candidate path',{...candidate,files:[{...candidate.files[0],path:'src/unapproved.ts'}]})
++await rejected('migration cannot be candidate',{...candidate,files:[{...candidate.files[0],path:required}]})
++await rejected('bad before hash',{...candidate,files:[{...candidate.files[0],beforeSha256:'0'.repeat(64)}]})
++await rejected('forged integrity reference',{...candidate,integrityRevision:candidate.baseRevision})
++await rejected('unresolved base',{...candidate,baseRevision:'0'.repeat(40)})
++await rejected('no exact base',{...candidate,baseRevision:'HEAD'})
++await rejected('candidate with no files',{...candidate,files:[]})
++await rejected('wrong support bytes',candidate,{...working,readSupportFile:()=>Buffer.from('changed')})
++await rejected('missing checker hash',{...candidate,supportFiles:candidate.supportFiles.slice(1)})
++await rejected('registry cannot approve itself',{...candidate,supportFiles:[...candidate.supportFiles,{path:'scripts/product-candidate-approvals.json',sha256:'0'.repeat(64)}]})
++for(const p of ['supabase/migrations/20261031133758_kan122_closed_year_boundary.sql','supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql',required]){
++ await rejected('changed migration '+p,candidate,{...working,readWorkingFile:q=>q===p?Buffer.concat([changed.get(q),Buffer.from('\n-- changed')]):changed.get(q)})
++ await rejected('missing migration '+p,candidate,{...working,currentFiles:new Set([...working.currentFiles].filter(q=>q!==p)),readWorkingFile:q=>{if(q===p)throw Error('Missing migration');return changed.get(q)}})
++}
++await rejected('required migration CRLF',candidate,{...working,readWorkingFile:p=>p===required?Buffer.from(changed.get(p).toString().replaceAll('\n','\r\n')):changed.get(p)})
++await rejected('required migration renamed',candidate,{...working,currentFiles:new Set([...working.currentFiles,required.replace('kan145','renamed')])})
++// Reuse the old strict self-test principles against immutable synthetic bytes.
++for(const [p,b] of original.baselineFiles){
++ assert.throws(()=>verifyProductIntegrity({...context,readWorkingFile:q=>q===p?Buffer.concat([b,Buffer.from('changed')]):bytes.get(q)}));
++ assert.throws(()=>verifyProductIntegrity({...context,readWorkingFile:q=>{if(q===p)throw Error('Missing');return bytes.get(q)}}));
++ if(!b.includes(13)&&b.includes(10))verifyProductIntegrity({...context,readWorkingFile:q=>q===p?Buffer.from(b.toString().replaceAll('\n','\r\n')):bytes.get(q)})
++}
++const forged=new Map(original.baselineFiles);forged.set(files[0],Buffer.from('forged baseline'))
++assert.throws(()=>api.verifyCandidateIntegrity({...working,baselineFiles:forged},encode(candidate)),/manifest changed/);passed++
++assert.throws(()=>api.verifyCandidateIntegrity(working,Buffer.from(JSON.stringify({...candidate,issue:'KAN-141'}))),/no project-owner approval/);passed++
++console.log(JSON.stringify({status:'PASS',candidateChecks:passed,strictChangedAndMissingRejected:original.baselineFiles.size,strictCrLfPreserved:true,realCandidateExecuted:false,realApprovalCreated:false,network:false,writes:false}))
+diff --git a/docs/reviews/KAN-141-B2/README.md b/docs/reviews/KAN-141-B2/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..725b7e1fbb295914c871409beb0bf8e6bc8dae26
+--- /dev/null
++++ b/docs/reviews/KAN-141-B2/README.md
+@@ -0,0 +1,126 @@
++# KAN-141 B.2 – lokal kandidat för granskning
++
++## Faktiskt leveransläge
++
++Kandidatförberedelsen är klar. Produktens funktion är ännu inte slutverifierad.
++Ingen kandidat är godkänd och ingen kandidatregression har körts i B.2.
++Arbetsbranch: `codex/KAN-141-year-close-client`, HEAD/bas
++`a3f335318d930abad6913ae119b4874339701d5d`. Ingen commit har skapats.
++Dokumentationsbranchen `codex/branch-sync-closeout` är oförändrad på
++`181cd4e3c2f170add8c48dfd83e88895a494a909`; den innehåller senaste
++projektdokumentationen. Dokumentationen på arbetsbranchens main-bas är äldre.
++Produktmålet och prioriteringarna i AGENTS.md gäller: tillförlitlig bokföring,
++moms, bokslut och begripligt deklarationsunderlag för Jessika. Osäker → gissa inte.
++
++## Korrigeringar och integration
++
++- `src/app/page.tsx`: en enda årslåskontroll läser fakturor vid varje NE-besök,
++  år-/ägarbyte och uttryckligt återförsök. Varje läsning är bunden till sitt
++  besök och gammal effekt avbryts. Tidigare frikännande svar kan inte användas
++  under en ny kontroll. Laddning och läsfel spärrar; läsfel får en retry-knapp.
++- `src/components/CustomerInvoicesPanel.tsx`: tar bort den andra vägen som skrev
++  till samma årslåsstatus. Fakturavy och bokningsåtgärder är i övrigt bevarade.
++- `src/components/NEBilaga.tsx`: spärr för redan öresavrundat negativt bankbelopp
++  över 0 kr och absolut balansdifferens över 0,01 kr. Tydligare differenstext.
++- `src/lib/neReview.ts`, `src/lib/nePresentation.ts`: samma differensgräns i
++  granskningsvy och varningssammanfattning.
++
++Inga journaler, transaktionskällor, RPC-skrivvägar, NE-/resultat-/balansberäkningar,
++momsperioder, dashboardberäkningar, betalningar, fordringsbokningar, rättelser,
++SIE, årsskiften eller serverlås ändras. Återläsning/knappspärr och presentation
++ändras; servern förblir auktoritativ. De läsande funktionsdefinitionerna från
++steg A återanvänds. Inget nytt DB-/kunddataprov har gjorts.
++
++## Kontroll- och testfiler
++
++- `scripts/check-kan124-product-integrity.mjs`: separat uttryckligt kandidatläge;
++  ordinarie referens, manifest, filantal och migrationslås bevarade.
++- `scripts/product-candidate-approvals.json`: ny och avsiktligt tom (`{}`).
++- `scripts/test-product-candidate-integrity.mjs`: isolerade godkännanden och
++  syntetiska filversioner enbart i minnet. Ingen verklig kandidat körs.
++- `scripts/test-ne-ux.mjs`: explicit `--integrity-candidate <manifest>`; utan
++  argument används fortsatt strikt kontroll.
++- `scripts/test-ne-b14-ui.mjs`: rättad väljare för låsknappens emoji/blanksteg,
++  uppdaterad 1-kronasförväntning, små positiva/negativa differenser och negativa
++  bankkonton även med positivt saldo på annat bankkonto. Historiska R/B-värden
++  jämförs fortsatt vid `--compare-head`; historisk och ny spärr prövas var för sig.
++- `scripts/test-ne-account-coverage.mjs`: bankvarningens grupperingsförväntning
++  följer den nya, striktare klientgränsen.
++- `scripts/test-kan141-client.mjs`: nytt godkännandespärrat offline-browserprov
++  av verklig Home, fakturavy och NE-vy. Navigationens skal och transporter är
++  syntetiska. Fakturaåtgärd → ny NE-läsning, sena svar, läsfel/retry, år-/ägarbyte
++  samt gransknings-/sammanfattningsgränser ingår. Alla externa anrop nekas.
++
++Totalt tolv produkt-/kontroll-/testfiler. Nya granskningsfiler i denna katalog:
++denna README, `candidate-manifest.json`, `verification.json` och `full.diff`.
++`full.diff` innehåller samtliga ändringar, inklusive nya filer och dessa tre
++andra granskningsfiler; diffen inkluderar av naturliga skäl inte sig själv.
++
++## Kandidatprotokoll
++
++Manifestet är ett **förslag**, inte ett godkännande. SHA-256 för dess exakta bytes:
++`6ad777f5baf735b1a5e5d569566e754097176ee06baeb4c94861d7197042d04c`.
++Det binder basrevision, orörd integritetsreferens, fem exakta produktfiler med
++före-/efterhashar och sex exakta kontroll-/testfiler. Hashar avser råa LF-bytes;
++en senare radslutskonvertering ogiltigförklarar kandidaten och kräver granskning.
++
++Efter separat projektledar-GO kan en post för `KAN-141` med exakt
++`manifestSha256` och uttrycklig `expiresAt` (UTC/ISO) sparas i det separata
++godkännanderegistret. Ingen sådan post har skapats. Registret kan inte ingå i
++manifestets egna supportfiler, vilket undviker självrefererande godkännande.
++Registrets ändring måste redovisas och godkännas separat. Det är ingen
++kryptografisk ersättning för projektledarens granskning.
++
++Kandidatval måste vara uttryckligt. Manifeständring, annan produktversion,
++ändrad kontroll-/testkod eller utgången/återkallad post nekas. Övriga skyddade
++filer kontrolleras med ordinarie regler. SQL/migrationer kan aldrig vara
++kandidatundantag. KAN-122/124:s hashskydd och KAN-145:s obligatoriska exakta
++LF-migrationsfil gäller även i kandidatläge.
++
++Vid avslut/avbrutet uppdrag tas posten bort; utgångstid begränsar även glömda
++poster. Utan ny separat referensacceptans förblir den vanliga kontrollen strikt
++och avvisar produktändringarna. Ingen automatisk referens-/manifestuppdatering.
++Commit, Staging och Production kräver fortsatt sina separata GO.
++
++## Verifierat i B.2
++
++- `npm run typecheck`: PASS.
++- Syntaxkontroll av sex ändrade/nya mjs-skript: PASS.
++- Syntetisk kandidatmekanism: 33 kontroller PASS. Exakt kandidat accepteras
++  enbart i en isolerad modul med syntetiskt godkännande. Saknat/återkallat/
++  utgånget godkännande, fel digest/bas/förehash, ändrade kandidatbytes, sjätte
++  fil, nya/saknade/dubbla filer, ändrad testkod och migrationsavvikelser nekas.
++- Strikt ändrings- och raderingsprov för 351 basfiler: PASS; befintlig acceptans
++  för rena CRLF-varianter bevarad. Förfalskad bas nekas.
++- Ordinarie kontroll mot arbetskopian: förväntat avslag, exit 1.
++- Kandidatval med verkligt förslagsmanifest: förväntat avslag utan godkännande,
++  exit 1. Ingen produktkod körs i dessa två integritetskontroller.
++- Manifestets aktuella filhashar och läsande reverse-check av full.diff: PASS.
++- Noll extra manuella godkännanden; en avgränsad verktygseskalering användes
++  för det uttryckligen godkända lokala branchskapandet.
++
++## Nästa steg – kräver nytt GO
++
++Godkänn exakt manifest och giltighetstid. Först därefter körs den verkliga
++kandidatens browser-/regressionsprov och build. B.2:s syntaxgranskning innebär
++inte att den rättade browserharnessen eller användarflödet passerat.
++
++Planerade kommandon efter godkännande:
++
++```text
++node scripts/check-kan124-product-integrity.mjs --candidate docs/reviews/KAN-141-B2/candidate-manifest.json
++node scripts/test-kan141-client.mjs --candidate docs/reviews/KAN-141-B2/candidate-manifest.json
++node scripts/test-ne-b14-ui.mjs
++node scripts/test-ne-account-coverage.mjs
++node scripts/test-ne-review.mjs
++npm run test:ne-ux -- --integrity-candidate docs/reviews/KAN-141-B2/candidate-manifest.json
++```
++
++Därefter övriga relevanta ordinarie säkra regressionskommandon, TypeScript och
++build med tidigare dokumenterade syntetiska processvärden. Ordinarie
++`npm run test:regression` förblir strikt och får inte räknas som godkänd genom
++att hoppa över integritetskontrollen; en kandidatverifiering måste redovisa den
++uttryckliga kandidatvarianten och samma relevanta testomfattning.
++
++Inga browserprov, produktregressioner, build, DB-skrivningar eller externa
++ändringar har genomförts i B.2. Ingen commit, push eller deployment.
+diff --git a/docs/reviews/KAN-141-B2/candidate-manifest.json b/docs/reviews/KAN-141-B2/candidate-manifest.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..f3e7fa886220c0b2c7b84c71426afd0c9d90c228
+--- /dev/null
++++ b/docs/reviews/KAN-141-B2/candidate-manifest.json
+@@ -0,0 +1,59 @@
++{
++  "version": 1,
++  "issue": "KAN-141",
++  "baseRevision": "a3f335318d930abad6913ae119b4874339701d5d",
++  "integrityRevision": "6cbba7b8437d6424de408882408583054e0bd802",
++  "files": [
++    {
++      "path": "src/app/page.tsx",
++      "beforeSha256": "3d03db6ab1bd8a255916061f609846f8acddad87e5e9b502978b59bdde51024a",
++      "afterSha256": "b841e3b94e365c16fa17968f55692c29a94ed12773a82f578289b12aa3d0ad95"
++    },
++    {
++      "path": "src/components/CustomerInvoicesPanel.tsx",
++      "beforeSha256": "3e75bcaaf6543fb3e6e03b0e971244702d2078233ba9ffbbbf0a613228a2fa0e",
++      "afterSha256": "38101c56d37f77d8ae78c8d75d39d3a1fdee871a6eb4e6493222d9f6b75ad5f1"
++    },
++    {
++      "path": "src/components/NEBilaga.tsx",
++      "beforeSha256": "63949fe553eb51d5cc1ea085d5e913f1925609b971720a7047f7bce80e1a1ed4",
++      "afterSha256": "1792e93ade4ee49ea0ce055f2b3cfbe89a6e6f561ccb4ba52227a60193624d2b"
++    },
++    {
++      "path": "src/lib/neReview.ts",
++      "beforeSha256": "7d7839277cc74662d996822b7d92190e2c061f91eb77d417d93dc22066e47538",
++      "afterSha256": "b4af1f48e1caa020539c7327c7a7246dec3daa86c381ef240dae86445e80e1ac"
++    },
++    {
++      "path": "src/lib/nePresentation.ts",
++      "beforeSha256": "0c0c3ba4807131a360fb26c8ee96defac8b70112cf34e634bd536ee03fd4f99e",
++      "afterSha256": "6834e17668e2699df19ff567dc5991c183928c99e516313f9576181a9bc64ea9"
++    }
++  ],
++  "supportFiles": [
++    {
++      "path": "scripts/check-kan124-product-integrity.mjs",
++      "sha256": "7cb2f1612be78e281b6e8d67948555d2a4fbcdbf510a5b2eb52fff119bdc2c8a"
++    },
++    {
++      "path": "scripts/test-ne-ux.mjs",
++      "sha256": "91dc89508beb7e289578a4e8e6cac70b0492e48cf2590de2b74394e46a2b2197"
++    },
++    {
++      "path": "scripts/test-ne-account-coverage.mjs",
++      "sha256": "9f4f9c18b911736fe2eb80652fbaa723fc4b8bd88f71bf20c61ca18427fb4b35"
++    },
++    {
++      "path": "scripts/test-ne-b14-ui.mjs",
++      "sha256": "b401cca85a3a4b5e80bc4c9e8500e6e6306e31eea332694237e76c733ffa121f"
++    },
++    {
++      "path": "scripts/test-kan141-client.mjs",
++      "sha256": "631440c13cea0b019bb434d59f9ae83616f1e4ade5b91f905a924ac81376f543"
++    },
++    {
++      "path": "scripts/test-product-candidate-integrity.mjs",
++      "sha256": "ee955cfb7d450472a999fe6daeccad9d9c8c7463a7851a1f527ba0db5816ed27"
++    }
++  ]
++}
+diff --git a/docs/reviews/KAN-141-B2/verification.json b/docs/reviews/KAN-141-B2/verification.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7dd0b92a065c77b59e086f6362b084b4a36f77f
+--- /dev/null
++++ b/docs/reviews/KAN-141-B2/verification.json
+@@ -0,0 +1,49 @@
++{
++  "step": "KAN-141 B.2",
++  "scope": "candidate preparation only",
++  "typecheck": {
++    "status": "PASS",
++    "command": "npm run typecheck"
++  },
++  "syntax": {
++    "status": "PASS",
++    "files": [
++      "scripts/check-kan124-product-integrity.mjs",
++      "scripts/test-product-candidate-integrity.mjs",
++      "scripts/test-kan141-client.mjs",
++      "scripts/test-ne-b14-ui.mjs",
++      "scripts/test-ne-account-coverage.mjs",
++      "scripts/test-ne-ux.mjs"
++    ]
++  },
++  "ordinaryIntegrity": {
++    "status": "PASS_EXPECTED_REJECTION",
++    "exitCode": 1
++  },
++  "unapprovedCandidate": {
++    "status": "PASS_EXPECTED_REJECTION",
++    "exitCode": 1
++  },
++  "approvalRegistry": {
++    "status": "EMPTY"
++  },
++  "patchReverseCheck": {
++    "status": "PASS",
++    "mutated": false
++  },
++  "manifestHashes": {
++    "status": "PASS"
++  },
++  "candidateRegression": "NOT RUN - separate project-owner approval required",
++  "build": "NOT RUN - deferred to approved candidate verification",
++  "databaseAndNetworkAccess": "NONE",
++  "commitsPushesDeployments": "NONE",
++  "syntheticCandidateMechanism": {
++    "status": "PASS",
++    "candidateChecks": 33,
++    "strictChangedAndMissingRejected": 351,
++    "strictCrLfPreserved": true,
++    "realCandidateExecuted": false,
++    "realApprovalCreated": false
++  }
++}

@@ -1,0 +1,6 @@
+diff --git a/scripts/test-kan141-client.mjs b/scripts/test-kan141-client.mjs
+--- a/scripts/test-kan141-client.mjs
++++ b/scripts/test-kan141-client.mjs
+@@ -38,1 +38,1 @@
+- b.onLoad({filter:/.*/,namespace:'synthetic'},a=>({contents:mock[a.path]??'export default function Empty(p){return <>{p.children}</>}',loader:'tsx'}));
++ b.onLoad({filter:/.*/,namespace:'synthetic'},a=>({contents:mock[a.path]??'export default function Empty(p){return <>{p.children}</>}',loader:'tsx',resolveDir:process.cwd()}));

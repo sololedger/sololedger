@@ -1,0 +1,59 @@
+{
+  "status": "PASS_LOCAL_SCOPE",
+  "productCheckpoint": "96c32748acf0136a47f7201566b87919c6812397",
+  "reference": {
+    "revision": "96c32748acf0136a47f7201566b87919c6812397",
+    "tree": "e9bd99ece096b4fb338a4595d2e9d2f1909ca78d",
+    "manifestHash": "9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617",
+    "protectedFileCount": 352,
+    "oldProtectedPathsPreserved": 351,
+    "requiredMigration": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+    "requiredMigrationSha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d",
+    "onlyProtectedChanges": [
+      "src/app/page.tsx",
+      "src/components/CustomerInvoicesPanel.tsx",
+      "src/components/NEBilaga.tsx",
+      "src/lib/neReview.ts",
+      "src/lib/nePresentation.ts"
+    ]
+  },
+  "ordinaryIntegrity": "PASS_WITHOUT_CANDIDATE",
+  "referenceSelfTest": {
+    "status": "PASS",
+    "changedRejected": 352,
+    "missingRejected": 352,
+    "exactGitAccepted": true,
+    "crlfAccepted": 351,
+    "mixedRejected": 351,
+    "newPathRejected": 10,
+    "forgedBaselineRejected": true,
+    "incorrectPinsRejected": 3,
+    "requiredMigrationAccepted": true,
+    "requiredMigrationChangesRejected": 3,
+    "requiredMigrationMissingRejected": true,
+    "renamedMigrationRejectedBeforeRead": true,
+    "incorrectRequiredHashRejected": true,
+    "readOnly": true
+  },
+  "candidateMechanism": {
+    "status": "PASS",
+    "candidateChecks": 37,
+    "strictChangedAndMissingRejected": 352,
+    "strictCrLfPreserved": true,
+    "realCandidateExecuted": false,
+    "realApprovalCreated": false,
+    "network": false,
+    "writes": false
+  },
+  "baselineBrowser": "PASS_SAME_FUNCTIONAL_ASSERTIONS",
+  "technicalHarness": "PASS_STRICT_BASELINE",
+  "registry": "EMPTY",
+  "oldCandidate": "REJECTED_NO_APPROVAL",
+  "approvedProductBytes": "UNCHANGED_FROM_B8",
+  "regression": "B8_106_OF_106_REUSED",
+  "typecheckAndBuild": "B7_PASS_REUSED_UNCHANGED_PRODUCT",
+  "rpcLimit": "Local core exact versus Step A snapshot; outer wrapper older; hosted Auth/HTTP parity unverified",
+  "documentationSource": "181cd4e3c2f170add8c48dfd83e88895a494a909 preserved; prior archive text and published/current limitations retained",
+  "publication": "NONE",
+  "finalCheckpoint": "Commit containing this file; see Git log on codex/KAN-141-year-close-client"
+}

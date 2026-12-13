@@ -1,0 +1,32 @@
+
+=== SoloLedger Customer Invoice VAT Policy Tests ===
+
+PASS: registered taxable profile allows taxable customer invoices
+PASS: registered taxable profile keeps manual VAT decision default
+PASS: small business exemption blocks taxable customer invoices
+PASS: small business exemption defaults ordinary customer invoices to exempt
+PASS: small business blocker names the profile exemption
+PASS: other exemption blocks taxable customer invoices
+PASS: other exemption defaults ordinary customer invoices to exempt
+PASS: not registered profile blocks taxable customer invoices
+PASS: not registered profile defaults ordinary customer invoices to exempt
+PASS: unknown domestic treatment blocks taxable customer invoices
+PASS: unknown domestic treatment keeps invoice VAT unknown
+PASS: unknown blocker follows no-guessing rule
+PASS: mixed domestic treatment blocks free taxable override
+PASS: mixed domestic treatment keeps invoice VAT unknown
+PASS: mixed notice explains mixed domestic sales
+PASS: edit form only blocks taxable VAT when VAT-relevant facts changed
+PASS: existing taxable invoice choice remains visible for harmless edits after profile changes
+PASS: denied VAT-relevant customer invoice edit shows an edit error
+PASS: canceling customer invoice edit clears stale edit errors
+PASS: manual customer invoice refresh clears stale errors after successful reload
+PASS: customer invoice reload still shows a fresh error when loading fails
+PASS: existing invoice VAT treatment is not silently coerced
+
+All customer invoice VAT policy tests passed.
+
+(node:14204) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-customer-invoice-vat-policy.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

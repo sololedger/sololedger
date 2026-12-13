@@ -1,0 +1,350 @@
+{
+  "planned": 106,
+  "results": [
+    {
+      "index": 1,
+      "command": "node scripts/test-ne-navigation.mjs",
+      "actualArguments": [
+        "scripts/test-ne-navigation.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 95
+    },
+    {
+      "index": 2,
+      "command": "node scripts/test-ne-ux.mjs",
+      "actualArguments": [
+        "scripts/test-ne-ux.mjs",
+        "--integrity-candidate",
+        "docs/reviews/KAN-141-B6/candidate-manifest.json"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 67
+    },
+    {
+      "index": 3,
+      "command": "tsx scripts/test-help-center.ts",
+      "actualArguments": [
+        "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\node_modules\\tsx\\dist\\cli.mjs",
+        "scripts/test-help-center.ts"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 4,
+      "command": "node scripts/test-help-center-browser.mjs",
+      "actualArguments": [
+        "scripts/test-help-center-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 47
+    },
+    {
+      "index": 5,
+      "command": "node scripts/test-vat-period-creation-browser.mjs",
+      "actualArguments": [
+        "scripts/test-vat-period-creation-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 10
+    },
+    {
+      "index": 6,
+      "command": "node scripts/test-declaration-archive-client.mjs",
+      "actualArguments": [
+        "scripts/test-declaration-archive-client.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 7,
+      "command": "node scripts/test-kan128-attachment-ui-v2.mjs",
+      "actualArguments": [
+        "scripts/test-kan128-attachment-ui-v2.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 19
+    },
+    {
+      "index": 8,
+      "command": "node scripts/test-kan124-correction-ui.mjs",
+      "actualArguments": [
+        "scripts/test-kan124-correction-ui.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 10
+    },
+    {
+      "index": 9,
+      "command": "node scripts/test-kan122-year-lock-message.mjs",
+      "actualArguments": [
+        "scripts/test-kan122-year-lock-message.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 10,
+      "command": "node scripts/test-annual-tax.mjs",
+      "actualArguments": [
+        "scripts/test-annual-tax.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 7
+    },
+    {
+      "index": 11,
+      "command": "node scripts/test-withdrawal.ts",
+      "actualArguments": [
+        "scripts/test-withdrawal.ts"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 12,
+      "command": "node --test scripts/test-withdrawal-regressions.ts scripts/test-withdrawal-invoices.ts",
+      "actualArguments": [
+        "--test",
+        "scripts/test-withdrawal-regressions.ts",
+        "scripts/test-withdrawal-invoices.ts"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 13,
+      "command": "node scripts/test-withdrawal-conflicts.mjs",
+      "actualArguments": [
+        "scripts/test-withdrawal-conflicts.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 3
+    },
+    {
+      "index": 14,
+      "command": "node scripts/test-withdrawal-transport.mjs",
+      "actualArguments": [
+        "scripts/test-withdrawal-transport.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 15,
+      "command": "node scripts/check-withdrawal-migration.mjs",
+      "actualArguments": [
+        "scripts/check-withdrawal-migration.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 16,
+      "command": "node scripts/test-withdrawal-browser.mjs",
+      "actualArguments": [
+        "scripts/test-withdrawal-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 17
+    },
+    {
+      "index": 17,
+      "command": "node scripts/test-withdrawal-presentation.ts",
+      "actualArguments": [
+        "scripts/test-withdrawal-presentation.ts"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 18,
+      "command": "node scripts/test-withdrawal-guidance.mjs",
+      "actualArguments": [
+        "scripts/test-withdrawal-guidance.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 15
+    },
+    {
+      "index": 19,
+      "command": "node scripts/test-auth-focus.mjs",
+      "actualArguments": [
+        "scripts/test-auth-focus.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 4
+    },
+    {
+      "index": 20,
+      "command": "node scripts/test-profile-context.mjs",
+      "actualArguments": [
+        "scripts/test-profile-context.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 2
+    },
+    {
+      "index": 21,
+      "command": "node scripts/test-profile-draft-domain.ts",
+      "actualArguments": [
+        "scripts/test-profile-draft-domain.ts"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 22,
+      "command": "node scripts/test-profile-drafts.mjs",
+      "actualArguments": [
+        "scripts/test-profile-drafts.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 2
+    },
+    {
+      "index": 23,
+      "command": "node scripts/test-accounting-load-ui.mjs",
+      "actualArguments": [
+        "scripts/test-accounting-load-ui.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 3
+    },
+    {
+      "index": 24,
+      "command": "node scripts/test-accounting-panel-loads.mjs",
+      "actualArguments": [
+        "scripts/test-accounting-panel-loads.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 25,
+      "command": "node scripts/test-standard-booking-attempt.ts",
+      "actualArguments": [
+        "scripts/test-standard-booking-attempt.ts"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 26,
+      "command": "node scripts/test-standard-booking-page.mjs",
+      "actualArguments": [
+        "scripts/test-standard-booking-page.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 27,
+      "command": "node scripts/test-standard-booking-amount.mjs",
+      "actualArguments": [
+        "scripts/test-standard-booking-amount.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 3
+    },
+    {
+      "index": 28,
+      "command": "node scripts/test-result-engine.ts",
+      "actualArguments": [
+        "scripts/test-result-engine.ts"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 29,
+      "command": "node scripts/test-ne-warnings.mjs",
+      "actualArguments": [
+        "scripts/test-ne-warnings.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 1
+    },
+    {
+      "index": 30,
+      "command": "node scripts/test-ne-tax-adjustments.mjs",
+      "actualArguments": [
+        "scripts/test-ne-tax-adjustments.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 5
+    },
+    {
+      "index": 31,
+      "command": "node scripts/test-ne-account-coverage.mjs",
+      "actualArguments": [
+        "scripts/test-ne-account-coverage.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 15
+    },
+    {
+      "index": 32,
+      "command": "node scripts/test-ne-chart-review.mjs",
+      "actualArguments": [
+        "scripts/test-ne-chart-review.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 6
+    },
+    {
+      "index": 33,
+      "command": "node scripts/test-ne-sales-classification.ts",
+      "actualArguments": [
+        "scripts/test-ne-sales-classification.ts"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 0
+    },
+    {
+      "index": 34,
+      "command": "node scripts/test-ne-equity.mjs",
+      "actualArguments": [
+        "scripts/test-ne-equity.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "seconds": 2
+    }
+  ]
+}
