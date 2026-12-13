@@ -3,8 +3,9 @@
 ## Permanent referens
 
 Projektledaren godkände KAN-141 etapp B och gav separat GO för steg C:s lokala
-produktcheckpoint och nya permanenta referens. Referensen är lokal och är
-inte ett påstående om publicering i Staging eller Production.
+produktcheckpoint och nya permanenta referens. Referensen etablerades först lokalt i C. Samma godkända referens ingår nu
+i accepterad Staging och Production enligt D/E.2/F; själva referenspinnen är
+fortsatt en produktcheckpoint, inte en automatiskt uppdaterad miljörevision.
 
 - Produktcheckpoint: `96c32748acf0136a47f7201566b87919c6812397`.
 - Git-träd: `e9bd99ece096b4fb338a4595d2e9d2f1909ca78d`.
@@ -52,7 +53,7 @@ det monterar endast en syntetisk provvy och ger ingen produktregressions-PASS.
    så att godkännandet inte blir självrefererande. Kandidatbytes hashas rått;
    även radslutsändringar kräver ny granskning.
 4. Projektledaren godkänner **exakt manifesthash**, lokal omfattning och
-   giltighetstid. Först därefter får en post sparas i
+   giltighetstid (högst 24 timmar enligt godkänd kandidatmetod). Först därefter får en post sparas i
    `scripts/product-candidate-approvals.json`:
 
 ```json

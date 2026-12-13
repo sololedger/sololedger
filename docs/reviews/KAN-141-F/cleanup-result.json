@@ -1,0 +1,94 @@
+{
+  "stage": "KAN-141 F",
+  "status": "PASS_CLEANUP",
+  "verifiedAt": "2026-12-13T14:39:47.957Z",
+  "target": {
+    "id": "ea77da75-87e3-4c78-a4a0-405f0a21c7b9",
+    "email": "kan141-acceptans-20261213@example.invalid",
+    "supabaseRef": "fzxqiqenqjzhlyxxpvhg"
+  },
+  "method": "Existing AdminPanel/delete-user Edge dry-run then delete; normal atomic application-data deletion and Storage/Auth lifecycle",
+  "previewMatchedCounters": 33,
+  "userActionTimeConfirmation": "Ja, radera exakt detta testkonto",
+  "uiReceipt": "✅ kan141-acceptans-20261213@example.invalid raderad.",
+  "snapshot": {
+    "id": "ea77da75-87e3-4c78-a4a0-405f0a21c7b9",
+    "role": null,
+    "email": null,
+    "files": [],
+    "counts": {
+      "accounts": 0,
+      "profiles": 0,
+      "favorites": 0,
+      "auth_users": 0,
+      "attachments": 0,
+      "vat_periods": 0,
+      "closed_years": 0,
+      "fixed_assets": 0,
+      "transactions": 0,
+      "auth_sessions": 0,
+      "import_batches": 0,
+      "auth_identities": 0,
+      "journal_entries": 0,
+      "ver_nr_sequences": 0,
+      "customer_invoices": 0,
+      "sie_import_inputs": 0,
+      "fixed_asset_events": 0,
+      "tax_account_events": 0,
+      "year_end_checklist": 0,
+      "vat_audit_snapshots": 0,
+      "declaration_revisions": 0,
+      "tax_account_movements": 0,
+      "ne_sales_classifications": 0,
+      "supplier_year_end_events": 0,
+      "customer_invoice_bookings": 0,
+      "supplier_year_end_invoices": 0,
+      "vat_v2_booking_idempotency": 0,
+      "withdrawal_assessment_facts": 0,
+      "declaration_source_snapshots": 0,
+      "standard_booking_idempotency": 0,
+      "accounting_attachment_history": 0,
+      "company_payment_account_roles": 0,
+      "fixed_asset_depreciation_runs": 0,
+      "fixed_asset_acquisition_groups": 0,
+      "withdrawal_assessment_revisions": 0,
+      "fixed_asset_acquisition_idempotency": 0
+    },
+    "database": "postgres",
+    "readOnly": "on",
+    "hasStripe": false
+  },
+  "checkedResidualCounters": 39,
+  "additionalResiduals": {
+    "refreshTokens": 0,
+    "mfaFactors": 0,
+    "deletionLifecycleContext": 0,
+    "targetAuthByIdOrEmail": 0,
+    "targetProfilesIncludingTemporaryNEAccessByIdOrEmail": 0,
+    "allBucketsOwnedStorageObjects": 0,
+    "preservedPermanentAdmin": 1
+  },
+  "adminSession": {
+    "login": "Manual in isolated IAB context",
+    "logout": "Verified signed-out login page",
+    "temporaryTabClosed": true
+  },
+  "evidence": {
+    "syntheticPDFOriginalPreserved": true,
+    "originalSHA256": "0843b49a162a1285802d6cabe9a25e5751a47ed5999d4cea9ae27e8d5f1541ca",
+    "localPreparationAndPreviewReceiptsPreserved": true
+  },
+  "boundaries": {
+    "otherUsersDataChanged": false,
+    "productionAccess": false,
+    "schemaOrMigrationsChanged": false,
+    "productImplementation": false,
+    "pushOrDeployment": false,
+    "backupOrControlcenterChanged": false,
+    "branchesRemoved": false
+  },
+  "manualApprovals": {
+    "additionalActionTimeDeletionConfirmations": 1,
+    "adminLoginIsAuthenticationNotApproval": true
+  }
+}
