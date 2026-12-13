@@ -1,0 +1,1 @@
+PASS KAN-141: real invoice action -> NE, loading, delayed response, read failure/retry, owner/year isolation and review/summary öre boundaries; no live data/network/writes

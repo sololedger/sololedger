@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "issue": "KAN-141",
+  "baseRevision": "a3f335318d930abad6913ae119b4874339701d5d",
+  "integrityRevision": "6cbba7b8437d6424de408882408583054e0bd802",
+  "files": [
+    {
+      "path": "src/app/page.tsx",
+      "beforeSha256": "3d03db6ab1bd8a255916061f609846f8acddad87e5e9b502978b59bdde51024a",
+      "afterSha256": "b841e3b94e365c16fa17968f55692c29a94ed12773a82f578289b12aa3d0ad95"
+    },
+    {
+      "path": "src/components/CustomerInvoicesPanel.tsx",
+      "beforeSha256": "3e75bcaaf6543fb3e6e03b0e971244702d2078233ba9ffbbbf0a613228a2fa0e",
+      "afterSha256": "38101c56d37f77d8ae78c8d75d39d3a1fdee871a6eb4e6493222d9f6b75ad5f1"
+    },
+    {
+      "path": "src/components/NEBilaga.tsx",
+      "beforeSha256": "63949fe553eb51d5cc1ea085d5e913f1925609b971720a7047f7bce80e1a1ed4",
+      "afterSha256": "1792e93ade4ee49ea0ce055f2b3cfbe89a6e6f561ccb4ba52227a60193624d2b"
+    },
+    {
+      "path": "src/lib/neReview.ts",
+      "beforeSha256": "7d7839277cc74662d996822b7d92190e2c061f91eb77d417d93dc22066e47538",
+      "afterSha256": "b4af1f48e1caa020539c7327c7a7246dec3daa86c381ef240dae86445e80e1ac"
+    },
+    {
+      "path": "src/lib/nePresentation.ts",
+      "beforeSha256": "0c0c3ba4807131a360fb26c8ee96defac8b70112cf34e634bd536ee03fd4f99e",
+      "afterSha256": "6834e17668e2699df19ff567dc5991c183928c99e516313f9576181a9bc64ea9"
+    }
+  ],
+  "supportFiles": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "sha256": "7cb2f1612be78e281b6e8d67948555d2a4fbcdbf510a5b2eb52fff119bdc2c8a"
+    },
+    {
+      "path": "scripts/test-ne-ux.mjs",
+      "sha256": "91dc89508beb7e289578a4e8e6cac70b0492e48cf2590de2b74394e46a2b2197"
+    },
+    {
+      "path": "scripts/test-ne-account-coverage.mjs",
+      "sha256": "9f4f9c18b911736fe2eb80652fbaa723fc4b8bd88f71bf20c61ca18427fb4b35"
+    },
+    {
+      "path": "scripts/test-ne-b14-ui.mjs",
+      "sha256": "b401cca85a3a4b5e80bc4c9e8500e6e6306e31eea332694237e76c733ffa121f"
+    },
+    {
+      "path": "scripts/test-kan141-client.mjs",
+      "sha256": "f0a6201cc0ea1201e1e323c1766fd409b62d82742491dd942b401a7449c3dfe9"
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "sha256": "ee955cfb7d450472a999fe6daeccad9d9c8c7463a7851a1f527ba0db5816ed27"
+    },
+    {
+      "path": "scripts/test-ne-equity.mjs",
+      "sha256": "b8e45481d3bce7be2f0de657180becbab55610d62f7020b69ba598ac97ea17e1"
+    }
+  ]
+}

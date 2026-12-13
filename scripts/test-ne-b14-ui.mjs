@@ -25,8 +25,12 @@ const cases=[
  {name:'negative-bank-and-difference',balances:{'1930':-3750,'2611':-1250},result:-5000,b14:1250,b8:0,bankWarning:true,difference:true},
  {name:'bank-only',balances:{'1930':-3750,'2611':-1250},result:-1250,b14:1250,b8:0,bankWarning:true,difference:false},
  {name:'difference-only',balances:{'1930':1000},result:900,b14:0,b8:0,difference:true},
- {name:'boundary-one',balances:{'1930':-1},result:-1,b14:0,b8:0},
+ {name:'boundary-one',balances:{'1930':-1},result:-1,b14:0,b8:0,bankWarning:true,difference:true},
  {name:'boundary-over-one',balances:{'1930':-1.01},result:-1.01,b14:0,b8:0,bankWarning:true,difference:true},
+ {name:'bank-one-ore',balances:{'1930':-0.01},result:0,b14:0,b8:0,bankWarning:true},
+ {name:'bank-half-krona',balances:{'1930':-0.50},result:0,b14:0,b8:0,bankWarning:true},
+ {name:'mixed-bank',balances:{'1920':100,'1930':-0.01},result:100,b14:0,b8:0,bankWarning:true},
+ ...[0.01,0.02,0.50,1,1.01,-0.01,-0.02,-0.50,-1,-1.01].map(diff=>({name:'diff-'+diff,balances:{'1930':100},result:100-diff,b14:0,b8:0,difference:Math.abs(diff)>0.01})),
  {name:'external-block',balances:{},result:0,b14:0,b8:0,external:'Syntetisk separat spärr'},
  {name:'bank-difference-external',balances:{'1930':-3750,'2611':-1250},result:-5000,b14:1250,b8:0,bankWarning:true,difference:true,external:'Syntetisk separat spärr'},
 ]
@@ -71,11 +75,11 @@ try {
   const current=page.locator('#current')
   // Compare only the actual R/B report rows; the approved change removes duplicate warning amounts.
   const amounts=scope=>page.locator(scope+' .grid.grid-cols-1 > div span').evaluateAll(nodes=>nodes.filter(n=>!n.children.length&&/kr$/.test(n.textContent.trim())).map(n=>n.textContent))
-  for(let index=0;index<11;index++)for(const locked of [false,true]){
+  for(let index=0;index<await page.evaluate(()=>window.cases.length);index++)for(const locked of [false,true]){
    await page.evaluate(({index,locked})=>window.configure(index,locked),{index,locked})
    // Wait for React's update, including year-lock state.
    if(locked)await expect(current.getByText('Räkenskapsår 2026 är låst',{exact:true})).toBeVisible()
-   else await expect(current.getByRole('button',{name:'Lås räkenskapsår 2026'})).toBeVisible()
+   else await expect(current.getByRole('button',{name:/Lås räkenskapsår 2026$/})).toBeVisible()
    const expectedCase=await page.evaluate(i=>window.cases[i],index)
    assert(expectedCase)
    assert.equal(await page.evaluate(()=>window.currentData.B14),expectedCase.b14)
@@ -107,9 +111,12 @@ try {
    }
    else await expect(current.getByText('Balansräkningen balanserar – kontroll av bokförda saldon',{exact:true})).toBeVisible()
    if(!locked){
-    const button=current.getByRole('button',{name:'Lås räkenskapsår 2026'})
+    const button=current.getByRole('button',{name:/Lås räkenskapsår 2026$/})
     assert.equal(await button.isDisabled(),Boolean(expectedCase.bankWarning||expectedCase.difference||expectedCase.external))
-    if(compareHead)assert.equal(await button.isDisabled(),await page.locator('#baseline button').filter({hasText:'Lås räkenskapsår 2026'}).isDisabled(),'Same lock condition as accepted Staging')
+    if(compareHead){
+     const oldBlocked=await page.evaluate(()=>{const d=window.currentData;const diff=Math.round((d.B1+d.B2+d.B3+d.B4+d.B5+d.B6+d.B7+d.B8+d.B9-d.B10_total-d.B13-d.B14-d.B15-d.B16)*100)/100;return d.unclassifiedNegativeBankBalance>1||Math.abs(diff)>1})
+     assert.equal(await page.locator('#baseline button').filter({hasText:'Lås räkenskapsår 2026'}).isDisabled(),Boolean(oldBlocked||expectedCase.external),'Historical baseline retains old 1 kr rule; candidate follows server öre limits')
+    }
    }
    if(expectedCase.external&&!locked)await expect(current.getByText(expectedCase.external,{exact:true})).toBeVisible()
    if(compareHead){
@@ -128,7 +135,7 @@ try {
   assert.deepEqual(await page.evaluate(()=>window.writes),[])
   assert.deepEqual(requests,[],'No network/data access')
   assert.deepEqual(errors,[])
-  console.log('PASS KAN-101/KAN-69 '+width+'px: 11 normal/deviation/boundary/external cases, locked/unlocked, identical R/B amounts and lock conditions, no overflow/network/writes')
+  console.log('PASS KAN-101/KAN-69 '+width+'px: normal/deviation/öre-boundary/external cases, locked/unlocked, identical R/B amounts and lock conditions, no overflow/network/writes')
   await page.close()
  }
 }finally{await browser.close()}

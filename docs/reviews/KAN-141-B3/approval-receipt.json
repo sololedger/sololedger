@@ -1,0 +1,10 @@
+{
+  "issue": "KAN-141",
+  "registeredAt": "2026-12-13T08:46:24.908Z",
+  "manifestSha256": "6ad777f5baf735b1a5e5d569566e754097176ee06baeb4c94861d7197042d04c",
+  "expiresAt": "2026-12-14T08:46:24.908Z",
+  "scope": "local verification only",
+  "status": "revoked",
+  "revokedAt": "2026-12-13T08:47:03.036Z",
+  "reason": "Approved browser harness needs correction; stop condition triggered before browser startup"
+}

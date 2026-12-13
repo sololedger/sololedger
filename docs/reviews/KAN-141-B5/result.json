@@ -1,0 +1,37 @@
+{
+  "status": "PARTIAL",
+  "lfCorrection": "PASS",
+  "manifestAndAllProductSupportHashes": "PASS",
+  "candidateIntegrityBefore": "PASS",
+  "ordinaryIntegrity": "EXPECTED_REJECTION",
+  "browser": {
+    "status": "FAIL_HARNESS_BEFORE_BROWSER_START",
+    "cause": "Missing synthetic accountingService exports getNEData/getUserId",
+    "productBehavior": "NOT_TESTED"
+  },
+  "functionalTests": "NOT_RUN_STOP_CONDITION",
+  "rpc": "NOT_RUN_STOP_CONDITION",
+  "fullRegression": "NOT_RUN_STOP_CONDITION",
+  "typecheckAndBuild": "NOT_RUN_IN_B5_STOP_CONDITION",
+  "approval": {
+    "registeredAt": "2026-12-13T08:51:54.092Z",
+    "manifestSha256": "612889c7f5a7e9c0f1113a59cdcbe6d9c07b6b383311a70645630aafa9ba144e",
+    "expiresAt": "2026-12-14T08:51:54.092Z",
+    "status": "revoked",
+    "scope": "local verification only",
+    "lfHash": "299d34c1085ad59f756d056e31fd49e078f5aa9bd62df3ab34c4ccb548ab95d9",
+    "revokedAt": "2026-12-13T08:52:28.543Z",
+    "reason": "Synthetic accountingService lacks getNEData and getUserId exports; approved support file needs correction",
+    "afterRevocation": "EXPECTED_REJECTION",
+    "registryEmpty": true
+  },
+  "proposedFix": {
+    "status": "UNAPPROVED_NOT_APPLIED",
+    "scope": "Add two deny-only synthetic exports; no real service or transport access",
+    "manifestSha256": "90008697ee0026f8a9a0ce7c1f4bba020a8ebf64bec4539c5eaf97e81eaa8ce3",
+    "supportPath": "scripts/test-kan141-client.mjs",
+    "proposedSupportSha256": "af811ff626442b1644caa1bfcd47e2258515c8098fb6b6a1dac991635028324e"
+  },
+  "manualApprovals": 0,
+  "commitsPushesDeployments": "NONE"
+}

@@ -7,11 +7,14 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
+import candidateApprovals from './product-candidate-approvals.json' with {type:'json'}
 
-export const productionRevision='6cbba7b8437d6424de408882408583054e0bd802'
-const productionTree='54322902b8359a43af7b9e723b25ef408ea452d2'
-const manifestHash='7f9739eca9f2f11b4f88c392976484d211f782d0810964c582c0d148a4c478a6'
-const protectedFileCount=351
+// Historical export name retained for callers. This pins the explicitly
+// approved local product checkpoint; it does not assert a Production release.
+export const productionRevision='96c32748acf0136a47f7201566b87919c6812397'
+const productionTree='e9bd99ece096b4fb338a4595d2e9d2f1909ca78d'
+const manifestHash='9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617'
+const protectedFileCount=352
 const kan122='supabase/migrations/20261031133758_kan122_closed_year_boundary.sql'
 const kan122Hash='ccea0bda6cad36470d81a1dfcf8613933eaf2c123525240ec5970863b0cf01de'
 const migration='supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql'
@@ -66,9 +69,67 @@ export function verifyProductIntegrity({baselineFiles,currentFiles,readWorkingFi
  }
  return {productionRevision,productionTree,manifestHash,protectedFiles:all.size,approvedChanges:[],kan122Unchanged:true,kan124Unchanged:true,requiredMigration:{file:requiredMigration,sha256:requiredMigrationHash}}
 }
-export function checkProductIntegrity(){return verifyProductIntegrity(loadIntegrityContext())}
+// Approval is deliberately separate from the proposed manifest. This registry
+// stays empty until the project owner approves exact bytes and an expiry. A
+// manifest, CLI flag, environment variable or current HEAD cannot approve itself.
+export function verifyCandidateIntegrity(context,manifestBytes){
+ verifyBaseline(context.baselineFiles)
+ const candidate=JSON.parse(manifestBytes.toString('utf8'))
+ const approval=Object.hasOwn(candidateApprovals,candidate.issue)?candidateApprovals[candidate.issue]:null
+ assert(approval,'Candidate has no project-owner approval')
+ const digest=hash(manifestBytes)
+ assert.equal(digest,approval.manifestSha256,'Candidate manifest differs from approval')
+ assert(Number.isFinite(Date.parse(approval.expiresAt))&&Date.parse(approval.expiresAt)>Date.now(),'Candidate approval expired or missing expiry')
+ assert.equal(candidate.version,1,'Unsupported candidate manifest')
+ assert.equal(candidate.integrityRevision,productionRevision,'Candidate integrity reference changed')
+ assert.match(candidate.baseRevision,/^[a-f0-9]{40}$/,'Exact candidate base required')
+ const baseType=execFileSync('git',['cat-file','-t',candidate.baseRevision],{encoding:'utf8'}).trim()
+ assert.equal(baseType,'commit','Candidate base is not an exact commit')
+ assert(Array.isArray(candidate.files)&&candidate.files.length>0,'Candidate files required')
+ const changes=new Map()
+ for(const file of candidate.files){
+  assert(/^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx)$/.test(file.path),'Only existing source files may be candidates')
+  assert(context.baselineFiles.has(file.path)&&!changes.has(file.path),'Unknown or duplicate candidate path')
+  assert.match(file.beforeSha256,/^[a-f0-9]{64}$/)
+  assert.match(file.afterSha256,/^[a-f0-9]{64}$/)
+  assert.notEqual(file.beforeSha256,file.afterSha256,'Candidate must change listed file')
+  assert.equal(hash(context.baselineFiles.get(file.path)),file.beforeSha256,'Candidate before hash differs from integrity reference')
+  const before=execFileSync('git',['cat-file','blob',candidate.baseRevision+':'+file.path],{maxBuffer:10e6,windowsHide:true})
+  assert.equal(hash(before),file.beforeSha256,'Candidate before hash differs from work base')
+  changes.set(file.path,file.afterSha256)
+ }
+ // Verify the ordinary immutable reference and every migration lock first,
+ // substituting baseline bytes ONLY for exact approved candidate paths. Actual
+ // candidate bytes are checked separately below, never accepted by filename.
+ const strict=verifyProductIntegrity({...context,readWorkingFile:p=>changes.has(p)?context.baselineFiles.get(p):context.readWorkingFile(p)})
+ for(const [file,expected] of changes)assert.equal(hash(context.readWorkingFile(file)),expected,'Candidate product bytes changed: '+file)
+ assert(Array.isArray(candidate.supportFiles)&&candidate.supportFiles.length>0,'Reviewable control/test hashes required')
+ const support=new Set()
+ for(const file of candidate.supportFiles){
+  assert(/^scripts\/[A-Za-z0-9_-]+\.(?:mjs|json)$/.test(file.path)&&file.path!=='scripts/product-candidate-approvals.json','Invalid candidate support path')
+  assert(!support.has(file.path),'Duplicate support path');support.add(file.path)
+  assert.equal(hash((context.readSupportFile??(p=>fs.readFileSync(p)))(file.path)),file.sha256,'Candidate control/test bytes changed: '+file.path)
+ }
+ for(const file of ['scripts/check-kan124-product-integrity.mjs','scripts/test-ne-ux.mjs'])assert(support.has(file),'Required control/test hash missing: '+file)
+ return {...strict,mode:'candidate',issue:candidate.issue,manifestSha256:digest,expiresAt:approval.expiresAt,approvedChanges:[...changes.keys()]}
+}
+export function checkProductIntegrity(options={}){
+ const context=loadIntegrityContext()
+ return options.candidateManifestPath
+  ?verifyCandidateIntegrity(context,fs.readFileSync(options.candidateManifestPath))
+  :verifyProductIntegrity(context)
+}
 
 if(import.meta.url.startsWith('file:')&&process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const args=process.argv.slice(2),candidateIndex=args.indexOf('--candidate')
+ if(candidateIndex!==-1){
+  assert.equal(args.length,2,'Use only --candidate <approved manifest>')
+  assert.equal(candidateIndex,0,'Use --candidate <approved manifest>')
+  assert(args[1],'Candidate manifest path required')
+  console.log(JSON.stringify(checkProductIntegrity({candidateManifestPath:args[1]})))
+  process.exit(0)
+ }
+ assert(args.every(arg=>arg==='--self-test'),'Unknown integrity option')
  const context=loadIntegrityContext(),result=verifyProductIntegrity(context)
  if(process.argv.includes('--self-test')){
   // All mutations stay in memory; no protected files or Git objects are written.
@@ -83,10 +144,11 @@ if(import.meta.url.startsWith('file:')&&process.argv[1]&&path.resolve(process.ar
   assert.throws(()=>verifyProductIntegrity({...synthetic,currentFiles:new Set([...context.currentFiles,renamed]),readWorkingFile:p=>{assert.notEqual(p,renamed,'Must not read unknown file');return synthetic.readWorkingFile(p)}}),/Unapproved new protected file/)
   let converted=0,mixed=0
   for(const [file,bytes] of context.baselineFiles){
-   assert.throws(()=>verifyProductIntegrity(altered(file,b=>Buffer.concat([b,Buffer.from('\n// unauthorized edit\n')]))),/Protected product file changed/)
+   const changedError=file===requiredMigration?/Required migration hash changed/:/Protected product file changed/
+   assert.throws(()=>verifyProductIntegrity(altered(file,b=>Buffer.concat([b,Buffer.from('\n// unauthorized edit\n')]))),changedError)
    assert.throws(()=>verifyProductIntegrity({...synthetic,currentFiles:new Set([...context.currentFiles].filter(p=>p!==file)),readWorkingFile:p=>{if(p===file)throw Error('ENOENT');return synthetic.readWorkingFile(p)}}),/Missing protected product file/)
    const text=bytes.toString('utf8')
-   if(!text.includes('\r')&&Buffer.from(text).equals(bytes)&&text.includes('\n')){
+   if(file!==requiredMigration&&!text.includes('\r')&&Buffer.from(text).equals(bytes)&&text.includes('\n')){
     verifyProductIntegrity(altered(file,b=>Buffer.from(b.toString().replaceAll('\n','\r\n'))));converted++
     assert.throws(()=>verifyProductIntegrity(altered(file,b=>Buffer.concat([b,Buffer.from('\r')]))),/Protected product file changed/)
     if(text.indexOf('\n')!==text.lastIndexOf('\n')){
@@ -107,15 +169,18 @@ if(import.meta.url.startsWith('file:')&&process.argv[1]&&path.resolve(process.ar
   assert.throws(()=>verifyProductIntegrity({...synthetic,productionRevision:'HEAD',baselineFiles:forged}),/Protected baseline manifest changed/)
   // Exercise incorrect pins in isolated in-memory module copies, never on disk.
   const source=fs.readFileSync(fileURLToPath(import.meta.url),'utf8')
+  // data: modules cannot resolve the real relative JSON import. The isolated
+  // negative probes get an empty registry, never a saved approval or bypass.
+  const isolatedSource=source.replace("import candidateApprovals from './product-candidate-approvals.json' with {type:'json'}",'const candidateApprovals=Object.freeze({})')
   for(const [pin,replacement,error] of [
-   [productionRevision,'de30bf7a302087ea4b3c605426ec44fdd75d16f7',/Accepted Git tree changed/],
+   [productionRevision,'6cbba7b8437d6424de408882408583054e0bd802',/Accepted Git tree changed/],
    [productionTree,'0'.repeat(40),/Accepted Git tree changed/],
    [manifestHash,'0'.repeat(64),/Protected baseline manifest changed/],
   ]){
-   const module=await import('data:text/javascript;base64,'+Buffer.from(source.replace(pin,replacement)).toString('base64'))
+   const module=await import('data:text/javascript;base64,'+Buffer.from(isolatedSource.replace(pin,replacement)).toString('base64'))
    assert.throws(()=>module.loadIntegrityContext(),error)
   }
-  const wrongHash=await import('data:text/javascript;base64,'+Buffer.from(source.replace(requiredMigrationHash,'0'.repeat(64))).toString('base64'))
+  const wrongHash=await import('data:text/javascript;base64,'+Buffer.from(isolatedSource.replace(requiredMigrationHash,'0'.repeat(64))).toString('base64'))
   assert.throws(()=>wrongHash.verifyProductIntegrity(synthetic),/Required migration hash changed/)
   const checkerSource=source.slice(0,source.indexOf('\nif(import.meta.url'))
   assert.doesNotMatch(checkerSource,/fs\.(?:write|append|rename|unlink|rm|mkdir)|git[^\n]*\b(?:update-ref|commit|add|checkout|switch)\b/,'Integrity check must remain read-only')

@@ -1,0 +1,109 @@
+
+=== SoloLedger VAT Audit Snapshot Tests ===
+
+✓ EU service reverse charge plan -> JournalPlan ready
+✓ EU service reverse charge 25 percent full deduction -> snapshot ready
+✓ EU service reverse charge 25 percent full deduction -> valid
+✓ Happy path -> snapshot schema version
+✓ Happy path -> journal-plan version
+✓ Happy path -> treatment code
+✓ Happy path -> rule version
+✓ Happy path -> facts version
+✓ Happy path -> supplier country business fact is preserved
+✓ Happy path -> purchase classification business fact is preserved
+✓ Happy path -> deduction source business fact is preserved
+✓ Happy path -> field 21 base
+✓ Happy path -> rate
+✓ Happy path -> acquisition report field
+✓ Happy path -> field 30 amount
+✓ Happy path -> output report field
+✓ Happy path -> field 48 amount
+✓ Happy path -> deductible input report field
+✓ Happy path -> deduction entitlement
+✓ Happy path -> semantic acquisition base row
+✓ Happy path -> semantic deductible input VAT row
+✓ Happy path -> semantic output VAT row
+✓ Happy path -> semantic payment/payable row
+✓ Happy path -> reconciliation total debit
+✓ Happy path -> reconciliation total credit
+✓ EU service reverse charge with private payment account -> JournalPlan ready
+✓ Alternative payment account -> snapshot ready
+✓ Alternative payment account -> valid
+✓ Alternative payment account survives snapshot evidence
+✓ Alternative payment account is not rewritten to 1930
+✓ EU service no deduction plan -> JournalPlan ready
+✓ EU service reverse charge 25 percent no deduction -> snapshot ready
+✓ EU service reverse charge 25 percent no deduction -> valid
+✓ No deduction -> no deductible input VAT
+✓ No deduction -> no deductible input VAT report field
+✓ No deduction -> calculated VAT becomes non-deductible 4535 cost
+✓ No deduction -> no 2645 snapshot row
+✓ Different valid plan -> JournalPlan ready
+✓ Treatment and valid JournalPlan from different amounts do not snapshot -> blocked
+✓ Treatment and valid JournalPlan from different amounts do not snapshot -> no fake snapshot
+✓ Treatment and valid JournalPlan from different amounts do not snapshot -> inconsistent_evidence
+✓ Business facts that disagree with treatment do not snapshot -> blocked
+✓ Business facts that disagree with treatment do not snapshot -> no fake snapshot
+✓ Business facts that disagree with treatment do not snapshot -> inconsistent_evidence
+✓ Declared amount mismatch blocks -> blocked
+✓ Declared amount mismatch blocks -> no fake snapshot
+✓ Declared amount mismatch blocks -> inconsistent_journal_plan
+✓ Different rule version plan -> JournalPlan ready
+✓ Rule version mismatch blocks -> blocked
+✓ Rule version mismatch blocks -> no fake snapshot
+✓ Rule version mismatch blocks -> inconsistent_evidence
+✓ Different facts version plan -> JournalPlan ready
+✓ Facts version mismatch blocks -> blocked
+✓ Facts version mismatch blocks -> no fake snapshot
+✓ Facts version mismatch blocks -> inconsistent_evidence
+✓ Unsupported report field blocks -> blocked
+✓ Unsupported report field blocks -> no fake snapshot
+✓ Unsupported report field blocks -> unsupported_report_field
+✓ Unbalanced semantic plan blocks -> blocked
+✓ Unbalanced semantic plan blocks -> no fake snapshot
+✓ Unbalanced semantic plan blocks -> unbalanced_journal_plan
+✓ Malformed semantic role plan blocks -> blocked
+✓ Malformed semantic role plan blocks -> no fake snapshot
+✓ Malformed semantic role plan blocks -> invalid_journal_row
+✓ Malformed debit and credit row blocks -> blocked
+✓ Malformed debit and credit row blocks -> no fake snapshot
+✓ Malformed debit and credit row blocks -> invalid_journal_row
+✓ Wrong acquisition account blocks even when amounts reconcile -> blocked
+✓ Wrong acquisition account blocks even when amounts reconcile -> no fake snapshot
+✓ Wrong acquisition account blocks even when amounts reconcile -> invalid_journal_row
+✓ Wrong output VAT account blocks even when amounts reconcile -> blocked
+✓ Wrong output VAT account blocks even when amounts reconcile -> no fake snapshot
+✓ Wrong output VAT account blocks even when amounts reconcile -> invalid_journal_row
+✓ Wrong deductible input VAT account blocks even when amounts reconcile -> blocked
+✓ Wrong deductible input VAT account blocks even when amounts reconcile -> no fake snapshot
+✓ Wrong deductible input VAT account blocks even when amounts reconcile -> invalid_journal_row
+✓ Swapped VAT accounts block even when amounts reconcile -> blocked
+✓ Swapped VAT accounts block even when amounts reconcile -> no fake snapshot
+✓ Swapped VAT accounts block even when amounts reconcile -> invalid_journal_row
+✓ EU service partial deduction blocks -> blocked
+✓ EU service partial deduction blocks -> no fake snapshot
+✓ EU service partial deduction blocks -> unsupported_deduction_entitlement
+✓ EU service non-25 percent rate blocks -> blocked
+✓ EU service non-25 percent rate blocks -> no fake snapshot
+✓ EU service non-25 percent rate blocks -> unsupported_calculation_rate
+✓ EU goods acquisition blocks -> blocked
+✓ EU goods acquisition blocks -> no fake snapshot
+✓ EU goods acquisition blocks -> unsupported_vat_treatment
+✓ Non-EU service reverse charge blocks -> blocked
+✓ Non-EU service reverse charge blocks -> no fake snapshot
+✓ Non-EU service reverse charge blocks -> unsupported_vat_treatment
+✓ Import goods blocks -> blocked
+✓ Import goods blocks -> no fake snapshot
+✓ Import goods blocks -> unsupported_vat_treatment
+
+-----------------------------------
+Godkända tester: 94
+Misslyckade tester: 0
+-----------------------------------
+
+✓ Alla VAT audit snapshot-tester godkända.
+
+(node:19896) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-audit-snapshot.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

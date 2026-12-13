@@ -1,0 +1,2 @@
+fatal: git cat-file: could not get object info
+{"status":"PASS","candidateChecks":37,"strictChangedAndMissingRejected":352,"strictCrLfPreserved":true,"realCandidateExecuted":false,"realApprovalCreated":false,"network":false,"writes":false}

@@ -1,0 +1,28 @@
+
+=== SoloLedger Supabase Fetch-All Tests ===
+
+PASS fetchAllRows loads more than 1000 rows
+PASS fetchAllRows preserves first row
+PASS fetchAllRows preserves last row
+PASS fetchAllRows rejects count/data mismatch -> typed error
+PASS fetchAllRows rejects count/data mismatch -> message
+PASS fetchAllRows rejects missing exact count -> typed error
+PASS fetchAllRows rejects missing exact count -> message
+PASS fetchAllRows rejects query errors -> typed error
+PASS fetchAllRows rejects query errors -> message
+PASS fetchAllRowsByChunks loads 1001 rows
+PASS fetchAllRowsByChunks preserves final chunk
+PASS fetchAllRowsByChunks deduplicates repeated input values
+PASS fetchAllRowsByChunks preserves unique input order
+
+-----------------------------------
+Passed tests: 13
+Failed tests: 0
+-----------------------------------
+
+All Supabase fetch-all tests passed.
+
+(node:19396) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-supabase-fetch-all.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

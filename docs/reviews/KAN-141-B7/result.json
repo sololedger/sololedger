@@ -1,0 +1,71 @@
+{
+  "status": "PARTIAL",
+  "approvedManifestSha256": "e13cecd86b25495bb56be44851eac034dfa886fb911adebd1f50d14111ec7c54",
+  "allApprovedHashesUnchanged": true,
+  "functionalBrowser": {
+    "status": "PASS",
+    "command": "node scripts/test-kan141-client.mjs --candidate docs/reviews/KAN-141-B6/candidate-manifest.json",
+    "covers": [
+      "invoice action without reload",
+      "delayed stale responses",
+      "loading/read failure/retry",
+      "owner/year change",
+      "review/summary differences both signs"
+    ],
+    "externalRequests": 0
+  },
+  "bankAndNeBrowser": {
+    "status": "PASS",
+    "cases": 24,
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "lockedAndUnlocked": true,
+    "covers": [
+      "bank 0/-0.01/-0.50/-1/-1.01",
+      "positive and negative mixed bank accounts",
+      "NE +/-0.01/0.02/0.50/1/1.01"
+    ]
+  },
+  "rpc": {
+    "status": "PASS_BOUNDARIES",
+    "cases": 17,
+    "allRolledBack": true,
+    "zeroResiduals": true,
+    "coreExactlyMatchesCachedLiveDefinitionFromStepA": true,
+    "limitation": "Local outer close_year_atomic wrapper is older; no complete current hosted HTTP/JWT or outer-guard parity claim"
+  },
+  "typecheck": "PASS",
+  "build": {
+    "status": "PASS",
+    "log": "build.log",
+    "services": "synthetic localhost:1 Supabase and synthetic Stripe process values"
+  },
+  "regression": {
+    "planned": 106,
+    "passed": 33,
+    "failed": 1,
+    "notRun": 72,
+    "failedCommand": "node scripts/test-ne-equity.mjs",
+    "cause": "Old expected error text; accepted product wording intentionally changed",
+    "productDefectConfirmed": false
+  },
+  "approval": {
+    "status": "REVOKED",
+    "registryEmpty": true,
+    "candidateAfterRevocation": "EXPECTED_REJECTION",
+    "ordinaryIntegrity": "EXPECTED_REJECTION"
+  },
+  "proposedNextChange": {
+    "status": "NOT_APPLIED_OUTSIDE_B6_FILE_SCOPE",
+    "file": "scripts/test-ne-equity.mjs",
+    "beforeSha256": "2d6e7c5efc7a0f7ab56e800de5f0e2aac90e791de5d52f67b420d5a096e271de",
+    "afterSha256": "b8e45481d3bce7be2f0de657180becbab55610d62f7020b69ba598ac97ea17e1",
+    "manifestSha256": "ceb86585c15daa38eeac48b757c67026d07cdba707e2331b6be0ce9a6a6c814b",
+    "change": "Only replace old exact text expectation; all accounting assertions unchanged"
+  },
+  "manualApprovals": 0,
+  "commitsPushesDeployments": "NONE"
+}

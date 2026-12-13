@@ -1,0 +1,2 @@
+PASS navigation/remount, refreshed profile and saved-only VAT booking with unsaved draft
+PASS explicit save only, owner isolation and logout clears draft; no browser storage

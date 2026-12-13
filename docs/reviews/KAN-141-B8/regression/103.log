@@ -1,0 +1,25 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:31947
+- Network:       http://127.0.0.1:31947
+- Environments: .env.local
+✓ Ready in 1830ms
+✓ Running next.config.ts took 191ms
+
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+○ Compiling / ...
+ GET / 200 in 1752ms (next.js: 642ms, application-code: 1109ms)
+ GET / 200 in 70ms (next.js: 4ms, application-code: 66ms)
+
+Running 3 tests using 1 worker
+
+ GET /?help=ne-r14 200 in 112ms (next.js: 5ms, application-code: 107ms)
+ GET /?help=ne-r14 200 in 94ms (next.js: 5ms, application-code: 89ms)
+  ok 1 [chromium] › tests\e2e\public-auth.spec.ts:4:7 › public authentication UI › keeps a question link through reload and the signed-out reset form (3.0s)
+ GET / 200 in 88ms (next.js: 4ms, application-code: 84ms)
+  ok 2 [chromium] › tests\e2e\public-auth.spec.ts:16:7 › public authentication UI › renders the login screen without an existing session (1.2s)
+ GET / 200 in 72ms (next.js: 4ms, application-code: 67ms)
+  ok 3 [chromium] › tests\e2e\public-auth.spec.ts:26:7 › public authentication UI › can switch between login, registration, and password reset views (2.1s)
+
+  3 passed (8.0s)
+(node:2064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

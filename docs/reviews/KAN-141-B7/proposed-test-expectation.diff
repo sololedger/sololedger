@@ -1,0 +1,6 @@
+diff --git a/scripts/test-ne-equity.mjs b/scripts/test-ne-equity.mjs
+--- a/scripts/test-ne-equity.mjs
++++ b/scripts/test-ne-equity.mjs
+@@ -63,1 +63,1 @@
+-    if(c.blocked && !locked) assert(html.includes('Balansräkningen måste balansera'))
++    if(c.blocked && !locked) assert(html.includes('Balansdifferensen överstiger 0,01 kr.'))

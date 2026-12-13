@@ -1,0 +1,96 @@
+
+=== SoloLedger Result Engine Tests ===
+
+✓ 3010 försäljning → R1
+✓ 3010 försäljning → bokfört resultat
+✓ 3010 försäljning → avstämning
+✓ 3100 momsfri intäkt → R2
+✓ 3100 momsfri intäkt → bokfört resultat
+✓ 3100 momsfri intäkt → avstämning
+✓ 3200 bil- och bostadsförmån → R3
+✓ 3200 bil- och bostadsförmån → bokfört resultat
+✓ 3200 bil- och bostadsförmån → avstämning
+✓ 3500 fakturerade kostnader → R1
+✓ 3500 fakturerade kostnader → bokfört resultat
+✓ 3500 fakturerade kostnader → avstämning
+✓ 8310 ränteintäkt → R4
+✓ 8310 ränteintäkt → bokfört resultat
+✓ 8310 ränteintäkt → avstämning
+✓ 4000 varor/material → R5
+✓ 4000 varor/material → bokfört resultat
+✓ 4000 varor/material → avstämning
+✓ 4600 legoarbete/underentreprenad → R5
+✓ 4600 legoarbete/underentreprenad → bokfört resultat
+✓ 4600 legoarbete/underentreprenad → avstämning
+✓ 4700 erhållen rabatt → R5
+✓ 4700 erhållen rabatt → bokfört resultat
+✓ 4700 erhållen rabatt → avstämning
+✓ 4900 lagerförändring → R5
+✓ 4900 lagerförändring → bokfört resultat
+✓ 4900 lagerförändring → avstämning
+✓ 6570 bankkostnader → R6
+✓ 6570 bankkostnader → bokfört resultat
+✓ 6570 bankkostnader → avstämning
+✓ 7000 personalkostnad → R7
+✓ 7000 personalkostnad → bokfört resultat
+✓ 7000 personalkostnad → avstämning
+✓ 8410 räntekostnad → R8
+✓ 8410 räntekostnad → bokfört resultat
+✓ 8410 räntekostnad → avstämning
+✓ 7820 avskrivning → R9
+✓ 7820 avskrivning → bokfört resultat
+✓ 7820 avskrivning → avstämning
+✓ 7830 avskrivning → R10
+✓ 7830 avskrivning → bokfört resultat
+✓ 7830 avskrivning → avstämning
+✓ 3010 debetvänd korrigering → R1
+✓ 3010 debetvänd korrigering → bokfört resultat
+✓ 3010 debetvänd korrigering → avstämning
+✓ 3900 påverkar bokfört resultat
+✓ 3900 ligger i olöst resultatpåverkan
+✓ 3900 gissas inte till R1
+✓ 3900 gissas inte till R2
+✓ 3900 ger scenario-varning
+✓ 3900 stämmer av trots olöst NE-rad
+✓ 7700 påverkar bokfört resultat
+✓ 7700 ligger i olöst resultatpåverkan
+✓ 7700 ger scenario-varning
+✓ 7700 stämmer av trots olöst NE-rad
+✓ 7970 påverkar bokfört resultat
+✓ 7970 ligger i olöst resultatpåverkan
+✓ 7970 ger varning för okänd NE-mappning
+✓ 7970 stämmer av trots okänd NE-rad
+✓ 3970 går direkt till R2 → R2
+✓ 3970 går direkt till R2 → bokfört resultat
+✓ 3970 går direkt till R2 → avstämning
+✓ 3980 går direkt till R2 → R2
+✓ 3980 går direkt till R2 → bokfört resultat
+✓ 3980 går direkt till R2 → avstämning
+✓ 7100 mappas inte automatiskt till R7
+✓ 7200 mappas inte automatiskt till R7
+✓ 6992 minskar bokfört resultat
+✓ 6992 identifieras som ej avdragsgillt
+✓ 6992 återläggs i skattemässigt resultat
+✓ Sammansatt bokfört resultat
+✓ Sammansatt olöst resultatpåverkan
+✓ Sammansatt resultat stämmer av exakt
+✓ Okänt 3300 påverkar bokfört resultat
+✓ Okänt 3300 ligger i olöst resultatpåverkan
+✓ Okänt 3300 ger varning
+✓ Okänt 3300 stämmer av trots saknad NE-rad
+✓ 8999 påverkar inte bokfört resultat
+✓ 8999 hamnar inte i olöst resultatpåverkan
+✓ 8990 påverkar inte bokfört resultat
+✓ 8990 hamnar inte i olöst resultatpåverkan
+
+-----------------------------------
+Godkända tester: 81
+Misslyckade tester: 0
+-----------------------------------
+
+✓ Alla resultatmotortester godkända.
+
+(node:28204) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-result-engine.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,12 @@
+PASS KAN-129: 1440px, locked=false, unique/shared originals, labels, history, permission denial, frozen accounting input
+PASS KAN-129: 1440px, locked=true, unique/shared originals, labels, history, permission denial, frozen accounting input
+PASS KAN-129: 390px, locked=false, unique/shared originals, labels, history, permission denial, frozen accounting input
+PASS KAN-129: 390px, locked=true, unique/shared originals, labels, history, permission denial, frozen accounting input
+PASS: real TransactionTable at 1440px — opt-in, details, original journal, signed attachment, actions, search/category, sorting, SIE undo and pagination
+PASS: multiple groups at 1440px — counts, pagination, chronology, focus and unchanged data
+PASS: none groups at 1440px — counts, pagination, chronology, focus and unchanged data
+PASS: empty groups at 1440px — counts, pagination, chronology, focus and unchanged data
+PASS: real TransactionTable at 390px — opt-in, details, original journal, signed attachment, actions, search/category, sorting, SIE undo and pagination
+PASS: multiple groups at 390px — counts, pagination, chronology, focus and unchanged data
+PASS: none groups at 390px — counts, pagination, chronology, focus and unchanged data
+PASS: empty groups at 390px — counts, pagination, chronology, focus and unchanged data

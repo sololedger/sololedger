@@ -1,0 +1,1 @@
+PASS supplier real read/write service: 1001 invoices and audit links, exact counts, owner pinning, immutable command, rejected vs uncertain receipt, inconsistent snapshot

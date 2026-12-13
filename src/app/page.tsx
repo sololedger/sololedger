@@ -272,8 +272,18 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   const [correctionBlocked, setCorrectionBlocked] = useState<CorrectionBlockedNotice | null>(null)
   const [activeModal, setActiveModal] = useState<null | 'bank' | 'skatt' | 'moms' | 'resultat'>(null)
   const [lastSubmitted, setLastSubmitted] = useState<{ type: string; amount: string; vatRate: number } | null>(null)
-  const [customerInvoiceYearCloseBlocker, setCustomerInvoiceYearCloseBlocker] =
-    useState<string | null>(null)
+  const [customerInvoiceCheckRevision, setCustomerInvoiceCheckRevision] = useState(0)
+  // A new visit, owner, year or retry needs its own confirmed read. Object
+  // identity also distinguishes A -> B -> A before an older response arrives.
+  const customerInvoiceCheckScope = useMemo(() => ({
+    owner: user?.id, year: selectedYear, tab: activeTab, revision: customerInvoiceCheckRevision,
+  }), [user?.id, selectedYear, activeTab, customerInvoiceCheckRevision])
+  const [customerInvoiceYearCloseCheck, setCustomerInvoiceYearCloseCheck] = useState<{
+    scope: typeof customerInvoiceCheckScope; reason: string | null; failed: boolean
+  } | null>(null)
+  const customerInvoiceYearCloseBlocker = customerInvoiceYearCloseCheck?.scope === customerInvoiceCheckScope
+    ? customerInvoiceYearCloseCheck.reason
+    : 'Kontrollerar kundfakturor inför årslåsning. Vänta tills kontrollen är klar.'
 
   // SSR-säkert: tomma strängar vid server-render, fylls i av useEffect nedan
   const [formData, setFormData] = useState({
@@ -320,30 +330,31 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   useEffect(() => {
     let cancelled = false
 
-    if (!user?.id) {
-      setCustomerInvoiceYearCloseBlocker(null)
-      return
-    }
+    if (!customerInvoiceCheckScope.owner || customerInvoiceCheckScope.tab !== 'ne') return
 
-    getCustomerInvoices(selectedYear)
+    getCustomerInvoices(customerInvoiceCheckScope.year)
       .then(invoices => {
         if (cancelled) return
         const blocker = invoices
-          .map(invoice => customerInvoiceYearCloseBlockerFor(invoice, selectedYear))
+          .map(invoice => customerInvoiceYearCloseBlockerFor(invoice, customerInvoiceCheckScope.year))
           .find((reason): reason is string => Boolean(reason)) ?? null
-        setCustomerInvoiceYearCloseBlocker(blocker)
+        setCustomerInvoiceYearCloseCheck({ scope: customerInvoiceCheckScope, reason: blocker, failed: false })
       })
       .catch(error => {
         console.error('Kunde inte läsa fakturor inför årslåsning:', error)
         if (!cancelled) {
-          setCustomerInvoiceYearCloseBlocker('Kunde inte kontrollera obetalda kundfakturor inför årslåsning.')
+          setCustomerInvoiceYearCloseCheck({
+            scope: customerInvoiceCheckScope,
+            reason: 'Kunde inte kontrollera kundfakturor inför årslåsning. Försök igen.',
+            failed: true,
+          })
         }
       })
 
     return () => {
       cancelled = true
     }
-  }, [selectedYear, user?.id])
+  }, [customerInvoiceCheckScope])
 
   // Gratisgränsen gäller TOTALT över alla år, inte bara valt räkenskapsår.
   useEffect(() => {
@@ -1389,7 +1400,6 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           }
           onUploadAttachment={handleFileUpload}
           onBookkeepingChanged={refreshBookkeepingAfterCustomerInvoice}
-          onYearCloseBlockerChange={setCustomerInvoiceYearCloseBlocker}
         />
       ) : activeTab === 'leverantorsskulder' ? (
         <SupplierYearEndPanel key={`${user.id}:${selectedYear}:${profileContextKey}`}
@@ -1468,6 +1478,11 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           <div className="sl-ne mx-auto max-w-7xl">
           <NESectionNavigation ready={accountingDataReady} source={neData}>
           <AccountingDataBoundary ready={accountingDataReady} error={accountingDataError} year={selectedYear} onRetry={retryAccountingData}>
+          {customerInvoiceYearCloseCheck?.scope === customerInvoiceCheckScope && customerInvoiceYearCloseCheck.failed && (
+            <button type="button" className="mb-4 underline" onClick={() => setCustomerInvoiceCheckRevision(revision => revision + 1)}>
+              Kontrollera kundfakturor igen
+            </button>
+          )}
           <NEBilaga
             key={`${user.id}:${selectedYear}`}
             userId={user.id}

@@ -1,0 +1,7 @@
+{
+  "exitCode": 0,
+  "syntheticUser": "b3321ebd-1cd1-4ff0-84a9-55d837a4455e",
+  "rolledBack": true,
+  "output": "              set_config              \r\n--------------------------------------\r\n b3321ebd-1cd1-4ff0-84a9-55d837a4455e\r\n(1 rad)\r\n\r\n",
+  "notice": "NOTIS:  KAN141_RESULT {\"ok\" : false, \"code\" : \"23514\", \"message\" : \"År 2025 kan inte låsas eftersom ett eller flera 19xx-konton har negativt saldo som inte kan placeras säkert i förenklat årsbokslut.\"}\r\n"
+}

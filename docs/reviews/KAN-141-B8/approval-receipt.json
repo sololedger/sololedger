@@ -1,0 +1,10 @@
+{
+  "registeredAt": "2026-12-13T09:12:58.281Z",
+  "manifestSha256": "ceb86585c15daa38eeac48b757c67026d07cdba707e2331b6be0ce9a6a6c814b",
+  "expiresAt": "2026-12-14T09:12:58.281Z",
+  "status": "revoked",
+  "scope": "local verification only",
+  "testFileLineEndingsPreserved": true,
+  "revokedAt": "2026-12-13T09:22:29.024Z",
+  "reason": "Local verification completed; no automatic renewal"
+}

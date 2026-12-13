@@ -1,0 +1,174 @@
+
+=== SoloLedger VAT Report Aggregation Tests ===
+
+PASS KAN-32 RED legacy/SIE reverse-charge-shaped 2614/2645 must not be inferred as domestic sale
+PASS KAN-32 RED legacy/SIE reverse-charge-shaped rows -> legacy_reverse_charge_ambiguous
+PASS KAN-32 undo original transaction from undone SIE batch -> blocked
+PASS KAN-32 undo original transaction from undone SIE batch -> no report
+PASS KAN-32 undo original transaction from undone SIE batch -> legacy_reverse_charge_ambiguous
+PASS KAN-32 undo full-year dashboard shape with original and SIE undo -> blocked
+PASS KAN-32 undo full-year dashboard shape with original and SIE undo -> no report
+PASS KAN-32 undo full-year dashboard shape with original and SIE undo -> legacy_reverse_charge_ambiguous
+PASS KAN-32 other completed SIE batch still blocks -> blocked
+PASS KAN-32 other completed SIE batch still blocks -> no report
+PASS KAN-32 other completed SIE batch still blocks -> legacy_reverse_charge_ambiguous
+PASS CASE A VAT V1 only -> ready
+PASS CASE A -> field 05
+PASS CASE A -> field 10
+PASS CASE A -> field 11
+PASS CASE A -> field 12
+PASS CASE A -> field 48
+PASS CASE A -> field 49
+PASS CASE A -> 25 percent base
+PASS CASE A -> 12 percent base
+PASS KAN-32 exact 2614 legacy reverse-charge indicator -> blocked
+PASS KAN-32 exact 2614 legacy reverse-charge indicator -> no report
+PASS KAN-32 exact 2614 legacy reverse-charge indicator -> legacy_reverse_charge_ambiguous
+PASS KAN-32 exact 2624 legacy reverse-charge indicator -> blocked
+PASS KAN-32 exact 2624 legacy reverse-charge indicator -> no report
+PASS KAN-32 exact 2624 legacy reverse-charge indicator -> legacy_reverse_charge_ambiguous
+PASS KAN-32 exact 2634 legacy reverse-charge indicator -> blocked
+PASS KAN-32 exact 2634 legacy reverse-charge indicator -> no report
+PASS KAN-32 exact 2634 legacy reverse-charge indicator -> legacy_reverse_charge_ambiguous
+PASS KAN-32 exact 2645 legacy reverse-charge indicator -> blocked
+PASS KAN-32 exact 2645 legacy reverse-charge indicator -> no report
+PASS KAN-32 exact 2645 legacy reverse-charge indicator -> legacy_reverse_charge_ambiguous
+PASS CASE A1 unknown future source default-deny -> ready
+PASS CASE A1 -> field 05
+PASS CASE A1 -> field 10
+PASS CASE A1 -> field 48
+PASS CASE A1 -> field 49
+PASS CASE A2 controlled lifecycle sources -> ready
+PASS CASE A2 -> field 05
+PASS CASE A2 -> field 10
+PASS CASE A2 -> field 48
+PASS CASE A2 -> field 49
+PASS CASE A3 customer invoice payment_same_year -> ready
+PASS CASE A3 -> field 05
+PASS CASE A3 -> field 10
+PASS CASE A3 -> field 49
+PASS CASE A3 -> 25 percent base
+PASS CASE A3A customer invoice uses 3010 sales base instead of reverse-derived VAT base -> ready
+PASS CASE A3A -> field 05
+PASS CASE A3A -> field 10
+PASS CASE A3A -> field 49
+PASS CASE A3B customer invoice payment_same_year 12 percent -> ready
+PASS CASE A3B -> field 05
+PASS CASE A3B -> field 11
+PASS CASE A3B -> field 49
+PASS CASE A3B -> 12 percent base
+PASS CASE A3C customer invoice payment_same_year 6 percent -> ready
+PASS CASE A3C -> field 05
+PASS CASE A3C -> field 12
+PASS CASE A3C -> field 49
+PASS CASE A3C -> 6 percent base
+PASS CASE A4 customer invoice year_end_receivable -> ready
+PASS CASE A4 -> field 05
+PASS CASE A4 -> field 10
+PASS CASE A4 -> field 49
+PASS CASE A5 customer invoice receivable_settlement -> ready
+PASS CASE A5 -> field 05
+PASS CASE A5 -> field 10
+PASS CASE A5 -> field 49
+PASS CASE A6 customer invoice year-end with next-year settlement outside period -> ready
+PASS CASE A6 -> field 05
+PASS CASE A6 -> field 10
+PASS CASE A6 -> field 49
+PASS CASE A7 customer invoice payment_same_year_reversal -> ready
+PASS CASE A7 -> field 05
+PASS CASE A7 -> field 10
+PASS CASE A7 -> field 49
+PASS CASE A7B customer invoice reversal across report boundary -> ready
+PASS CASE A7B -> field 05
+PASS CASE A7B -> field 10
+PASS CASE A7B -> field 49
+PASS CASE A8 customer invoice input VAT is not silently inferred -> blocked
+PASS CASE A8 customer invoice input VAT is not silently inferred -> no report
+PASS CASE A8 customer invoice input VAT is not silently inferred -> customer_invoice_vat_unsupported
+PASS CASE A8B customer invoice lone VAT row blocks -> blocked
+PASS CASE A8B customer invoice lone VAT row blocks -> no report
+PASS CASE A8B customer invoice lone VAT row blocks -> customer_invoice_voucher_inconsistent
+PASS CASE A8C customer invoice mismatched sales base blocks -> blocked
+PASS CASE A8C customer invoice mismatched sales base blocks -> no report
+PASS CASE A8C customer invoice mismatched sales base blocks -> customer_invoice_voucher_inconsistent
+PASS CASE A8D customer invoice missing 1930/1510 counter account blocks -> blocked
+PASS CASE A8D customer invoice missing 1930/1510 counter account blocks -> no report
+PASS CASE A8D customer invoice missing 1930/1510 counter account blocks -> customer_invoice_voucher_inconsistent
+PASS CASE A8E customer invoice split 1930/1510 counter account blocks -> blocked
+PASS CASE A8E customer invoice split 1930/1510 counter account blocks -> no report
+PASS CASE A8E customer invoice split 1930/1510 counter account blocks -> customer_invoice_voucher_inconsistent
+PASS CASE A9 customer invoice reverse-charge indicator is not silently inferred -> blocked
+PASS CASE A9 customer invoice reverse-charge indicator is not silently inferred -> no report
+PASS CASE A9 customer invoice reverse-charge indicator is not silently inferred -> customer_invoice_vat_unsupported
+PASS CASE A10 customer invoice 265x with input VAT blocks before settlement skip -> blocked
+PASS CASE A10 customer invoice 265x with input VAT blocks before settlement skip -> no report
+PASS CASE A10 customer invoice 265x with input VAT blocks before settlement skip -> customer_invoice_vat_unsupported
+PASS CASE A11 customer invoice 265x with reverse-charge output blocks before settlement skip -> blocked
+PASS CASE A11 customer invoice 265x with reverse-charge output blocks before settlement skip -> no report
+PASS CASE A11 customer invoice 265x with reverse-charge output blocks before settlement skip -> customer_invoice_vat_unsupported
+PASS CASE A12 legacy 265x with reverse-charge indicator blocks before settlement skip -> blocked
+PASS CASE A12 legacy 265x with reverse-charge indicator blocks before settlement skip -> no report
+PASS CASE A12 legacy 265x with reverse-charge indicator blocks before settlement skip -> legacy_reverse_charge_ambiguous
+PASS CASE B VAT V2 only -> ready
+PASS CASE B -> field 21
+PASS CASE B -> field 30
+PASS CASE B -> field 48
+PASS CASE B -> field 05
+PASS CASE B -> field 10
+PASS CASE B -> field 49
+PASS CASE B -> 2614 not counted as legacy output
+PASS CASE B -> 2645 not counted as legacy input
+PASS CASE B2 VAT V2 no deduction -> ready
+PASS CASE B2 -> field 21
+PASS CASE B2 -> field 30
+PASS CASE B2 -> field 48
+PASS CASE B2 -> field 49
+PASS CASE B2 -> 2614 not counted as legacy output
+PASS CASE B2 -> no legacy input VAT
+PASS CASE C mixed V1 and VAT V2 -> ready
+PASS CASE C -> field 05
+PASS CASE C -> field 10
+PASS CASE C -> field 21
+PASS CASE C -> field 30
+PASS CASE C -> field 48
+PASS CASE C -> field 49
+PASS CASE C -> legacy input VAT preserved
+PASS CASE C -> VAT V2 2614 does not leak to field 10
+PASS CASE D multiple VAT V2 -> ready
+PASS CASE D -> field 21
+PASS CASE D -> field 30
+PASS CASE D -> field 48
+PASS CASE D -> field 05
+PASS CASE D -> field 10
+PASS CASE D -> field 49
+PASS CASE E malformed missing VAT object -> blocked
+PASS CASE E malformed missing VAT object -> no report
+PASS CASE E malformed missing VAT object -> vat_v2_snapshot_malformed
+PASS CASE E invalid report field -> blocked
+PASS CASE E invalid report field -> no report
+PASS CASE E invalid report field -> vat_v2_snapshot_unsupported
+PASS CASE E inconsistent reconciliation -> blocked
+PASS CASE E inconsistent reconciliation -> no report
+PASS CASE E inconsistent reconciliation -> vat_v2_snapshot_inconsistent
+PASS CASE E unsupported treatment -> blocked
+PASS CASE E unsupported treatment -> no report
+PASS CASE E unsupported treatment -> vat_v2_snapshot_unsupported
+PASS CASE F VAT V2 without valid snapshot -> blocked
+PASS CASE F VAT V2 without valid snapshot -> no report
+PASS CASE F VAT V2 without valid snapshot -> vat_v2_snapshot_missing
+PASS CASE G VAT V2 net effect -> ready
+PASS CASE G -> field 30
+PASS CASE G -> field 48
+PASS CASE G -> field 49
+
+-----------------------------------
+Passed tests: 159
+Failed tests: 0
+-----------------------------------
+
+All VAT report aggregation tests passed.
+
+(node:10476) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-report-aggregation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

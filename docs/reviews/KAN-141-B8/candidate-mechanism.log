@@ -1,0 +1,4 @@
+fatal: ambiguous argument '0000000000000000000000000000000000000000^{commit}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+{"status":"PASS","candidateChecks":33,"strictChangedAndMissingRejected":351,"strictCrLfPreserved":true,"realCandidateExecuted":false,"realApprovalCreated":false,"network":false,"writes":false}

@@ -60,7 +60,7 @@ export async function checkReport(c, annual, cumulative) {
     if(c.zeroResult) assert(html.includes('Resultatunderlaget behöver granskas')&&html.includes('Osäkert underlag'))
     assert.equal(html.includes('Kontrollera bokslutsverifikationerna'),technical!==0)
     if(technical!==0) assert(html.includes('SoloLedger återskapar inte saknade resultatbelopp automatiskt.'))
-    if(c.blocked && !locked) assert(html.includes('Balansräkningen måste balansera'))
+    if(c.blocked && !locked) assert(html.includes('Balansdifferensen överstiger 0,01 kr.'))
   }
   assert.equal(JSON.stringify({annual,cumulative}),unchanged,'No fixture mutation')
   return actual

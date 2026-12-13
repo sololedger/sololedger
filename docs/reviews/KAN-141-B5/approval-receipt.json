@@ -1,0 +1,10 @@
+{
+  "registeredAt": "2026-12-13T08:51:54.092Z",
+  "manifestSha256": "612889c7f5a7e9c0f1113a59cdcbe6d9c07b6b383311a70645630aafa9ba144e",
+  "expiresAt": "2026-12-14T08:51:54.092Z",
+  "status": "revoked",
+  "scope": "local verification only",
+  "lfHash": "299d34c1085ad59f756d056e31fd49e078f5aa9bd62df3ab34c4ccb548ab95d9",
+  "revokedAt": "2026-12-13T08:52:28.543Z",
+  "reason": "Synthetic accountingService lacks getNEData and getUserId exports; approved support file needs correction"
+}

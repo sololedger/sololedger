@@ -147,8 +147,9 @@ export default function NEBilaga({
   const balansDiff = Math.round((tillgangar - kapitalOchSkulder) * 100) / 100
   const negativeBankBalances = neData.negativeBankBalances ?? []
   const unclassifiedNegativeBankBalance = neData.unclassifiedNegativeBankBalance ?? 0
-  const hasBalanceDifference = Math.abs(balansDiff) > 1
-  const hasUnclassifiedNegativeBank = unclassifiedNegativeBankBalance > 1
+  // neBalance has already rounded these amounts to öre, as the server does.
+  const hasBalanceDifference = Math.abs(balansDiff) > 0.01
+  const hasUnclassifiedNegativeBank = unclassifiedNegativeBankBalance > 0
   const yearCloseBlocked =
     Boolean(neData.resultClosingReview?.blocked) ||
     hasBalanceDifference ||
@@ -157,7 +158,7 @@ export default function NEBilaga({
   const yearCloseBlockReason = neData.resultClosingReview?.blocked ? resultClosingMessage : hasUnclassifiedNegativeBank
     ? 'Stäm av negativt saldo i kassa/bank innan räkenskapsåret låses.'
     : hasBalanceDifference
-      ? 'Balansräkningen måste balansera innan räkenskapsåret låses.'
+      ? 'Balansdifferensen överstiger 0,01 kr. Stäm av NE-underlaget innan räkenskapsåret låses.'
       : externalYearCloseBlockReason ?? null
   // Presentation only: negative bank accounts are already listed in the combined control.
   // Keep full coverage/status and all blocking conditions unchanged.
@@ -523,7 +524,7 @@ export default function NEBilaga({
               </div>}
               {hasBalanceDifference && <div className="py-2 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-3">
                 <dt className="font-semibold">Balansdifferens</dt>
-                <dd><p className="font-semibold">{fmt(balansDiff)}</p><p>Tillgångar stämmer inte med eget kapital och skulder. Stäm av bokföringen och NE-underlaget.</p></dd>
+                <dd><p className="font-semibold">{fmt(balansDiff)}</p><p>Balansdifferensen överstiger 0,01 kr. Tillgångar stämmer inte med eget kapital och skulder. Stäm av bokföringen och NE-underlaget.</p></dd>
               </div>}
             </dl>
             <p className="mt-2">Granska före deklaration. Året kan inte låsas så länge någon av dessa kontroller visar en avvikelse.</p>

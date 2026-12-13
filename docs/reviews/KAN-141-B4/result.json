@@ -1,0 +1,33 @@
+{
+  "status": "PARTIAL",
+  "patch": "Approved one-line patch applied using git apply; Git converted line endings",
+  "manifest": {
+    "sha256": "612889c7f5a7e9c0f1113a59cdcbe6d9c07b6b383311a70645630aafa9ba144e",
+    "status": "PASS_UNCHANGED"
+  },
+  "fiveProductFiles": "PASS_UNCHANGED",
+  "otherSupportFiles": "PASS_UNCHANGED",
+  "changedSupportFile": {
+    "path": "scripts/test-kan141-client.mjs",
+    "actualSha256": "cca4880c4b47a38bcfaf0b894cc35e50cc3ee8772605cf7e00704def2d940477",
+    "expectedSha256": "299d34c1085ad59f756d056e31fd49e078f5aa9bd62df3ab34c4ccb548ab95d9",
+    "crlfCount": 77,
+    "lfOnlySha256": "299d34c1085ad59f756d056e31fd49e078f5aa9bd62df3ab34c4ccb548ab95d9",
+    "inMemoryLfNormalizationMatchesApprovedBytes": true,
+    "normalizationApplied": false
+  },
+  "approval": {
+    "registered": false,
+    "registryEmpty": true,
+    "revocation": "NOT_NEEDED_NO_APPROVAL_REGISTERED",
+    "candidateRejectionVerified": true
+  },
+  "ordinaryIntegrity": "EXPECTED_REJECTION",
+  "browser": "NOT_STARTED - candidate approval guard rejected",
+  "functionalTests": "NOT_RUN_HASH_STOP",
+  "rpc": "NOT_RUN_HASH_STOP",
+  "fullRegression": "NOT_RUN_HASH_STOP",
+  "typecheckAndBuild": "NOT_RUN_IN_B4_HASH_STOP",
+  "manualApprovals": 0,
+  "commitsPushesDeployments": "NONE"
+}

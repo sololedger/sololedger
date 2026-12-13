@@ -1,0 +1,16 @@
+PASS 1280: delayed accepted response survives closed view/year switch; no second confirmation; actual read resolves result
+PASS 1280: uncertain missing rows never enable retry; changed profile revision requires fresh review
+PASS 1280: persistent uncertain outcome survives browser reload; only observed exact periods resolve it; no resend
+PASS 1280: response after owner switch cannot update other owner's UI or marker
+PASS 1280: unavailable storage sends no RPC; corrupt pending marker fails closed without retry
+PASS 1280: complete hidden; preview/cancel/Escape without writes; double click writes once; success refreshed
+PASS 1280: stale server state rejected; owner/profile remount discards preview
+PASS 1280: invalid/cross-year conflict/unknown/not registered/read failure fail closed without preview; uncertain result re-read; help and no horizontal overflow
+PASS 390: delayed accepted response survives closed view/year switch; no second confirmation; actual read resolves result
+PASS 390: uncertain missing rows never enable retry; changed profile revision requires fresh review
+PASS 390: persistent uncertain outcome survives browser reload; only observed exact periods resolve it; no resend
+PASS 390: response after owner switch cannot update other owner's UI or marker
+PASS 390: unavailable storage sends no RPC; corrupt pending marker fails closed without retry
+PASS 390: complete hidden; preview/cancel/Escape without writes; double click writes once; success refreshed
+PASS 390: stale server state rejected; owner/profile remount discards preview
+PASS 390: invalid/cross-year conflict/unknown/not registered/read failure fail closed without preview; uncertain result re-read; help and no horizontal overflow

@@ -24,7 +24,7 @@ export function neReviewSummary(source: NeSummarySource | null | undefined, read
   if (!source.neSalesClassification?.available || source.neSalesClassification.reviewRequired) areas.add('3010')
   if ((source.unclassifiedNegativeBankBalance ?? 0) > 0) areas.add('Kassa/bank')
   const balanceKnown = ['B1','B2','B3','B4','B5','B6','B7','B8','B9','B10_total','B13','B14','B15','B16'].every(key => Number.isFinite(source[key as keyof NeSummarySource]))
-  if (balanceKnown && Math.abs(calculateNeBalanceDiff(source as Parameters<typeof calculateNeBalanceDiff>[0])) > 1) areas.add('Balansräkningen')
+  if (balanceKnown && Math.abs(calculateNeBalanceDiff(source as Parameters<typeof calculateNeBalanceDiff>[0])) > 0.01) areas.add('Balansräkningen')
   const known = balanceKnown && !!source.accountCoverage && !!source.warnings && !!source.taxReviews && !!source.neSalesClassification?.available
   return { known, areas: [...areas], text: areas.size ? `${areas.size} ${areas.size === 1 ? 'granskningsbehov' : 'konton/rutor att granska'}` : 'Öppna för hela granskningen' }
 }

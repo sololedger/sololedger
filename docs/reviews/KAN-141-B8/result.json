@@ -1,0 +1,51 @@
+{
+  "status": "PASS_LOCAL_VERIFIED_SCOPE",
+  "manifestSha256": "ceb86585c15daa38eeac48b757c67026d07cdba707e2331b6be0ce9a6a6c814b",
+  "regression": {
+    "total": 106,
+    "passed": 106,
+    "failed": 0,
+    "skipped": 0,
+    "newlyExecuted": 72,
+    "reusedFromB7": 34,
+    "reuseBreakdown": "33 initial suite passes + one targeted bank/NE browser command",
+    "neUxIntegrityMode": "Explicit approved candidate variant; ordinary command stays strict"
+  },
+  "testExpectation": {
+    "onlyExactMessageChanged": true,
+    "lineEndingsPreserved": true
+  },
+  "newTests": {
+    "functionalKan141Browser": "PASS_REUSED_B7_UNCHANGED",
+    "candidateMechanism": "PASS_B8_33_CHECKS"
+  },
+  "publicSmoke": {
+    "passed": 3,
+    "failed": 0,
+    "target": "127.0.0.1:31947",
+    "services": "synthetic only"
+  },
+  "typecheck": "PASS_REUSED_B7_UNCHANGED",
+  "build": "PASS_REUSED_B7_UNCHANGED",
+  "rpc": {
+    "status": "PASS_REUSED_B7_BOUNDARIES",
+    "cases": 17,
+    "allRollback": true,
+    "limitationFile": "RPC-LIMITATION.md",
+    "hostedEndToEnd": "NOT_VERIFIED"
+  },
+  "integrity": {
+    "allProductAndSupportHashesUnchangedAfterTests": true,
+    "finalApprovedCandidate": "PASS_BEFORE_REVOCATION",
+    "approvalRevoked": true,
+    "revokedAt": "2026-12-13T09:22:29.024Z",
+    "registryEmpty": true,
+    "candidateAfterRevocation": "EXPECTED_REJECTION",
+    "ordinaryIntegrity": "EXPECTED_REJECTION",
+    "ordinaryReferenceUnchanged": true,
+    "migrationsUnchanged": true
+  },
+  "generatedNextAgentBlock": "Automatically updated by dev smoke; only generated block restored after proving project rules outside block unchanged",
+  "manualApprovals": 0,
+  "commitsPushesDeployments": "NONE"
+}

@@ -1,0 +1,67 @@
+
+=== SoloLedger Transaction History Filter Tests ===
+
+PASS: default filters are inactive
+PASS: search activates filter controls
+PASS: category activates filter controls
+PASS: non-default sort activates result count
+PASS: Adobe search combines with cost category and keeps the correction row
+PASS: VER search finds original and correction reference
+PASS: account name search uses existing account metadata
+PASS: account number search finds rows with matching journal account
+PASS: existing invoice id text is searchable without extra database data
+PASS: income category uses booked 3xxx accounts and preserves matched SIE undo batch
+PASS: cost category uses booked 4xxx-8xxx accounts and preserves matched SIE undo batch
+PASS: customer invoice category uses the customer_invoice source
+PASS: VAT/tax category uses verified VAT and tax source values only
+PASS: import category includes SIE undo rows
+PASS: matching one SIE undo row keeps the whole undo batch together
+PASS: amount descending sort is deterministic
+PASS: amount ascending sort is deterministic
+PASS: oldest-first sort uses date ascending with stable fallback
+PASS: verification-number sort uses highest verification first
+PASS: income category follows result engine for 3xxx plus 8310 and 8330
+PASS: cost category follows result engine for 4xxx plus 8410 and 8430
+PASS: VAT/tax category does not match ordinary transactions just because they include VAT or tax accounts
+PASS: VAT and tax balance accounts do not turn ordinary rows into costs
+PASS: search finds an exact transaction date
+PASS: search finds all transactions in a year-month
+PASS: search finds all transactions in a year
+PASS: plain large amount search finds matching transaction amounts
+PASS: amount search accepts Swedish thousands spacing
+PASS: amount search accepts comma decimals
+PASS: amount search accepts dot decimals
+PASS: account 1930 search still uses account numbers and can also match an exact 1930 kr amount
+PASS: amount search combines with category filters
+PASS: short amount search finds exact 228 kr amounts without matching larger 1228 kr or decimal amounts
+PASS: short amount search combines with VAT/tax category without including VAT V2 foreign purchases
+PASS: short amount search combines with foreign purchase category
+PASS: short search 140 finds both exact 140 kr amount and VER-140
+PASS: 1930 search finds account 1930 rows and exact 1930 kr amount
+PASS: amount search finds zero kronor with explicit decimal notation
+PASS: amount search accepts comma decimals for short amounts
+PASS: amount search accepts dot decimals for short amounts
+PASS: VAT/tax category uses only VAT closing, VAT settlement, and tax movement source values
+PASS: foreign purchase category uses the VAT V2 source value
+PASS: without verified historical links, customer invoice category uses native source rows only
+PASS: customer invoices and imports can still overlap with income when they include income accounts
+PASS: import category includes SIE import, opening balance, and SIE undo source rows
+PASS: fixed asset category includes acquisition, reclassification, and depreciation source rows
+PASS: search finds an original fixed-asset purchase through the later reclassification VER number
+PASS: search finds a reclassification transaction through the original VER number
+PASS: fixed asset category does not duplicate transactions when trace metadata exists
+PASS: search still combines with the new source-based VAT/tax category
+PASS: TransactionTable filters and sorts before existing show-more pagination
+PASS: TransactionTable resets visible count when search, filter, sort, or loaded history changes
+PASS: TransactionTable exposes compact search, category, sort, hit count, reset, and empty-result UI
+PASS: category labels match the final compact KAN-47 filter set
+PASS: TransactionTable keeps both desktop table and mobile card history views
+PASS: page.tsx still gates TransactionTable behind the verified KAN-35 table state
+PASS: customer invoices include native and verified historical manual rows only
+
+All transaction history filter tests passed.
+
+(node:16380) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-transaction-history-filters.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

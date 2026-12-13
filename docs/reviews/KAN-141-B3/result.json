@@ -1,0 +1,38 @@
+{
+  "status": "PARTIAL",
+  "approvedManifestSha256": "6ad777f5baf735b1a5e5d569566e754097176ee06baeb4c94861d7197042d04c",
+  "hashesBeforeAndAfter": "PASS_UNCHANGED",
+  "candidateIntegrityBefore": "PASS",
+  "ordinaryIntegrityBeforeAndAfter": "EXPECTED_REJECTION",
+  "browser": {
+    "status": "FAIL_HARNESS_BEFORE_BROWSER_START",
+    "file": "scripts/test-kan141-client.mjs",
+    "cause": "esbuild onLoad for synthetic modules omits resolveDir; cannot resolve react and react/jsx-runtime",
+    "productBehavior": "NOT_TESTED"
+  },
+  "otherDirectedTests": "NOT_RUN_STOP_CONDITION",
+  "rpc": "NOT_RUN_STOP_CONDITION",
+  "fullRegression": "NOT_RUN_STOP_CONDITION",
+  "typecheckAndBuild": "NOT_RUN_IN_B3_STOP_CONDITION",
+  "approval": {
+    "issue": "KAN-141",
+    "registeredAt": "2026-12-13T08:46:24.908Z",
+    "manifestSha256": "6ad777f5baf735b1a5e5d569566e754097176ee06baeb4c94861d7197042d04c",
+    "expiresAt": "2026-12-14T08:46:24.908Z",
+    "scope": "local verification only",
+    "status": "revoked",
+    "revokedAt": "2026-12-13T08:47:03.036Z",
+    "reason": "Approved browser harness needs correction; stop condition triggered before browser startup",
+    "afterRevocation": "EXPECTED_REJECTION",
+    "registryEmpty": true
+  },
+  "proposedManifest": {
+    "status": "UNAPPROVED_NOT_APPLIED",
+    "sha256": "612889c7f5a7e9c0f1113a59cdcbe6d9c07b6b383311a70645630aafa9ba144e",
+    "changedSupportFile": "scripts/test-kan141-client.mjs",
+    "oldSha256": "631440c13cea0b019bb434d59f9ae83616f1e4ade5b91f905a924ac81376f543",
+    "proposedSha256": "299d34c1085ad59f756d056e31fd49e078f5aa9bd62df3ab34c4ccb548ab95d9"
+  },
+  "manualApprovals": 0,
+  "commitsPushesDeployments": "NONE"
+}

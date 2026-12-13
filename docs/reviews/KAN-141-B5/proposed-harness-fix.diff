@@ -1,0 +1,7 @@
+diff --git a/scripts/test-kan141-client.mjs b/scripts/test-kan141-client.mjs
+--- a/scripts/test-kan141-client.mjs
++++ b/scripts/test-kan141-client.mjs
+@@ -21,1 +21,2 @@
+- export const createCustomerInvoice=deny,updateCustomerInvoiceUnbooked=deny,recordCustomerInvoicePayment=deny,settleCustomerInvoiceReceivable=deny,undoCustomerInvoicePayment=deny;
++ export const getNEData=deny,getUserId=deny;
++ export const createCustomerInvoice=deny,updateCustomerInvoiceUnbooked=deny,recordCustomerInvoicePayment=deny,settleCustomerInvoiceReceivable=deny,undoCustomerInvoicePayment=deny;

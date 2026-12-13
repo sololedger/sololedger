@@ -1,0 +1,13 @@
+PASS 1440: cross
+PASS 1440: same
+PASS 1440: none
+PASS 1440: fail
+PASS 1440: journal-fail
+PASS 1440: foreign
+PASS 390: cross
+PASS 390: same
+PASS 390: none
+PASS 390: fail
+PASS 390: journal-fail
+PASS 390: foreign
+{"status":"PASS","checks":16,"network":"blocked","evidence":"C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\test-results\\kan129-corrections-1797153552351"}

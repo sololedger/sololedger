@@ -1,0 +1,1 @@
+PASS HARNESS ONLY: full module graph/bundle, browser/React startup, real synthetic modules, deferred success/failure, synthetic booking, deny-only exports and unambiguous probe selectors; no product components mounted or product assertions run; registry empty
