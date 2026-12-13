@@ -1,0 +1,14 @@
+Loaded env from C:\Users\Familjedator\Desktop\Sololedger-NY\.env.local
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\e2e\public-auth.spec.ts:5:18 › public authentication UI › keeps a question link through reload and the signed-out reset form (4.1s)
+  ok 2 tests\e2e\public-auth.spec.ts:33:18 › public authentication UI › renders the login screen without an existing session (576ms)
+  ok 3 tests\e2e\public-auth.spec.ts:47:18 › public authentication UI › can switch between login, registration, and password reset views (1.5s)
+
+  3 passed (7.2s)
+Vercel CLI 64.5.0 (Node.js 24.15.0)
+Retrieving project…
+Downloading `development` environment variables
+(node:1016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

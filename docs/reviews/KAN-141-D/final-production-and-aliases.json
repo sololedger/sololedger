@@ -1,0 +1,26 @@
+{
+  "aliases": [
+    {
+      "alias": "sololedger-git-staging-sololedger1.vercel.app",
+      "deploymentId": "dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe"
+    },
+    {
+      "alias": "sololedger.vercel.app",
+      "deploymentId": "dpl_j6TZEvvxMM6FbWFXieubaUXWb363"
+    },
+    {
+      "alias": "sololedger-sololedger1.vercel.app",
+      "deploymentId": "dpl_j6TZEvvxMM6FbWFXieubaUXWb363"
+    },
+    {
+      "alias": "sololedger-git-main-sololedger1.vercel.app",
+      "deploymentId": "dpl_j6TZEvvxMM6FbWFXieubaUXWb363"
+    }
+  ],
+  "production": {
+    "id": "dpl_j6TZEvvxMM6FbWFXieubaUXWb363",
+    "sha": "a3f335318d930abad6913ae119b4874339701d5d",
+    "state": "READY",
+    "target": "production"
+  }
+}

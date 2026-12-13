@@ -1,0 +1,53 @@
+{
+  "status": "PASS_TECHNICAL_STAGING_ACCEPTANCE_PENDING",
+  "sourceCheckpoint": "2294a4cc29df9ef642266e43cde1c33bb6b5a476",
+  "stagingCommit": "da15db26d7df2c0d4ea8ba8b0d9a730241b211b5",
+  "deployment": "dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe",
+  "state": "READY",
+  "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+  "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+  "environment": "preview",
+  "branch": "staging",
+  "alias": "sololedger-git-staging-sololedger1.vercel.app",
+  "aliasCorrection": {
+    "changed": true,
+    "old": "dpl_9XG5xrNNymyvVCmKzAQ51WCjAPG8",
+    "new": "dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe",
+    "allOtherAliasesPreservedByHelper": true
+  },
+  "supabase": "fzxqiqenqjzhlyxxpvhg",
+  "supabaseVerifiedInDeliveredClient": true,
+  "sourceTreeEquality": "Exact source checkpoint except two existing Production-only workflow files kept absent in Staging",
+  "permanentReference": {
+    "sha": "96c32748acf0136a47f7201566b87919c6812397",
+    "reachableFromStaging": true,
+    "gitHubObjectVerified": true,
+    "ordinaryIntegrity": "PASS",
+    "candidateRegistry": "EMPTY"
+  },
+  "publicSmoke": {
+    "passed": 3,
+    "failed": 0,
+    "tests": "unchanged tests/e2e/public-auth.spec.ts",
+    "signedIn": false,
+    "onlyStageGetHead": true,
+    "externalAndSupabaseRequestsBlocked": true,
+    "recordings": false
+  },
+  "production": {
+    "sha": "a3f335318d930abad6913ae119b4874339701d5d",
+    "deployment": "dpl_j6TZEvvxMM6FbWFXieubaUXWb363",
+    "state": "READY",
+    "target": "production",
+    "allThreeDocumentedAliasesUnchanged": true
+  },
+  "rpcAndRegression": "Approved local B/C evidence reused; no Staging accounting writes or year locking",
+  "tooling": {
+    "vercelPlugin": "404 for known resources; verified with existing authenticated CLI",
+    "automaticReview": "Rejected potentially mutating alias helper before push; replaced with pure GET. Post-publication helper ran under standing authorization."
+  },
+  "manualApprovals": 0,
+  "productionPublication": false,
+  "sqlOrMigrationChanges": false,
+  "jiraChanges": false
+}

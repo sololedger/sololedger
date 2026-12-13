@@ -1,0 +1,35 @@
+{
+  "branch": "codex/KAN-141-staging",
+  "sha": "da15db26d7df2c0d4ea8ba8b0d9a730241b211b5",
+  "base": "987f630168aef85adfacd38cb7da6eae20fb881d",
+  "source": "2294a4cc29df9ef642266e43cde1c33bb6b5a476",
+  "product": "96c32748acf0136a47f7201566b87919c6812397",
+  "changedPaths": 171,
+  "sourceEqualityExceptUnchangedEnvironmentFiles": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "ordinaryIntegrity": {
+    "productionRevision": "96c32748acf0136a47f7201566b87919c6812397",
+    "productionTree": "e9bd99ece096b4fb338a4595d2e9d2f1909ca78d",
+    "manifestHash": "9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617",
+    "protectedFiles": 352,
+    "approvedChanges": [],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    }
+  },
+  "registry": "EMPTY",
+  "productionMain": "a3f335318d930abad6913ae119b4874339701d5d",
+  "stagingDeploymentBefore": "dpl_9XG5xrNNymyvVCmKzAQ51WCjAPG8",
+  "productionDeploymentBefore": "dpl_j6TZEvvxMM6FbWFXieubaUXWb363",
+  "pushed": true,
+  "pushVerification": {
+    "staging": "da15db26d7df2c0d4ea8ba8b0d9a730241b211b5",
+    "main": "a3f335318d930abad6913ae119b4874339701d5d",
+    "force": false
+  }
+}
