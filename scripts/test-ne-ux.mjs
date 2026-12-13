@@ -12,7 +12,11 @@ const readLegacyPreview=()=>readFile(legacyPreview).catch(error=>{if(error.code=
 const legacyBefore=await readLegacyPreview()
 // Keep the accepted pre-KAN-109 Production baseline after this work is committed.
 const visualBaselineRevision='f2dbd6074697fafa4c5833a4c2e7b53615c3d405'
-const {protectedFiles:protectedFileCount}=checkProductIntegrity()
+// Candidate mode is opt-in and still requires the separate owner's exact,
+// unexpired manifest approval. Ordinary regression remains strict.
+const candidateIndex=process.argv.indexOf('--integrity-candidate')
+if(candidateIndex!==-1)assert(process.argv[candidateIndex+1],'Candidate manifest path required')
+const {protectedFiles:protectedFileCount}=checkProductIntegrity(candidateIndex===-1?{}:{candidateManifestPath:process.argv[candidateIndex+1]})
 await mkdir(out,{recursive:true})
 // Product integrity uses accepted Production plus the exact KAN124 allowlist.
 // The older visual/behavioral reference remains independent and unchanged.

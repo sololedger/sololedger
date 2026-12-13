@@ -53,7 +53,6 @@ interface CustomerInvoicesPanelProps {
   domesticSalesVatTreatment: DomesticSalesVatTreatment
   onUploadAttachment: (file: File) => Promise<string>
   onBookkeepingChanged: () => Promise<void>
-  onYearCloseBlockerChange: (reason: string | null) => void
 }
 
 interface InvoiceFormState {
@@ -113,7 +112,6 @@ export default function CustomerInvoicesPanel({
   domesticSalesVatTreatment,
   onUploadAttachment,
   onBookkeepingChanged,
-  onYearCloseBlockerChange,
 }: CustomerInvoicesPanelProps) {
   const [form, setForm] = useState<InvoiceFormState>(() =>
     initialForm({ vatStatus, domesticSalesVatTreatment })
@@ -187,10 +185,6 @@ export default function CustomerInvoicesPanel({
       .filter((reason): reason is string => Boolean(reason)),
     [invoices, selectedYear]
   )
-
-  useEffect(() => {
-    onYearCloseBlockerChange(yearEndBlockers[0] ?? null)
-  }, [onYearCloseBlockerChange, yearEndBlockers])
 
   const unpaidInvoices = invoices.filter(invoice => invoice.paymentStatus === 'unpaid')
   const yearEndCandidates = invoices.filter(invoice =>

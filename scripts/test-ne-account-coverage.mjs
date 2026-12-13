@@ -87,7 +87,7 @@ for (const item of cases) {
   for (const locked of [false, true]) {
     const props = { neData: report, selectedYear: year, isYearLocked: locked, onLockYear: async () => { throw Error('No writes') } }
     const html = renderToStaticMarkup(React.createElement(api.NEBilaga, props))
-    const groupedBank = row => (report.unclassifiedNegativeBankBalance ?? 0) > 1 && row.period === 'cumulative' && /^19\d{2}$/.test(row.accountNumber) && (report.negativeBankBalances ?? []).some(bank => bank.accountNumber === row.accountNumber && bank.balance === row.balance)
+    const groupedBank = row => (report.unclassifiedNegativeBankBalance ?? 0) > 0 && row.period === 'cumulative' && /^19\d{2}$/.test(row.accountNumber) && (report.negativeBankBalances ?? []).some(bank => bank.accountNumber === row.accountNumber && bank.balance === row.balance)
     assert.equal(html.includes('Konton behöver granskas före deklaration'), accountCoverage.some(row => row.status === 'review' && !groupedBank(row)))
     for (const row of accountCoverage.filter(row => row.status === 'review')) {
       assert(html.includes('Konto ' + row.accountNumber + ':'))
@@ -161,7 +161,7 @@ try {
       if (locked) await expect(page.getByText('Räkenskapsår 2026 är låst',{exact:true})).toBeVisible()
       else await expect(page.getByRole('button',{name:'Lås räkenskapsår 2026'})).toBeVisible()
       const report = reports[index].report
-      const review = report.accountCoverage.filter(row => row.status === 'review' && !((report.unclassifiedNegativeBankBalance ?? 0) > 1 && row.period === 'cumulative' && /^19\d{2}$/.test(row.accountNumber) && (report.negativeBankBalances ?? []).some(bank => bank.accountNumber === row.accountNumber && bank.balance === row.balance)))
+      const review = report.accountCoverage.filter(row => row.status === 'review' && !((report.unclassifiedNegativeBankBalance ?? 0) > 0 && row.period === 'cumulative' && /^19\d{2}$/.test(row.accountNumber) && (report.negativeBankBalances ?? []).some(bank => bank.accountNumber === row.accountNumber && bank.balance === row.balance)))
       const alert = page.getByRole('alert').filter({ hasText: 'Konton behöver granskas före deklaration' })
       await expect(alert).toHaveCount(review.length ? 1 : 0)
       if (review.length) {
