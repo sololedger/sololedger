@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "startError": "DbConnectError ECONNREFUSED 127.0.0.1:61322",
+  "supabaseCli": "2.119.0",
+  "dockerServer": "29.9.2",
+  "observations": [
+    {
+      "elapsedMs": 9637,
+      "inspect": "{\"Status\":\"created\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"0001-01-01T00:00:00Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\"}|{}|{\"kan135-b1-20261214-isolated\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"db\",\"db.supabase.internal\"],\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"\",\"EndpointID\":\"\",\"Gateway\":\"\",\"IPAddress\":\"\",\"MacAddress\":\"\",\"IPPrefixLen\":0,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":null}}",
+      "readiness": {
+        "status": 2,
+        "out": "127.0.0.1:5432 - no response",
+        "err": ""
+      }
+    },
+    {
+      "elapsedMs": 18983,
+      "inspect": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":1414,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-12-14T14:15:34.424725576Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\",\"Health\":{\"Status\":\"starting\",\"FailingStreak\":0,\"Log\":[]}}|{\"5432/tcp\":[]}|{\"kan135-b1-20261214-isolated\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"db\",\"db.supabase.internal\"],\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"2af4c59e3150bf8ce53435876fb9f87ca051ac36559180ebbb83cd4255904952\",\"EndpointID\":\"8762a341356d2d08fac703d18f2e8540da530be843d650cea729699cb36ffc33\",\"Gateway\":\"\",\"IPAddress\":\"192.168.0.2\",\"MacAddress\":\"4e:6f:88:7c:d2:d4\",\"IPPrefixLen\":20,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"supabase_db_kan135-b1-20261214\",\"db\",\"db.supabase.internal\",\"d8e91cedada2\"]}}",
+      "readiness": {
+        "status": 0,
+        "out": "127.0.0.1:5432 - accepting connections",
+        "err": ""
+      }
+    },
+    {
+      "elapsedMs": 28376,
+      "inspect": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":1414,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-12-14T14:15:34.424725576Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\",\"Health\":{\"Status\":\"healthy\",\"FailingStreak\":0,\"Log\":[{\"Start\":\"2026-12-14T14:15:44.64086941Z\",\"End\":\"2026-12-14T14:15:44.705265206Z\",\"ExitCode\":0,\"Output\":\"127.0.0.1:5432 - accepting connections\\n\"}]}}|{\"5432/tcp\":[]}|{\"kan135-b1-20261214-isolated\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"db\",\"db.supabase.internal\"],\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"2af4c59e3150bf8ce53435876fb9f87ca051ac36559180ebbb83cd4255904952\",\"EndpointID\":\"8762a341356d2d08fac703d18f2e8540da530be843d650cea729699cb36ffc33\",\"Gateway\":\"\",\"IPAddress\":\"192.168.0.2\",\"MacAddress\":\"4e:6f:88:7c:d2:d4\",\"IPPrefixLen\":20,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"supabase_db_kan135-b1-20261214\",\"db\",\"db.supabase.internal\",\"d8e91cedada2\"]}}",
+      "readiness": {
+        "status": 0,
+        "out": "127.0.0.1:5432 - accepting connections",
+        "err": ""
+      }
+    },
+    {
+      "elapsedMs": 31639,
+      "inspect": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":1414,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-12-14T14:15:34.424725576Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\",\"Health\":{\"Status\":\"healthy\",\"FailingStreak\":0,\"Log\":[{\"Start\":\"2026-12-14T14:15:44.64086941Z\",\"End\":\"2026-12-14T14:15:44.705265206Z\",\"ExitCode\":0,\"Output\":\"127.0.0.1:5432 - accepting connections\\n\"},{\"Start\":\"2026-12-14T14:15:54.702576963Z\",\"End\":\"2026-12-14T14:15:54.776016815Z\",\"ExitCode\":0,\"Output\":\"127.0.0.1:5432 - accepting connections\\n\"}]}}|{\"5432/tcp\":[]}|{\"kan135-b1-20261214-isolated\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"db\",\"db.supabase.internal\"],\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"2af4c59e3150bf8ce53435876fb9f87ca051ac36559180ebbb83cd4255904952\",\"EndpointID\":\"8762a341356d2d08fac703d18f2e8540da530be843d650cea729699cb36ffc33\",\"Gateway\":\"\",\"IPAddress\":\"192.168.0.2\",\"MacAddress\":\"4e:6f:88:7c:d2:d4\",\"IPPrefixLen\":20,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"supabase_db_kan135-b1-20261214\",\"db\",\"db.supabase.internal\",\"d8e91cedada2\"]}}",
+      "readiness": {
+        "status": 1,
+        "out": "",
+        "err": "Error response from daemon: No such container: supabase_db_kan135-b1-20261214"
+      }
+    }
+  ],
+  "conclusion": "Database becomes ready inside container; NetworkSettings.Ports contains no published binding for 5432/tcp on the internal network; CLI uses unavailable host port 61322. Not a database startup crash. Temporary remedy bypasses host publication and CLI orchestration: isolated Docker services, docker exec psql and internal HTTP signup.",
+  "limits": [
+    "Exact Docker implementation reason for suppressed mapping not independently established",
+    "Loopback relay attempt caused a separate local bind conflict and was stopped",
+    "No reinstallation, version update, permanent setting, product or migration source change",
+    "Initial standalone platform needed postgres database ownership and Storage schema initialization",
+    "SQL files executed with LF transport; original source hashes retained; no guard weakened",
+    "Standalone SQL fixture uses transaction-only SUPERUSER/INHERIT prerequisites; original flags verified restored before normal Auth signup tests",
+    "Full application/restore verification outside scope"
+  ],
+  "finished": "2026-12-14T14:27:30.298Z"
+}

@@ -1,8 +1,14 @@
 # SoloLedger Project State
 
-## Aktuell leveransstatus - KAN-141 Done 2026-12-13
+## Aktuell leveransstatus - KAN-135 verifiering godkänd 2026-12-14
 
 Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: Jessika ska kunna använda SoloLedger år efter år för tillförlitlig bokföring, fakturor, moms, bokslut och begripligt deklarationsunderlag. Korrekthet, spårbarhet, användarisolering och verkliga behov går först. Osäker -> SoloLedger gissar inte.
+
+- **KAN-135 A/B.1 godkända inom verifierad omfattning:** läsande metadata bekräftade migration `20261108161158` exakt en gång i Staging och Production, korrekt aktiv profiltrigger, identisk funktion och avsedda rättigheter. **11/11 riktade lokala kontrollpunkter PASS**: vanlig Auth-registrering efter nyinstallation/uppgradering, profilvärden, bevarande, återkörning, befintliga konflikt-/behörighetsprov och inloggning. [Godkänd verifiering och begränsningar](docs/reviews/KAN-135-B1/README.md), [samlad historik](PROJECT_ARCHIVE.md#kan-135--godkanda-verifieringar-2026-12-14).
+- **Steg C pågår, dokumentation enbart:** lokal branch `codex/KAN-135-verification-closeout`, från checkpoint `86cbcc8b0aeec0b249e73a9f902d33d2c7077df7`. Endast PROJECT_STATE/ARCHIVE och sanerat KAN-135-underlag ingår. Produktintegritet **352 filer PASS**, KAN-122/124/145:s migrationslås bevarade, kandidatregistret tomt. Produktkod, migrationer och driftmiljöer oförändrade. Ingen ny funktionell testkörning, Docker-felsökning, push eller deployment i C. Efter lokal verifieringscommit återstår godkänd slutkommentar/Done i endast KAN-135 och slutkvitto. **Nästa säkra steg efter C: invänta projektledarens slutgodkännande.**
+- Docker-begränsningen är dokumenterad: PostgreSQL blev redo internt men CLI:s värdport `61322` saknade aktiv publicering. Tillfällig lösning använde nya containrar på internt nät utan värdportar, SQL via Docker exec och vanlig intern HTTP-registrering. LF-transport och SQL-fixturens rollback-bundna rollförutsättningar redovisas. Alla nya testresurser avvecklade; tidigare 43 containrar, 15 volymer och 17 nätverk bevarade. Inget generellt CLI-/app-/återställnings-PASS påstås. **KAN-126 och Kontrollcenter lämnas oförändrade.**
+
+## Tidigare leveransstatus - KAN-141 Done 2026-12-13
 
 - **KAN-141 Done, publicerad och accepterad:** Staging **4/4 PASS**, Production **5/5 PASS**, enligt produktägarens/projektledarens godkännande i F. Production/main **2294a4cc29df9ef642266e43cde1c33bb6b5a476**, READY **dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN**. Staging **da15db26d7df2c0d4ea8ba8b0d9a730241b211b5**, READY **dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe**. Produkt-/testkod och referens överensstämmer; befintliga två Production-only workflows bevaras. Aliasar och publik Supabase-miljö verifierade i D/E.2. Ingen ny drift-/Production-dataåtkomst i F.
 - Levererat: fakturakontroll med en ägar-/årsbunden källa, skydd mot sena svar och omläsning vid NE-besök/år-/användarbyte/retry; spärr vid laddning/fel. Negativt öresavrundat 19xx-belopp spärrar över 0 kr. Absolut NE-differens över 0,01 kr spärrar och presenteras konsekvent. Serverregler, ekonomiska beräkningar, användarisolering och migrationer bevarade.
@@ -92,6 +98,6 @@ Redan genomförda beslut, återlästa utan Jira-ändring i C:
 |---|---|---|
 | [KAN-44](https://sololedger.atlassian.net/browse/KAN-44?focusedCommentId=11765) | Done | Dubblett av KAN-45; genomfört och publicerat inom KAN-45. |
 | [KAN-120](https://sololedger.atlassian.net/browse/KAN-120?focusedCommentId=11766) | To Do | Setup-/handoff-guider saknas i tidigare granskat underlag; leverans ej verifierad. Framtida guide ska passa aktuellt arbetssätt och Kontrollcentrets AI-kontext. |
-| [KAN-135](https://sololedger.atlassian.net/browse/KAN-135?focusedCommentId=11767) | In Review | Migration/testkod identifierade; tidigare testutfall/miljöstatus behöver styrkas. Bevislucka, inte konstaterat driftfel. KAN-126:s återställningsprov är separat. |
+| [KAN-135](https://sololedger.atlassian.net/browse/KAN-135?focusedCommentId=11767) | In Review vid C:s förkontroll | Decembergranskningens bevislucka kompletterad och godkänd 14 december genom A/B.1. Administrativt avslut med slutkommentar/Done är godkänt och genomförs efter lokal dokumentationscommit. KAN-126:s återställningsprov är separat. |
 
 Äldre oktoberhandoff med dåvarande produktkällor och SHA finns som daterat underlag i [arkivet](PROJECT_ARCHIVE.md#historisk-överlämning-och-verifieringsunderlag--oktober-2026); använd inte dess dåvarande start-/releaseinstruktioner som aktuellt GO.

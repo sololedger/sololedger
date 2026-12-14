@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "signal": null,
+  "stdout": "{\"_tag\":\"Error\",\"error\":{\"code\":\"DbConnectError\",\"message\":\"failed to connect to postgres: failed to connect to `host=127.0.0.1 user=postgres database=postgres`: dial error (connect ECONNREFUSED 127.0.0.1:61322)\"}}\n",
+  "stderr": "NotFound: FileSystem.readFile (C:\\Users\\Familjedator\\.supabase\\profile)\nStarting database...\nStopping containers...\nPruned containers: [dcfbcebb05a590e464c3cda5b15c3eb02ca0e637baafb4d12c1aab5eb3f7c855]\nPruned volumes: [supabase_db_kan135-b-20261214]\nPruned network: []\n"
+}

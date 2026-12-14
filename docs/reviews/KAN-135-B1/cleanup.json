@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "preCleanup": {
+    "database": "kan135_fixture",
+    "authUsers": 2,
+    "syntheticAuthUsers": 2,
+    "profiles": 2,
+    "identities": 2,
+    "sessions": 3,
+    "refreshTokens": 3,
+    "storageObjects": 0,
+    "postgresSuperuser": false,
+    "authInherit": false
+  },
+  "disposedOnlyNewResources": [
+    "kan135-b1-auth",
+    "kan135-b1-storage",
+    "kan135-b1-fixturedb"
+  ],
+  "newVolumesRemoved": [],
+  "remainingNewContainers": 0,
+  "remainingNewVolumes": 0,
+  "remainingNewNetworks": 0,
+  "databaseMemoryDisposed": true,
+  "existingResourcesPreserved": {
+    "containers": true,
+    "volumes": true,
+    "networks": true
+  },
+  "existingContainerCount": 43,
+  "existingVolumeCount": 15,
+  "existingNetworkCount": 17,
+  "verifiedAt": "2026-12-14T14:27:30.294Z"
+}

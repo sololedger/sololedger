@@ -1,0 +1,58 @@
+{
+  "task": "KAN-135 Step B",
+  "date": "2026-12-14",
+  "status": "PARTIAL",
+  "head": "86cbcc8b0aeec0b249e73a9f902d33d2c7077df7",
+  "branch": "codex/KAN-141-year-close-client",
+  "dockerServer": "29.9.2",
+  "supabaseCli": "2.119.0",
+  "project": "kan135-b-20261214",
+  "internalNetwork": true,
+  "defaultHostBinding": "127.0.0.1",
+  "databaseEndpoint": "127.0.0.1:61322",
+  "authEndpoint": "127.0.0.1:61321",
+  "preKan135InputCount": 75,
+  "targetMigration": "20261108161158_kan135_auth_profile_trigger.sql",
+  "startupAttempts": 2,
+  "blocker": {
+    "code": "DbConnectError",
+    "message": "failed to connect to postgres: failed to connect to `host=127.0.0.1 user=postgres database=postgres`: dial error (connect ECONNREFUSED 127.0.0.1:61322)"
+  },
+  "tests": {
+    "normalSignupFresh": "NOT_RUN",
+    "normalSignupUpgrade": "NOT_RUN",
+    "profileDefaults": "NOT_RUN",
+    "existingProfilePreservation": "NOT_RUN",
+    "conflictAndPrivileges": "NOT_RUN",
+    "migrationRerun": "NOT_RUN"
+  },
+  "cleanup": {
+    "newContainers": 0,
+    "newVolumes": 0,
+    "newNetworks": 0,
+    "testUsersCreated": 0,
+    "testDataWritesAttempted": false,
+    "databaseInitializationAttempted": true,
+    "existingResourcesPreserved": {
+      "containers": true,
+      "volumes": true,
+      "networks": true
+    },
+    "existingContainerCount": 43,
+    "existingVolumeCount": 15,
+    "existingNetworkCount": 17
+  },
+  "limits": [
+    "No functional PASS claimed",
+    "Database creation was attempted; SQL/Auth test execution never began",
+    "No existing databases started or restored",
+    "Docker Desktop was started and remains running",
+    "No staging or production connection",
+    "No product code, migration or integrity guard changes",
+    "No commit, push, deployment or Jira changes"
+  ],
+  "manualApprovals": {
+    "additionalOwnerDecisions": 0,
+    "scopeAuthorization": "User Step B GO; execution escalations were handled by the environment"
+  }
+}

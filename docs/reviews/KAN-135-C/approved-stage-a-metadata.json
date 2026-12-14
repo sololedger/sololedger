@@ -1,0 +1,752 @@
+{
+  "task": "KAN-135 A",
+  "observedDate": "2026-12-14",
+  "reuse": "Previously read metadata from approved step A; no new query in step C",
+  "staging": {
+    "project": "fzxqiqenqjzhlyxxpvhg",
+    "migration": [
+      {
+        "name": "kan135_auth_profile_trigger",
+        "version": "20261108161158"
+      }
+    ],
+    "function": [
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "oid": "17749",
+        "owner": "postgres",
+        "definition": "CREATE OR REPLACE FUNCTION public.handle_new_user()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\r\nBEGIN\r\n  INSERT INTO public.profiles (id, email, subscription_type, role)\r\n  VALUES (\r\n    NEW.id,\r\n    NEW.email,\r\n    'free',\r\n    'user'\r\n  )\r\n  ON CONFLICT (id) DO UPDATE\r\n    SET email = EXCLUDED.email;\r\n  RETURN NEW;\r\nEND;\r\n$function$\n"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "on_auth_user_created",
+        "type": 5,
+        "table": "auth.users",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user()"
+      }
+    ],
+    "effective_execute": [
+      {
+        "role": "postgres",
+        "execute": true
+      },
+      {
+        "role": "authenticated",
+        "execute": false
+      },
+      {
+        "role": "anon",
+        "execute": false
+      },
+      {
+        "role": "service_role",
+        "execute": false
+      },
+      {
+        "role": "supabase_auth_admin",
+        "execute": false
+      }
+    ],
+    "profile_rls": {
+      "owner": "postgres",
+      "forced": false,
+      "enabled": true
+    },
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": null,
+        "nullable": "NO"
+      },
+      {
+        "name": "subscription_type",
+        "type": "text",
+        "default": "'free'::text",
+        "nullable": "YES"
+      },
+      {
+        "name": "stripe_customer_id",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "stripe_subscription_id",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "subscription_end",
+        "type": "timestamp with time zone",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "company_name",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "org_nr",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "role",
+        "type": "text",
+        "default": "'user'::text",
+        "nullable": "YES"
+      },
+      {
+        "name": "email",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "vat_status",
+        "type": "text",
+        "default": "'unknown'::text",
+        "nullable": "NO"
+      },
+      {
+        "name": "vat_period_type",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "vat_management_from",
+        "type": "date",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "domestic_sales_vat_treatment",
+        "type": "text",
+        "default": "'unknown'::text",
+        "nullable": "NO"
+      },
+      {
+        "name": "foreign_purchase_reporting",
+        "type": "text",
+        "default": "'unknown'::text",
+        "nullable": "NO"
+      },
+      {
+        "name": "default_deduction_entitlement",
+        "type": "text",
+        "default": "'unknown'::text",
+        "nullable": "NO"
+      },
+      {
+        "name": "vat_number",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "profiles_default_deduction_entitlement_check",
+        "definition": "CHECK ((default_deduction_entitlement = ANY (ARRAY['full'::text, 'none'::text, 'unknown'::text])))"
+      },
+      {
+        "name": "profiles_domestic_sales_vat_treatment_check",
+        "definition": "CHECK ((domestic_sales_vat_treatment = ANY (ARRAY['taxable'::text, 'small_business_exempt'::text, 'mixed'::text, 'exempt_other'::text, 'unknown'::text])))"
+      },
+      {
+        "name": "profiles_foreign_purchase_reporting_check",
+        "definition": "CHECK ((foreign_purchase_reporting = ANY (ARRAY['required'::text, 'not_required'::text, 'unknown'::text])))"
+      },
+      {
+        "name": "profiles_foreign_purchase_reporting_requires_registration_check",
+        "definition": "CHECK (((foreign_purchase_reporting <> 'required'::text) OR (vat_status = 'registered'::text)))"
+      },
+      {
+        "name": "profiles_id_fkey",
+        "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "profiles_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "profiles_vat_number_swedish_format_check",
+        "definition": "CHECK (((vat_number IS NULL) OR (vat_number ~ '^SE[0-9]{12}$'::text)))"
+      },
+      {
+        "name": "profiles_vat_period_type_check",
+        "definition": "CHECK (((vat_period_type IS NULL) OR (vat_period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text]))))"
+      },
+      {
+        "name": "profiles_vat_settings_consistency_check",
+        "definition": "CHECK ((((vat_status = 'registered'::text) AND (vat_period_type IS NOT NULL) AND (vat_management_from IS NOT NULL)) OR ((vat_status = ANY (ARRAY['not_registered'::text, 'unknown'::text])) AND (vat_period_type IS NULL) AND (vat_management_from IS NULL))))"
+      },
+      {
+        "name": "profiles_vat_status_check",
+        "definition": "CHECK ((vat_status = ANY (ARRAY['registered'::text, 'not_registered'::text, 'unknown'::text])))"
+      }
+    ],
+    "tableGrants": [
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "((auth.uid() = id) OR is_admin())",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "admin_read_all_profiles",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(id = auth.uid())",
+        "roles": [
+          "public"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "profiles_self_access",
+        "schemaname": "public",
+        "with_check": "(id = auth.uid())"
+      }
+    ]
+  },
+  "production": {
+    "project": "wbaxmuvudpnkvuliicuy",
+    "migration": [
+      {
+        "name": "kan135_auth_profile_trigger",
+        "version": "20261108161158"
+      }
+    ],
+    "function": [
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "oid": "18301",
+        "owner": "postgres",
+        "definition": "CREATE OR REPLACE FUNCTION public.handle_new_user()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\r\nBEGIN\r\n  INSERT INTO public.profiles (id, email, subscription_type, role)\r\n  VALUES (\r\n    NEW.id,\r\n    NEW.email,\r\n    'free',\r\n    'user'\r\n  )\r\n  ON CONFLICT (id) DO UPDATE\r\n    SET email = EXCLUDED.email;\r\n  RETURN NEW;\r\nEND;\r\n$function$\n"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "on_auth_user_created",
+        "type": 5,
+        "table": "auth.users",
+        "enabled": "O",
+        "definition": "CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user()"
+      }
+    ],
+    "effective_execute": [
+      {
+        "role": "authenticated",
+        "execute": false
+      },
+      {
+        "role": "anon",
+        "execute": false
+      },
+      {
+        "role": "service_role",
+        "execute": false
+      },
+      {
+        "role": "postgres",
+        "execute": true
+      },
+      {
+        "role": "supabase_auth_admin",
+        "execute": false
+      }
+    ],
+    "profile_rls": {
+      "owner": "postgres",
+      "forced": false,
+      "enabled": true
+    },
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": null,
+        "nullable": "NO"
+      },
+      {
+        "name": "subscription_type",
+        "type": "text",
+        "default": "'free'::text",
+        "nullable": "YES"
+      },
+      {
+        "name": "stripe_customer_id",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "stripe_subscription_id",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "subscription_end",
+        "type": "timestamp with time zone",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "company_name",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "org_nr",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "role",
+        "type": "text",
+        "default": "'user'::text",
+        "nullable": "YES"
+      },
+      {
+        "name": "email",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "vat_status",
+        "type": "text",
+        "default": "'unknown'::text",
+        "nullable": "NO"
+      },
+      {
+        "name": "vat_period_type",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "vat_management_from",
+        "type": "date",
+        "default": null,
+        "nullable": "YES"
+      },
+      {
+        "name": "domestic_sales_vat_treatment",
+        "type": "text",
+        "default": "'unknown'::text",
+        "nullable": "NO"
+      },
+      {
+        "name": "foreign_purchase_reporting",
+        "type": "text",
+        "default": "'unknown'::text",
+        "nullable": "NO"
+      },
+      {
+        "name": "default_deduction_entitlement",
+        "type": "text",
+        "default": "'unknown'::text",
+        "nullable": "NO"
+      },
+      {
+        "name": "vat_number",
+        "type": "text",
+        "default": null,
+        "nullable": "YES"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "profiles_default_deduction_entitlement_check",
+        "definition": "CHECK ((default_deduction_entitlement = ANY (ARRAY['full'::text, 'none'::text, 'unknown'::text])))"
+      },
+      {
+        "name": "profiles_domestic_sales_vat_treatment_check",
+        "definition": "CHECK ((domestic_sales_vat_treatment = ANY (ARRAY['taxable'::text, 'small_business_exempt'::text, 'mixed'::text, 'exempt_other'::text, 'unknown'::text])))"
+      },
+      {
+        "name": "profiles_foreign_purchase_reporting_check",
+        "definition": "CHECK ((foreign_purchase_reporting = ANY (ARRAY['required'::text, 'not_required'::text, 'unknown'::text])))"
+      },
+      {
+        "name": "profiles_foreign_purchase_reporting_requires_registration_check",
+        "definition": "CHECK (((foreign_purchase_reporting <> 'required'::text) OR (vat_status = 'registered'::text)))"
+      },
+      {
+        "name": "profiles_id_fkey",
+        "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "profiles_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "profiles_vat_number_swedish_format_check",
+        "definition": "CHECK (((vat_number IS NULL) OR (vat_number ~ '^SE[0-9]{12}$'::text)))"
+      },
+      {
+        "name": "profiles_vat_period_type_check",
+        "definition": "CHECK (((vat_period_type IS NULL) OR (vat_period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text]))))"
+      },
+      {
+        "name": "profiles_vat_settings_consistency_check",
+        "definition": "CHECK ((((vat_status = 'registered'::text) AND (vat_period_type IS NOT NULL) AND (vat_management_from IS NOT NULL)) OR ((vat_status = ANY (ARRAY['not_registered'::text, 'unknown'::text])) AND (vat_period_type IS NULL) AND (vat_management_from IS NULL))))"
+      },
+      {
+        "name": "profiles_vat_status_check",
+        "definition": "CHECK ((vat_status = ANY (ARRAY['registered'::text, 'not_registered'::text, 'unknown'::text])))"
+      }
+    ],
+    "tableGrants": [
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "postgres",
+        "table_name": "profiles",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "((auth.uid() = id) OR is_admin())",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "admin_read_all_profiles",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(id = auth.uid())",
+        "roles": [
+          "public"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "profiles_self_access",
+        "schemaname": "public",
+        "with_check": "(id = auth.uid())"
+      }
+    ]
+  },
+  "excluded": "Separate KAN-145 policies omitted here; their environment difference was reported in approved step A. No customer rows were read."
+}

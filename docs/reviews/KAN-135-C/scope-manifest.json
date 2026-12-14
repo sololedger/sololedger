@@ -1,0 +1,133 @@
+{
+  "baseRevision": "86cbcc8b0aeec0b249e73a9f902d33d2c7077df7",
+  "scope": "KAN-135 documentation and existing sanitized verification evidence only",
+  "entries": [
+    {
+      "path": "PROJECT_ARCHIVE.md",
+      "bytes": 170680,
+      "sha256": "9007fe4a473dc1ae8a4d43e93fe24da8e8ffaf238e7c5be344b2fc89d9959679",
+      "gitBlobSha256": "9daffa77d3a1c610e52581663102ef37f19442ae7a2960c4a1ac6498d4ad220e"
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "bytes": 24779,
+      "sha256": "cb9e1ff87f5925752f53f553e6e4a11649d18dd95741dc94acf4d3d3875b8da8",
+      "gitBlobSha256": "85cb257cccf8a5e24c2c73c753b7e81d00dde71e00add6af31f99a79f82c27a3"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B/README.md",
+      "bytes": 3039,
+      "sha256": "0f5f6e47edbc17eb2892c3c2b8614c46140c430fe3e748a37bd4ee873c6cb8c8",
+      "gitBlobSha256": "0f5f6e47edbc17eb2892c3c2b8614c46140c430fe3e748a37bd4ee873c6cb8c8"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B/input-manifest.json",
+      "bytes": 11717,
+      "sha256": "1c1ff52dd9214ee566808e5d91d7b85e7ca7b7516c099d7a0d4ecdac15ead781",
+      "gitBlobSha256": "1c1ff52dd9214ee566808e5d91d7b85e7ca7b7516c099d7a0d4ecdac15ead781"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B/result.json",
+      "bytes": 1953,
+      "sha256": "f4942cc6c29e555c7b753db3eba5ea2e55c53bdde5eb5b08f2689711dafefc66",
+      "gitBlobSha256": "f4942cc6c29e555c7b753db3eba5ea2e55c53bdde5eb5b08f2689711dafefc66"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B/startup-diagnostic.json",
+      "bytes": 575,
+      "sha256": "66bf89226e1537ddb7dafe7e744dc9fee3607cd8c0ffa338b69a018e4d4a3e53",
+      "gitBlobSha256": "66bf89226e1537ddb7dafe7e744dc9fee3607cd8c0ffa338b69a018e4d4a3e53"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/README.md",
+      "bytes": 5669,
+      "sha256": "5547a51e8a261eed2dc35e3cc56628d621097a73174016c10b9a809e774aa96a",
+      "gitBlobSha256": "5547a51e8a261eed2dc35e3cc56628d621097a73174016c10b9a809e774aa96a"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/cleanup.json",
+      "bytes": 793,
+      "sha256": "ffd7536b0d89b1e19dbc9450f089e8addb73c43eca21707027c69ae79926b921",
+      "gitBlobSha256": "ffd7536b0d89b1e19dbc9450f089e8addb73c43eca21707027c69ae79926b921"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/diagnose-b1.mjs",
+      "bytes": 2934,
+      "sha256": "bfe8cb87d4716f617ec8fca5b7d0bcfdd3d836e3be516d57061b9eab65b19c9f",
+      "gitBlobSha256": "bfe8cb87d4716f617ec8fca5b7d0bcfdd3d836e3be516d57061b9eab65b19c9f"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/diagnosis.json",
+      "bytes": 5894,
+      "sha256": "81a1223a351f24c951f5fd67189f0d9b884c9f6411980534efdef511dc88287e",
+      "gitBlobSha256": "81a1223a351f24c951f5fd67189f0d9b884c9f6411980534efdef511dc88287e"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/existing-fixture.sql",
+      "bytes": 4726,
+      "sha256": "fa898986eeeab57430899e2293757c4841fc2b90ac032ce3c7561c43a5de66a7",
+      "gitBlobSha256": "f9022c461f8c7454425b6cd434469c9601df33add3e9bf4cc00046573a6e0857"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/finish-b1.mjs",
+      "bytes": 5991,
+      "sha256": "5c872b9fcd0251a8c55ad12040ec15db19a22d7f2a1eb815bf44501346bebc4b",
+      "gitBlobSha256": "5c872b9fcd0251a8c55ad12040ec15db19a22d7f2a1eb815bf44501346bebc4b"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/manual-b1.mjs",
+      "bytes": 2109,
+      "sha256": "7e5cafbd5562a87c0c6eef43915735707bc73300a411d29c155063cfd1a664ab",
+      "gitBlobSha256": "7e5cafbd5562a87c0c6eef43915735707bc73300a411d29c155063cfd1a664ab"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/relay-b1.mjs",
+      "bytes": 2780,
+      "sha256": "d6609faa3d905cc59b71d325da81f597aa59ef8e92c48677267abd1142d9691e",
+      "gitBlobSha256": "d6609faa3d905cc59b71d325da81f597aa59ef8e92c48677267abd1142d9691e"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/storage-b1.mjs",
+      "bytes": 2901,
+      "sha256": "45fe4fc67c89ddd9b8ab4789fc6f5582246591cd2e9060a42d2297e3819d2028",
+      "gitBlobSha256": "45fe4fc67c89ddd9b8ab4789fc6f5582246591cd2e9060a42d2297e3819d2028"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/test-b1.mjs",
+      "bytes": 9916,
+      "sha256": "8e0a72c55c1f31ff5f760581c4698235b9661115d2c92a1ffcdac7a463f6e641",
+      "gitBlobSha256": "8e0a72c55c1f31ff5f760581c4698235b9661115d2c92a1ffcdac7a463f6e641"
+    },
+    {
+      "path": "docs/reviews/KAN-135-B1/test-result.json",
+      "bytes": 17172,
+      "sha256": "71580bed0c0a667250fd2c961ac5065929d5124fdfeadf83391b09c9342f9367",
+      "gitBlobSha256": "71580bed0c0a667250fd2c961ac5065929d5124fdfeadf83391b09c9342f9367"
+    },
+    {
+      "path": "docs/reviews/KAN-135-C/README.md",
+      "bytes": 3123,
+      "sha256": "66d55b07d4403370be2bae53a0a5db34c1a1a322f6f0916d319738d7cb3792b5",
+      "gitBlobSha256": "66d55b07d4403370be2bae53a0a5db34c1a1a322f6f0916d319738d7cb3792b5"
+    },
+    {
+      "path": "docs/reviews/KAN-135-C/approved-stage-a-metadata.json",
+      "bytes": 21810,
+      "sha256": "31639c4baf5980f5ade56c0a882fd43017c27c5ad8a21800e35ad2212c15f385",
+      "gitBlobSha256": "31639c4baf5980f5ade56c0a882fd43017c27c5ad8a21800e35ad2212c15f385"
+    },
+    {
+      "path": "docs/reviews/KAN-135-C/integrity.json",
+      "bytes": 693,
+      "sha256": "173e053985a08290ed7c497b827eb22adb9ddd2113a32f6dcd69d3d43563b68e",
+      "gitBlobSha256": "173e053985a08290ed7c497b827eb22adb9ddd2113a32f6dcd69d3d43563b68e"
+    }
+  ],
+  "selfExcluded": "docs/reviews/KAN-135-C/scope-manifest.json",
+  "productChanges": 0,
+  "secretPatternScan": "PASS; no env/auth/credential files accessed",
+  "hashDomains": {
+    "sha256": "Working-copy bytes",
+    "gitBlobSha256": "Staged Git blob bytes; Git may normalize line endings"
+  }
+}
