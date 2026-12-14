@@ -1,0 +1,52 @@
+{
+  "task": "KAN-135 step C",
+  "date": "2026-12-14",
+  "status": "PASS",
+  "authorization": "Explicit user GO for local documentation commit, final comment and Done transition on KAN-135 only; owner final approval of C remains pending",
+  "verificationCheckpoint": "5deee1cd71ffb546e097b4c2d4ff18814bb4a58c",
+  "baseRevision": "86cbcc8b0aeec0b249e73a9f902d33d2c7077df7",
+  "branch": "codex/KAN-135-verification-closeout",
+  "jira": {
+    "site": "sololedger.atlassian.net",
+    "project": "KAN",
+    "projectId": "10001",
+    "issue": "KAN-135",
+    "issueId": "11168",
+    "issueType": "Bug",
+    "issueTypeId": "10010",
+    "assignee": null,
+    "previousStatus": "In Review",
+    "commentId": "11771",
+    "commentUrl": "https://sololedger.atlassian.net/browse/KAN-135?focusedCommentId=11771",
+    "transitionId": "41",
+    "statusName": "Done",
+    "statusId": "10007",
+    "resolutionName": "Done",
+    "resolutionId": "10000",
+    "updated": "2026-12-14T15:35:53.290+0100",
+    "confirmation": "addOrEditJiraIssueComment success and transitionJiraIssue returned actual Done status and resolution",
+    "otherIssuesChanged": 0
+  },
+  "productIntegrity": {
+    "status": "PASS",
+    "protectedFiles": 352,
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "kan145ExactMigrationHashPreserved": true,
+    "candidateRegistryEmpty": true
+  },
+  "functionalTestsRerunInC": false,
+  "dockerDiagnosticsPerformedInC": false,
+  "productFilesChanged": 0,
+  "migrationFilesChanged": 0,
+  "hostedWrites": 0,
+  "pushOrDeployment": false,
+  "kan126OrControlCenterChanged": false,
+  "additionalManualOwnerApprovals": 0,
+  "closeoutReceiptFiles": [
+    "PROJECT_STATE.md",
+    "PROJECT_ARCHIVE.md",
+    "docs/reviews/KAN-135-C/README.md",
+    "docs/reviews/KAN-135-C/jira-closeout.json"
+  ]
+}

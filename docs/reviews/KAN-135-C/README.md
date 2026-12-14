@@ -16,7 +16,9 @@ Ordinarie `node scripts/check-kan124-product-integrity.mjs` används, utan kandi
 
 Arbetsbas `86cbcc8b0aeec0b249e73a9f902d33d2c7077df7`. Separat lokal branch `codex/KAN-135-verification-closeout` bevarar KAN-141-branschens spets. Endast PROJECT_STATE/ARCHIVE och sanerat underlag under `docs/reviews/KAN-135-B/`, `KAN-135-B1/`, `KAN-135-C/` får ingå. Ignorerade `test-results/` med temporära körningsverktyg/metadata bevaras lokalt men ingår inte i commit. Scope och innehåll kontrolleras före lokal commit. Ingen push/deployment följer.
 
-Först sparas verifieringsunderlaget lokalt. Därefter genomförs godkänd slutkommentar och verifierad Done-övergång i KAN-135; kvittot sparas i ett kompletterande lokalt dokumentationscheckpoint. Ingen annan Jira-åtgärd ingår.
+Verifieringsunderlaget sparades först i lokal commit **`5deee1cd71ffb546e097b4c2d4ff18814bb4a58c`** med exakt 21 dokumentations-/bevisfiler. `scope-manifest.json` beskriver filernas arbetskopie-/Git-bytes i just den checkpointen och undantar endast sig självt från hashlistan. Detta är inte ett nytt produktmanifest eller en integritetsreferens.
+
+Därefter publicerades [slutkommentar 11771](https://sololedger.atlassian.net/browse/KAN-135?focusedCommentId=11771) och den läsande förkontrollens verifierade Done-övergång 41 genomfördes. Jira bekräftade **status Done (10007)** och **resolution Done (10000)**. Inga andra ärenden ändrades. [Jira-kvittot](jira-closeout.json), denna README och PROJECT_STATE/ARCHIVE sparas i ett kompletterande lokalt dokumentationscheckpoint. Inga B/B.1-filer eller funktionella resultat ändras i kvittosteget. Projektledarens slutgodkännande av C inväntas.
 
 ## Gränser
 
