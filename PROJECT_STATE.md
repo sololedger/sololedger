@@ -1,11 +1,11 @@
 # SoloLedger Project State
 
-## Aktuell leveransstatus - KAN-146 accepterad historikavvikelse 2026-12-14
+## Aktuell leveransstatus - KAN-146 Done 2026-12-14
 
 Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: Jessika ska kunna använda SoloLedger år efter år för tillförlitlig bokföring, fakturor, moms, bokslut och begripligt deklarationsunderlag. Korrekthet, spårbarhet, användarisolering och verkliga behov går först. Osäker -> SoloLedger gissar inte.
 
 - **KAN-146 A godkänt PASS inom verifierad omfattning:** läsande migrations-/definitions-/behörighetskontroll utan kundrader. Ingen saknad funktionalitet påvisad i den granskade inventarieytan. Projektledaren accepterar Productions två historiska luckor; ingen historikregistrering eller omkörning ska göras. [Verifiering, miljöskillnader och beslut](PROJECT_ARCHIVE.md#kan-146--accepterad-migrationshistorik-2026-12-14).
-- **Steg B, dokumentationsavslut:** utgår från `f7f570563b466626e8d72124e1371485dd81236d` i befintlig arbetskopia. Endast PROJECT_STATE.md och PROJECT_ARCHIVE.md ska ändras, följt av lokal dokumentationscheckpoint och uttryckligen godkänd slutkommentar/Done i KAN-146. Jira-avslutet är ännu inte utfört. Inga nya funktionella prov eller DB-anslutningar i B. KAN-126, produktkod, migrationer, integritetsspärr, driftmiljöer och Kontrollcenter 2.0.2 lämnas oförändrade; ingen push/deployment. Nästa steg efter administrativt avslut är projektledarens slutgodkännande av B.
+- **Steg B genomfört:** lokal dokumentationscheckpoint **`103ade3e524756e4b50cbf0d30486b0730730648`** på `codex/KAN-146-history-closeout`, från `f7f570563b466626e8d72124e1371485dd81236d` i befintlig arbetskopia; tidigare branchspets bevarad. Endast PROJECT_STATE.md och PROJECT_ARCHIVE.md ändrade. Ordinarie integritet **352 filer PASS**, KAN-122/124/145:s migrationslås bevarade och kandidatregistret tomt. Scope-/diffkontroll PASS; KAN-126-avsnitten är byteidentiska i Git. Därefter [slutkommentar 11772](https://sololedger.atlassian.net/browse/KAN-146?focusedCommentId=11772) publicerad och status/resolution **Done** bekräftade av Jira genom transition 41. Detta administrativa kvitto sparas i kompletterande lokal dokumentationscheckpoint. Inga nya funktionella prov eller DB-anslutningar i B. KAN-126, produktkod, migrationer, integritetsspärr, driftmiljöer och Kontrollcenter 2.0.2 oförändrade; ingen push/deployment eller annan Jira-ändring. Ett initialt GO för B, noll ytterligare manuella produktägargodkännanden. **Nästa säkra steg: invänta projektledarens slutgodkännande av B.**
 
 ## Tidigare leveransstatus - KAN-135 Done 2026-12-14
 
