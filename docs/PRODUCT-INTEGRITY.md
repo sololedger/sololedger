@@ -2,16 +2,14 @@
 
 ## Permanent referens
 
-Projektledaren godkände KAN-141 etapp B och gav separat GO för steg C:s lokala
-produktcheckpoint och nya permanenta referens. Referensen etablerades först lokalt i C. Samma godkända referens ingår nu
-i accepterad Staging och Production enligt D/E.2/F; själva referenspinnen är
-fortsatt en produktcheckpoint, inte en automatiskt uppdaterad miljörevision.
+Projektledaren godkände KAN-114/KAN-106:s lokala slutverifiering och gav separat GO i etapp 2A för produktcheckpoint, ny permanent referens och Staging-publicering. Referensen nedan är en godkänd lokal produktcheckpoint. Den påstår inte att Production redan är uppdaterad; Staging verifieras separat.
 
-- Produktcheckpoint: `96c32748acf0136a47f7201566b87919c6812397`.
-- Git-träd: `e9bd99ece096b4fb338a4595d2e9d2f1909ca78d`.
-- Manifest-SHA-256: `9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617`.
-- 352 basfiler. Alla tidigare 351 skyddade sökvägar bevaras; obligatorisk
-  KAN-145-migration ingår nu också i basträdet.
+- Produktcheckpoint: `ba24113c5e5794f3b42de317cd828a0383221d50`.
+- Git-träd: `fb4561636fa5d8d8b2b097bb0d0dc8555726f30c`.
+- Manifest-SHA-256: `8da59e72941c7954d901faa3e494dbe4d1ce51bfea704d3acb716873d89df31e`.
+- 352 basfiler. Samtliga tidigare skyddade sökvägar och KAN-122/124/145:s migrationslås bevaras.
+
+Föregående fasta referens `96c32748acf0136a47f7201566b87919c6812397` bevaras som historik i [KAN-141 C](reviews/KAN-141-C/README.md). [KAN-114/KAN-106 2A](reviews/KAN-114-106-2A/README.md) redovisar checkpoint, skyddsomfattning och publiceringsstatus.
 
 Sökvägsomfattningen är oförändrad: `src`, `supabase`, `package.json`,
 `package-lock.json`, `next.config.ts/js/mjs`, `tsconfig.json`,

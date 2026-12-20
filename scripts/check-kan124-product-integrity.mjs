@@ -11,9 +11,9 @@ import candidateApprovals from './product-candidate-approvals.json' with {type:'
 
 // Historical export name retained for callers. This pins the explicitly
 // approved local product checkpoint; it does not assert a Production release.
-export const productionRevision='96c32748acf0136a47f7201566b87919c6812397'
-const productionTree='e9bd99ece096b4fb338a4595d2e9d2f1909ca78d'
-const manifestHash='9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617'
+export const productionRevision='ba24113c5e5794f3b42de317cd828a0383221d50'
+const productionTree='fb4561636fa5d8d8b2b097bb0d0dc8555726f30c'
+const manifestHash='8da59e72941c7954d901faa3e494dbe4d1ce51bfea704d3acb716873d89df31e'
 const protectedFileCount=352
 const kan122='supabase/migrations/20261031133758_kan122_closed_year_boundary.sql'
 const kan122Hash='ccea0bda6cad36470d81a1dfcf8613933eaf2c123525240ec5970863b0cf01de'

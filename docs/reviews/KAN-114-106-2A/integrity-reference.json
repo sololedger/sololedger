@@ -1,0 +1,21 @@
+{
+  "revision": "ba24113c5e5794f3b42de317cd828a0383221d50",
+  "tree": "fb4561636fa5d8d8b2b097bb0d0dc8555726f30c",
+  "manifestHash": "8da59e72941c7954d901faa3e494dbe4d1ce51bfea704d3acb716873d89df31e",
+  "protectedFiles": 352,
+  "previousReference": "96c32748acf0136a47f7201566b87919c6812397",
+  "protectedPathSetPreserved": true,
+  "changedProductFiles": [
+    "src/app/page.tsx",
+    "src/components/AttachmentTransactionGroup.tsx",
+    "src/components/DashboardOverview.tsx",
+    "src/components/OverviewCards.tsx",
+    "src/components/ProfileSettings.tsx",
+    "src/components/PurchaseCategoryGuide.tsx",
+    "src/components/TransactionForm.tsx",
+    "src/components/TransactionTable.tsx",
+    "src/components/WithdrawalPanel.tsx"
+  ],
+  "validatorChanges": "Only three immutable pin values changed after separate GO; all comparisons, deny paths and migration locks unchanged",
+  "normalizationReceipt": "checkpoint-normalization.json"
+}
