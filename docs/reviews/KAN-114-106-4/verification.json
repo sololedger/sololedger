@@ -1,0 +1,76 @@
+{
+  "status": "PASS_DOCUMENTATION_AND_JIRA_CLOSEOUT",
+  "verifiedAt": "2026-12-20T20:34:38.475Z",
+  "productCheckpoint": "ba24113c5e5794f3b42de317cd828a0383221d50",
+  "stagingCommit": "9b297ebbb7089396745d2f58b35de7f4ea137501",
+  "productionCommit": "6cfd34f9f6cfe3cfc2a40f1816181a4e1907558e",
+  "acceptedLocalSteps": {
+    "passed": 112,
+    "total": 112
+  },
+  "acceptedRegressionSteps": {
+    "passed": 106,
+    "total": 106
+  },
+  "typeScriptAndBuild": "Previously verified PASS; reused",
+  "visualAcceptance": {
+    "staging": "Practical and visual accepted according to project manager GO",
+    "production": "Visual acceptance and stage 3 PASS accepted according to stage 4 GO"
+  },
+  "includedKan70Tests": [
+    "scripts/test-dashboard-vat.ts",
+    "scripts/test-vat-report-service.ts"
+  ],
+  "lint": {
+    "accepted": true,
+    "existingErrors": 31,
+    "existingWarnings": 2,
+    "newFindings": 0
+  },
+  "limitations": [
+    "Full hosted Auth/RPC parity not established by local synthetic tests.",
+    "No authenticated Production bookkeeping-write tests.",
+    "Server secret values not read or individually verified."
+  ],
+  "integrity": {
+    "status": "PASS",
+    "protectedFiles": 352,
+    "migrationLocksPreserved": true,
+    "registryEmpty": true
+  },
+  "jira": [
+    {
+      "key": "KAN-114",
+      "id": "11147",
+      "commentId": "11807",
+      "commentEchoVerified": true,
+      "transitionId": 41,
+      "status": "Done",
+      "resolution": "Done",
+      "verifiedUpdatedAt": "2026-12-20T21:32:37.436+0100",
+      "url": "https://sololedger.atlassian.net/browse/KAN-114",
+      "commentUrl": "https://sololedger.atlassian.net/browse/KAN-114?focusedCommentId=11807"
+    },
+    {
+      "key": "KAN-106",
+      "id": "11139",
+      "commentId": "11808",
+      "commentEchoVerified": true,
+      "transitionId": 41,
+      "status": "Done",
+      "resolution": "Done",
+      "verifiedUpdatedAt": "2026-12-20T21:32:48.203+0100",
+      "url": "https://sololedger.atlassian.net/browse/KAN-106",
+      "commentUrl": "https://sololedger.atlassian.net/browse/KAN-106?focusedCommentId=11808"
+    }
+  ],
+  "unrelatedStateSectionsPreserved": true,
+  "previousArchivePrefixPreserved": true,
+  "productOrTestChanges": false,
+  "newRegression": false,
+  "pushOrDeployment": false,
+  "databaseOrCustomerDataChanges": false,
+  "manualApprovalsThisStage": 1,
+  "additionalManualApprovals": 0,
+  "documentationCheckpoint": "The commit containing this closeout; exact SHA in final report and Git log"
+}

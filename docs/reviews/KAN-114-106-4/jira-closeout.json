@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "issues": [
+    {
+      "key": "KAN-114",
+      "id": "11147",
+      "commentId": "11807",
+      "commentEchoVerified": true,
+      "transitionId": 41,
+      "status": "Done",
+      "resolution": "Done",
+      "verifiedUpdatedAt": "2026-12-20T21:32:37.436+0100",
+      "url": "https://sololedger.atlassian.net/browse/KAN-114",
+      "commentUrl": "https://sololedger.atlassian.net/browse/KAN-114?focusedCommentId=11807"
+    },
+    {
+      "key": "KAN-106",
+      "id": "11139",
+      "commentId": "11808",
+      "commentEchoVerified": true,
+      "transitionId": 41,
+      "status": "Done",
+      "resolution": "Done",
+      "verifiedUpdatedAt": "2026-12-20T21:32:48.203+0100",
+      "url": "https://sololedger.atlassian.net/browse/KAN-106",
+      "commentUrl": "https://sololedger.atlassian.net/browse/KAN-106?focusedCommentId=11808"
+    }
+  ],
+  "changedOnlyRequestedIssues": true,
+  "fieldsChanged": [
+    "comment",
+    "status"
+  ],
+  "manualApprovalsThisStage": 1
+}
