@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "sourceStagingCommit": "9b297ebbb7089396745d2f58b35de7f4ea137501",
+  "sourceDocumentationCheckpoint": "c758f870375c69e829e5b43880c1fb820fa9fe02",
+  "previousProductionCommit": "2294a4cc29df9ef642266e43cde1c33bb6b5a476",
+  "productCheckpoint": "ba24113c5e5794f3b42de317cd828a0383221d50",
+  "allProductTestAndConfigurationGitBytesEqualStaging": true,
+  "productionWorkflowsPreserved": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "workflowBytesEqualPreviousMain": true,
+  "kan70TestsIncluded": true,
+  "reusedVerificationSteps": 112,
+  "fastForwardFromPreviousMainVerified": true,
+  "noDatabaseOrJiraChanges": true,
+  "manualApprovals": 1
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "host": "sololedger.vercel.app",
+    "alias": "sololedger.vercel.app",
+    "id": "6e365d0fec6088c81d8723513d70df67afcf1d510a6ec913237d127a06926c1b9b7430866dc37d06c2ab6ca3b092842d557e3b3bec66c7347cb8ba72e67e8b76",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "deploymentId": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN",
+    "deploymentUrl": "sololedger-jdmaq3d7b-sololedger1.vercel.app"
+  },
+  {
+    "host": "sololedger-sololedger1.vercel.app",
+    "alias": "sololedger-sololedger1.vercel.app",
+    "id": "8c7f362ec4fd505ff09c33eac673247e26bae0279f968e60e1fcafdbbe31319dc3c5c1b6665a4e0f2376004cd20ba9013f5b875ecfeb46b1fd4cf868e15702b6",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "deploymentId": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN",
+    "deploymentUrl": "sololedger-jdmaq3d7b-sololedger1.vercel.app"
+  },
+  {
+    "host": "sololedger-git-main-sololedger1.vercel.app",
+    "alias": "sololedger-git-main-sololedger1.vercel.app",
+    "id": "a707d91e14ab81b121a2001502dccabd5d407b9ef5372e183c6b4c77c729f09fb6d42fe66d336184778550d3a4a971f161ad57c079fd05279899505bb56a26b4",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "deploymentId": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN",
+    "deploymentUrl": "sololedger-jdmaq3d7b-sololedger1.vercel.app"
+  },
+  {
+    "host": "sololedger-git-staging-sololedger1.vercel.app",
+    "alias": "sololedger-git-staging-sololedger1.vercel.app",
+    "id": "f862434058ab85f9573810b3fbb5ae0ef810ff170fe65a8e0d0517870a0e8b1f10e1ee1dd51bf9177e73187e35a380e007edbf73bc1137d24a575c051448ef0c",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "deploymentId": "dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e",
+    "deploymentUrl": "sololedger-mto4t47rr-sololedger1.vercel.app"
+  }
+]
