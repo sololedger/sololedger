@@ -1,0 +1,9 @@
+Loaded env from C:\Users\Familjedator\Desktop\Sololedger-NY\.env.local
+
+Running 3 tests using 1 worker
+
+  ok 1 test-results\kan114-staging-public-1797796870106\public-auth.spec.ts:4:7 › public authentication UI › keeps a question link through reload and the signed-out reset form (4.1s)
+  ok 2 test-results\kan114-staging-public-1797796870106\public-auth.spec.ts:16:7 › public authentication UI › renders the login screen without an existing session (629ms)
+  ok 3 test-results\kan114-staging-public-1797796870106\public-auth.spec.ts:26:7 › public authentication UI › can switch between login, registration, and password reset views (1.6s)
+
+  3 passed (7.3s)

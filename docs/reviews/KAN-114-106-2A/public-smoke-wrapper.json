@@ -1,0 +1,10 @@
+{
+  "directory": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\test-results\\kan114-staging-public-1797796870106",
+  "config": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\test-results\\kan114-staging-public-1797796870106\\playwright.config.mjs",
+  "originalSpecSha256": "d59f6648c6dd0582304ff5ebf41a0ed3e4f94f31c94178502a12e79792717c80",
+  "originalAssertionsUnchanged": true,
+  "originScopedOidc": true,
+  "onlyGetHead": true,
+  "externalAndSupabaseBlocked": true,
+  "recordingsDisabled": true
+}

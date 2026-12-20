@@ -1,5 +1,17 @@
 # SoloLedger Project State
 
+## Aktuell leveransstatus – KAN-114 / KAN-106 2A, Staging 2026-12-20
+
+Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: Jessika ska kunna använda SoloLedger år efter år för tillförlitlig bokföring, fakturor, moms, bokslut och begripligt deklarationsunderlag. Korrekthet, spårbarhet och användarisolering kommer först. Osäker -> SoloLedger gissar inte.
+
+- **PASS: lokal slutverifiering och teknisk Staging-publicering. Praktisk Staging-acceptans återstår.** Samtliga designetapper godkända. 112/112 lokala körsteg inklusive 106/106 regression accepterade; befintlig lintbaslinje 31 fel och två varningar accepterad. Ingen produktändring efter godkänd design.
+- Produktcheckpoint/permanent referens **`ba24113c5e5794f3b42de317cd828a0383221d50`**, 352 skyddade filer och migrationslås KAN-122/124/145 bevarade. Endast tre fasta pinvärden uppdaterade efter separat GO. Självtest, 37 kandidatmekanismprov och strikt baseline-browserprov PASS. Kandidatregister tomt.
+- Staging **`9b297ebbb7089396745d2f58b35de7f4ea137501`**, READY **`dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e`**, rätt Git staging/Preview/projekt/team, publik Supabase **fzxqiqenqjzhlyxxpvhg**, alias/levererad klient verifierade, **3/3 publika röktester PASS**. [Staging](https://sololedger-git-staging-sololedger1.vercel.app/).
+- Production/main fortsatt **`2294a4cc29df9ef642266e43cde1c33bb6b5a476`** och READY **`dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN`**, verifierat oförändrade. Inga DB-/migrations-/kunddata-/Jira-ändringar. Serverhemligheters värden ej kontrollerade; inloggad praktisk acceptans/full hosted RPC-paritet återstår.
+- Implementationsbranch `codex/KAN-114-1b-bookkeeping-presentation` bevarad vid **`c3e995fbf96189b1d66af5b00adc71c4bbdbfb8d`**. Aktuell lokal integrationsbranch `codex/KAN-114-staging`; dokumentationskvitto efter publicerad release hålls lokalt. Två KAN-70-testfiler följde med efter uttryckligt extra GO; Production-workflows och orelaterade basändringar uteslöts. Två manuella uppdragsgodkännanden totalt.
+- [Fullständigt release-/scope-/verifieringskvitto och praktisk checklista](docs/reviews/KAN-114-106-2A/README.md). **Nästa säkra steg: invänta projektledarens beslut om praktisk Staging-acceptans. Ingen Production-publicering är godkänd.**
+
+
 ## Aktuell utvecklingsbas – KAN-141 lokal checkpoint 2026-12-13
 
 Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: Jessika ska kunna använda SoloLedger år efter år för tillförlitlig bokföring, fakturor, moms, bokslut och begripligt deklarationsunderlag. Korrekthet, spårbarhet, användarisolering och verkliga behov går först. Osäker → SoloLedger gissar inte.

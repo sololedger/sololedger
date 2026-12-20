@@ -1522,3 +1522,8 @@ Sökvägarna och startanvisningarna nedan hör till överlämningen i oktober. F
   KAN-117 är aktivt och ska inte arkiveras som slutfört.
 - Publicerad kandidat är eacdc5b. Ny P1-kod/migration/tester/docs är lokala, inte pushade.
   Ingen full HANDOFF READY deklareras. Nästa steg är ledarbeslut om blockeraren.
+
+
+## KAN-114 / KAN-106 – godkänd lokal slutverifiering och Staging 2026-12-20
+
+Godkända designetapper 1B–1D inklusive kategorihjälp 1C.2. Slutverifiering 112/112 körsteg inklusive 106/106 regression PASS via riskbaserad samlad körning och riktade omkörningar; historiska stopp/testanpassningar bevarade i underlaget. Produktcheckpoint/permanent referens `ba24113c5e5794f3b42de317cd828a0383221d50`, kontrollcheckpoint `c3e995fbf96189b1d66af5b00adc71c4bbdbfb8d`. Staging `9b297ebbb7089396745d2f58b35de7f4ea137501`, READY `dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e`, alias/Preview/Staging-Supabase verifierade, 3/3 publika röktester PASS. Fjärr-main/Production oförändrade. Praktisk produktägaracceptans återstår; ingen Production-, DB-, kunddata- eller Jira-ändring. Se [2A-slutunderlag](docs/reviews/KAN-114-106-2A/README.md). Produktmålet och prioriteringarna i AGENTS.md gäller; nästa beslut och faktisk leveransstatus finns överst i PROJECT_STATE.md.
