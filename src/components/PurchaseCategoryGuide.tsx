@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { getBookingCategory } from '@/lib/accountingKnowledge'
 import { findHelpArticle, findHelpSearchContext } from '@/lib/helpContent'
 import { purchaseGuideHelpUrl } from '@/lib/helpNavigation'
@@ -13,6 +14,7 @@ type Stage =
   | { step: 'result'; result: Result }
 
 interface Props {
+  triggerTarget: HTMLElement | null
   categories: readonly GuideCategory[]
   ready: boolean
   getVatChange: (id: string) => string | null
@@ -26,10 +28,11 @@ const answerClass = 'min-h-11 rounded-lg border border-gray-300 bg-white px-3 py
 const actionClass = 'min-h-11 rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700'
 
 export default function PurchaseCategoryGuide({
-  categories, ready, getVatChange, onChooseCategory, onOpenForeignPurchase, onOpenFixedAssets, onOpenChart,
+  triggerTarget, categories, ready, getVatChange, onChooseCategory, onOpenForeignPurchase, onOpenFixedAssets, onOpenChart,
 }: Props) {
-  const details = useRef<HTMLDetailsElement>(null)
-  const summary = useRef<HTMLElement>(null)
+  const guideId = useId()
+  const trigger = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false)
   const search = useRef<HTMLInputElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const [query, setQuery] = useState('')
@@ -51,10 +54,10 @@ export default function PurchaseCategoryGuide({
   const vatChange = selection && getVatChange(selection.category.id)
 
   useEffect(() => {
-    if (!details.current?.open) return
+    if (!open) return
     if (step === 'search') search.current?.focus()
     else heading.current?.focus()
-  }, [step])
+  }, [step, open])
 
   function advance(next: Stage, answer?: string) {
     setHistory(previous => [...previous, { stage: next, answer }])
@@ -70,9 +73,9 @@ export default function PurchaseCategoryGuide({
   }
 
   function close(restoreFocus = true) {
-    if (details.current) details.current.open = false
+    setOpen(false)
     reset()
-    if (restoreFocus) summary.current?.focus()
+    if (restoreFocus) trigger.current?.focus()
   }
 
   const bankQuestion = 'Drogs pengarna direkt från företagets bankkonto?'
@@ -172,26 +175,32 @@ export default function PurchaseCategoryGuide({
     withdrawal: selection?.guidance.categoryGuidance.summary ?? 'Kategorin Eget uttag är inte tillgänglig för ny bokföring. Kontrollera den i Kontoplan.',
   }
 
-  return (
-    <details ref={details} className="mb-4 rounded-xl border border-gray-200 bg-gray-50 px-4"
-      onToggle={event => {
-        if (event.currentTarget.open) search.current?.focus()
-        else reset()
-      }}
+  return <>
+    {triggerTarget && createPortal(
+      <button ref={trigger} type="button" aria-expanded={open} aria-controls={guideId}
+        onClick={() => { if (open) close(); else setOpen(true) }}
+        className="inline-flex min-h-9 items-center gap-1.5 rounded text-xs font-medium text-emerald-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+        <span aria-hidden="true" className="inline-flex size-3.5 items-center justify-center rounded-full border border-current text-[10px] leading-none">?</span>
+        Hjälp mig välja kategori
+      </button>, triggerTarget)}
+    <section id={guideId} aria-label="Kategoriguide" hidden={!open}
+      className="mb-4 rounded-xl border border-slate-300 bg-slate-50 p-4"
       onKeyDown={event => {
-        if (event.key === 'Escape' && details.current?.open) {
+        if (event.key === 'Escape' && open) {
           event.preventDefault()
           close()
         }
       }}>
-      <summary ref={summary} className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-gray-900">
-        Hjälp mig välja kategori
-      </summary>
-      <div className="max-w-xl space-y-3 pb-4 text-sm text-gray-800">
+      <div className="max-w-xl space-y-3 text-sm text-gray-800">
+        <p className="text-[13px] leading-relaxed text-slate-600">
+          Beskriv köpet. Guiden ställer följdfrågor innan den föreslår en kategori. Utgå från fakturans uppgifter.
+        </p>
         {step === 'search' ? (
-          <form className="space-y-3" onSubmit={event => {
-            event.preventDefault()
-            if (query.trim()) advance({ step: 'analysis' })
+          <div className="space-y-3" onKeyDown={event => {
+            if (event.key === 'Enter' && event.target === search.current) {
+              event.preventDefault()
+              if (!event.nativeEvent.isComposing && query.trim()) advance({ step: 'analysis' })
+            }
           }}>
             <label className="block font-medium">
               Vad har du köpt eller betalat?
@@ -205,12 +214,13 @@ export default function PurchaseCategoryGuide({
                 placeholder="Till exempel Meta-annonser, extern retusch eller frakt"
               />
             </label>
-            <button type="submit" className={actionClass} disabled={!query.trim()}>Sök</button>
+            <button type="button" className={actionClass} disabled={!query.trim()}
+              onClick={() => { if (query.trim()) advance({ step: 'analysis' }) }}>Sök</button>
             <a href="?help=" target="_blank" rel="noopener noreferrer"
               className="ml-3 inline-flex min-h-11 items-center font-semibold text-emerald-800 underline">
               Sök bokföringshjälp<span className="sr-only"> (öppnas i ny flik)</span>
             </a>
-          </form>
+          </div>
         ) : (
           <>
             <p className="break-words text-xs text-gray-600" aria-label="Dina svar">
@@ -321,6 +331,6 @@ export default function PurchaseCategoryGuide({
           Tillbaka går ett steg. Börja om rensar sökningen och svaren. Avbryt guiden stänger den.
         </p>}
       </div>
-    </details>
-  )
+    </section>
+  </>
 }

@@ -1,0 +1,11 @@
+(node:35584) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/src/lib/vatReportPresentation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS invoice actual loader: hide previous amounts, failure, retry, out-of-order refresh
+PASS asset actual loader: distinct technical failure, retry, out-of-order refresh
+PASS KAN117: historical managed years selectable even without journal or period rows
+PASS VAT actual period loader: immediate clear, stale response, failure and retry
+PASS KAN117: pure period reads, no legacy generation path
+PASS VAT actual report: year/period A -> B -> A invalidates pending report and settlement/movement reads
+PASS KAN81 actual report callback and guards: correct reasons, no old amounts, disabled closing/declaration, blocked action handlers return without writes

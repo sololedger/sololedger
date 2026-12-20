@@ -1,0 +1,21 @@
+(node:19224) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-company-profile.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger Company Profile Tests ===
+
+✓ VAT number is trimmed and uppercased
+✓ Empty VAT number is stored as null
+✓ Synthetic Swedish VAT number format is valid
+✓ Missing VAT number is allowed for existing companies
+✓ Swedish VAT number requires SE prefix
+✓ Swedish VAT number requires twelve digits after SE
+
+-----------------------------------
+Godkända tester: 6
+Misslyckade tester: 0
+-----------------------------------
+
+✓ Alla company profile-tester godkända.
+

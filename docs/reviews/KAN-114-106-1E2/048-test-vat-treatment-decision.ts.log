@@ -1,0 +1,105 @@
+(node:9000) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-treatment-decision.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger VAT Treatment Decision Tests ===
+
+✓ Domestic taxable sale → ready
+✓ Domestic taxable sale → valid
+✓ Domestic taxable sale → treatment code
+✓ Domestic taxable sale → base
+✓ Domestic taxable sale → output VAT
+✓ Domestic taxable sale → output field
+✓ Domestic taxable sale → base field
+✓ Domestic taxable sale → no input VAT
+✓ Unknown customer country blocks domestic sale → blocked
+✓ Unknown customer country blocks domestic sale → no fake treatment
+✓ Unknown customer country blocks domestic sale → unknown_customer_country
+✓ Non-Swedish sale is unsupported in first slice → blocked
+✓ Non-Swedish sale is unsupported in first slice → no fake treatment
+✓ Non-Swedish sale is unsupported in first slice → unsupported_vat_treatment
+✓ Domestic deductible purchase → ready
+✓ Domestic deductible purchase → valid
+✓ Domestic deductible purchase → treatment code
+✓ Domestic deductible purchase → base
+✓ Domestic deductible purchase → no output VAT
+✓ Domestic deductible purchase → input VAT
+✓ Domestic deductible purchase → input field
+✓ Domestic deductible purchase → full deduction
+✓ Unknown supplier VAT status blocks domestic purchase → blocked
+✓ Unknown supplier VAT status blocks domestic purchase → no fake treatment
+✓ Unknown supplier VAT status blocks domestic purchase → unknown_supplier_vat_charged
+✓ Domestic purchase without supplier-charged VAT is unsupported in first slice → blocked
+✓ Domestic purchase without supplier-charged VAT is unsupported in first slice → no fake treatment
+✓ Domestic purchase without supplier-charged VAT is unsupported in first slice → unsupported_vat_treatment
+✓ Domestic no-deduction purchase is outside verified first slice → blocked
+✓ Domestic no-deduction purchase is outside verified first slice → no fake treatment
+✓ Domestic no-deduction purchase is outside verified first slice → unsupported_vat_treatment
+✓ Jessika EU service no deduction → ready
+✓ Jessika EU service no deduction → valid
+✓ Jessika EU service no deduction → treatment code
+✓ Jessika EU service no deduction → acquisition base
+✓ Jessika EU service no deduction → output VAT
+✓ Jessika EU service no deduction → output field
+✓ Jessika EU service no deduction → acquisition field
+✓ Jessika EU service no deduction → no input VAT
+✓ Jessika EU service no deduction → no input field
+✓ Jessika EU service no deduction → no deduction
+✓ EU service full deduction → ready
+✓ EU service full deduction → valid
+✓ EU service full deduction → same treatment family
+✓ EU service full deduction → output VAT
+✓ EU service full deduction → output field
+✓ EU service full deduction → input VAT
+✓ EU service full deduction → input field
+✓ EU service full deduction → full deduction
+✓ Same calculation rate can appear in different treatments
+✓ Calculation rate is not the whole VAT treatment
+✓ Unknown rate blocks when VAT amount is required → blocked
+✓ Unknown rate blocks when VAT amount is required → no fake treatment
+✓ Unknown rate blocks when VAT amount is required → unknown_calculation_rate
+✓ Unknown supplier country blocks relevant purchase → blocked
+✓ Unknown supplier country blocks relevant purchase → no fake treatment
+✓ Unknown supplier country blocks relevant purchase → unknown_supplier_country
+✓ Unknown deduction entitlement blocks deductible purchase → blocked
+✓ Unknown deduction entitlement blocks deductible purchase → no fake treatment
+✓ Unknown deduction entitlement blocks deductible purchase → unknown_deduction_entitlement
+✓ Unknown supplier VAT status blocks EU service purchase → blocked
+✓ Unknown supplier VAT status blocks EU service purchase → no fake treatment
+✓ Unknown supplier VAT status blocks EU service purchase → unknown_supplier_vat_charged
+✓ Supplier-charged foreign VAT is unsupported in first slice → blocked
+✓ Supplier-charged foreign VAT is unsupported in first slice → no fake treatment
+✓ Supplier-charged foreign VAT is unsupported in first slice → unsupported_vat_treatment
+✓ Unknown VAT registration blocks EU service purchase → blocked
+✓ Unknown VAT registration blocks EU service purchase → no fake treatment
+✓ Unknown VAT registration blocks EU service purchase → unknown_vat_registration_status
+✓ Unknown foreign purchase reporting blocks EU service purchase → blocked
+✓ Unknown foreign purchase reporting blocks EU service purchase → no fake treatment
+✓ Unknown foreign purchase reporting blocks EU service purchase → unknown_foreign_purchase_reporting
+✓ Partial deduction is unsupported in first slice → blocked
+✓ Partial deduction is unsupported in first slice → no fake treatment
+✓ Partial deduction is unsupported in first slice → unsupported_vat_treatment
+✓ Unknown domestic sales treatment blocks domestic sale → blocked
+✓ Unknown domestic sales treatment blocks domestic sale → no fake treatment
+✓ Unknown domestic sales treatment blocks domestic sale → unknown_domestic_sales_vat_treatment
+✓ Mixed domestic sales treatment is unsupported in first slice → blocked
+✓ Mixed domestic sales treatment is unsupported in first slice → no fake treatment
+✓ Mixed domestic sales treatment is unsupported in first slice → unsupported_vat_treatment
+✓ Infinite amount blocks treatment → blocked
+✓ Infinite amount blocks treatment → no fake treatment
+✓ Infinite amount blocks treatment → invalid_amount
+✓ Negative amount blocks treatment → blocked
+✓ Negative amount blocks treatment → no fake treatment
+✓ Negative amount blocks treatment → invalid_amount
+✓ Invalid CompanyVatProfile blocks before treatment → blocked
+✓ Invalid CompanyVatProfile blocks before treatment → no fake treatment
+✓ Invalid CompanyVatProfile blocks before treatment → foreign_purchase_reporting_requires_registration
+
+-----------------------------------
+Godkända tester: 90
+Misslyckade tester: 0
+-----------------------------------
+
+✓ Alla VAT treatment decision-tester godkända.
+

@@ -1,0 +1,21 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "manifestSha256": "90a2cb9bcaf5f3f5d860ccca1cb5ffb4c415bd633b6f7880c5bce87aa73f1288",
+  "previousManifestSha256": "3e6960c94c43b49ecab094c3905ae298969e9210cb3cf20b939403933adf3461",
+  "productFiles": 9,
+  "unchangedProtectedFiles": 343,
+  "productBytesUnchanged": true,
+  "supportFiles": 125,
+  "verificationInputs": 212,
+  "changedTests": [
+    "scripts/kan114-local-preview.mjs",
+    "scripts/test-standard-booking-browser.mjs",
+    "scripts/test-transaction-attachment-ui.mjs"
+  ],
+  "syntaxChecks": "PASS for all three scripts",
+  "diffCheck": "PASS",
+  "functionalReruns": 0,
+  "registryEmpty": true,
+  "candidateWithoutApprovalDenied": true,
+  "preservedPassResults": 109
+}

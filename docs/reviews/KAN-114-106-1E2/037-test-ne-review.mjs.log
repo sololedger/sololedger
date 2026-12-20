@@ -1,0 +1,18 @@
+PASS unchanged NE amounts/warnings and read RPCs against exact Production service
+PASS actual review service, exact account provenance, historical R1/R2 and correction signs
+PASS used zero account retained only in review; originals and reversal both traceable
+PASS cumulative balances/IB, shared tax netting, B10 explanatory sources and tax adjustments
+PASS existing KAN-77/90/91/92/93 warnings and unknown name are visible
+PASS missing historical decision stays provisional without consulting current profile
+PASS owner mismatch and changed session rejected before exposing data
+PASS foreign transaction, foreign journal and foreign decision fail closed
+PASS read error, missing exact count and changed account balance fail closed
+PASS missing/invalid snapshot or decision summary never produces a complete view
+PASS more than 1000 journal rows are loaded with exact count, not silently truncated
+PASS default view still omits zero accounts, review remains non-mutating
+PASS next-year loss keeps annual result separate from cumulative equity explanation
+PASS nullable unused debit/credit follows deployed SQL coalesce, invalid values fail closed
+PASS actual NE integration is available in locked and open years without extra reads while closed
+PASS KAN-101: every rendered currency amount equals Production, for profit/loss/zero and locked/open views
+PASS browser: desktop 1440, mobile 390/320, actual React drilldown, zero network, no writes/errors/overflow, year/owner stale response and read error
+PASS KAN-94: 16 focused service/model control groups + 3 browser widths

@@ -1,0 +1,89 @@
+PASS KAN-129: 1440px, locked=false, unique/shared originals, labels, history, permission denial, frozen accounting input
+PASS KAN-129: 1440px, locked=true, unique/shared originals, labels, history, permission denial, frozen accounting input
+PASS KAN-129: 390px, locked=false, unique/shared originals, labels, history, permission denial, frozen accounting input
+PASS KAN-129: 390px, locked=true, unique/shared originals, labels, history, permission denial, frozen accounting input
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toContainText(expected) failed
+
+Locator: getByRole('region', { name: 'Gemensamt underlag' }).visible()
+Timeout: 5000ms
+- Expected substring  - 1
++ Received string     + 2
+
+- Debet: 228,00 kr · Kredit: 0,00 kr
++ Gemensamt underlag2026-10-03 – 2026-10-162 verifikationerVisa gemensam bilagaDölj verifikationerVER-201 · 2026-10-16Belopp: 228,00 krFULL ORIGINAL A — teknisk text uid-X
++ Andra radenKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigeraVER-202 · 2026-10-03Belopp: 57,00 krFULL ORIGINAL BKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigera
+
+Call log:
+  - Expect "toContainText" getByRole('region', { name: 'Gemensamt underlag' }).visible() with timeout 5000ms
+  - waiting for getByRole('region', { name: 'Gemensamt underlag' }).visible()
+    13 × locator resolved to <section tabindex="-1" aria-label="Gemensamt underlag" class="min-w-0 scroll-mt-6 rounded-xl border border-gray-200 bg-gray-50 p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 md:p-4">…</section>
+       - unexpected value "Gemensamt underlag2026-10-03 – 2026-10-162 verifikationerVisa gemensam bilagaDölj verifikationerVER-201 · 2026-10-16Belopp: 228,00 krFULL ORIGINAL A — teknisk text uid-X
+Andra radenKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigeraVER-202 · 2026-10-03Belopp: 57,00 krFULL ORIGINAL BKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigera"
+
+    at captureRawStack (C:\Users\Familjedator\Desktop\Sololedger-NY\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+    at callMatcherAsStep (C:\Users\Familjedator\Desktop\Sololedger-NY\node_modules\playwright\lib\matchers\expect.js:13310:57)
+    at Object.toContainText (C:\Users\Familjedator\Desktop\Sololedger-NY\node_modules\playwright\lib\matchers\expect.js:13302:23)
+    at C:\Users\Familjedator\Desktop\Sololedger-NY\scripts\test-transaction-attachment-ui.mjs:190:25 {
+  matcherResult: {
+    name: 'toContainText',
+    expected: 'Debet: 228,00 kr · Kredit: 0,00 kr',
+    message: 'expect(locator).toContainText(expected) failed\n' +
+      '\n' +
+      "Locator: getByRole('region', { name: 'Gemensamt underlag' }).visible()\n" +
+      'Timeout: 5000ms\n' +
+      '- Expected substring  - 1\n' +
+      '+ Received string     + 2\n' +
+      '\n' +
+      '- Debet: 228,00 kr · Kredit: 0,00 kr\n' +
+      '+ Gemensamt underlag2026-10-03 – 2026-10-162 verifikationerVisa gemensam bilagaDölj verifikationerVER-201 · 2026-10-16Belopp: 228,00 krFULL ORIGINAL A — teknisk text uid-X\n' +
+      '+ Andra radenKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigeraVER-202 · 2026-10-03Belopp: 57,00 krFULL ORIGINAL BKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigera\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toContainText" getByRole('region', { name: 'Gemensamt underlag' }).visible() with timeout 5000ms\n` +
+      "  - waiting for getByRole('region', { name: 'Gemensamt underlag' }).visible()\n" +
+      '    13 × locator resolved to <section tabindex="-1" aria-label="Gemensamt underlag" class="min-w-0 scroll-mt-6 rounded-xl border border-gray-200 bg-gray-50 p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 md:p-4">…</section>\n' +
+      '       - unexpected value "Gemensamt underlag2026-10-03 – 2026-10-162 verifikationerVisa gemensam bilagaDölj verifikationerVER-201 · 2026-10-16Belopp: 228,00 krFULL ORIGINAL A — teknisk text uid-X\n' +
+      'Andra radenKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigeraVER-202 · 2026-10-03Belopp: 57,00 krFULL ORIGINAL BKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigera"\n',
+    pass: false,
+    actual: 'Gemensamt underlag2026-10-03 – 2026-10-162 verifikationerVisa gemensam bilagaDölj verifikationerVER-201 · 2026-10-16Belopp: 228,00 krFULL ORIGINAL A — teknisk text uid-X\n' +
+      'Andra radenKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigeraVER-202 · 2026-10-03Belopp: 57,00 krFULL ORIGINAL BKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigera',
+    log: [
+      `  - Expect "toContainText" getByRole('region', { name: 'Gemensamt underlag' }).visible() with timeout 5000ms`,
+      "  - waiting for getByRole('region', { name: 'Gemensamt underlag' }).visible()",
+      '    13 × locator resolved to <section tabindex="-1" aria-label="Gemensamt underlag" class="min-w-0 scroll-mt-6 rounded-xl border border-gray-200 bg-gray-50 p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 md:p-4">…</section>',
+      '       - unexpected value "Gemensamt underlag2026-10-03 – 2026-10-162 verifikationerVisa gemensam bilagaDölj verifikationerVER-201 · 2026-10-16Belopp: 228,00 krFULL ORIGINAL A — teknisk text uid-X\n' +
+        'Andra radenKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigeraVER-202 · 2026-10-03Belopp: 57,00 krFULL ORIGINAL BKonto 1930KreditKonto 5420DebetBilaga: gemensamt underlag, öppnas ovan.Hantera bilagaKorrigera"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- region "Gemensamt underlag":\n' +
+      '  - heading "Gemensamt underlag" [level=3]\n' +
+      '  - paragraph: 2026-10-03 – 2026-10-16\n' +
+      '  - paragraph: 2 verifikationer\n' +
+      '  - button "Visa gemensam bilaga"\n' +
+      '  - button "Dölj verifikationer" [expanded]\n' +
+      '  - article "VER-201":\n' +
+      '    - paragraph: VER-201 · 2026-10-16\n' +
+      '    - paragraph: "Belopp: 228,00 kr"\n' +
+      '    - paragraph: FULL ORIGINAL A — teknisk text uid-X Andra raden\n' +
+      '    - button "Konto 1930, Kredit, visa kontodetaljer": Konto 1930 Kredit\n' +
+      '    - button "Konto 5420, Debet, visa kontodetaljer": Konto 5420 Debet\n' +
+      '    - paragraph: "Bilaga: gemensamt underlag, öppnas ovan."\n' +
+      '    - button "Hantera bilaga"\n' +
+      '    - button "Korrigera"\n' +
+      '  - article "VER-202":\n' +
+      '    - paragraph: VER-202 · 2026-10-03\n' +
+      '    - paragraph: "Belopp: 57,00 kr"\n' +
+      '    - paragraph: FULL ORIGINAL B\n' +
+      '    - button "Konto 1930, Kredit, visa kontodetaljer": Konto 1930 Kredit\n' +
+      '    - button "Konto 5420, Debet, visa kontodetaljer": Konto 5420 Debet\n' +
+      '    - paragraph: "Bilaga: gemensamt underlag, öppnas ovan."\n' +
+      '    - button "Hantera bilaga"\n' +
+      '    - button "Korrigera"'
+  }
+}
+
+Node.js v24.15.0

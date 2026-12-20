@@ -1,0 +1,1 @@
+PASS KAN-97 static migration inventory/ACL/ownership/deletion contracts; NOT a database execution test

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 import { chromium } from '@playwright/test'
+import ts from 'typescript'
 
 // Exercise the real React hook, boundary, dashboard and NE in Chromium.
 // All data dependencies are replaced at bundle time; no network/DB is used.
@@ -116,7 +117,17 @@ try {
   assert.match(source, /<AccountingDataBoundary[\s\S]*<DashboardOverview[\s\S]*<NEBilaga[\s\S]*<\/AccountingDataBoundary>/)
   const dashboard = await readFile('src/components/DashboardOverview.tsx', 'utf8')
   assert.match(dashboard, /<OverviewCards\b/)
-  assert.match(source, /<DashboardOverview\s+owner=\{user.id\}/)
+  const tree = ts.createSourceFile('page.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const dashboards = []
+  const visit = node => {
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText(tree) === 'DashboardOverview') dashboards.push(node)
+    ts.forEachChild(node, visit)
+  }
+  visit(tree)
+  assert.equal(dashboards.length, 1)
+  const owner = dashboards[0].attributes.properties.find(prop => ts.isJsxAttribute(prop) && prop.name.getText(tree) === 'owner')
+  assert(owner?.initializer && ts.isJsxExpression(owner.initializer))
+  assert.equal(owner.initializer.expression?.getText(tree), 'user.id')
   for (const component of ['CustomerInvoicesPanel', 'FixedAssetsPanel', 'NEBilaga']) {
     assert.match(source, new RegExp(`<${component}\\s+key=\\{\x60\\$\\{user.id\\}:\\$\\{selectedYear\\}\x60\\}`))
   }

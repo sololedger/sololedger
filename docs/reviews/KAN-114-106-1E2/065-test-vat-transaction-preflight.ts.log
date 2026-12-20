@@ -1,0 +1,70 @@
+(node:6964) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-transaction-preflight.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger VAT V2 Transaction Preflight Tests ===
+
+✓ EU service, no supplier VAT, full deduction, 25 percent -> ready
+✓ Supported path -> treatment code
+✓ Supported path -> acquisition base
+✓ Supported path -> output VAT
+✓ Supported path -> deductible calculated input VAT
+✓ Supported path -> full deduction
+✓ Supported path -> supplier country fact is preserved
+✓ Supported path -> profile default deduction source is preserved
+✓ Supported software/subscription derives 25 percent -> ready
+✓ Software/subscription -> service fact
+✓ Software/subscription -> 25 percent derived rate
+✓ Software/subscription -> business classification preserved
+✓ Missing supplier country blocks -> blocked
+✓ Missing supplier country blocks -> unknown_supplier_country
+✓ Swedish supplier is not misclassified as EU reverse charge -> blocked
+✓ Swedish supplier is not misclassified as EU reverse charge -> unsupported_vat_treatment
+✓ Non-EU supplier does not become EU reverse charge -> blocked
+✓ Non-EU supplier does not become EU reverse charge -> unsupported_vat_treatment
+✓ Supplier-charged VAT blocks -> blocked
+✓ Supplier-charged VAT blocks -> unsupported_vat_treatment
+✓ Goods do not become supported service path -> blocked
+✓ Goods do not become supported service path -> unsupported_vat_treatment
+✓ Unknown VAT registration blocks -> blocked
+✓ Unknown VAT registration blocks -> unknown_vat_registration_status
+✓ Unknown foreign purchase reporting blocks -> blocked
+✓ Unknown foreign purchase reporting blocks -> unknown_foreign_purchase_reporting
+✓ Not VAT registered does not become supported EU service path -> blocked
+✓ Not VAT registered does not become supported EU service path -> unsupported_vat_treatment
+✓ Foreign purchase reporting not required does not become supported EU service path -> blocked
+✓ Foreign purchase reporting not required does not become supported EU service path -> unsupported_vat_treatment
+✓ Unknown deduction entitlement blocks -> blocked
+✓ Unknown deduction entitlement blocks -> unknown_deduction_entitlement
+✓ EU service, no supplier VAT, no deduction, 25 percent -> ready
+✓ No-deduction path -> calculated output VAT
+✓ EU service transaction override to no deduction -> ready
+✓ Transaction override no deduction -> no deductible input VAT
+✓ Transaction override no deduction -> override source preserved
+✓ No-deduction path -> no deductible input VAT
+✓ No-deduction path -> no field 48
+✓ No-deduction path -> no deduction entitlement
+✓ Partial deduction remains deferred -> blocked
+✓ Partial deduction remains deferred -> unsupported_vat_treatment
+✓ 12 percent rate does not become bookable -> blocked
+✓ 12 percent rate does not become bookable -> unsupported_vat_v2_persistence_path
+✓ 6 percent rate does not become bookable -> blocked
+✓ 6 percent rate does not become bookable -> unsupported_vat_v2_persistence_path
+✓ 0 percent rate does not become bookable -> blocked
+✓ 0 percent rate does not become bookable -> unsupported_vat_v2_persistence_path
+✓ Explicit acquisition base is independent from ordinary amount -> ready
+✓ Preflight uses explicit acquisition base, not ordinary VAT-inclusive amount
+✓ Preflight does not extract VAT from ordinary amount
+✓ Missing acquisition base blocks -> blocked
+✓ Missing acquisition base blocks -> invalid_amount
+✓ Zero acquisition base does not become bookable -> blocked
+✓ Zero acquisition base does not become bookable -> invalid_amount
+
+-----------------------------------
+Godkända tester: 55
+Misslyckade tester: 0
+-----------------------------------
+
+✓ Alla VAT V2 transaction preflight-tester godkända.
+

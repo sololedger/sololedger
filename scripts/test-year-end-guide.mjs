@@ -39,7 +39,7 @@ const bundle = await build({ stdin: { contents: entry, loader: 'tsx', resolveDir
   })
   b.onLoad({ filter: /.*/, namespace: 'offline' }, args => ({ contents: mock[args.path] || (args.path === 'panel-NEBilaga'
     ? `import Guide from './src/components/NEDeclarationGuide';export default function Panel(p){return <section data-panel="NEBilaga">NEBilaga<span>{p.selectedYear}</span><Guide key={p.userId+':'+p.selectedYear+':'+p.companyName} year={p.selectedYear} companyName={p.companyName} onOpenYearEnd={p.onOpenYearEnd} initialOpenDetails={p.initialGuideOpenDetails}/></section>}`
-    : `export default function Panel(p){if('isOpen' in p&&!p.isOpen)return null;return <section data-panel="${args.path.slice(6)}">${args.path.slice(6)}<span>{p.selectedYear??'egen period'}</span>{p.onOpenPaymentAccountSettings&&<button onClick={p.onOpenPaymentAccountSettings}>Öppna betalningskonton i Profil</button>}{p.children}</section>}`), loader: 'tsx', resolveDir: process.cwd() }))
+    : `export default function Panel(p){if('isOpen' in p&&!p.isOpen)return null;return <section data-panel="${args.path.slice(6)}">${args.path.slice(6)}<span>{p.selectedYear??'egen period'}</span>{p.onOpenPaymentAccountSettings&&<button onClick={p.onOpenPaymentAccountSettings}>Öppna betalningskonton i Profil</button>}{p.children}</section>}`) + (args.path === 'panel-DashboardOverview' ? '\nexport function TaxSettingsSection(){throw Error("Tax settings outside year-end fixture scope")}' : ''), loader: 'tsx', resolveDir: process.cwd() }))
 } }] })
 const css = (await postcss([tailwind({ base: process.cwd() })]).process(await readFile('src/app/globals.css', 'utf8'), { from: 'src/app/globals.css' })).css
 

@@ -1,0 +1,10 @@
+{
+  "mode": "smoke",
+  "startedAt": "2026-12-20T18:40:57.795Z",
+  "finishedAt": "2026-12-20T18:41:24.386Z",
+  "status": "PASS",
+  "code": 0,
+  "signal": null,
+  "environment": "Loopback application, allowlisted staging URL with synthetic non-working keys; no login/DB writes",
+  "port": 3115
+}

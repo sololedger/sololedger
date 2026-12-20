@@ -1,6 +1,6 @@
 'use client'
 import { standardBookingAmountError } from '@/lib/standardBookingAmount'
-import { useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import FavoriteChips, { Favorite } from './FavoriteChips'
 import AccountingAttachmentHistory from './AccountingAttachmentHistory'
 import SwedishDateInput from './SwedishDateInput'
@@ -193,6 +193,9 @@ export default function TransactionForm({
   onOpenFixedAssets,
   onOpenChart,
 }: TransactionFormProps) {
+  const formFieldId = useId()
+  const modeHelpId = useId()
+  const [categoryHelpTarget, setCategoryHelpTarget] = useState<HTMLDivElement | null>(null)
   const [ordinaryAmountSubmitAttempted, setOrdinaryAmountSubmitAttempted] = useState(false)
   const [favName, setFavName] = useState('')
   const [showFavInput, setShowFavInput] = useState(false)
@@ -211,6 +214,14 @@ export default function TransactionForm({
     typeof createVatV2RuntimeSubmitGuard
   > | null>(null)
   const vatV2StatusRef = useRef<HTMLDivElement | null>(null)
+  // Presentation only: show the reset notice when the user has foreign draft facts.
+  const hasForeignDraft = vatV2Facts.supplierCountry !== initialVatV2Facts.supplierCountry ||
+    vatV2Facts.purchaseClassification !== initialVatV2Facts.purchaseClassification ||
+    vatV2Facts.supplierVatCharged !== initialVatV2Facts.supplierVatCharged ||
+    vatV2Facts.calculationRate !== initialVatV2Facts.calculationRate ||
+    vatV2Facts.acquisitionBaseAmount !== initialVatV2Facts.acquisitionBaseAmount ||
+    vatV2Facts.deductionEntitlement !== initialVatV2Facts.deductionEntitlement ||
+    vatV2PaymentSourceChoice !== 'business_account'
   const isNotVatRegistered = vatStatus === 'not_registered'
   const ordinarySalesVatPolicy =
     getOrdinarySalesVatPolicy(domesticSalesVatTreatment)
@@ -590,12 +601,42 @@ export default function TransactionForm({
 
   return (
     <div
-      className={`bg-white rounded-[2.5rem] border p-4 sm:p-8 mb-6 shadow-sm transition-all ${
+      className={`bg-white rounded-2xl border p-4 sm:p-5 mb-5 shadow-sm transition-all [&_input]:focus-visible:outline-2 [&_input]:focus-visible:outline-offset-2 [&_select]:focus-visible:outline-2 [&_select]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-2 [&_button]:focus-visible:outline-offset-2 ${vatV2AssessmentEnabled ? '[&_input]:focus-visible:outline-blue-700 [&_select]:focus-visible:outline-blue-700 [&_button]:focus-visible:outline-blue-700' : '[&_input]:focus-visible:outline-emerald-700 [&_select]:focus-visible:outline-emerald-700 [&_button]:focus-visible:outline-emerald-700'} ${
         editingId
           ? 'border-amber-300 shadow-amber-100'
           : 'sl-section-shell'
       }`}
     >
+      <h2 className="mb-4 text-lg font-semibold text-slate-900">
+        {editingId ? editingBooked ? 'Hantera bilaga' : 'Redigera bokföringshändelse' : 'Registrera bokföringshändelse'}
+      </h2>
+      {showVatV2Assessment && (
+        <div className="mb-4">
+          <div role="group" aria-label="Bokföringssätt" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button type="button" aria-label="Vanlig bokföring" aria-pressed={!vatV2Facts.enabled} aria-describedby={modeHelpId}
+              disabled={isYearLocked} onClick={() => { if (vatV2Facts.enabled) handleVatV2Toggle(false) }}
+              className={`min-h-11 rounded-xl border px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${!vatV2Facts.enabled ? 'border-emerald-700 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-700' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}`}>
+              <span className="block text-sm font-semibold">Vanlig bokföring</span>
+              <span className="mt-1 block text-[13px] leading-relaxed">Svenska inköp, intäkter, egna insättningar och uttag.</span>
+            </button>
+            <button type="button" aria-label="Utlandsköp" aria-pressed={vatV2Facts.enabled} aria-describedby={modeHelpId}
+              disabled={isYearLocked} onClick={() => { if (!vatV2Facts.enabled) handleVatV2Toggle(true) }}
+              className={`min-h-11 rounded-xl border px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${vatV2Facts.enabled ? 'border-blue-700 bg-blue-50 text-blue-950 ring-1 ring-blue-700' : 'border-blue-300 bg-blue-50/40 text-blue-950 hover:bg-blue-50'}`}>
+              <span className="block text-sm font-semibold"><span aria-hidden="true" className="mr-1">🌐</span> Utlandsköp</span>
+              <span className="mt-1 block text-[13px] leading-relaxed">Köp från utländsk leverantör, även digitala tjänster.</span>
+            </button>
+          </div>
+          <p id={modeHelpId} className="mt-3 text-[13px] leading-relaxed text-slate-600">
+            Adobe, Google och Microsoft kan fakturera från olika länder. Kontrollera säljare, land och moms på fakturan – namnet avgör inte.
+          </p>
+          {vatV2Facts.enabled && hasForeignDraft && <p role="status" className="mt-2 text-[13px] leading-relaxed text-blue-900">
+            Byte till Vanlig bokföring rensar utlandsuppgifterna och återställer betalningsvalet. Datum, beskrivning och bilaga behålls.
+          </p>}
+          {!vatV2Facts.enabled && periodisera && <p role="status" className="mt-2 text-[13px] leading-relaxed text-slate-700">
+            Väljer du Utlandsköp stängs periodiseringen av.
+          </p>}
+        </div>
+      )}
       {/* Favorit-chips — visas bara när man inte redigerar */}
       {!editingId && (
         <FavoriteChips
@@ -608,33 +649,15 @@ export default function TransactionForm({
 
       {selectedCategoryError && <p role="alert" className="mb-3 text-sm text-amber-800">{selectedCategoryError}</p>}
       {editingId && <AccountingAttachmentHistory owner={userId} entityType="transaction" entityId={editingId} locked={isYearLocked} onUpload={onUploadAttachment} />}
-      {showVatV2Assessment && showOrdinaryV1Fields && !isYearLocked && (
-        <PurchaseCategoryGuide
-          categories={kontoplan}
-          ready={kontoplanReady}
-          getVatChange={guideVatChange}
-          onChooseCategory={id => {
-            if (categoryError(id)) return
-            if (guideChangesCategoryFields(id)) selectCategory(id)
-            categorySelectRef.current?.focus()
-          }}
-          onOpenForeignPurchase={() => {
-            handleVatV2Toggle(true)
-            requestAnimationFrame(() => supplierCountryRef.current?.focus())
-          }}
-          onOpenFixedAssets={onOpenFixedAssets}
-          onOpenChart={onOpenChart}
-        />
-      )}
       <form onSubmit={vatV2AssessmentEnabled ? handleVatV2Submit : handleOrdinarySubmit}>
         {editingBooked ? (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-100 bg-amber-50/60 px-5 py-4">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wide text-amber-600">
+              <p className="text-[13px] font-semibold text-amber-600">
                 Hantera bilaga
               </p>
 
-              <p className="mt-1 text-[10px] font-medium text-gray-500">
+              <p className="mt-1 text-[13px] font-medium text-slate-600">
                 Verifikationen är bokförd och låst. Här kan du komplettera eller byta bilaga.
               </p>
             </div>
@@ -643,17 +666,17 @@ export default function TransactionForm({
             <button
               type="button"
               onClick={onCancelEdit}
-              className="hidden lg:block text-[10px] font-black uppercase text-gray-400 hover:text-gray-600 transition-colors"
+              className="hidden lg:block text-[13px] font-semibold text-slate-600 hover:text-gray-600 transition-colors"
             >
               Avbryt
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 items-end mb-4">
+          <div className={`grid grid-cols-2 lg:grid-cols-12 gap-3 items-start lg:items-end mb-4 ${showVatV2Assessment && showOrdinaryV1Fields && !isYearLocked ? `lg:gap-y-12 ${showOrdinaryInputVatDeduction ? '' : 'lg:pb-9'}` : ''}`}>
 
             {/* Datum */}
             <div className="lg:col-span-2 flex flex-col gap-1">
-              <label className="text-[9px] font-black text-gray-500 uppercase ml-1">
+              <label className="text-[13px] font-semibold text-slate-600 ml-1">
                 Datum
               </label>
 
@@ -668,9 +691,9 @@ export default function TransactionForm({
                   })
                   setVatV2BlockedSubmitAttempted(false)
                 }}
-                className={`p-3 rounded-xl border outline-none font-bold text-xs transition-colors ${
+                className={`p-3 rounded-xl border outline-none font-medium text-sm transition-colors ${
                   editingBooked || isYearLocked
-                    ? 'border-gray-100 bg-gray-100 text-gray-400 cursor-not-allowed'
+                    ? 'border-gray-100 bg-gray-100 text-slate-600 cursor-not-allowed'
                     : 'border-gray-200 bg-white text-gray-700 shadow-sm focus:border-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-100'
                 } ${isYearLocked ? 'opacity-40' : ''}`}
                 required
@@ -678,8 +701,8 @@ export default function TransactionForm({
             </div>
 
             {showOrdinaryV1Fields && (
-              <div className="lg:col-span-3 flex flex-col gap-1">
-                <label className="text-[9px] font-black text-gray-500 uppercase ml-1">
+              <div className="relative lg:col-span-3 flex flex-col gap-1">
+                <label className="text-[13px] font-semibold text-slate-600 ml-1">
                   Kategori
                 </label>
 
@@ -690,10 +713,10 @@ export default function TransactionForm({
                   disabled={editingBooked || isYearLocked || (!editingId && !kontoplanReady)}
                   aria-label="Kategori"
                   required
-                  className={`p-3 rounded-xl outline-none font-bold text-xs ${
+                  className={`p-3 rounded-xl outline-none font-medium text-sm ${
                     editingBooked || isYearLocked
-                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                      : 'bg-gray-50 cursor-pointer'
+                      ? 'bg-gray-100 text-slate-600 cursor-not-allowed'
+                      : 'border border-slate-300 bg-white text-slate-800 cursor-pointer'
                   } ${isYearLocked ? 'opacity-40' : ''}`}
                 >
                   {(() => {
@@ -755,6 +778,7 @@ export default function TransactionForm({
                     )
                   })()}
                 </select>
+                {showVatV2Assessment && !isYearLocked && <div ref={setCategoryHelpTarget} className="lg:absolute lg:top-full lg:left-0 lg:mt-1" />}
               </div>
             )}
 
@@ -762,12 +786,13 @@ export default function TransactionForm({
             <div className={`col-span-2 flex flex-col gap-1 ${
               vatV2AssessmentEnabled ? 'lg:col-span-6' : 'lg:col-span-3'
             }`}>
-              <label className="text-[9px] font-black text-gray-500 uppercase ml-1">
+              <label htmlFor={`${formFieldId}-description`} className="text-[13px] font-semibold text-slate-600 ml-1">
                 Beskrivning
               </label>
 
               <input
                 type="text"
+                id={`${formFieldId}-description`}
                 value={formData.description}
                 disabled={isYearLocked}
                 onChange={e => {
@@ -777,9 +802,9 @@ export default function TransactionForm({
                   })
                   setVatV2BlockedSubmitAttempted(false)
                 }}
-                className={`p-3 rounded-xl border outline-none font-bold text-xs transition-all ${
+                className={`p-3 rounded-xl border outline-none font-medium text-sm transition-all ${
                   isYearLocked
-                    ? 'border-gray-100 bg-gray-100 text-gray-400 opacity-40 cursor-not-allowed'
+                    ? 'border-gray-100 bg-gray-100 text-slate-600 opacity-40 cursor-not-allowed'
                     : 'border-gray-200 bg-white text-gray-700 shadow-sm focus:border-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-100'
                 } ${
                   descriptionHighlight
@@ -800,11 +825,12 @@ export default function TransactionForm({
                 {/* Fakturans moms */}
                 {!selectedCategoryIsOwnerDeposit && (
                   <div className="lg:col-span-1 flex flex-col gap-1">
-                    <label className="text-[9px] font-black text-gray-500 uppercase ml-1">
+                    <label htmlFor={`${formFieldId}-vat`} className="text-[13px] font-semibold text-slate-600 ml-1">
                       Moms på fakturan
                     </label>
 
                     <select
+                      id={`${formFieldId}-vat`}
                       value={formData.vatRate}
                       onChange={e =>
                         setFormData({
@@ -813,10 +839,10 @@ export default function TransactionForm({
                         })
                       }
                       disabled={editingBooked || isYearLocked || ordinarySaleVatRateLocked}
-                      className={`p-3 rounded-xl outline-none font-bold text-xs ${
+                      className={`p-3 rounded-xl outline-none font-medium text-sm ${
                         editingBooked || isYearLocked || ordinarySaleVatRateLocked
-                          ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                          : 'bg-gray-50 cursor-pointer'
+                          ? 'bg-gray-100 text-slate-600 cursor-not-allowed'
+                          : 'border border-slate-300 bg-white text-slate-800 cursor-pointer'
                       } ${isYearLocked ? 'opacity-40' : ''}`}
                       title={
                         isNotVatRegistered
@@ -837,7 +863,7 @@ export default function TransactionForm({
 
                 {/* Belopp */}
                 <div className="lg:col-span-2 flex flex-col gap-1">
-                  <label className="text-[9px] font-black text-gray-500 uppercase ml-1">
+                  <label htmlFor={`${formFieldId}-amount`} className="text-[13px] font-semibold text-slate-600 ml-1">
                     {selectedCategoryIsOwnerDeposit
                       ? 'Belopp'
                       : selectedCategoryUsesDomesticSalesVatPolicy
@@ -849,6 +875,7 @@ export default function TransactionForm({
 
                   <input
                     type="number"
+                    id={`${formFieldId}-amount`}
                     step="0.01"
                     min="0.01"
                     max="9999999999999.99"
@@ -862,20 +889,20 @@ export default function TransactionForm({
                       })
                     }
                     disabled={editingBooked || isYearLocked}
-                    className={`p-3 rounded-xl border outline-none font-black text-sm transition-all ${
+                    className={`p-3 rounded-xl border outline-none font-semibold text-sm transition-all ${
                       editingBooked || isYearLocked
-                        ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                        ? 'bg-gray-100 text-slate-600 cursor-not-allowed'
                         : 'sl-money-input focus-visible:ring-2 focus-visible:ring-emerald-100'
                     } ${isYearLocked ? 'opacity-40' : ''}`}
                     required={ordinaryV1AmountRequired}
                   />
                   {ownerDepositVatInvalid && (
-                    <p role="alert" className="text-xs font-bold text-red-700">
+                    <p role="alert" className="text-[13px] font-bold text-red-700">
                       Egen insättning ska ha 0 % moms. Välj kategorin på nytt innan du bokför.
                     </p>
                   )}
                   {ordinaryAmountError && (
-                    <p id="standard-booking-amount-error" role="alert" className="text-xs font-bold text-red-700">
+                    <p id="standard-booking-amount-error" role="alert" className="text-[13px] font-bold text-red-700">
                       {ordinaryAmountError}
                     </p>
                   )}
@@ -885,17 +912,17 @@ export default function TransactionForm({
                   <div className="col-span-2 lg:col-span-6 rounded-xl border border-emerald-100 bg-emerald-50/60 px-4 py-3">
                     <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                       <div className="min-w-0 flex-1">
-                        <p className="text-[9px] font-black uppercase text-emerald-700">
+                        <p className="text-[13px] font-semibold text-emerald-700">
                           Avdragsgill ingående moms
                         </p>
-                        <p className="mt-1 text-[10px] font-bold leading-relaxed text-emerald-700">
+                        <p className="mt-1 text-[13px] font-bold leading-relaxed text-emerald-700">
                           {ordinaryInputVatDeductionMessage}
                         </p>
                       </div>
 
                       {companyDefaultDeduction === 'full' && (
                         <label className="min-w-[220px] flex flex-col gap-1">
-                          <span className="text-[9px] font-black uppercase text-emerald-700">
+                          <span className="text-[13px] font-semibold text-emerald-700">
                             Detta köp
                           </span>
                           <select
@@ -908,7 +935,7 @@ export default function TransactionForm({
                               })
                             }
                             disabled={editingBooked || isYearLocked}
-                            className="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 text-[11px] font-bold text-emerald-800 outline-none transition-colors focus:border-emerald-400 disabled:bg-gray-100 disabled:text-gray-400"
+                            className="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 text-[13px] font-bold text-emerald-800 outline-none transition-colors focus:border-emerald-400 disabled:bg-gray-100 disabled:text-slate-600"
                           >
                             <option value="profile_default">
                               Fullt momsavdrag enligt Profil
@@ -922,7 +949,7 @@ export default function TransactionForm({
                     </div>
 
                     {ordinaryInvoiceVatAmount > 0 && (
-                      <p className="mt-3 text-[10px] font-bold text-emerald-800">
+                      <p className="mt-3 text-[13px] font-bold text-emerald-800">
                         Fakturans moms: {formatAmount(ordinaryInvoiceVatAmount)} kr.
                         Avdrag: {formatAmount(ordinaryDeductibleVatAmount)} kr.
                         Kostnad: {formatAmount(ordinaryExpenseAmount)} kr.
@@ -934,11 +961,11 @@ export default function TransactionForm({
             )}
 
             {/* Submit / Cancel — endast desktop */}
-            <div className={`hidden lg:flex lg:flex-col gap-1 ${
+            {!vatV2AssessmentEnabled && (<div className={`hidden lg:flex lg:flex-col gap-1 ${
               vatV2AssessmentEnabled ? 'lg:col-span-4' : 'lg:col-span-1'
             }`}>
               {editingId && (
-                <label className="text-[9px] font-black text-amber-400 uppercase ml-1">
+                <label className="text-[13px] font-semibold text-amber-400 ml-1">
                   Redigerar
                 </label>
               )}
@@ -953,7 +980,7 @@ export default function TransactionForm({
                     ordinarySalesVatBlocked ||
                     selectedCategoryRedirectsToFixedAssets
                   }
-                  className={`flex-1 h-[42px] rounded-xl font-black uppercase text-[9px] shadow-md transition-all text-white ${
+                  className={`flex-1 min-h-11 rounded-xl font-semibold text-[13px] shadow-md transition-all text-white disabled:cursor-not-allowed disabled:border disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none ${
                     uploading
                       ? 'bg-gray-400'
                       : isYearLocked ||
@@ -962,16 +989,16 @@ export default function TransactionForm({
                         selectedCategoryRedirectsToFixedAssets
                       ? 'bg-gray-300 opacity-40 cursor-not-allowed'
                       : vatV2AssessmentEnabled
-                      ? 'bg-indigo-500 hover:bg-indigo-600'
+                      ? 'bg-emerald-700 hover:bg-emerald-800'
                       : editingId
                       ? 'bg-amber-500 hover:bg-amber-600'
-                      : 'bg-emerald-600 hover:bg-emerald-700'
+                      : 'bg-emerald-700 hover:bg-emerald-800'
                   }`}
                 >
                   {uploading
                     ? '...'
                     : vatV2AssessmentEnabled
-                    ? 'Bokför utlandsinköp'
+                    ? 'Bokför utlandsköp'
                     : editingId
                     ? 'Spara'
                     : 'Bokför'}
@@ -981,16 +1008,16 @@ export default function TransactionForm({
                   <button
                     type="button"
                     onClick={onCancelEdit}
-                    className="h-[42px] px-3 rounded-xl text-gray-400 hover:text-gray-600 font-bold text-sm transition-colors"
+                    className="min-h-11 px-3 rounded-xl text-slate-600 hover:text-gray-600 font-bold text-sm transition-colors"
                   >
                     ✕
                   </button>
                 )}
               </div>
-            </div>
+            </div>)}
             {isNotVatRegistered && (
               <div className="col-span-2 lg:col-span-12 -mt-1 px-1">
-                <p className="sl-secondary-copy text-[9px] font-bold">
+                <p className="sl-secondary-copy text-[13px] font-bold">
                   Profilen anger att företaget inte är momsregistrerat. I det vanliga bokföringsformuläret används då 0 % moms. För köp från en utländsk säljare, kontrollera momsbehandlingen via Utlandsinköp.
                 </p>
               </div>
@@ -999,7 +1026,7 @@ export default function TransactionForm({
               selectedCategoryUsesDomesticSalesVatPolicy &&
               ordinarySalesVatPolicy.notice && (
                 <div className="col-span-2 lg:col-span-12 -mt-1 px-1">
-                  <p className={`text-[9px] font-bold ${
+                  <p className={`text-[13px] font-bold ${
                     ordinarySalesVatPolicy.status === 'blocked'
                       ? 'text-amber-700'
                       : 'sl-secondary-copy'
@@ -1016,17 +1043,17 @@ export default function TransactionForm({
           <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wide text-amber-800">
+                <p className="text-[13px] font-semibold text-amber-800">
                   Utrustning bokförs under Inventarier
                 </p>
-                <p className="mt-1 text-[10px] font-bold text-amber-800">
+                <p className="mt-1 text-[13px] font-bold text-amber-800">
                   Har du köpt exempelvis en datormus, kamera, objektiv eller ett stativ? Gå till Inventarier så hjälper SoloLedger dig att bokföra köpet rätt, oavsett belopp.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onOpenFixedAssets}
-                className="h-10 rounded-xl bg-white px-4 text-[10px] font-black uppercase tracking-wider text-amber-800 shadow-sm ring-1 ring-amber-200 transition-colors hover:bg-amber-100"
+                className="h-10 rounded-xl bg-white px-4 text-[13px] font-semiboldr text-amber-800 shadow-sm ring-1 ring-amber-200 transition-colors hover:bg-amber-100"
               >
                 Gå till Inventarier
               </button>
@@ -1038,17 +1065,17 @@ export default function TransactionForm({
           <div className="mb-4 rounded-2xl border border-emerald-100 bg-emerald-50 px-5 py-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wide text-emerald-700">
+                <p className="text-[13px] font-semibold text-emerald-700">
                   Försäljning
                 </p>
-                <p className="mt-1 text-[10px] font-bold text-emerald-700">
+                <p className="mt-1 text-[13px] font-bold text-emerald-700">
                   Direkt betald försäljning bokförs här. Kundfakturor registreras i Fakturor och bokförs när de betalas eller som kundfordran vid bokslut.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onOpenCustomerInvoices}
-                className="h-10 rounded-xl bg-white px-4 text-[10px] font-black uppercase tracking-wider text-emerald-700 shadow-sm ring-1 ring-emerald-200 transition-colors hover:bg-emerald-100"
+                className="h-10 rounded-xl bg-white px-4 text-[13px] font-semiboldr text-emerald-700 shadow-sm ring-1 ring-emerald-200 transition-colors hover:bg-emerald-100"
               >
                 Registrera kundfaktura
               </button>
@@ -1056,44 +1083,19 @@ export default function TransactionForm({
           </div>
         )}
 
-        {showVatV2Assessment && (
+        {showVatV2Assessment && vatV2Facts.enabled && (
           <div
             className={`mb-4 rounded-2xl border-2 transition-all ${
               vatV2Facts.enabled
-                ? 'border-indigo-200 bg-indigo-50/50'
+                ? 'border-blue-200 bg-blue-50/50'
                 : 'border-gray-100 bg-gray-50/40'
             } ${isYearLocked ? 'opacity-40 cursor-not-allowed' : ''}`}
           >
-            <label className="flex items-center gap-3 px-5 py-3.5 cursor-pointer select-none">
-              <div className="relative">
-                <input
-                  type="checkbox"
-                  checked={vatV2Facts.enabled}
-                  disabled={isYearLocked}
-                  onChange={e =>
-                    handleVatV2Toggle(e.target.checked)
-                  }
-                  className="sr-only peer"
-                />
-                <div className="w-9 h-5 bg-gray-200 peer-checked:bg-indigo-500 rounded-full transition-colors duration-200" />
-                <div className="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200 peer-checked:translate-x-4" />
-              </div>
-
-              <div>
-                <span className="text-[10px] font-black uppercase text-gray-600 tracking-wide">
-                  Utlandsinköp
-                </span>
-                <p className="sl-secondary-copy text-[9px] font-medium mt-0.5">
-                  Svara på fakturafakta så hanterar SoloLedger momsen säkert.
-                </p>
-              </div>
-            </label>
-
             {vatV2Facts.enabled && !isYearLocked && (
-              <div className="px-5 pb-4 border-t border-indigo-100">
+              <div className="px-5 pb-4 border-t border-blue-100">
                 <div className="grid grid-cols-1 gap-3 pt-4 md:grid-cols-2 xl:grid-cols-12 items-start">
                   <div className="min-w-0 md:col-span-1 xl:order-1 xl:col-span-3 flex flex-col gap-1">
-                    <label className="text-[9px] font-black text-indigo-500 uppercase ml-1">
+                    <label className="text-[13px] font-semibold text-blue-700 ml-1">
                       Leverantörsland
                     </label>
                     <select
@@ -1104,7 +1106,7 @@ export default function TransactionForm({
                           supplierCountry: e.target.value as VatV2SupplierCountryInput,
                         })
                       }
-                      className="w-full min-w-0 p-3 bg-white border border-indigo-100 rounded-xl outline-none font-bold text-xs text-indigo-700 focus:border-indigo-300 transition-colors"
+                      className="w-full min-w-0 p-3 bg-white border border-blue-100 rounded-xl outline-none font-medium text-sm text-blue-700 focus:border-blue-300 transition-colors"
                     >
                       <option value="unknown">Välj land</option>
                       {VAT_V2_SUPPLIER_COUNTRIES.map(country => (
@@ -1116,7 +1118,7 @@ export default function TransactionForm({
                   </div>
 
                   <div className="min-w-0 md:col-span-1 xl:order-2 xl:col-span-4 flex flex-col gap-1">
-                    <label className="text-[9px] font-black text-indigo-500 uppercase ml-1">
+                    <label className="text-[13px] font-semibold text-blue-700 ml-1">
                       Typ av inköp
                     </label>
                     <select
@@ -1133,7 +1135,7 @@ export default function TransactionForm({
                               : 'unknown',
                         })
                       }}
-                      className="w-full min-w-0 p-3 bg-white border border-indigo-100 rounded-xl outline-none font-bold text-xs text-indigo-700 focus:border-indigo-300 transition-colors"
+                      className="w-full min-w-0 p-3 bg-white border border-blue-100 rounded-xl outline-none font-medium text-sm text-blue-700 focus:border-blue-300 transition-colors"
                     >
                       <option value="unknown">Välj</option>
                       <option value="software_subscription_service">
@@ -1145,7 +1147,7 @@ export default function TransactionForm({
                   </div>
 
                   <div className="min-w-0 md:col-span-1 xl:order-3 xl:col-span-2 flex flex-col gap-1">
-                    <label className="text-[9px] font-black text-indigo-500 uppercase ml-1">
+                    <label className="text-[13px] font-semibold text-blue-700 ml-1">
                       Moms på fakturan
                     </label>
                     <select
@@ -1155,7 +1157,7 @@ export default function TransactionForm({
                           supplierVatCharged: e.target.value as VatYesNoUnknown,
                         })
                       }
-                      className="w-full min-w-0 p-3 bg-white border border-indigo-100 rounded-xl outline-none font-bold text-xs text-indigo-700 focus:border-indigo-300 transition-colors"
+                      className="w-full min-w-0 p-3 bg-white border border-blue-100 rounded-xl outline-none font-medium text-sm text-blue-700 focus:border-blue-300 transition-colors"
                     >
                       <option value="unknown">Okänt</option>
                       <option value="no">Nej</option>
@@ -1165,7 +1167,7 @@ export default function TransactionForm({
 
                   {showVatV2ManualRate ? (
                     <div className="min-w-0 md:col-span-1 xl:order-5 xl:col-span-3 flex flex-col gap-1">
-                      <label className="text-[9px] font-black text-indigo-500 uppercase ml-1">
+                      <label className="text-[13px] font-semibold text-blue-700 ml-1">
                         Svensk momssats
                       </label>
                       <select
@@ -1178,7 +1180,7 @@ export default function TransactionForm({
                                 : Number(e.target.value) as 25 | 12 | 6 | 0,
                           })
                         }
-                        className="w-full min-w-0 p-3 bg-white border border-indigo-100 rounded-xl outline-none font-bold text-xs text-indigo-700 focus:border-indigo-300 transition-colors"
+                        className="w-full min-w-0 p-3 bg-white border border-blue-100 rounded-xl outline-none font-medium text-sm text-blue-700 focus:border-blue-300 transition-colors"
                       >
                         <option value="unknown">Välj</option>
                         <option value={25}>25%</option>
@@ -1186,18 +1188,18 @@ export default function TransactionForm({
                         <option value={6}>6%</option>
                         <option value={0}>0%</option>
                       </select>
-                      <p className="text-[9px] font-bold text-indigo-500 ml-1">
+                      <p className="text-[13px] font-bold text-blue-700 ml-1">
                         SoloLedger kan inte avgöra svensk momssats automatiskt för den här tjänsten.
                       </p>
                     </div>
                   ) : vatV2Facts.purchaseClassification ===
                     'software_subscription_service' ? (
                     <div className="min-w-0 md:col-span-1 xl:order-5 xl:col-span-3 flex flex-col gap-1">
-                      <label className="text-[9px] font-black text-indigo-500 uppercase ml-1">
+                      <label className="text-[13px] font-semibold text-blue-700 ml-1">
                         Svensk moms
                       </label>
-                      <div className="rounded-xl border border-indigo-100 bg-white px-3 py-2">
-                        <p className="text-[10px] font-bold text-indigo-700">
+                      <div className="rounded-xl border border-blue-100 bg-white px-3 py-2">
+                        <p className="text-[13px] font-bold text-blue-700">
                           25 % för stödd programvara/prenumeration.
                         </p>
                       </div>
@@ -1207,27 +1209,27 @@ export default function TransactionForm({
                       className={`min-w-0 md:col-span-1 xl:order-5 xl:col-span-3 rounded-xl border px-3 py-2 ${
                         vatV2GoodsUnsupported
                           ? 'border-amber-200 bg-amber-50'
-                          : 'border-indigo-100 bg-white'
+                          : 'border-blue-100 bg-white'
                       }`}
                     >
-                      <p className={`text-[9px] font-black uppercase ${
+                      <p className={`text-[13px] font-semibold ${
                         vatV2GoodsUnsupported
                           ? 'text-amber-800'
-                          : 'text-indigo-500'
+                          : 'text-blue-700'
                       }`}>
                         Svensk moms
                       </p>
-                      <p className={`mt-1 text-[10px] font-bold ${
+                      <p className={`mt-1 text-[13px] font-bold ${
                         vatV2GoodsUnsupported
                           ? 'text-amber-700'
-                          : 'text-indigo-700'
+                          : 'text-blue-700'
                       }`}>
                         {vatV2GoodsUnsupported
                           ? 'Varuinköp från utlandet stöds inte ännu.'
                           : 'Välj inköpstyp först.'}
                       </p>
                       {vatV2GoodsUnsupported && (
-                        <p className="mt-1 text-[10px] font-bold text-amber-700">
+                        <p className="mt-1 text-[13px] font-bold text-amber-700">
                           SoloLedger kan därför inte göra en säker momsbedömning för detta köp.
                         </p>
                       )}
@@ -1237,7 +1239,7 @@ export default function TransactionForm({
                   <div
                     className="min-w-0 md:col-span-1 xl:order-4 xl:col-span-4 flex flex-col gap-1"
                   >
-                    <label className="text-[9px] font-black text-indigo-500 uppercase ml-1">
+                    <label className="text-[13px] font-semibold text-blue-700 ml-1">
                       Inköpsbelopp
                     </label>
                     <input
@@ -1250,13 +1252,13 @@ export default function TransactionForm({
                           acquisitionBaseAmount: e.target.value,
                         })
                       }
-                      className="w-full min-w-0 p-3 bg-white border border-indigo-100 rounded-xl outline-none font-black text-sm text-indigo-700 focus:border-indigo-300 transition-colors"
+                      className="w-full min-w-0 p-3 bg-white border border-blue-100 rounded-xl outline-none font-semibold text-sm text-blue-700 focus:border-blue-300 transition-colors"
                       placeholder="Belopp som momsen ska beräknas på"
                     />
                   </div>
 
                   <div className="min-w-0 md:col-span-1 xl:order-6 xl:col-span-5 flex flex-col gap-1">
-                    <label className="text-[9px] font-black text-indigo-500 uppercase ml-1">
+                    <label className="text-[13px] font-semibold text-blue-700 ml-1">
                       Avdragsrätt för detta köp
                     </label>
                     <select
@@ -1267,7 +1269,7 @@ export default function TransactionForm({
                             e.target.value as VatV2DeductionEntitlementSelection,
                         })
                       }
-                      className="w-full min-w-0 p-3 bg-white border border-indigo-100 rounded-xl outline-none font-bold text-xs text-indigo-700 focus:border-indigo-300 transition-colors"
+                      className="w-full min-w-0 p-3 bg-white border border-blue-100 rounded-xl outline-none font-medium text-sm text-blue-700 focus:border-blue-300 transition-colors"
                     >
                       <option value="profile_default">
                         Följ företagets inställning - {vatV2ProfileDeductionLabel}
@@ -1278,13 +1280,13 @@ export default function TransactionForm({
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-indigo-100 bg-white px-4 py-3">
+                <div className="mt-4 rounded-xl border border-blue-100 bg-white px-4 py-3">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-[10px] font-black uppercase text-indigo-700">
+                      <p className="text-[13px] font-semibold text-blue-700">
                         Betalningskälla
                       </p>
-                      <p className="mt-1 text-[10px] font-bold text-indigo-500">
+                      <p className="mt-1 text-[13px] font-bold text-blue-700">
                         Välj hur inköpet betalades. Betalningskontot måste vara konfigurerat och sparat i Profil före bokning.
                       </p>
                     </div>
@@ -1293,7 +1295,7 @@ export default function TransactionForm({
                       type="button"
                       onClick={() => void onRefreshPaymentAccountRoles()}
                       disabled={paymentAccountRolesLoading}
-                      className="rounded-lg border border-indigo-100 bg-indigo-50 px-3 py-2 text-[9px] font-black uppercase text-indigo-600 transition-colors hover:bg-indigo-100 disabled:opacity-50"
+                      className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-[13px] font-semibold text-blue-600 transition-colors hover:bg-blue-100 disabled:opacity-50"
                     >
                       Uppdatera
                     </button>
@@ -1315,14 +1317,14 @@ export default function TransactionForm({
                           }}
                           className={`rounded-xl border px-3 py-3 text-left transition-colors ${
                             selected
-                              ? 'border-indigo-300 bg-indigo-50 text-indigo-800'
-                              : 'border-gray-100 bg-gray-50 text-gray-500 hover:border-indigo-100 hover:bg-indigo-50/50'
+                              ? 'border-blue-300 bg-blue-50 text-blue-800'
+                              : 'border-gray-100 bg-gray-50 text-slate-600 hover:border-blue-100 hover:bg-blue-50/50'
                           }`}
                         >
-                          <span className="block text-[10px] font-black uppercase">
+                          <span className="block text-[13px] font-semibold">
                             {option.label}
                           </span>
-                          <span className="mt-1 block text-[9px] font-bold">
+                          <span className="mt-1 block text-[13px] font-bold">
                             {option.summary}
                           </span>
                         </button>
@@ -1332,19 +1334,19 @@ export default function TransactionForm({
 
                   <div className="mt-3 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
                     {paymentAccountRolesLoading || !paymentAccountRolesLoaded ? (
-                      <p className="text-[10px] font-bold text-gray-500">
+                      <p className="text-[13px] font-bold text-slate-600">
                         Kontrollerar betalningskonton...
                       </p>
                     ) : paymentAccountRolesError ? (
-                      <p className="text-[10px] font-bold text-red-600">
+                      <p className="text-[13px] font-bold text-red-600">
                         {paymentAccountRolesError}
                       </p>
                     ) : vatV2PaymentSource.status === 'configured' ? (
                       <div>
-                        <p className="text-[10px] font-black uppercase text-emerald-700">
+                        <p className="text-[13px] font-semibold text-blue-700">
                           Valt betalningskonto
                         </p>
-                        <p className="mt-1 text-[10px] font-bold text-emerald-700">
+                        <p className="mt-1 text-[13px] font-bold text-blue-700">
                           {vatV2PaymentSourceChoice === 'owner_private'
                             ? `Det här köpet bokförs med konto ${vatV2PaymentSource.accountNumber} för privat betalning.`
                             : `Det här köpet bokförs med konto ${vatV2PaymentSource.accountNumber} för betalning från företagets konto.`}
@@ -1353,15 +1355,15 @@ export default function TransactionForm({
                     ) : (
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="min-w-[180px] flex-1">
-                          <p className="text-[10px] font-black uppercase text-amber-700">
+                          <p className="text-[13px] font-semibold text-amber-700">
                             {vatV2PaymentSource.status === 'invalid_configuration'
                               ? 'Det sparade kontot kan inte användas'
                               : 'Betalningskonto saknas'}
                           </p>
-                          <p className="mt-1 text-[10px] font-bold text-amber-700">
+                          <p className="mt-1 text-[13px] font-bold text-amber-700">
                             Rekommendation: {vatV2PaymentSource.recommendation.accountNumber} ({vatV2PaymentSource.recommendation.label}). Du behöver själv välja konto i Profil; rekommendationen sparas inte automatiskt.
                           </p>
-                          <p className="mt-1 text-[9px] font-bold text-amber-600">
+                          <p className="mt-1 text-[13px] font-bold text-amber-600">
                             {vatV2PaymentSource.recommendation.summary}
                           </p>
                         </div>
@@ -1369,7 +1371,7 @@ export default function TransactionForm({
                         <button
                           type="button"
                           onClick={onOpenPaymentAccountSettings}
-                          className="rounded-xl bg-amber-600 px-4 py-2.5 text-[9px] font-black uppercase text-white shadow-sm transition-colors hover:bg-amber-700 disabled:opacity-50"
+                          className="rounded-xl bg-amber-600 px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-amber-700 disabled:opacity-50"
                         >
                           Öppna Profil
                         </button>
@@ -1384,7 +1386,7 @@ export default function TransactionForm({
                   role={vatV2BlockedSubmitActive ? 'alert' : 'status'}
                   className={`mt-4 rounded-xl border px-4 py-3 ${
                     vatV2RuntimeBooking.status === 'ready'
-                      ? 'border-emerald-100 bg-emerald-50'
+                      ? 'border-blue-100 bg-blue-50'
                       : vatV2BlockedSubmitActive
                       ? 'border-amber-300 bg-amber-50 shadow-sm ring-2 ring-amber-200'
                       : 'border-amber-100 bg-amber-50'
@@ -1392,18 +1394,18 @@ export default function TransactionForm({
                 >
                   {vatV2Preflight.status === 'ready' ? (
                     <div>
-                      <p className={`text-[10px] font-black uppercase ${
+                      <p className={`text-[13px] font-semibold ${
                         vatV2BlockedSubmitActive
                           ? 'text-amber-800'
-                          : 'text-emerald-700'
+                          : 'text-blue-700'
                       }`}>
                         {vatV2BlockedSubmitActive
                           ? 'Kan inte bokföra ännu'
                           : 'Momsbedömning klar'}
                       </p>
-                      <p className={`mt-1 text-[10px] font-bold ${
+                      <p className={`mt-1 text-[13px] font-bold ${
                         vatV2RuntimeBooking.status === 'ready'
-                          ? 'text-emerald-700'
+                          ? 'text-blue-700'
                           : 'text-amber-800'
                       }`}>
                         Moms hanteras automatiskt
@@ -1411,17 +1413,17 @@ export default function TransactionForm({
                           ? `: ${vatV2TreatmentSummary}.`
                           : '.'}
                       </p>
-                      <p className={`mt-1 text-[10px] font-bold ${
+                      <p className={`mt-1 text-[13px] font-bold ${
                         vatV2RuntimeBooking.status === 'ready'
-                          ? 'text-emerald-700'
+                          ? 'text-blue-700'
                           : 'text-amber-800'
                       }`}>
                         Utgående moms {vatV2Preflight.treatment.outputVat.amount} kr,
                         avdragsgill ingående moms {vatV2Preflight.treatment.deductibleInputVat.amount} kr.
                       </p>
-                      <p className={`mt-1 text-[10px] font-bold ${
+                      <p className={`mt-1 text-[13px] font-bold ${
                         vatV2RuntimeBooking.status === 'ready'
-                          ? 'text-emerald-700'
+                          ? 'text-blue-700'
                           : 'text-amber-800'
                       }`}>
                         {vatV2RuntimeBooking.status === 'ready'
@@ -1438,7 +1440,7 @@ export default function TransactionForm({
                           ).map((message, index) => (
                             <li
                               key={`${message}-${index}`}
-                              className="text-[10px] font-bold text-amber-700"
+                              className="text-[13px] font-bold text-amber-700"
                             >
                               {message}
                             </li>
@@ -1448,7 +1450,7 @@ export default function TransactionForm({
                     </div>
                   ) : (
                     <div>
-                      <p className={`text-[10px] font-black uppercase ${
+                      <p className={`text-[13px] font-semibold ${
                         vatV2BlockedSubmitActive
                           ? 'text-amber-800'
                           : 'text-amber-700'
@@ -1458,7 +1460,7 @@ export default function TransactionForm({
                           : 'Kan inte bedömas säkert ännu'}
                       </p>
                       {vatV2BlockedSubmitActive && (
-                        <p className="mt-1 text-[10px] font-bold text-amber-800">
+                        <p className="mt-1 text-[13px] font-bold text-amber-800">
                           Bokföringen stoppades. Åtgärda punkterna nedan och försök igen.
                         </p>
                       )}
@@ -1469,7 +1471,7 @@ export default function TransactionForm({
                         ).map((message, index) => (
                           <li
                             key={`${message}-${index}`}
-                            className="text-[10px] font-bold text-amber-700"
+                            className="text-[13px] font-bold text-amber-700"
                           >
                             {message}
                           </li>
@@ -1478,7 +1480,7 @@ export default function TransactionForm({
                     </div>
                   )}
                   {vatV2SubmitError && (
-                    <p className="mt-3 text-[10px] font-bold text-red-600">
+                    <p className="mt-3 text-[13px] font-bold text-red-600">
                       {vatV2SubmitError}
                     </p>
                   )}
@@ -1488,17 +1490,39 @@ export default function TransactionForm({
           </div>
         )}
 
+        {showVatV2Assessment && showOrdinaryV1Fields && !isYearLocked && (
+          <PurchaseCategoryGuide
+            triggerTarget={categoryHelpTarget}
+            categories={kontoplan}
+            ready={kontoplanReady}
+            getVatChange={guideVatChange}
+            onChooseCategory={id => {
+              if (categoryError(id)) return
+              if (guideChangesCategoryFields(id)) selectCategory(id)
+              categorySelectRef.current?.focus()
+            }}
+            onOpenForeignPurchase={() => {
+              handleVatV2Toggle(true)
+              requestAnimationFrame(() => supplierCountryRef.current?.focus())
+            }}
+            onOpenFixedAssets={onOpenFixedAssets}
+            onOpenChart={onOpenChart}
+          />
+        )}
+
         {/* Bilaga */}
         <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-gray-50">
-          <span className="text-[9px] font-black text-gray-500 uppercase whitespace-nowrap">
+          <span className="text-[13px] font-semibold text-slate-600 whitespace-nowrap">
             Bilaga:
           </span>
 
           <label
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-wide transition-all shadow-sm ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold transition-all shadow-sm ${
               isYearLocked
-                ? 'bg-gray-200 text-gray-400 cursor-not-allowed opacity-50'
-                : 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer hover:shadow-md'
+                ? 'bg-gray-200 text-slate-600 cursor-not-allowed opacity-50'
+                : vatV2AssessmentEnabled
+                ? 'bg-blue-700 hover:bg-blue-800 text-white cursor-pointer hover:shadow-md'
+                : 'bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer hover:shadow-md'
             }`}
           >
             <span>＋</span>
@@ -1519,10 +1543,10 @@ export default function TransactionForm({
           </label>
 
           <span
-            className={`text-[10px] font-medium truncate max-w-[220px] sm:max-w-md ${
+            className={`text-[13px] font-medium truncate max-w-[220px] sm:max-w-md ${
               formData.file
                 ? 'text-emerald-600 font-bold'
-                : 'text-gray-400'
+                : 'text-slate-600'
             }`}
           >
             {formData.file ? (
@@ -1546,7 +1570,7 @@ export default function TransactionForm({
             <button
               type="button"
               onClick={onCancelEdit}
-              className="lg:hidden h-[42px] px-5 rounded-xl font-black uppercase text-[9px] border border-gray-200 bg-white text-gray-500 hover:bg-gray-50 transition-all"
+              className="lg:hidden min-h-11 px-5 rounded-xl font-semibold text-[13px] border border-gray-200 bg-white text-slate-600 hover:bg-gray-50 transition-all"
             >
               Avbryt
             </button>
@@ -1554,7 +1578,7 @@ export default function TransactionForm({
             <button
               type="submit"
               disabled={uploading || isYearLocked}
-              className={`h-[42px] px-5 rounded-xl font-black uppercase text-[9px] shadow-md transition-all text-white ${
+              className={`min-h-11 px-5 rounded-xl font-semibold text-[13px] shadow-md transition-all text-white disabled:cursor-not-allowed disabled:border disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none ${
                 uploading
                   ? 'bg-gray-400'
                   : isYearLocked
@@ -1597,11 +1621,11 @@ export default function TransactionForm({
               </div>
 
               <div>
-                <span className="text-[10px] font-black uppercase text-gray-600 tracking-wide">
+                <span className="text-[13px] font-semibold text-gray-600 tracking-wide">
                   Periodisera till nästa räkenskapsår
                 </span>
 
-                <p className="sl-secondary-copy text-[9px] font-medium mt-0.5">
+                <p className="sl-secondary-copy text-[13px] font-medium mt-0.5">
                   Kostnaden avser ett annat år — parkeras på konto 1790 och aktiveras automatiskt.
                 </p>
               </div>
@@ -1610,7 +1634,7 @@ export default function TransactionForm({
             {periodisera && !isYearLocked && (
               <div className="px-5 pb-4 flex flex-wrap items-end gap-6 border-t border-blue-100">
                 <div className="flex flex-col gap-1 mt-3">
-                  <label className="text-[9px] font-black text-blue-500 uppercase ml-1">
+                  <label className="text-[13px] font-semibold text-blue-500 ml-1">
                     Kostnaden avser (år/månad)
                   </label>
 
@@ -1620,12 +1644,12 @@ export default function TransactionForm({
                     onChange={e =>
                       setPeriodMonth(e.target.value)
                     }
-                    className="p-2.5 bg-white border border-blue-200 rounded-xl outline-none font-bold text-xs text-blue-700 focus:border-blue-400 transition-colors"
+                    className="p-2.5 bg-white border border-blue-200 rounded-xl outline-none font-medium text-sm text-blue-700 focus:border-blue-400 transition-colors"
                   />
                 </div>
 
-                <div className="mt-3 text-[9px] leading-relaxed text-blue-600 font-bold bg-blue-100/60 rounded-xl px-4 py-2.5 border border-blue-200">
-                  <p className="font-black uppercase mb-1 text-blue-700">
+                <div className="mt-3 text-[13px] leading-relaxed text-blue-600 font-bold bg-blue-100/60 rounded-xl px-4 py-2.5 border border-blue-200">
+                  <p className="font-semibold mb-1 text-blue-700">
                     Vad händer?
                   </p>
 
@@ -1650,10 +1674,10 @@ export default function TransactionForm({
         )}
 
         {/* Submit / Cancel — endast mobil */}
-        {!editingBooked && (
+        {!editingBooked && !vatV2AssessmentEnabled && (
           <div className="lg:hidden mt-4 pt-4 border-t border-gray-100">
             {editingId && (
-              <p className="mb-2 text-[9px] font-black text-amber-400 uppercase tracking-wide">
+              <p className="mb-2 text-[13px] font-semibold text-amber-400 tracking-wide">
                 Redigerar
               </p>
             )}
@@ -1668,7 +1692,7 @@ export default function TransactionForm({
                   ordinarySalesVatBlocked ||
                   selectedCategoryRedirectsToFixedAssets
                 }
-                className={`flex-1 h-[42px] rounded-xl font-black uppercase text-[9px] shadow-md transition-all text-white ${
+                className={`flex-1 min-h-11 rounded-xl font-semibold text-[13px] shadow-md transition-all text-white disabled:cursor-not-allowed disabled:border disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none ${
                   uploading
                     ? 'bg-gray-400'
                     : isYearLocked ||
@@ -1677,16 +1701,16 @@ export default function TransactionForm({
                       selectedCategoryRedirectsToFixedAssets
                     ? 'bg-gray-300 opacity-40 cursor-not-allowed'
                     : vatV2AssessmentEnabled
-                    ? 'bg-indigo-500 hover:bg-indigo-600'
+                    ? 'bg-emerald-700 hover:bg-emerald-800'
                     : editingId
                     ? 'bg-amber-500 hover:bg-amber-600'
-                    : 'bg-emerald-600 hover:bg-emerald-700'
+                    : 'bg-emerald-700 hover:bg-emerald-800'
                 }`}
               >
                 {uploading
                   ? '...'
                   : vatV2AssessmentEnabled
-                    ? 'Bokför utlandsinköp'
+                    ? 'Bokför utlandsköp'
                   : editingId
                   ? 'Spara'
                   : 'Bokför'}
@@ -1696,12 +1720,21 @@ export default function TransactionForm({
                 <button
                   type="button"
                   onClick={onCancelEdit}
-                  className="h-[42px] px-4 rounded-xl text-gray-400 hover:text-gray-600 font-bold text-sm transition-colors"
+                  className="min-h-11 px-4 rounded-xl text-slate-600 hover:text-gray-600 font-bold text-sm transition-colors"
                 >
                   ✕
                 </button>
               )}
             </div>
+          </div>
+        )}
+        {vatV2AssessmentEnabled && !editingBooked && (
+          <div className="mt-4 flex justify-end border-t border-blue-100 pt-4">
+            <button type="submit"
+              disabled={uploading || isYearLocked || ordinaryCategoryMissing || ordinarySalesVatBlocked || selectedCategoryRedirectsToFixedAssets}
+              className="min-h-11 w-full rounded-xl border border-blue-700 bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none sm:w-auto">
+              {uploading ? '...' : 'Bokför utlandsköp'}
+            </button>
           </div>
         )}
       </form>
@@ -1711,7 +1744,7 @@ export default function TransactionForm({
         <div className="mt-4 flex flex-wrap items-center gap-y-2 gap-x-3 bg-emerald-50 border border-emerald-100 rounded-2xl px-5 py-3 animate-in fade-in duration-300">
           <span className="text-base">⭐</span>
 
-          <p className="text-[10px] font-black uppercase text-emerald-600 tracking-wide flex-1 min-w-[110px]">
+          <p className="text-[13px] font-semibold text-emerald-600 tracking-wide flex-1 min-w-[110px]">
             Spara som favorit?
           </p>
 
@@ -1729,12 +1762,12 @@ export default function TransactionForm({
                 }
                 placeholder="Namn på favorit..."
                 autoFocus
-                className="text-xs font-bold bg-white border border-emerald-200 rounded-lg px-3 py-1.5 outline-none focus:border-emerald-400 transition-colors flex-1 min-w-0 sm:flex-none"
+                className="text-[13px] font-bold bg-white border border-emerald-200 rounded-lg px-3 py-1.5 outline-none focus:border-emerald-400 transition-colors flex-1 min-w-0 sm:flex-none"
               />
 
               <button
                 onClick={handleSaveFav}
-                className="text-[10px] font-black uppercase bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg transition-colors"
+                className="text-[13px] font-semibold bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg transition-colors"
               >
                 Spara
               </button>
@@ -1744,7 +1777,7 @@ export default function TransactionForm({
                   setShowFavInput(false)
                   setFavName('')
                 }}
-                className="text-gray-300 hover:text-gray-500 font-bold text-sm transition-colors"
+                className="text-gray-300 hover:text-slate-600 font-bold text-sm transition-colors"
               >
                 ✕
               </button>
@@ -1755,14 +1788,14 @@ export default function TransactionForm({
                 onClick={() =>
                   setShowFavInput(true)
                 }
-                className="text-[10px] font-black uppercase bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg transition-colors"
+                className="text-[13px] font-semibold bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg transition-colors"
               >
                 Ja, spara ⭐
               </button>
 
               <button
                 onClick={onDismissFavorite}
-                className="text-[10px] font-bold text-gray-300 hover:text-gray-400 transition-colors"
+                className="text-[13px] font-bold text-gray-300 hover:text-slate-600 transition-colors"
               >
                 Nej tack
               </button>

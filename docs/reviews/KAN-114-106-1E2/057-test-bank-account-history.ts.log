@@ -1,0 +1,19 @@
+(node:23360) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-bank-account-history.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger Bank Account History Tests ===
+
+PASS: opening balance is aggregated separately
+PASS: opening balance is counted separately
+PASS: opening balance is not a regular bank history entry
+PASS: all 1930 rows in one verification are summed
+PASS: default bank history hides only structured internal correction pairs
+PASS: structured correction and its neutralized original are available for review
+PASS: corrections without original verification link stay visible
+PASS: SIE imported bank rows are labelled as imported bookkeeping history
+PASS: customer invoice bank rows are labelled clearly
+
+All bank account history tests passed.
+

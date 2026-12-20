@@ -1,0 +1,37 @@
+{
+  "activatedAt": "2026-12-20T19:43:03.371Z",
+  "expiresAt": "2026-12-21T17:00:00.000Z",
+  "manifestSha256": "e955afa8a60408c57f730f2dac9fb156216ebf937fcbd0343b8a1f04119dea6f",
+  "priorPassResults": 110,
+  "productBytesUnchanged": true,
+  "onlyApprovedTwoTestInputsDifferFrom1E4": true,
+  "manualApprovalsThisStage": 1,
+  "results": [
+    {
+      "file": "scripts/test-transaction-attachment-ui.mjs",
+      "args": [],
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 18,
+      "log": "test-transaction-attachment-ui.mjs.log"
+    },
+    {
+      "file": "scripts/test-standard-booking-browser.mjs",
+      "args": [],
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 77,
+      "log": "test-standard-booking-browser.mjs.log"
+    }
+  ],
+  "initialIntegrity": "{\"productionRevision\":\"96c32748acf0136a47f7201566b87919c6812397\",\"productionTree\":\"e9bd99ece096b4fb338a4595d2e9d2f1909ca78d\",\"manifestHash\":\"9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617\",\"protectedFiles\":352,\"approvedChanges\":[\"src/app/page.tsx\",\"src/components/AttachmentTransactionGroup.tsx\",\"src/components/DashboardOverview.tsx\",\"src/components/OverviewCards.tsx\",\"src/components/ProfileSettings.tsx\",\"src/components/PurchaseCategoryGuide.tsx\",\"src/components/TransactionForm.tsx\",\"src/components/TransactionTable.tsx\",\"src/components/WithdrawalPanel.tsx\"],\"kan122Unchanged\":true,\"kan124Unchanged\":true,\"requiredMigration\":{\"file\":\"supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql\",\"sha256\":\"1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d\"},\"mode\":\"candidate\",\"issue\":\"KAN-114\",\"manifestSha256\":\"e955afa8a60408c57f730f2dac9fb156216ebf937fcbd0343b8a1f04119dea6f\",\"expiresAt\":\"2026-12-21T17:00:00.000Z\"}",
+  "initialInputs": "PASS 212 pinned verification inputs; no approval granted",
+  "finalIntegrity": "{\"productionRevision\":\"96c32748acf0136a47f7201566b87919c6812397\",\"productionTree\":\"e9bd99ece096b4fb338a4595d2e9d2f1909ca78d\",\"manifestHash\":\"9ba282dad0d8ca14ddd9532a28b65d84b2b63aef1981d812d9bae29ba8df1617\",\"protectedFiles\":352,\"approvedChanges\":[\"src/app/page.tsx\",\"src/components/AttachmentTransactionGroup.tsx\",\"src/components/DashboardOverview.tsx\",\"src/components/OverviewCards.tsx\",\"src/components/ProfileSettings.tsx\",\"src/components/PurchaseCategoryGuide.tsx\",\"src/components/TransactionForm.tsx\",\"src/components/TransactionTable.tsx\",\"src/components/WithdrawalPanel.tsx\"],\"kan122Unchanged\":true,\"kan124Unchanged\":true,\"requiredMigration\":{\"file\":\"supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql\",\"sha256\":\"1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d\"},\"mode\":\"candidate\",\"issue\":\"KAN-114\",\"manifestSha256\":\"e955afa8a60408c57f730f2dac9fb156216ebf937fcbd0343b8a1f04119dea6f\",\"expiresAt\":\"2026-12-21T17:00:00.000Z\"}",
+  "finalInputs": "PASS 212 pinned verification inputs; no approval granted",
+  "registryEmpty": true,
+  "deniedAfterRevocation": true,
+  "finishedAt": "2026-12-20T19:44:49.790Z",
+  "status": "PASS"
+}

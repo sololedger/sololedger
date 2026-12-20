@@ -1,0 +1,25 @@
+(node:25724) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-dashboard-calculations.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger Dashboard Calculation Tests ===
+
+PASS ordinary dashboard VAT breakdown does not require manual review
+PASS ordinary dashboard VAT net preserved
+PASS ordinary dashboard safe withdrawal still uses VAT payable
+PASS ambiguous dashboard VAT breakdown carries manual review flag
+PASS ambiguous dashboard VAT breakdown carries manual review message
+PASS ambiguous dashboard VAT net does not invent a payable amount
+PASS ambiguous dashboard VAT blocks safe withdrawal amount
+PASS KAN-71 dashboard includes booked original in its journal period after undo
+PASS KAN-71 dashboard includes SIE undo with its journal sign and period
+PASS dashboard VAT source filter still includes completed SIE batch
+
+-----------------------------------
+Passed tests: 10
+Failed tests: 0
+-----------------------------------
+
+Dashboard calculation tests passed.
+

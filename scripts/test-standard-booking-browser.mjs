@@ -243,8 +243,8 @@ try {
   }, categories)
   await page.goto(url)
   const category = page.getByRole('combobox', { name: 'Kategori', exact: true })
-  const summary = page.getByText('Hjälp mig välja kategori', { exact: true })
-  const guide = page.locator('details').filter({ has: summary })
+  const summary = page.getByRole('button', { name: 'Hjälp mig välja kategori', exact: true })
+  const guide = page.getByRole('region', { name: 'Kategoriguide', exact: true })
   const query = guide.getByRole('textbox', { name: 'Vad har du köpt eller betalat?' })
   const answer = name => guide.getByRole('button', { name, exact: true })
   const heading = guide.getByRole('heading', { level: 3 })
@@ -284,7 +284,11 @@ try {
   await vatRate.selectOption('12')
   await form.locator('input[type="text"][required]:not([aria-label])').fill('Min påbörjade bokning')
   await form.locator('input[type="number"][step="0.01"]').first().fill('864')
-  const readFormFields = () => form.locator('input, select, textarea').evaluateAll(fields => fields.map(field => [
+  // The guide now sits inside the form; its query is tested separately below.
+  // Keep every booking control, including hidden date, VAT, attachment and periodization.
+  const readFormFields = () => form.locator('input, select, textarea').evaluateAll(fields => fields
+   .filter(field => !field.closest('section[aria-label="Kategoriguide"]'))
+   .map(field => [
    field.value, field instanceof HTMLInputElement ? field.checked : null,
   ]))
   const beforeGuide = await readFormFields()
@@ -699,13 +703,13 @@ try {
   await expect(country).toBeFocused()
   await expect(country).toHaveValue('unknown')
   await expect(category).toHaveCount(0)
-  await page.getByText('Utlandsinköp', { exact: true }).click()
+  await page.getByRole('button', { name: 'Vanlig bokföring', exact: true }).click()
   await start('IT-support')
   await answer('Nej, utomlands').click()
   await expect(guide.getByRole('button', { name: /^(Välj |Bekräfta momsändring)/ })).toHaveCount(0)
   await answer('Öppna Utlandsinköp').click()
   await expect(country).toBeFocused()
-  await page.getByText('Utlandsinköp', { exact: true }).click()
+  await page.getByRole('button', { name: 'Vanlig bokföring', exact: true }).click()
 
   const ads = expandedTopics[0][1]
   for (const [unavailable, message] of [

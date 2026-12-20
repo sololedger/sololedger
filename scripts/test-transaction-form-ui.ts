@@ -310,7 +310,7 @@ assert(
 )
 
 assert(
-  transactionFormSource.includes('Bokför utlandsinköp') &&
+  transactionFormSource.includes('Bokför utlandsköp') &&
     transactionFormSource.includes('Programvara/prenumeration') &&
     transactionFormSource.includes('Avdragsrätt för detta köp') &&
     transactionFormSource.includes('Moms hanteras automatiskt') &&
@@ -346,7 +346,7 @@ assert(
     "vatV2Facts.purchaseClassification ===\n                    'software_subscription_service'"
   ) &&
     transactionFormSource.includes('25 % för stödd programvara/prenumeration.') &&
-    transactionFormSource.includes('rounded-xl border border-indigo-100 bg-white px-3 py-2'),
+    transactionFormSource.includes('rounded-xl border border-blue-100 bg-white px-3 py-2'),
   'KAN-22 derived software VAT field uses an external label plus info-control anatomy'
 )
 

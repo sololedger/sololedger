@@ -1,0 +1,11 @@
+{
+  "scope": "Nine changed product files",
+  "status": "PARTIAL_EXISTING_BASELINE_FINDINGS",
+  "errors": 31,
+  "warnings": 2,
+  "filesWithoutFindings": 6,
+  "newRulesOrPrimaryMessages": 0,
+  "comparison": "Same rule/severity/primary-message multiset as exact base; full React diagnostic text includes shifted line-numbered source frames.",
+  "fullRepositoryLintRun": false,
+  "sourceFilesModified": false
+}

@@ -1,0 +1,73 @@
+(node:30400) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-journal-plan.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger VAT JournalPlan Tests ===
+
+✓ EU service reverse charge 25 percent full deduction -> ready
+✓ EU service reverse charge 25 percent full deduction -> valid
+✓ Happy path -> 4535 debit acquisition base
+✓ Happy path -> 2645 debit deductible calculated input VAT
+✓ Happy path -> 2614 credit calculated output VAT
+✓ Happy path -> supplied payment account credit
+✓ Happy path -> balanced
+✓ Happy path -> total debit
+✓ Happy path -> total credit
+✓ Happy path -> reconciled acquisition base
+✓ Happy path -> reconciled output VAT
+✓ Happy path -> reconciled deductible input VAT
+✓ Happy path -> reconciled payment leg
+✓ Happy path -> report field 21
+✓ Happy path -> report field 30
+✓ Happy path -> report field 48
+✓ Happy path -> treatment code snapshot
+✓ Happy path -> rule version snapshot
+✓ Happy path -> facts version snapshot
+✓ Non-1930 payment/payable account -> ready
+✓ Non-1930 payment/payable account -> valid
+✓ Non-1930 payment/payable account is preserved
+✓ Builder does not hardcode 1930
+✓ EU service no deduction -> ready
+✓ EU service no deduction -> valid
+✓ No deduction -> 4535 debit acquisition base
+✓ No deduction -> 4535 debit non-deductible calculated VAT cost
+✓ No deduction -> no 2645 debit
+✓ No deduction -> 2614 credit calculated output VAT
+✓ No deduction -> supplied payment account credit
+✓ No deduction -> total debit
+✓ No deduction -> total credit
+✓ No deduction -> no deductible input VAT
+✓ No deduction -> no field 48
+✓ EU service partial deduction blocks -> blocked
+✓ EU service partial deduction blocks -> no fake plan
+✓ EU service partial deduction blocks -> unsupported_deduction_entitlement
+✓ EU service non-25 percent rate blocks -> blocked
+✓ EU service non-25 percent rate blocks -> no fake plan
+✓ EU service non-25 percent rate blocks -> unsupported_calculation_rate
+✓ EU goods acquisition blocks -> blocked
+✓ EU goods acquisition blocks -> no fake plan
+✓ EU goods acquisition blocks -> unsupported_vat_treatment
+✓ Non-EU service reverse charge blocks -> blocked
+✓ Non-EU service reverse charge blocks -> no fake plan
+✓ Non-EU service reverse charge blocks -> unsupported_vat_treatment
+✓ Import goods blocks -> blocked
+✓ Import goods blocks -> no fake plan
+✓ Import goods blocks -> unsupported_vat_treatment
+✓ Malformed output VAT blocks -> blocked
+✓ Malformed output VAT blocks -> no fake plan
+✓ Malformed output VAT blocks -> inconsistent_treatment
+✓ Malformed deductible input VAT blocks -> blocked
+✓ Malformed deductible input VAT blocks -> no fake plan
+✓ Malformed deductible input VAT blocks -> inconsistent_treatment
+✓ Malformed payment account blocks -> blocked
+✓ Malformed payment account blocks -> no fake plan
+✓ Malformed payment account blocks -> invalid_payment_account
+
+-----------------------------------
+Godkända tester: 58
+Misslyckade tester: 0
+-----------------------------------
+
+✓ Alla VAT JournalPlan-tester godkända.
+

@@ -1,0 +1,3 @@
+PASS KAN-101/KAN-69 1440px: normal/deviation/öre-boundary/external cases, locked/unlocked, identical R/B amounts and lock conditions, no overflow/network/writes
+PASS KAN-101/KAN-69 390px: normal/deviation/öre-boundary/external cases, locked/unlocked, identical R/B amounts and lock conditions, no overflow/network/writes
+PASS KAN-101/KAN-69 320px: normal/deviation/öre-boundary/external cases, locked/unlocked, identical R/B amounts and lock conditions, no overflow/network/writes

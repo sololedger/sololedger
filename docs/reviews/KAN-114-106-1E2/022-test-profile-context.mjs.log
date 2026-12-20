@@ -1,0 +1,11 @@
+PASS A→B delayed A response, old write closure denied
+PASS A→B→A replies out of order
+PASS concurrent same-owner loads; newest sequence wins
+PASS logout during fetch
+PASS profile failure stays closed; no VAT defaults or write
+PASS normal login, B name save preserves month/none, B booking uses zero input VAT
+PASS verified-identity mismatch and wrong-row response deny writes
+PASS incomplete profile is a failed load, never default VAT settings
+PASS stale failure cannot replace successful same-owner refresh
+PASS request bearer is pinned; changed generation blocks prepared RPC before transport
+PASS unmount invalidates pending reads and prepared writes

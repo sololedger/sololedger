@@ -24,6 +24,7 @@ export interface OverviewCardsProps {
   withdrawal?: ReactNode
   data: DashboardData
   taxRate: number | null
+  onOpenTaxSettings?: () => void
   selectedYear: number
   transactions: OverviewTransaction[]
   journalMap: Record<string, OverviewJournalEntry[] | undefined>
@@ -35,6 +36,7 @@ export default function OverviewCards({
   data,
   withdrawal,
   taxRate,
+  onOpenTaxSettings,
   selectedYear,
   transactions,
   journalMap,
@@ -47,6 +49,9 @@ export default function OverviewCards({
   const vatPresentation = vatNetPresentation(data.momsNetto)
   const bankPeriodEnd = `${selectedYear}-12-31`
 
+  // Presentation only; never change signed accounting values.
+  const money = (value: number) => (value === 0 ? 0 : value).toLocaleString('sv-SE')
+
   function bankEntryLabel(entry: BankHistoryEntry) {
     if (entry.kind === 'correction') return 'Bokföringsrättelse'
     if (entry.kind === 'neutralized_original') return 'Rättad verifikation'
@@ -57,27 +62,31 @@ export default function OverviewCards({
   return (
     <>
       {/* ── ÖVERSIKTSKORT ─────────────────────────────────────────── */}
-      <div className="sl-section-shell border rounded-[2.5rem] p-4 sm:p-6 bg-white shadow-sm mb-6">
-        <h2 className="text-xs font-black uppercase text-gray-400 tracking-widest mb-5 px-2">
-          Översikt
-        </h2>
+      <div className="sl-section-shell border rounded-2xl p-4 sm:p-5 bg-white mb-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-slate-700">Översikt</h2>
+          {onOpenTaxSettings && <button type="button" onClick={onOpenTaxSettings}
+            className="min-h-11 rounded text-xs font-semibold text-emerald-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-emerald-700">
+            Skatteinställningar i Profil
+          </button>}
+        </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 max-[359px]:grid-cols-1 xl:grid-cols-5 gap-3 [&_button]:focus-visible:outline-2 [&_button]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-emerald-700">
 
           {/* Bank */}
           <button
             onClick={() => setActiveModal('bank')}
-            className="group p-4 sm:p-6 rounded-[1.75rem] border border-gray-100 bg-white hover:border-emerald-200 hover:shadow-md transition-all text-left"
+            className="group flex min-w-0 flex-col items-start p-4 rounded-xl border border-slate-200 bg-white hover:border-emerald-200 hover:shadow-md transition-all text-left"
           >
-            <p className="text-xs font-black uppercase text-gray-400 tracking-wider mb-2">
+            <p className="text-xs font-semibold text-slate-600 mb-2">
               Bank · 1930
             </p>
 
-            <p className={`text-xl font-black tabular-nums ${data.bankSaldo >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
-              {data.bankSaldo.toLocaleString('sv-SE')} kr
+            <p className={`text-xl font-black tabular-nums ${data.bankSaldo >= 0 ? 'text-emerald-600' : 'text-red-700'}`}>
+              {money(data.bankSaldo)} kr
             </p>
 
-            <p className="text-xs text-emerald-400 font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <p className="text-xs text-emerald-700 font-bold mt-auto pt-3 underline underline-offset-4">
               Visa historik ↗
             </p>
           </button>
@@ -85,18 +94,18 @@ export default function OverviewCards({
           {/* Skatt */}
           <button
             onClick={() => setActiveModal('skatt')}
-            className="group p-4 sm:p-6 rounded-[1.75rem] border border-gray-100 bg-white hover:border-orange-200 hover:shadow-md transition-all text-left min-w-0"
+            className="group flex min-w-0 flex-col items-start p-4 rounded-xl border border-slate-200 bg-white hover:border-orange-200 hover:shadow-md transition-all text-left min-w-0"
           >
-            <p className="text-xs font-black uppercase text-gray-400 tracking-wider mb-2">
+            <p className="text-xs font-semibold text-slate-600 mb-2">
               Skatt{taxRate !== null && ` · ${taxRate}%`}
             </p>
 
-            <p className="text-xl font-black tabular-nums text-orange-500">
-              {data.resultReviewRequired ? 'Osäkert underlag' : taxRate === null ? 'Underlag saknas' : `−${data.skattReserv.toLocaleString('sv-SE')} kr`}
+            <p className="text-xl font-black tabular-nums text-orange-800">
+              {data.resultReviewRequired ? 'Osäkert underlag' : taxRate === null ? 'Underlag saknas' : `${data.skattReserv === 0 ? '' : '−'}${money(data.skattReserv)} kr`}
             </p>
             {data.taxReviewRequired && <p className="text-xs text-amber-800">Preliminärt – skatteunderlaget behöver granskas</p>}
 
-            <p className="text-xs text-orange-300 font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <p className="text-xs text-orange-800 font-bold mt-auto pt-3 underline underline-offset-4">
               Visa beräkning ↗
             </p>
           </button>
@@ -104,9 +113,9 @@ export default function OverviewCards({
           {/* Moms */}
           <button
             onClick={() => setActiveModal('moms')}
-            className="group p-4 sm:p-6 rounded-[1.75rem] border border-gray-100 bg-white hover:border-green-200 hover:shadow-md transition-all text-left"
+            className="group flex min-w-0 flex-col items-start p-4 rounded-xl border border-slate-200 bg-white hover:border-green-200 hover:shadow-md transition-all text-left"
           >
-            <p className="text-xs font-black uppercase text-gray-400 tracking-wider mb-2">
+            <p className="text-xs font-semibold text-slate-600 mb-2">
               {data.momsManualReviewRequired ? 'Moms' : vatPresentation.label}
             </p>
 
@@ -120,7 +129,7 @@ export default function OverviewCards({
               </p>
             )}
 
-            <p className="text-xs text-green-400 font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <p className="text-xs text-emerald-700 font-bold mt-auto pt-3 underline underline-offset-4">
               Visa detaljer ↗
             </p>
           </button>
@@ -128,22 +137,22 @@ export default function OverviewCards({
           {/* Resultat */}
           <button
             onClick={() => setActiveModal('resultat')}
-            className="group p-4 sm:p-6 rounded-[1.75rem] border border-gray-100 bg-white hover:border-gray-300 hover:shadow-md transition-all text-left"
+            className="group flex min-w-0 flex-col items-start p-4 rounded-xl border border-slate-200 bg-white hover:border-gray-300 hover:shadow-md transition-all text-left"
           >
-            <p className="text-xs font-black uppercase text-gray-400 tracking-wider mb-2">
+            <p className="text-xs font-semibold text-slate-600 mb-2">
               Resultat
             </p>
 
-            <p className={`text-xl font-black tabular-nums ${data.bokfortResultat >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
-              {data.resultReviewRequired ? 'Osäkert underlag' : data.bokfortResultat.toLocaleString('sv-SE') + ' kr'}
+            <p className={`text-xl font-black tabular-nums ${data.bokfortResultat >= 0 ? 'text-emerald-600' : 'text-red-700'}`}>
+              {data.resultReviewRequired ? 'Osäkert underlag' : money(data.bokfortResultat) + ' kr'}
             </p>
 
-            <p className="text-xs text-gray-400 font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <p className="text-xs text-slate-600 font-bold mt-auto pt-3 underline underline-offset-4">
               Visa resultaträkning ↗
             </p>
           </button>
 
-          <div className="col-span-2 md:col-span-1 min-w-0 flex">
+          <div className="col-span-2 max-[359px]:col-span-1 xl:col-span-1 min-w-0 flex">
             {withdrawal ?? <p role="status">{data.taxReviewRequired ? 'Skatteunderlaget behöver granskas i NE-bilagan' : data.momsManualReviewRequired ? 'Moms behöver kontrolleras' : 'Viktig uppgift saknas. Ladda uttagsunderlaget.'}</p>}
           </div>
 
@@ -189,7 +198,7 @@ export default function OverviewCards({
                           Från importerad bokföringshistorik
                         </p>
                       </div>
-                      <span className={`font-black tabular-nums ${bankHistory.openingBalanceAmount >= 0 ? 'text-emerald-700' : 'text-red-500'}`}>
+                      <span className={`font-black tabular-nums ${bankHistory.openingBalanceAmount >= 0 ? 'text-emerald-700' : 'text-red-700'}`}>
                         {bankHistory.openingBalanceAmount >= 0 ? '+' : ''}
                         {bankHistory.openingBalanceAmount.toLocaleString('sv-SE')} kr
                       </span>
@@ -254,7 +263,7 @@ export default function OverviewCards({
                                 ? 'text-amber-600'
                                 : entry.amount >= 0
                                 ? 'text-emerald-600'
-                                : 'text-red-500'
+                                : 'text-red-700'
                             }`}>
                               {entry.amount >= 0 ? '+' : ''}
                               {entry.amount.toLocaleString('sv-SE')} kr
@@ -274,8 +283,8 @@ export default function OverviewCards({
                     Bokfört saldo per {bankPeriodEnd}
                   </span>
 
-                  <span className={`text-xl font-black ${data.bankSaldo >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
-                    {data.bankSaldo.toLocaleString('sv-SE')} kr
+                  <span className={`text-xl font-black ${data.bankSaldo >= 0 ? 'text-emerald-600' : 'text-red-700'}`}>
+                    {money(data.bankSaldo)} kr
                   </span>
                 </div>
               </>
@@ -284,7 +293,7 @@ export default function OverviewCards({
             {/* ── SKATT-MODAL ── */}
             {activeModal === 'skatt' && (
               <>
-                <h2 className="text-xl font-black uppercase italic tracking-tighter text-orange-500 mb-1">
+                <h2 className="text-xl font-black uppercase italic tracking-tighter text-orange-800 mb-1">
                   Skatteexempel · {selectedYear}
                 </h2>
 
@@ -299,7 +308,7 @@ export default function OverviewCards({
                       Bokförda intäkter
                     </span>
                     <span className="font-black text-emerald-600">
-                      {data.resultReviewRequired ? 'Osäkert underlag' : '+' + data.intakter.toLocaleString('sv-SE') + ' kr'}
+                      {data.resultReviewRequired ? 'Osäkert underlag' : '+' + money(data.intakter) + ' kr'}
                     </span>
                   </div>
 
@@ -307,8 +316,8 @@ export default function OverviewCards({
                     <span className="text-xs font-black text-gray-500 uppercase">
                       Bokförda kostnader
                     </span>
-                    <span className="font-black text-red-500">
-                      {data.resultReviewRequired ? 'Osäkert underlag' : '−' + data.kostnader.toLocaleString('sv-SE') + ' kr'}
+                    <span className="font-black text-red-700">
+                      {data.resultReviewRequired ? 'Osäkert underlag' : (data.kostnader === 0 ? '' : '−') + money(data.kostnader) + ' kr'}
                     </span>
                   </div>
 
@@ -316,17 +325,17 @@ export default function OverviewCards({
                     <span className="text-xs font-black text-gray-500 uppercase">
                       Bokfört resultat
                     </span>
-                    <span className={`font-black ${data.bokfortResultat >= 0 ? 'text-gray-700' : 'text-red-500'}`}>
-                      {data.resultReviewRequired ? 'Osäkert underlag' : data.bokfortResultat.toLocaleString('sv-SE') + ' kr'}
+                    <span className={`font-black ${data.bokfortResultat >= 0 ? 'text-gray-700' : 'text-red-700'}`}>
+                      {data.resultReviewRequired ? 'Osäkert underlag' : money(data.bokfortResultat) + ' kr'}
                     </span>
                   </div>
 
                   {data.ejAvdragsgillt !== 0 && (
                     <div className="flex flex-wrap justify-between items-center gap-2 bg-orange-50 rounded-2xl px-5 py-3">
-                      <span className="text-xs font-black text-orange-500 uppercase">
+                      <span className="text-xs font-black text-orange-800 uppercase">
                         Ej avdragsgilla (R13)
                       </span>
-                      <span className="font-black text-orange-500">
+                      <span className="font-black text-orange-800">
                         {!data.resultReviewRequired && data.ejAvdragsgillt > 0 ? '+' : ''}{data.resultReviewRequired ? 'Osäkert underlag' : data.ejAvdragsgillt.toLocaleString('sv-SE') + ' kr'}
                       </span>
                     </div>
@@ -334,8 +343,8 @@ export default function OverviewCards({
 
                   {(data.skattefriaIntakter ?? 0) !== 0 && (
                     <div className="flex flex-wrap justify-between items-center gap-2 bg-orange-50 rounded-2xl px-5 py-3">
-                      <span className="text-xs font-black text-orange-500 uppercase">Skattefria intäkter (R14)</span>
-                      <span className="font-black text-orange-500">{data.resultReviewRequired ? 'Osäkert underlag' : (-(data.skattefriaIntakter ?? 0)).toLocaleString('sv-SE') + ' kr'}</span>
+                      <span className="text-xs font-black text-orange-800 uppercase">Skattefria intäkter (R14)</span>
+                      <span className="font-black text-orange-800">{data.resultReviewRequired ? 'Osäkert underlag' : (-(data.skattefriaIntakter ?? 0)).toLocaleString('sv-SE') + ' kr'}</span>
                     </div>
                   )}
 
@@ -354,8 +363,8 @@ export default function OverviewCards({
                     {taxRate === null ? 'Årsprocenten kunde inte hämtas' : `${data.resultReviewRequired ? 'Osäkert underlag' : data.skattemassigVinst.toLocaleString('sv-SE') + ' kr'} × ${taxRate}%`}
                   </span>
 
-                  <span className="text-2xl font-black text-orange-500">
-                    {data.resultReviewRequired ? 'Osäkert underlag' : taxRate === null ? 'Underlag saknas' : `−${data.skattReserv.toLocaleString('sv-SE')} kr`}
+                  <span className="text-2xl font-black text-orange-800">
+                    {data.resultReviewRequired ? 'Osäkert underlag' : taxRate === null ? 'Underlag saknas' : `${data.skattReserv === 0 ? '' : '−'}${money(data.skattReserv)} kr`}
                   </span>
                 </div>
               </>
@@ -394,7 +403,7 @@ export default function OverviewCards({
                       </p>
                     </div>
 
-                    <span className="font-black text-red-500">
+                    <span className="font-black text-red-700">
                       +{data.utgaendeMoms.toLocaleString('sv-SE')} kr
                     </span>
                   </div>
@@ -410,7 +419,7 @@ export default function OverviewCards({
                     </div>
 
                     <span className="font-black text-emerald-600">
-                      −{data.ingaendeMoms.toLocaleString('sv-SE')} kr
+                      {data.ingaendeMoms === 0 ? '' : '−'}{money(data.ingaendeMoms)} kr
                     </span>
                   </div>
                 </div>
@@ -450,7 +459,7 @@ export default function OverviewCards({
                       Bokförda intäkter
                     </span>
                     <span className="font-black text-emerald-700">
-                      {data.resultReviewRequired ? 'Osäkert underlag' : '+' + data.intakter.toLocaleString('sv-SE') + ' kr'}
+                      {data.resultReviewRequired ? 'Osäkert underlag' : '+' + money(data.intakter) + ' kr'}
                     </span>
                   </div>
 
@@ -459,7 +468,7 @@ export default function OverviewCards({
                       Bokförda kostnader
                     </span>
                     <span className="font-black text-rose-700">
-                      {data.resultReviewRequired ? 'Osäkert underlag' : '−' + data.kostnader.toLocaleString('sv-SE') + ' kr'}
+                      {data.resultReviewRequired ? 'Osäkert underlag' : (data.kostnader === 0 ? '' : '−') + money(data.kostnader) + ' kr'}
                     </span>
                   </div>
                 </div>
@@ -469,8 +478,8 @@ export default function OverviewCards({
                     Verksamhetens Resultat
                   </span>
 
-                  <span className={`text-2xl font-black ${data.bokfortResultat >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
-                    {data.resultReviewRequired ? 'Osäkert underlag' : data.bokfortResultat.toLocaleString('sv-SE') + ' kr'}
+                  <span className={`text-2xl font-black ${data.bokfortResultat >= 0 ? 'text-emerald-600' : 'text-red-700'}`}>
+                    {data.resultReviewRequired ? 'Osäkert underlag' : money(data.bokfortResultat) + ' kr'}
                   </span>
                 </div>
               </>

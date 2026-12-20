@@ -1,0 +1,31 @@
+(node:23976) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-profile-adapter.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger VAT Profile Adapter Tests ===
+
+✓ Missing domestic sales treatment remains unknown
+✓ Missing VAT registration remains unknown
+✓ Missing foreign purchase reporting remains unknown
+✓ Missing default deduction remains unknown
+✓ All-unknown profile is valid and representable
+✓ Supported full-deduction foreign-purchase profile is valid
+✓ Foreign purchase reporting maps independently
+✓ Full deduction maps explicitly
+✓ No-deduction profile remains distinguishable from full deduction
+✓ No-deduction profile remains a valid company profile
+✓ VAT registration does not imply deduction entitlement
+✓ Registered profile can keep deduction unknown
+✓ VAT registration does not imply foreign purchase reporting
+✓ Registered profile can keep foreign purchase reporting unknown
+✓ Foreign purchase reporting without VAT registration is rejected
+✓ Invalid combination reports existing domain validation code
+
+-----------------------------------
+Godkända tester: 16
+Misslyckade tester: 0
+-----------------------------------
+
+✓ Alla VAT profile adapter-tester godkända.
+

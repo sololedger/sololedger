@@ -24,7 +24,7 @@ import ProfileSettings from '@/components/ProfileSettings'
 import type { ProfileSettingsDraft } from '@/lib/profileSettingsDraft'
 import TransactionTable from '@/components/TransactionTable'
 import EmptyBookkeepingState from '@/components/EmptyBookkeepingState'
-import DashboardOverview from '@/components/DashboardOverview'
+import DashboardOverview, { TaxSettingsSection } from '@/components/DashboardOverview'
 import TransactionForm, {
   type OrdinaryInputVatDeductionSelection,
 } from '@/components/TransactionForm'
@@ -116,6 +116,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   const [profileDraft, setProfileDraft] = useState<ProfileSettingsDraft | null>(null)
   // SSR-säkert: statiskt värde vid server-render
   const [taxControlTarget, setTaxControlTarget] = useState<HTMLDivElement | null>(null)
+  const [taxSettingsFocusRequest, setTaxSettingsFocusRequest] = useState(0)
   const [selectedYear, setSelectedYear] = useState(2025)
   const yearEndScope = useMemo(() => ({ owner: user?.id, year: selectedYear }), [user?.id, selectedYear])
   type YearEndVisit = { scope: typeof yearEndScope; openControls: number[]; control: number | null }
@@ -135,6 +136,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   }, [])
   const help = useHelpNavigation(Boolean(user && !authLoading && !passwordRecoveryMode), startStandaloneVisit)
   function setActiveTab(tab: string, standalone = false) {
+    if (tab !== 'profil') setTaxSettingsFocusRequest(0)
     if (tab === 'faq') { help.openHelpFromMenu(); return }
     if (activeTab === 'faq' || help.returnAvailable || new URL(window.location.href).searchParams.has('help')) help.leaveHelp(tab)
     if (standalone) { startStandaloneVisit(tab); return }
@@ -1128,12 +1130,12 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         onUsageChanged={async () => { await refreshFreeUsageCount() }}
       />
 
-<div className="mb-8 px-4 sm:px-6 lg:px-8">
-  <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+<div className="mb-5 px-4 sm:px-6 lg:px-8">
+  <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
     <div className="min-w-0">
       <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900">
         {activeTab === 'dashboard'
-          ? 'Ekonomiöversikt'
+          ? 'Bokföring'
           : activeTab === 'kontoplan'
             ? 'Bokföringskategorier'
             : activeTab === 'fakturor'
@@ -1176,17 +1178,18 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       </div>
     </div>
 
-    <div role="group" aria-label="Ekonomikontroller" className="flex flex-wrap items-center gap-2.5 xl:justify-end">
+    <div role="group" aria-label="Ekonomikontroller" className="flex min-w-0 flex-wrap items-center gap-2 2xl:max-w-3xl 2xl:justify-end [&_button]:focus-visible:outline-2 [&_button]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-emerald-700">
       {!['profil', 'faq', 'kontoplan', 'moms', 'sakert-uttag'].includes(activeTab) && (
         <div className="h-10 flex items-center gap-2 bg-white px-3 rounded-xl border border-gray-200 shadow-sm">
-          <span className="text-[10px] font-black uppercase text-gray-400 italic">
+          <span className="text-xs font-semibold text-slate-600">
             År
           </span>
 
           <select
+            aria-label="Räkenskapsår"
             value={selectedYear}
             onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className="bg-emerald-50 border-none rounded-lg px-3 py-1 font-black text-sm text-emerald-600 outline-none cursor-pointer hover:bg-emerald-100 transition-colors"
+            className="bg-emerald-50 border-none rounded-lg px-3 py-1 font-black text-sm text-emerald-600 outline-none cursor-pointer hover:bg-emerald-100 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-700"
           >
             {years.map(y => (
               <option key={y} value={y}>
@@ -1201,18 +1204,17 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         <>
           <button
             onClick={() => setShowSieImport(true)}
-            className="h-10 bg-sky-600 hover:bg-sky-700 text-white px-4 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all shadow-sm"
+            className="min-h-11 border border-emerald-700 bg-emerald-700 hover:bg-emerald-800 text-white px-4 rounded-xl text-xs font-semibold transition-colors"
           >
             Importera SIE
           </button>
 
           <button
             onClick={handleExportSIE}
-            className="h-10 bg-gray-900 hover:bg-black text-white px-4 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all shadow-sm"
+            className="min-h-11 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 px-4 rounded-xl text-xs font-semibold transition-colors"
           >
             Exportera SIE
           </button>
-          <div ref={setTaxControlTarget} className="min-w-0 max-w-full" />
         </>
       )}
 
@@ -1238,8 +1240,9 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         <div className="mb-4 px-4 sm:px-6 lg:px-8"><button type="button" onClick={returnToYearEndGuide} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700">Tillbaka till årsavslutet {yearEndReturn.scope.year}</button></div>
       )}
       <AccountingDataBoundary required={!['kontoplan', 'fakturor', 'leverantorsskulder', 'inventarier', 'moms', 'faq', 'profil', 'admin', 'arsavslut', 'ne'].includes(activeTab)} ready={accountingDataReady} error={accountingDataError} year={selectedYear} onRetry={retryAccountingData}>
-      {(activeTab === 'dashboard' || activeTab === 'sakert-uttag') && (
+      {(activeTab === 'dashboard' || activeTab === 'sakert-uttag' || activeTab === 'profil') && (
           <DashboardOverview
+            taxSettingsOnly={activeTab === 'profil'} taxYears={years} onOpenTaxSettings={() => { setTaxSettingsFocusRequest(request => request + 1); setActiveTab('profil') }}
             owner={user.id} historySession={profileContextReady ? profileContextKey : null} taxControlTarget={taxControlTarget} refreshKey={transactions} balances={balances} bankSaldo={getBankSaldo(balanceSheetBalances)}
             resultClosingReview={neData?.resultClosingReview}
             momsBreakdown={momsBreakdown ?? { utgaendeMoms: 0, ingaendeMoms: 0, momsNetto: 0 }}
@@ -1446,7 +1449,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       ) : activeTab === 'faq' ? (
         <FAQ reading={help.reading} onReadingChange={help.setReading} unknownId={help.unknownId} focusRevision={help.focusRevision} onQuestion={help.openQuestion} onNavigate={help.openDestination} />
       ) : activeTab === 'profil' ? (
-        <ProfileSettings draft={profileDraft} onDraftChange={setProfileDraft}
+        <ProfileSettings taxSettings={<TaxSettingsSection onTarget={setTaxControlTarget} focusRequest={taxSettingsFocusRequest} onFocusComplete={() => setTaxSettingsFocusRequest(0)} onOpenWithdrawal={() => setActiveTab('sakert-uttag')} />} draft={profileDraft} onDraftChange={setProfileDraft}
           key={`${user.id}:${profileContextKey}`}
           verifyProfile={verifyProfile}
           user={user} 

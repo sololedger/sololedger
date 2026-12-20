@@ -1,0 +1,65 @@
+PASS actual Home/TransactionForm desktop: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure
+PASS actual Home/TransactionForm mobile: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure
+PASS actual Home/TransactionForm desktop-accounting-error: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure; KAN-78 load error, owner isolation, hidden dashboard/NE amounts and retry
+PASS actual Home/TransactionForm mobile-accounting-error: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure; KAN-78 load error, owner isolation, hidden dashboard/NE amounts and retry
+PASS KAN98 actual Home 1280: supplier retry visible despite global accounting read error; new booking blocked; exact saved request
+PASS KAN98 actual Home 390: supplier retry visible despite global accounting read error; new booking blocked; exact saved request
+PASS KAN113 actual Home/NE 1280 Stockholm midnight before: current/future disabled, previous year locks; browser timezone Honolulu
+PASS KAN113 actual Home/NE 1280 Stockholm midnight after: previous year enabled, readable server rejection; browser timezone Honolulu
+PASS KAN113 actual Home/NE 390 Stockholm midnight before: current/future disabled, previous year locks; browser timezone Honolulu
+PASS KAN113 actual Home/NE 390 Stockholm midnight after: previous year enabled, readable server rejection; browser timezone Honolulu
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Opening the VAT workflow from help preserves the original draft
++ actual - expected
+... Skipped lines
+
+  [
+    [
+      '20/12/2026',
+      false
+    ],
+...
+    [
++     'Minneskort till kameran',
+-     '',
+      false
+    ],
+    [
+      '',
+      false
+
+    at file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-standard-booking-browser.mjs:338:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [ '20/12/2026', false ],
+    [ '2026-12-20', false ],
+    [ 'prenumerationer', null ],
+    [ 'Min påbörjade bokning', false ],
+    [ '12', null ],
+    [ '864', false ],
+    [ 'profile_default', null ],
+    [ 'Minneskort till kameran', false ],
+    [ '', false ],
+    [ 'on', false ]
+  ],
+  expected: [
+    [ '20/12/2026', false ],
+    [ '2026-12-20', false ],
+    [ 'prenumerationer', null ],
+    [ 'Min påbörjade bokning', false ],
+    [ '12', null ],
+    [ '864', false ],
+    [ 'profile_default', null ],
+    [ '', false ],
+    [ '', false ],
+    [ 'on', false ]
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

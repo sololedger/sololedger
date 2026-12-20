@@ -1,0 +1,6 @@
+{
+  "file": "AGENTS.md",
+  "cause": "next dev automatically refreshed its generated instruction block during public smoke",
+  "customRulesUnchanged": true,
+  "action": "Restored initial base content after verifying only generated block changed; no product change"
+}
