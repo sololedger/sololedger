@@ -1,0 +1,29 @@
+PASS actual Home/TransactionForm desktop: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure
+PASS actual Home/TransactionForm mobile: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure
+PASS actual Home/TransactionForm desktop-accounting-error: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure; KAN-78 load error, owner isolation, hidden dashboard/NE amounts and retry
+PASS actual Home/TransactionForm mobile-accounting-error: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure; KAN-78 load error, owner isolation, hidden dashboard/NE amounts and retry
+PASS KAN98 actual Home 1280: supplier retry visible despite global accounting read error; new booking blocked; exact saved request
+PASS KAN98 actual Home 390: supplier retry visible despite global accounting read error; new booking blocked; exact saved request
+PASS KAN113 actual Home/NE 1280 Stockholm midnight before: current/future disabled, previous year locks; browser timezone Honolulu
+PASS KAN113 actual Home/NE 1280 Stockholm midnight after: previous year enabled, readable server rejection; browser timezone Honolulu
+PASS KAN113 actual Home/NE 390 Stockholm midnight before: current/future disabled, previous year locks; browser timezone Honolulu
+PASS KAN113 actual Home/NE 390 Stockholm midnight after: previous year enabled, readable server rejection; browser timezone Honolulu
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Hjälp mig välja kategori', { exact: true })[22m
+
+    at lookUp (C:\Users\Familjedator\Desktop\Sololedger-NY\scripts\test-standard-booking-browser.mjs:254:50)
+    at async start (C:\Users\Familjedator\Desktop\Sololedger-NY\scripts\test-standard-booking-browser.mjs:261:4)
+    at async domestic (C:\Users\Familjedator\Desktop\Sololedger-NY\scripts\test-standard-booking-browser.mjs:268:4)
+    at async file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-standard-booking-browser.mjs:292:3 {
+  log: [
+    "  - waiting for getByText('Hjälp mig välja kategori', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

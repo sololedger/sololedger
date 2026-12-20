@@ -1,0 +1,1111 @@
+{
+  "previousManifestSha256": "90a2cb9bcaf5f3f5d860ccca1cb5ffb4c415bd633b6f7880c5bce87aa73f1288",
+  "results": [
+    {
+      "command": "node scripts/check-kan124-product-integrity.mjs --candidate docs/reviews/KAN-114-106-1E1/candidate-manifest.json",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 2,
+      "log": "001-check-kan124-product-integrity.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/001-check-kan124-product-integrity.mjs.log"
+    },
+    {
+      "command": "node scripts/kan114-check-verification-inputs.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "002-kan114-check-verification-inputs.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/002-kan114-check-verification-inputs.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-navigation.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 96,
+      "log": "003-test-ne-navigation.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/003-test-ne-navigation.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-ux.mjs --integrity-candidate docs/reviews/KAN-114-106-1E1/candidate-manifest.json",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 75,
+      "log": "004-test-ne-ux.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/004-test-ne-ux.mjs.log"
+    },
+    {
+      "command": "tsx scripts/test-help-center.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 2,
+      "log": "005-test-help-center.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/005-test-help-center.ts.log"
+    },
+    {
+      "command": "node scripts/test-help-center-browser.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 46,
+      "log": "006-test-help-center-browser.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/006-test-help-center-browser.mjs.log"
+    },
+    {
+      "command": "node scripts/test-vat-period-creation-browser.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 13,
+      "log": "007-test-vat-period-creation-browser.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/007-test-vat-period-creation-browser.mjs.log"
+    },
+    {
+      "command": "node scripts/test-declaration-archive-client.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "008-test-declaration-archive-client.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/008-test-declaration-archive-client.mjs.log"
+    },
+    {
+      "command": "node scripts/test-kan128-attachment-ui-v2.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 21,
+      "log": "009-test-kan128-attachment-ui-v2.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/009-test-kan128-attachment-ui-v2.mjs.log"
+    },
+    {
+      "command": "node scripts/test-kan124-correction-ui.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 9,
+      "log": "010-test-kan124-correction-ui.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/010-test-kan124-correction-ui.mjs.log"
+    },
+    {
+      "command": "node scripts/test-kan122-year-lock-message.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "011-test-kan122-year-lock-message.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/011-test-kan122-year-lock-message.mjs.log"
+    },
+    {
+      "command": "node scripts/test-annual-tax.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 7,
+      "log": "012-test-annual-tax.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/012-test-annual-tax.mjs.log"
+    },
+    {
+      "command": "node scripts/test-withdrawal.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "013-test-withdrawal.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/013-test-withdrawal.ts.log"
+    },
+    {
+      "command": "node --test scripts/test-withdrawal-regressions.ts scripts/test-withdrawal-invoices.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "014-test-withdrawal-regressions.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/014-test-withdrawal-regressions.ts.log"
+    },
+    {
+      "command": "node scripts/test-withdrawal-conflicts.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 3,
+      "log": "015-test-withdrawal-conflicts.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/015-test-withdrawal-conflicts.mjs.log"
+    },
+    {
+      "command": "node scripts/test-withdrawal-transport.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "016-test-withdrawal-transport.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/016-test-withdrawal-transport.mjs.log"
+    },
+    {
+      "command": "node scripts/check-withdrawal-migration.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "017-check-withdrawal-migration.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/017-check-withdrawal-migration.mjs.log"
+    },
+    {
+      "command": "node scripts/test-withdrawal-browser.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 18,
+      "log": "018-test-withdrawal-browser.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/018-test-withdrawal-browser.mjs.log"
+    },
+    {
+      "command": "node scripts/test-withdrawal-presentation.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "019-test-withdrawal-presentation.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/019-test-withdrawal-presentation.ts.log"
+    },
+    {
+      "command": "node scripts/test-withdrawal-guidance.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 14,
+      "log": "020-test-withdrawal-guidance.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/020-test-withdrawal-guidance.mjs.log"
+    },
+    {
+      "command": "node scripts/test-auth-focus.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 5,
+      "log": "021-test-auth-focus.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/021-test-auth-focus.mjs.log"
+    },
+    {
+      "command": "node scripts/test-profile-context.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 2,
+      "log": "022-test-profile-context.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/022-test-profile-context.mjs.log"
+    },
+    {
+      "command": "node scripts/test-profile-draft-domain.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "023-test-profile-draft-domain.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/023-test-profile-draft-domain.ts.log"
+    },
+    {
+      "command": "node scripts/test-profile-drafts.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 2,
+      "log": "024-test-profile-drafts.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/024-test-profile-drafts.mjs.log"
+    },
+    {
+      "command": "node scripts/test-accounting-load-ui.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 4,
+      "log": "025-test-accounting-load-ui.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/025-test-accounting-load-ui.mjs.log"
+    },
+    {
+      "command": "node scripts/test-accounting-panel-loads.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "026-test-accounting-panel-loads.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/026-test-accounting-panel-loads.mjs.log"
+    },
+    {
+      "command": "node scripts/test-standard-booking-attempt.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "027-test-standard-booking-attempt.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/027-test-standard-booking-attempt.ts.log"
+    },
+    {
+      "command": "node scripts/test-standard-booking-page.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "028-test-standard-booking-page.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/028-test-standard-booking-page.mjs.log"
+    },
+    {
+      "command": "node scripts/test-standard-booking-amount.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 3,
+      "log": "029-test-standard-booking-amount.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/029-test-standard-booking-amount.mjs.log"
+    },
+    {
+      "command": "node scripts/test-result-engine.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "030-test-result-engine.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/030-test-result-engine.ts.log"
+    },
+    {
+      "command": "node scripts/test-ne-warnings.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "031-test-ne-warnings.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/031-test-ne-warnings.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-tax-adjustments.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 5,
+      "log": "032-test-ne-tax-adjustments.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/032-test-ne-tax-adjustments.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-account-coverage.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 14,
+      "log": "033-test-ne-account-coverage.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/033-test-ne-account-coverage.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-chart-review.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 7,
+      "log": "034-test-ne-chart-review.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/034-test-ne-chart-review.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-sales-classification.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "035-test-ne-sales-classification.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/035-test-ne-sales-classification.ts.log"
+    },
+    {
+      "command": "node scripts/test-ne-equity.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 5,
+      "log": "036-test-ne-equity.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/036-test-ne-equity.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-review.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 8,
+      "log": "037-test-ne-review.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/037-test-ne-review.mjs.log"
+    },
+    {
+      "command": "node scripts/test-kan96-safety.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 4,
+      "log": "038-test-kan96-safety.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/038-test-kan96-safety.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-declaration-guide.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 26,
+      "log": "039-test-ne-declaration-guide.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/039-test-ne-declaration-guide.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ne-balance.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "040-test-ne-balance.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/040-test-ne-balance.ts.log"
+    },
+    {
+      "command": "node scripts/test-ne-b14-ui.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 22,
+      "log": "041-test-ne-b14-ui.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/041-test-ne-b14-ui.mjs.log"
+    },
+    {
+      "command": "node scripts/test-accounting-knowledge.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "042-test-accounting-knowledge.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/042-test-accounting-knowledge.ts.log"
+    },
+    {
+      "command": "node scripts/test-account-category-ui.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "043-test-account-category-ui.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/043-test-account-category-ui.ts.log"
+    },
+    {
+      "command": "node scripts/test-domestic-sales-vat-policy.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "044-test-domestic-sales-vat-policy.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/044-test-domestic-sales-vat-policy.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-domain.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "045-test-vat-domain.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/045-test-vat-domain.ts.log"
+    },
+    {
+      "command": "node scripts/test-company-profile.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "046-test-company-profile.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/046-test-company-profile.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-profile-adapter.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "047-test-vat-profile-adapter.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/047-test-vat-profile-adapter.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-treatment-decision.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "048-test-vat-treatment-decision.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/048-test-vat-treatment-decision.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-journal-plan.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "049-test-vat-journal-plan.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/049-test-vat-journal-plan.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-audit-snapshot.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "050-test-vat-audit-snapshot.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/050-test-vat-audit-snapshot.ts.log"
+    },
+    {
+      "command": "node scripts/test-supabase-fetch-all.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "051-test-supabase-fetch-all.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/051-test-supabase-fetch-all.ts.log"
+    },
+    {
+      "command": "node scripts/test-transaction-history-loader.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "052-test-transaction-history-loader.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/052-test-transaction-history-loader.ts.log"
+    },
+    {
+      "command": "node scripts/test-transaction-history-state.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "053-test-transaction-history-state.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/053-test-transaction-history-state.ts.log"
+    },
+    {
+      "command": "node scripts/test-transaction-history-filters.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "054-test-transaction-history-filters.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/054-test-transaction-history-filters.ts.log"
+    },
+    {
+      "command": "node scripts/test-customer-invoice-filters.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "055-test-customer-invoice-filters.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/055-test-customer-invoice-filters.ts.log"
+    },
+    {
+      "command": "node scripts/test-customer-invoice-vat-policy.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "056-test-customer-invoice-vat-policy.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/056-test-customer-invoice-vat-policy.ts.log"
+    },
+    {
+      "command": "node scripts/test-bank-account-history.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "057-test-bank-account-history.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/057-test-bank-account-history.ts.log"
+    },
+    {
+      "command": "node scripts/test-stripe-server-config.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "058-test-stripe-server-config.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/058-test-stripe-server-config.ts.log"
+    },
+    {
+      "command": "node scripts/test-sie-export-completeness.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "059-test-sie-export-completeness.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/059-test-sie-export-completeness.ts.log"
+    },
+    {
+      "command": "node scripts/test-sie-export-balances.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "060-test-sie-export-balances.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/060-test-sie-export-balances.mjs.log"
+    },
+    {
+      "command": "node scripts/test-vat-report-aggregation.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "061-test-vat-report-aggregation.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/061-test-vat-report-aggregation.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-report-service.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "062-test-vat-report-service.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/062-test-vat-report-service.ts.log"
+    },
+    {
+      "command": "node scripts/test-inventory-reports.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "063-test-inventory-reports.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/063-test-inventory-reports.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-report-presentation.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "064-test-vat-report-presentation.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/064-test-vat-report-presentation.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-transaction-preflight.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "065-test-vat-transaction-preflight.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/065-test-vat-transaction-preflight.ts.log"
+    },
+    {
+      "command": "node scripts/test-payment-account-roles.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "066-test-payment-account-roles.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/066-test-payment-account-roles.ts.log"
+    },
+    {
+      "command": "node scripts/test-payment-account-role-status.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "067-test-payment-account-role-status.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/067-test-payment-account-role-status.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-payment-source.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "068-test-vat-payment-source.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/068-test-vat-payment-source.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-runtime-booking.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "069-test-vat-runtime-booking.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/069-test-vat-runtime-booking.ts.log"
+    },
+    {
+      "command": "node scripts/test-fixed-assets.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "070-test-fixed-assets.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/070-test-fixed-assets.ts.log"
+    },
+    {
+      "command": "node scripts/test-fixed-asset-rule-contract.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "071-test-fixed-asset-rule-contract.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/071-test-fixed-asset-rule-contract.ts.log"
+    },
+    {
+      "command": "node scripts/test-fixed-asset-service.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "072-test-fixed-asset-service.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/072-test-fixed-asset-service.mjs.log"
+    },
+    {
+      "command": "node scripts/test-fixed-asset-panel.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 4,
+      "log": "073-test-fixed-asset-panel.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/073-test-fixed-asset-panel.mjs.log"
+    },
+    {
+      "command": "node scripts/test-inventory-trace-ui.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 3,
+      "log": "074-test-inventory-trace-ui.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/074-test-inventory-trace-ui.mjs.log"
+    },
+    {
+      "command": "node scripts/test-transaction-form-ui.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "075-test-transaction-form-ui.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/075-test-transaction-form-ui.ts.log"
+    },
+    {
+      "command": "node scripts/test-transaction-vat-presentation.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "076-test-transaction-vat-presentation.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/076-test-transaction-vat-presentation.ts.log"
+    },
+    {
+      "command": "node scripts/test-ordinary-purchase-vat-ui.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "077-test-ordinary-purchase-vat-ui.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/077-test-ordinary-purchase-vat-ui.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-lifecycle-ui.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "078-test-vat-lifecycle-ui.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/078-test-vat-lifecycle-ui.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-settlement-ui.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "079-test-vat-settlement-ui.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/079-test-vat-settlement-ui.ts.log"
+    },
+    {
+      "command": "node scripts/test-tax-account-movement-ui.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "080-test-tax-account-movement-ui.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/080-test-tax-account-movement-ui.ts.log"
+    },
+    {
+      "command": "node scripts/test-dashboard-calculations.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "081-test-dashboard-calculations.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/081-test-dashboard-calculations.ts.log"
+    },
+    {
+      "command": "tsx scripts/test-safe-withdrawal-presentation.tsx",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "082-test-safe-withdrawal-presentation.tsx.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/082-test-safe-withdrawal-presentation.tsx.log"
+    },
+    {
+      "command": "node scripts/test-dashboard-vat.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "083-test-dashboard-vat.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/083-test-dashboard-vat.ts.log"
+    },
+    {
+      "command": "node scripts/test-vat-net-presentation.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 2,
+      "log": "084-test-vat-net-presentation.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/084-test-vat-net-presentation.mjs.log"
+    },
+    {
+      "command": "node scripts/test-sie-vat-periods.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "085-test-sie-vat-periods.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/085-test-sie-vat-periods.ts.log"
+    },
+    {
+      "command": "node --experimental-vm-modules scripts/test-sie-import.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 2,
+      "log": "086-test-sie-import.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/086-test-sie-import.mjs.log"
+    },
+    {
+      "command": "node scripts/test-booking-category-visibility.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "087-test-booking-category-visibility.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/087-test-booking-category-visibility.ts.log"
+    },
+    {
+      "command": "node scripts/test-supplier-year-end-reports.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "088-test-supplier-year-end-reports.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/088-test-supplier-year-end-reports.ts.log"
+    },
+    {
+      "command": "node scripts/test-supplier-year-end-service.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "089-test-supplier-year-end-service.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/089-test-supplier-year-end-service.mjs.log"
+    },
+    {
+      "command": "node scripts/test-supplier-year-end-panel.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 11,
+      "log": "090-test-supplier-year-end-panel.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/090-test-supplier-year-end-panel.mjs.log"
+    },
+    {
+      "command": "node --test scripts/test-withdrawal-suppliers.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 1,
+      "log": "091-test-withdrawal-suppliers.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/091-test-withdrawal-suppliers.ts.log"
+    },
+    {
+      "command": "node scripts/test-withdrawal-supplier-transport.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "092-test-withdrawal-supplier-transport.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/092-test-withdrawal-supplier-transport.mjs.log"
+    },
+    {
+      "command": "node scripts/test-year-close-date.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "093-test-year-close-date.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/093-test-year-close-date.ts.log"
+    },
+    {
+      "command": "node scripts/test-year-end-checklist.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "094-test-year-end-checklist.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/094-test-year-end-checklist.mjs.log"
+    },
+    {
+      "command": "node scripts/test-year-end-checklist-client.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "095-test-year-end-checklist-client.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/095-test-year-end-checklist-client.mjs.log"
+    },
+    {
+      "command": "node scripts/test-year-end-auth.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 5,
+      "log": "096-test-year-end-auth.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/096-test-year-end-auth.mjs.log"
+    },
+    {
+      "command": "node scripts/test-year-end-guide.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 229,
+      "log": "097-test-year-end-guide.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/097-test-year-end-guide.mjs.log"
+    },
+    {
+      "command": "node scripts/test-kontoplan-presentation.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "098-test-kontoplan-presentation.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/098-test-kontoplan-presentation.ts.log"
+    },
+    {
+      "command": "node scripts/test-transaction-attachment-groups.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "099-test-transaction-attachment-groups.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/099-test-transaction-attachment-groups.ts.log"
+    },
+    {
+      "command": "node scripts/test-transaction-history-presentation.ts",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 0,
+      "log": "100-test-transaction-history-presentation.ts.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/100-test-transaction-history-presentation.ts.log"
+    },
+    {
+      "command": "node scripts/test-kan129-correction-history.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 8,
+      "log": "102-test-kan129-correction-history.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/102-test-kan129-correction-history.mjs.log"
+    },
+    {
+      "command": "node scripts/test-transaction-presentation-ui.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 8,
+      "log": "103-test-transaction-presentation-ui.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/103-test-transaction-presentation-ui.mjs.log"
+    },
+    {
+      "command": "node scripts/test-ui-round.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 10,
+      "log": "104-test-ui-round.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/104-test-ui-round.mjs.log"
+    },
+    {
+      "command": "node scripts/run-playwright-e2e.mjs tests/e2e/public-auth.spec.ts --project=chromium",
+      "status": "PASS",
+      "reason": "Executed separately after actual local server preflight; three public tests.",
+      "code": 0,
+      "log": "smoke.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/smoke.log"
+    },
+    {
+      "command": "node scripts/test-category-visibility-ui.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 7,
+      "log": "106-test-category-visibility-ui.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/106-test-category-visibility-ui.mjs.log"
+    },
+    {
+      "command": "node scripts/test-kontoplan-ux.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 24,
+      "log": "108-test-kontoplan-ux.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/108-test-kontoplan-ux.mjs.log"
+    },
+    {
+      "command": "node scripts/test-kan141-client.mjs --candidate docs/reviews/KAN-114-106-1E1/candidate-manifest.json",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 6,
+      "log": "109-test-kan141-client.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/109-test-kan141-client.mjs.log"
+    },
+    {
+      "command": "node scripts/test-product-candidate-integrity.mjs",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 30,
+      "log": "110-test-product-candidate-integrity.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/110-test-product-candidate-integrity.mjs.log"
+    },
+    {
+      "command": "node scripts/kan114-local-preview.mjs --check",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 20,
+      "log": "kan114-local-preview.mjs.log",
+      "file": "scripts/kan114-local-preview.mjs",
+      "args": [
+        "--check"
+      ],
+      "evidence": "docs/reviews/KAN-114-106-1E4/kan114-local-preview.mjs.log",
+      "reused": false
+    },
+    {
+      "command": "node scripts/kan114-local-preview.mjs --category-check",
+      "status": "PASS",
+      "code": 0,
+      "signal": null,
+      "durationSeconds": 8,
+      "log": "112-kan114-local-preview.mjs.log",
+      "reused": true,
+      "evidence": "docs/reviews/KAN-114-106-1E2/112-kan114-local-preview.mjs.log"
+    }
+  ],
+  "unchangedProductAndPassingTestSurfaces": true,
+  "newCandidateGateRequired": true,
+  "historicalEvidenceNotFreshRuns": true
+}

@@ -1,0 +1,23 @@
+(node:21088) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-sie-export-completeness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger SIE Export Completeness Tests ===
+
+PASS SIE export includes all 1001 current-year #VER blocks
+PASS SIE export includes all current-year #TRANS rows
+PASS SIE export includes final verification after the 1000-row boundary
+PASS SIE export current-year #RES uses all 1001 verifications
+PASS SIE export previous-year #RES uses complete previous-year rows
+PASS SIE export #IB uses complete previous-year balance
+PASS SIE export #UB uses complete current-year balance
+PASS SIE export rejects unverifiable transaction completeness
+
+-----------------------------------
+Passed tests: 8
+Failed tests: 0
+-----------------------------------
+
+All SIE export completeness tests passed.
+

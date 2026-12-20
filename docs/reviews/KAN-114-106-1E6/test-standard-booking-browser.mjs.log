@@ -1,0 +1,12 @@
+PASS actual Home/TransactionForm desktop: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure
+PASS actual Home/TransactionForm mobile: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure
+PASS actual Home/TransactionForm desktop-accounting-error: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure; KAN-78 load error, owner isolation, hidden dashboard/NE amounts and retry
+PASS actual Home/TransactionForm mobile-accounting-error: upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure; KAN-78 load error, owner isolation, hidden dashboard/NE amounts and retry
+PASS KAN98 actual Home 1280: supplier retry visible despite global accounting read error; new booking blocked; exact saved request
+PASS KAN98 actual Home 390: supplier retry visible despite global accounting read error; new booking blocked; exact saved request
+PASS KAN113 actual Home/NE 1280 Stockholm midnight before: current/future disabled, previous year locks; browser timezone Honolulu
+PASS KAN113 actual Home/NE 1280 Stockholm midnight after: previous year enabled, readable server rejection; browser timezone Honolulu
+PASS KAN113 actual Home/NE 390 Stockholm midnight before: current/future disabled, previous year locks; browser timezone Honolulu
+PASS KAN113 actual Home/NE 390 Stockholm midnight after: previous year enabled, readable server rejection; browser timezone Honolulu
+PASS KAN-9 actual booking form 1280: categories, uncertainty, visibility, foreign purchase and equipment handoff
+PASS KAN-9 actual booking form 390: categories, uncertainty, visibility, foreign purchase and equipment handoff

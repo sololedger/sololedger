@@ -1,0 +1,74 @@
+[
+  {
+    "file": "src/app/page.tsx",
+    "baseErrors": 9,
+    "baseWarnings": 1,
+    "currentErrors": 9,
+    "currentWarnings": 1,
+    "unchangedDiagnostics": false
+  },
+  {
+    "file": "src/components/AttachmentTransactionGroup.tsx",
+    "baseErrors": 0,
+    "baseWarnings": 0,
+    "currentErrors": 0,
+    "currentWarnings": 0,
+    "unchangedDiagnostics": true
+  },
+  {
+    "file": "src/components/DashboardOverview.tsx",
+    "baseErrors": 0,
+    "baseWarnings": 0,
+    "currentErrors": 0,
+    "currentWarnings": 0,
+    "unchangedDiagnostics": true
+  },
+  {
+    "file": "src/components/OverviewCards.tsx",
+    "baseErrors": 0,
+    "baseWarnings": 0,
+    "currentErrors": 0,
+    "currentWarnings": 0,
+    "unchangedDiagnostics": true
+  },
+  {
+    "file": "src/components/ProfileSettings.tsx",
+    "baseErrors": 9,
+    "baseWarnings": 0,
+    "currentErrors": 9,
+    "currentWarnings": 0,
+    "unchangedDiagnostics": false
+  },
+  {
+    "file": "src/components/PurchaseCategoryGuide.tsx",
+    "baseErrors": 0,
+    "baseWarnings": 0,
+    "currentErrors": 0,
+    "currentWarnings": 0,
+    "unchangedDiagnostics": true
+  },
+  {
+    "file": "src/components/TransactionForm.tsx",
+    "baseErrors": 0,
+    "baseWarnings": 0,
+    "currentErrors": 0,
+    "currentWarnings": 0,
+    "unchangedDiagnostics": true
+  },
+  {
+    "file": "src/components/TransactionTable.tsx",
+    "baseErrors": 13,
+    "baseWarnings": 1,
+    "currentErrors": 13,
+    "currentWarnings": 1,
+    "unchangedDiagnostics": true
+  },
+  {
+    "file": "src/components/WithdrawalPanel.tsx",
+    "baseErrors": 0,
+    "baseWarnings": 0,
+    "currentErrors": 0,
+    "currentWarnings": 0,
+    "unchangedDiagnostics": true
+  }
+]

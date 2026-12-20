@@ -1,0 +1,4 @@
+PASS synthetic local preview 390px; actual header/cards/list, zero, details, grouping, locked actions, no external requests
+PASS synthetic local preview 768px; actual header/cards/list, zero, details, grouping, locked actions, no external requests
+PASS synthetic local preview 1280px; actual header/cards/list, zero, details, grouping, locked actions, no external requests
+Evidence: C:\Users\Familjedator\Desktop\Sololedger-NY\coverage\kan114-local-1797794698722

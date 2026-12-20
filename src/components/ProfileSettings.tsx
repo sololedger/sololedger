@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, type Dispatch, type SetStateAction } from 'react'
+import { useState, useEffect, type Dispatch, type SetStateAction, type ReactNode } from 'react'
 import { supabase } from '@/lib/supabaseClient'
 import { validateCompanyVatNumber } from '@/lib/companyProfile'
 import type {
@@ -23,6 +23,7 @@ import SwedishDateInput from './SwedishDateInput'
 type PersistedDefaultDeductionEntitlement = Exclude<DeductionEntitlement, 'partial'>
 
 interface Props {
+  taxSettings?: ReactNode
   draft?: ProfileSettingsDraft | null
   onDraftChange?: Dispatch<SetStateAction<ProfileSettingsDraft | null>>
   user: any
@@ -59,6 +60,7 @@ interface SieImportBatch {
 }
 
 export default function ProfileSettings({
+  taxSettings,
   draft: parentDraft, onDraftChange,
   user,
   profile,
@@ -840,6 +842,8 @@ export default function ProfileSettings({
           </button>
         </form>
       </div>
+
+      {taxSettings}
 
       {/* SIE-importhistorik */}
       <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-5 sm:p-8">

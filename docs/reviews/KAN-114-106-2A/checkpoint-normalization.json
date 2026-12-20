@@ -1,0 +1,56 @@
+[
+  {
+    "path": "src/app/page.tsx",
+    "approvedRawSha256": "030426cc3e2c695bf1d1957f1de4a5e42cb38c770c0a9cf962150b4ee039f116",
+    "stagedSha256": "030426cc3e2c695bf1d1957f1de4a5e42cb38c770c0a9cf962150b4ee039f116",
+    "lineEndingNormalizationOnly": false
+  },
+  {
+    "path": "src/components/AttachmentTransactionGroup.tsx",
+    "approvedRawSha256": "a91da074d0303cb866e4fa15a9b2940eef1ca78420f35d403999f7e43919966c",
+    "stagedSha256": "a91da074d0303cb866e4fa15a9b2940eef1ca78420f35d403999f7e43919966c",
+    "lineEndingNormalizationOnly": false
+  },
+  {
+    "path": "src/components/DashboardOverview.tsx",
+    "approvedRawSha256": "b8ec4d099a18f8db085bb96e75c1d1bf1d3300d87ad83c59a1ceaa1f3c30f86d",
+    "stagedSha256": "8309a058f14690217e4b38f02942618fcc5248eb0c61f41f2dba7d2decc57af2",
+    "lineEndingNormalizationOnly": true
+  },
+  {
+    "path": "src/components/OverviewCards.tsx",
+    "approvedRawSha256": "4eb1e101a90ad3d53998077ebff15f09ff984b80cedea8468ba6112624059d78",
+    "stagedSha256": "4eb1e101a90ad3d53998077ebff15f09ff984b80cedea8468ba6112624059d78",
+    "lineEndingNormalizationOnly": false
+  },
+  {
+    "path": "src/components/ProfileSettings.tsx",
+    "approvedRawSha256": "ecc0657711121aa7cfc9528f3c5005d3f1fedf8189ae110e76053ecbd246ad42",
+    "stagedSha256": "11d5d2158d204d7719493cbc635cb7d92d0ab8a39477479d132d19dbc5a96309",
+    "lineEndingNormalizationOnly": true
+  },
+  {
+    "path": "src/components/PurchaseCategoryGuide.tsx",
+    "approvedRawSha256": "df3569b95f13256f17406bbc6ea5dc3461d0995610c36b7d99793387376f4bc1",
+    "stagedSha256": "80d5c55647ded0db2cba6c96db8b0660b4374f9f322ae01ad19702d4dba1cd82",
+    "lineEndingNormalizationOnly": true
+  },
+  {
+    "path": "src/components/TransactionForm.tsx",
+    "approvedRawSha256": "0847028512b55ec9312b2ae87e49eb7154ca85ef6ac66f52dddf14c6eba7418a",
+    "stagedSha256": "0847028512b55ec9312b2ae87e49eb7154ca85ef6ac66f52dddf14c6eba7418a",
+    "lineEndingNormalizationOnly": false
+  },
+  {
+    "path": "src/components/TransactionTable.tsx",
+    "approvedRawSha256": "38c502fd2e5c967a5822fdf7dde3ebfbc9f3b373a2927550626fd90a876fb718",
+    "stagedSha256": "38c502fd2e5c967a5822fdf7dde3ebfbc9f3b373a2927550626fd90a876fb718",
+    "lineEndingNormalizationOnly": false
+  },
+  {
+    "path": "src/components/WithdrawalPanel.tsx",
+    "approvedRawSha256": "a9605d3169da6d94fec87227762b5a624d1aed986aa59fb6f44ebbb26386397b",
+    "stagedSha256": "a9605d3169da6d94fec87227762b5a624d1aed986aa59fb6f44ebbb26386397b",
+    "lineEndingNormalizationOnly": false
+  }
+]

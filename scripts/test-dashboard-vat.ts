@@ -1,5 +1,6 @@
 import { dashboardVatBreakdownFromReportResult } from '../src/lib/dashboardVat.ts'
 import { calculateDashboard } from '../src/lib/calculations.ts'
+import { getCustomerInvoiceVatPolicy } from '../src/lib/customerInvoiceUi.ts'
 import {
   calculateVatReportFromLoadedRows,
   type LoadedVatReportRows,
@@ -272,6 +273,91 @@ for (const code of ['query_failed', 'invalid_loaded_scope'] as const) {
   } catch { threw = true }
   assertEqual(threw, true, `KAN-78 ${code} must propagate as a load failure, never zero VAT`)
 }
+
+// KAN-70: use journal balances from the same synthetic rows as the VAT report.
+function invoiceDashboard(rows: LoadedVatReportRows) {
+  const balances: Record<string, number> = {}
+  for (const entry of rows.journalRows) {
+    balances[entry.account_number] = (balances[entry.account_number] ?? 0)
+      + Number(entry.debit) - Number(entry.credit)
+  }
+  const reportResult = calculateVatReportFromLoadedRows({
+    userId: USER_ID, startDate: FULL_YEAR_START, endDate: FULL_YEAR_END, rows,
+  })
+  const vat = dashboardVatBreakdownFromReportResult(reportResult)
+  return { reportResult, vat, dashboard: calculateDashboard(balances, 30, vat) }
+}
+
+for (const { rate, account, vatKey, baseKey } of [
+  { rate: 12, account: '2621', vatKey: 'utgaendeMoms12', baseKey: 'momspliktigForsaljning12' },
+  { rate: 6, account: '2631', vatKey: 'utgaendeMoms6', baseKey: 'momspliktigForsaljning6' },
+] as const) {
+  const transactionId = `kan70-invoice-${rate}`
+  const rows: LoadedVatReportRows = {
+    transactions: [tx({ id: transactionId, source: 'customer_invoice' })],
+    journalRows: [
+      row({ transactionId, accountNumber: '1930', debit: 1000 + rate * 10 }),
+      row({ transactionId, accountNumber: '3010', credit: 1000 }),
+      row({ transactionId, accountNumber: account, credit: rate * 10 }),
+    ],
+    vatV2Snapshots: [],
+  }
+  const { reportResult, vat, dashboard } = invoiceDashboard(rows)
+  const description = `KAN-70 ${rate}% customer invoice dashboard`
+  assertEqual(reportResult.status, 'ready', `${description} -> ready`)
+  assertEqual(vat[vatKey], rate * 10, `${description} -> rate-specific VAT`)
+  assertEqual(vat[baseKey], 1000, `${description} -> rate-specific base`)
+  assertEqual(vat.momspliktigForsaljning, 1000, `${description} -> total base`)
+  assertEqual(dashboard.utgaendeMoms, rate * 10, `${description} -> outgoing VAT`)
+  assertEqual(dashboard.ingaendeMoms, 0, `${description} -> input VAT`)
+  assertEqual(dashboard.momsNetto, rate * 10, `${description} -> net VAT`)
+  assertEqual(dashboard.intakter, 1000, `${description} -> revenue excludes VAT`)
+  assertEqual(dashboard.bokfortResultat, 1000, `${description} -> booked result`)
+  assertEqual(dashboard.momsManualReviewRequired, false, `${description} -> no review`)
+}
+
+// Consumer-boundary test only: a rejected document has no transaction/journal.
+// This does not reverify RPC atomicity; KAN-63's existing SQL evidence covers it.
+const rejectedInvoice = {
+  id: 'kan70-rejected-invoice', netAmount: 1000, vatAmount: 250,
+  vatStatus: 'registered', domesticSalesVatTreatment: 'small_business_exempt',
+} as const
+assertEqual(getCustomerInvoiceVatPolicy(rejectedInvoice).taxableAllowed, false,
+  'KAN-70 exempt profile denies taxable invoice')
+const noPostedInvoice: LoadedVatReportRows = {
+  transactions: [], journalRows: [], vatV2Snapshots: [],
+}
+const rejectedDashboard = invoiceDashboard(noPostedInvoice)
+assertEqual(rejectedDashboard.reportResult.status, 'ready', 'KAN-70 rejected document without journal -> ready empty report')
+assertEqual(rejectedDashboard.dashboard.utgaendeMoms, 0, 'KAN-70 rejected document -> no outgoing VAT')
+assertEqual(rejectedDashboard.dashboard.momsNetto, 0, 'KAN-70 rejected document -> no net VAT')
+assertEqual(rejectedDashboard.dashboard.intakter, 0, 'KAN-70 rejected document -> no revenue')
+assertEqual(rejectedDashboard.dashboard.bokfortResultat, 0, 'KAN-70 rejected document -> no result')
+assertEqual(rejectedDashboard.dashboard.bankSaldo, 0, 'KAN-70 rejected document -> no bank movement')
+
+// Already booked contradictory history must block the report, retain the
+// journal-derived result and clearly require review, rather than disappear.
+const inconsistentId = 'kan70-booked-inconsistent-invoice'
+const inconsistentDashboard = invoiceDashboard({
+  transactions: [tx({ id: inconsistentId, source: 'customer_invoice' })],
+  journalRows: [
+    row({ transactionId: inconsistentId, accountNumber: '1930', debit: 1250 }),
+    row({ transactionId: inconsistentId, accountNumber: '3010', credit: 900 }),
+    row({ transactionId: inconsistentId, accountNumber: '2611', credit: 250 }),
+  ],
+  vatV2Snapshots: [],
+})
+assertEqual(inconsistentDashboard.reportResult.status, 'blocked', 'KAN-70 contradictory invoice -> blocked report')
+assertEqual(inconsistentDashboard.reportResult.report, null, 'KAN-70 contradictory invoice -> no valid report')
+assertEqual(inconsistentDashboard.reportResult.errors.some(error =>
+  error.aggregationErrors?.some(reason => reason.code === 'customer_invoice_voucher_inconsistent')
+), true, 'KAN-70 contradictory invoice -> invoice-specific reason retained')
+assertEqual(inconsistentDashboard.dashboard.momsManualReviewRequired, true, 'KAN-70 contradictory invoice -> dashboard review required')
+assertEqual(Boolean(inconsistentDashboard.dashboard.momsManualReviewMessage?.includes('kundfaktura')), true,
+  'KAN-70 contradictory invoice -> meaningful invoice review message')
+assertEqual(inconsistentDashboard.dashboard.momsNetto, 0, 'KAN-70 contradictory invoice -> no invented VAT payable')
+assertEqual(inconsistentDashboard.dashboard.bokfortResultat, 900, 'KAN-70 contradictory invoice -> booked result remains visible')
+assertEqual(inconsistentDashboard.dashboard.sakertUttag, 0, 'KAN-70 contradictory invoice -> no spendable withdrawal')
 
 console.log('\n-----------------------------------')
 console.log(`Passed tests: ${passed}`)

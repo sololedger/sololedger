@@ -1,0 +1,73 @@
+(node:27320) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-vat-domain.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger VAT Domain Tests ===
+
+✓ Exempt domestic sales can coexist with VAT registration → valid
+✓ Exempt domestic sales can coexist with VAT registration → no errors
+✓ Ordinary VAT V1-compatible registered profile → valid
+✓ Ordinary VAT V1-compatible registered profile → no errors
+✓ Partial deduction with valid percent → valid
+✓ Partial deduction with valid percent → no errors
+✓ Full deduction context without percent → valid
+✓ Full deduction context without percent → no errors
+✓ Non-registered small-business exempt profile → valid
+✓ Non-registered small-business exempt profile → no errors
+✓ No deduction context without percent → valid
+✓ No deduction context without percent → no errors
+✓ Unknown profile state is representable
+✓ Unknown registration is not converted to not_registered
+✓ Unknown foreign purchase reporting is not converted to not_required
+✓ Unknown deduction context without percent → valid
+✓ Unknown deduction context without percent → no errors
+✓ Registered profile requires period type
+✓ Registered profile requires reporting start
+✓ Foreign purchase reporting requires registration
+✓ Partial deduction requires percent
+✓ Deduction percent cannot be below zero
+✓ Deduction percent cannot exceed one hundred
+✓ Full deduction context cannot carry percent
+✓ No deduction context cannot carry percent
+✓ Unknown deduction context cannot carry percent
+✓ VAT facts input can carry explicit country information
+✓ DOMESTIC_TAXABLE_SALE → code
+✓ DOMESTIC_TAXABLE_SALE → rule version
+✓ DOMESTIC_TAXABLE_SALE → facts version
+✓ DOMESTIC_DEDUCTIBLE_PURCHASE → code
+✓ DOMESTIC_DEDUCTIBLE_PURCHASE → rule version
+✓ DOMESTIC_DEDUCTIBLE_PURCHASE → facts version
+✓ DOMESTIC_EXEMPT_SALE → code
+✓ DOMESTIC_EXEMPT_SALE → rule version
+✓ DOMESTIC_EXEMPT_SALE → facts version
+✓ EU_SERVICE_REVERSE_CHARGE → code
+✓ EU_SERVICE_REVERSE_CHARGE → rule version
+✓ EU_SERVICE_REVERSE_CHARGE → facts version
+✓ EU_SERVICE_REVERSE_CHARGE → code
+✓ EU_SERVICE_REVERSE_CHARGE → rule version
+✓ EU_SERVICE_REVERSE_CHARGE → facts version
+✓ EU_GOODS_ACQUISITION → code
+✓ EU_GOODS_ACQUISITION → rule version
+✓ EU_GOODS_ACQUISITION → facts version
+✓ NON_EU_SERVICE_REVERSE_CHARGE → code
+✓ NON_EU_SERVICE_REVERSE_CHARGE → rule version
+✓ NON_EU_SERVICE_REVERSE_CHARGE → facts version
+✓ IMPORT_GOODS → code
+✓ IMPORT_GOODS → rule version
+✓ IMPORT_GOODS → facts version
+✓ EU service no-deduction fixture keeps taxable base
+✓ EU service no-deduction fixture keeps output VAT
+✓ EU service no-deduction fixture uses output field 30
+✓ EU service no-deduction fixture uses acquisition field 21
+✓ EU service no-deduction fixture has zero deductible input VAT
+✓ EU service no-deduction fixture has no input VAT report field
+✓ EU service no-deduction fixture keeps deduction entitlement separate
+
+-----------------------------------
+Godkända tester: 58
+Misslyckade tester: 0
+-----------------------------------
+
+✓ Alla VAT domain-tester godkända.
+

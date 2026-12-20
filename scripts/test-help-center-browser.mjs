@@ -34,7 +34,7 @@ const bundle = await build({stdin:{contents:entry,loader:'tsx',resolveDir:proces
     if(args.path==='next/image')return{path:'image',namespace:'offline'}
     if(args.importer.replaceAll('\\','/').endsWith('/src/app/page.tsx')&&args.path.startsWith('@/components/')&&!['Layout','FAQ','AccountingDataBoundary'].includes(leaf))return{path:'panel-'+leaf,namespace:'offline'}
   })
-  b.onLoad({filter:/.*/,namespace:'offline'},args=>({contents:mock[args.path]||(args.path==='image'?`export default function Image({unoptimized,...props}){return <img {...props}/>}`:`export default function Panel(p){if('isOpen' in p&&!p.isOpen)return null;return <section data-panel="${args.path.slice(6)}">${args.path.slice(6)}{p.children}</section>}`),loader:'tsx',resolveDir:process.cwd()}))
+  b.onLoad({filter:/.*/,namespace:'offline'},args=>({contents:mock[args.path]||(args.path==='image'?`export default function Image({unoptimized,...props}){return <img {...props}/>}`:`export default function Panel(p){if('isOpen' in p&&!p.isOpen)return null;return <section data-panel="${args.path.slice(6)}">${args.path.slice(6)}{p.children}</section>}`)+(args.path==='panel-DashboardOverview'?'\nexport function TaxSettingsSection(){throw Error("Tax settings outside help-center fixture scope")}':' '),loader:'tsx',resolveDir:process.cwd()}))
 }}]})
 const css=(await postcss([tailwind({base:process.cwd()})]).process(await readFile('src/app/globals.css','utf8'),{from:'src/app/globals.css'})).css
 const out=process.env.KAN102_HELP_OUTPUT || 'coverage/kan102-help';await mkdir(out,{recursive:true})

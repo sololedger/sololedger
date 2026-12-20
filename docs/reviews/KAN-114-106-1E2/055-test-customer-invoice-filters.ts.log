@@ -1,0 +1,48 @@
+(node:15532) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-customer-invoice-filters.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger Customer Invoice Filter Tests ===
+
+PASS: default filters are inactive
+PASS: search activates invoice filters
+PASS: payment filter activates invoice filters
+PASS: year-end filter activates invoice filters
+PASS: sort activates invoice filters
+PASS: invoice number search finds one invoice
+PASS: customer search supports multi-term Swedish text
+PASS: year search matches invoice date year, not amount
+PASS: month search matches invoice date month
+PASS: day search matches exact invoice date
+PASS: amount search supports compact kronor
+PASS: amount search supports Swedish spacing
+PASS: amount search supports currency suffix
+PASS: amount search supports four-digit non-year amounts
+PASS: amount search supports spaced four-digit amounts
+PASS: pure invoice year search still uses invoice date instead of amount
+PASS: unpaid filter excludes paid invoices
+PASS: paid filter includes only paid invoices
+PASS: year-end-needed filter excludes unknown VAT and already-booked invoices
+PASS: booked year-end filter uses existing booking data even when paid later
+PASS: no-receivable filter means current year with no booking and no blocker
+PASS: unsafe VAT filter finds invoices blocked by unclear VAT facts
+PASS: other-year filter finds invoices belonging to another closing year
+PASS: search and status filters combine without mutation
+PASS: paid and booked year-end filters combine
+PASS: paid and no-receivable filters combine
+PASS: invoice-date ascending sort is stable
+PASS: due-date ascending sort is stable
+PASS: amount descending sort is stable
+PASS: year-end label shows unbooked current-year receivable need
+PASS: year-end label shows current-year paid invoice without receivable
+PASS: year-end label preserves booked receivable even when invoice is now paid
+PASS: year-end label shows unsafe VAT blocker
+PASS: year-end label shows other fiscal year
+PASS: multi-word customer search matches a contiguous phrase in one field
+PASS: multi-word customer search still finds contiguous customer phrases
+PASS: single-word customer search remains broad
+PASS: numeric invoice number search finds the invoice even when amount differs
+
+All customer invoice filter tests passed.
+

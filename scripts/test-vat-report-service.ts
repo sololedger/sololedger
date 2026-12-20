@@ -945,6 +945,47 @@ assertEqual(
   'CASE J incomplete customer invoice DB-loaded voucher blocks'
 )
 
+// KAN-70: exercise both loaded-row calculation and the complete-voucher DB
+// loader. The fake transport is in memory; no database connection is used.
+for (const { rate, account, field } of [
+  { rate: 12, account: '2621', field: '11' },
+  { rate: 6, account: '2631', field: '12' },
+] as const) {
+  const transactionId = `kan70-customer-invoice-${rate}`
+  const transactions = [tx({ id: transactionId, source: 'customer_invoice' })]
+  const journalRows = [
+    row({ transactionId, accountNumber: '1930', debit: 1000 + rate * 10 }),
+    row({ transactionId, accountNumber: '3010', credit: 1000 }),
+    row({ transactionId, accountNumber: account, credit: rate * 10 }),
+  ]
+  const loadedReport = assertReady(
+    { transactions, journalRows, vatV2Snapshots: [] },
+    `KAN-70 ${rate}% loaded rows`
+  )
+  const dbResult = await getVatReportForPeriodFromDb(
+    fakeDb({
+      transactions: transactions.map(transaction => ({ ...transaction })),
+      journal_entries: journalRows.map(entry => ({ ...entry })),
+      import_batches: [],
+      vat_audit_snapshots: [],
+    }) as Parameters<typeof getVatReportForPeriodFromDb>[0],
+    USER_ID, START_DATE, END_DATE
+  )
+  assertEqual(dbResult.status, 'ready', `KAN-70 ${rate}% DB loader -> ready`)
+  if (dbResult.status !== 'ready') {
+    throw new Error(`KAN-70 ${rate}% DB loader must produce a report`)
+  }
+  for (const [path, report] of [['loaded rows', loadedReport], ['DB loader', dbResult.report]] as const) {
+    const description = `KAN-70 ${rate}% ${path}`
+    assertField(report.fields, '05', 1000, description)
+    assertField(report.fields, '10', 0, description)
+    assertField(report.fields, '11', field === '11' ? 120 : 0, description)
+    assertField(report.fields, '12', field === '12' ? 60 : 0, description)
+    assertField(report.fields, '48', 0, description)
+    assertField(report.fields, '49', rate * 10, description)
+  }
+}
+
 console.log('\n-----------------------------------')
 console.log(`Passed tests: ${passed}`)
 console.log(`Failed tests: ${failed}`)

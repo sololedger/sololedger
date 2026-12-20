@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import DashboardOverview from '../../src/components/DashboardOverview'
+import DashboardOverview, { TaxSettingsSection } from '../../src/components/DashboardOverview'
 import { saleWithdrawal, sealWithdrawal, addWithdrawalFact, checkWithdrawalTax } from './withdrawalFixtures'
 import { stableWithdrawalValue } from '../../src/lib/withdrawalAssessment'
 
@@ -52,9 +52,9 @@ function Harness() {
       </label>
       <button className="h-10 bg-sky-600 text-white px-4 rounded-xl text-[10px] font-black uppercase">Importera SIE</button>
       <button className="h-10 bg-gray-900 text-white px-4 rounded-xl text-[10px] font-black uppercase">Exportera SIE</button>
-      <div ref={setTaxControlTarget} className="min-w-0 max-w-full" />
     </div>
-    <DashboardOverview taxControlTarget={taxControlTarget} owner={owner} refreshKey={refresh} balances={layoutCase ? {'1930':12500,'3010':-10000,'2611':-2500} : {'1930':125000,'3010':-100000,'2611':-25000}}
+    <TaxSettingsSection onTarget={setTaxControlTarget} />
+    <DashboardOverview taxControlTarget={taxControlTarget} taxYears={[year-1,year,layoutYear,year+2]} owner={owner} refreshKey={refresh} balances={layoutCase ? {'1930':12500,'3010':-10000,'2611':-2500} : {'1930':125000,'3010':-100000,'2611':-25000}}
     bankSaldo={layoutCase ? 12500 : 125000} momsBreakdown={{utgaendeMoms:layoutCase ? 2500 : 25000,ingaendeMoms:0,momsNetto:layoutCase ? 2500 : 25000}}
     selectedYear={selectedYear} transactions={[]} journalMap={{}} activeModal={activeModal} setActiveModal={setActiveModal} />
   </> : null

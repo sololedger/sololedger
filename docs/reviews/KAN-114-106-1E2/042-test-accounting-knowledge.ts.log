@@ -1,0 +1,47 @@
+(node:12656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-accounting-knowledge.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== DEFAULT ===
+┌─────────┬───────────────────────────┬────────┬────────┬─────┐
+│ (index) │ id                        │ debit  │ credit │ vat │
+├─────────┼───────────────────────────┼────────┼────────┼─────┤
+│ 0       │ 'forsaljning'             │ '1930' │ '3010' │ 25  │
+│ 1       │ 'forbrukningsinventarier' │ '5410' │ '1930' │ 25  │
+│ 2       │ 'programvaror'            │ '5420' │ '1930' │ 25  │
+│ 3       │ 'resor'                   │ '5800' │ '1930' │ 6   │
+│ 4       │ 'bankavgift'              │ '6570' │ '1930' │ 0   │
+│ 5       │ 'kurser'                  │ '6991' │ '1930' │ 0   │
+│ 6       │ 'skatter_avgifter'        │ '2012' │ '1930' │ 0   │
+│ 7       │ 'eget_uttag'              │ '2013' │ '1930' │ 0   │
+│ 8       │ 'egen_insattning'         │ '1930' │ '2018' │ 0   │
+└─────────┴───────────────────────────┴────────┴────────┴─────┘
+
+=== QUICK ===
+┌─────────┬──────────────────────────────┬────────┬────────┬─────┐
+│ (index) │ id                           │ debit  │ credit │ vat │
+├─────────┼──────────────────────────────┼────────┼────────┼─────┤
+│ 0       │ 'varor_material'             │ '4010' │ '1930' │ 25  │
+│ 1       │ 'kopta_tjanster_kunduppdrag' │ '4600' │ '1930' │ 25  │
+│ 2       │ 'lokalhyra'                  │ '5010' │ '1930' │ 0   │
+│ 3       │ 'el_verksamhetslokal'        │ '5020' │ '1930' │ 25  │
+│ 4       │ 'frakt'                      │ '5710' │ '1930' │ 25  │
+│ 5       │ 'egen_bil'                   │ '5843' │ '2018' │ 0   │
+│ 6       │ 'reklam'                     │ '5910' │ '1930' │ 25  │
+│ 7       │ 'kontorsmaterial'            │ '6110' │ '1930' │ 25  │
+│ 8       │ 'mobiltelefoni'              │ '6212' │ '1930' │ 25  │
+│ 9       │ 'internet'                   │ '6230' │ '1930' │ 25  │
+│ 10      │ 'porto'                      │ '6250' │ '1930' │ 25  │
+│ 11      │ 'foretagsforsakring'         │ '6310' │ '1930' │ 0   │
+│ 12      │ 'redovisningstjanster'       │ '6530' │ '1930' │ 25  │
+│ 13      │ 'it_tjanster'                │ '6540' │ '1930' │ 25  │
+└─────────┴──────────────────────────────┴────────┴────────┴─────┘
+
+=== RESULTAT ===
+Default: 9 / förväntat 9
+Quick:   14 / förväntat 14
+✓ Grundkontoplan v1 compatibility bridge ser komplett ut.
+✓ Exakt rätt 9 kategorier skapas för nya användare.
+✓ Inga gamla tekniska legacy-defaults följer med.
+✓ Default/Quick-flaggorna är korrekta.

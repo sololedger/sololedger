@@ -103,7 +103,7 @@ try {
   await page.evaluate(()=>window.annualReads[0]({data:null,error:{code:'503'}}))
   await page.getByText('Uttagsunderlaget kunde inte hämtas',{exact:true}).waitFor()
   await expect(amount()).toHaveCount(0)
-  await page.getByRole('button',{name:'Försök igen',exact:true}).click()
+  await page.getByRole('region',{name:'Skatteinställningar'}).getByRole('button',{name:'Försök igen',exact:true}).click()
   await page.waitForFunction(()=>window.annualReads.length===2)
   await page.evaluate(()=>{
     window.annualSeed.revision.facts.find(f=>f.key===`rate:${window.annualYear}`).value.rate=45
@@ -179,7 +179,8 @@ try {
   await expect(page.getByRole('combobox',{name:'År',exact:true})).toHaveValue(String(layoutYear))
   await checkValuationDate()
   await expect(page.getByRole('button',{name:`Spara årsprocent för ${layoutYear}`,exact:true})).toHaveCount(0)
-  await expect(page.getByRole('group',{name:'Ekonomikontroller'}).getByRole('slider')).toHaveCount(1)
+  await expect(page.getByRole('group',{name:'Ekonomikontroller'}).getByRole('slider')).toHaveCount(0)
+  await expect(page.getByRole('region',{name:'Skatteinställningar'}).getByRole('slider')).toHaveCount(1)
   const grid=page.locator('.grid.grid-cols-2')
   await expect(grid.locator(':scope > *')).toHaveCount(5)
   await expect(grid.locator(':scope > button')).toHaveCount(4)
@@ -249,7 +250,7 @@ try {
     const source=readFileSync('src/app/page.tsx','utf8'),auth=readFileSync('src/hooks/useAuth.ts','utf8')
     assert.doesNotMatch(source,/localStorage\.(?:getItem|setItem)\(['"]taxRate/)
     assert.doesNotMatch(auth,/localStorage\..*['"]taxRate/)
-    assert.match(source,/ref={setTaxControlTarget}/,'toolbar hosts the existing editor')
+    assert.match(source,/taxSettings={<TaxSettingsSection onTarget={setTaxControlTarget}/,'Profile hosts the existing editor')
     assert.doesNotMatch(source,/type="range"/,'Home contains no independent slider/model')
     const ne=readFileSync('src/components/NEBilaga.tsx','utf8')
     assert.doesNotMatch(ne,/taxRate|DashboardOverview/)

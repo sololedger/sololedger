@@ -1,0 +1,27 @@
+{
+  "scope": "Static AST inspection only, no test execution",
+  "result": [
+    {
+      "file": "scripts/test-transaction-attachment-ui.mjs",
+      "originalAssertions": 109,
+      "preservedVerbatim": 108,
+      "replacedOnly": [
+        "expect(group).toContainText('Debet: 228,00 kr · Kredit: 0,00 kr')"
+      ],
+      "additionalAssertions": [
+        "expect(account).toHaveAttribute('aria-describedby', /.+/)",
+        "expect(tooltip).toBeVisible()",
+        "expect(tooltip).toHaveAttribute('id', await account.getAttribute('aria-describedby'))",
+        "expect(tooltip).toContainText(expected)",
+        "expect(tooltip).toHaveCount(0)"
+      ]
+    },
+    {
+      "file": "scripts/test-standard-booking-browser.mjs",
+      "originalAssertions": 246,
+      "preservedVerbatim": 246,
+      "replacedOnly": [],
+      "additionalAssertions": []
+    }
+  ]
+}

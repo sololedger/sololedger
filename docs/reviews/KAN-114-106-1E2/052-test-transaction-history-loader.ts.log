@@ -1,0 +1,83 @@
+(node:22564) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Familjedator/Desktop/Sololedger-NY/scripts/test-transaction-history-loader.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Familjedator\Desktop\Sololedger-NY\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== SoloLedger Transaction History Loader Tests ===
+
+PASS: loads more than 1000 transactions
+PASS: loads more than 1000 journal rows
+PASS: maps multiple journal rows per transaction
+PASS: maps final correction journal rows
+PASS: stable database order uses date desc and id desc
+PASS: stable paging preserves last same-date row
+PASS: tenant isolation and year filter are preserved
+PASS: correction metadata is preserved
+PASS: invoice transaction metadata is preserved
+PASS: original fixed-asset purchase is linked to the real reclassification VER number
+PASS: original fixed-asset purchase trace includes the reclassified amount
+PASS: reclassification transaction links back to the real original VER number
+PASS: reclassification trace uses the existing fixed-asset name
+PASS: transactions request asks for exact count
+PASS: transactions request uses stable unique order
+PASS: journal rows are loaded in chunks
+PASS: journal requests ask for exact count
+PASS: journal requests use stable order
+PASS: journal row paging continues beyond 1000 rows inside a chunk
+PASS: missing transaction count fails closed
+PASS: transaction count/data mismatch fails closed
+PASS: journal query error fails closed
+PASS: missing journal count fails closed
+PASS: journal count/data mismatch fails closed
+PASS: cross-tenant journal row fails closed
+PASS: cross-tenant fixed-asset event fails closed
+PASS: cross-year transaction row fails closed if the backend returns it
+PASS: incomplete or invalid reclassification trace fails closed
+PASS: incomplete or invalid reclassification trace fails closed
+PASS: historical links do not add transactions from other owners or years
+PASS: valid historical link is marked
+PASS: raw flags and customer_invoice_id never prove historical linkage
+PASS: stored source is preserved
+PASS: classification never mutates input or stored rows
+PASS: customer_invoice_bookings uses owner scope, exact count and stable order
+PASS: customer_invoices uses owner scope, exact count and stable order
+PASS: only already loaded manual transactions are queried
+PASS: invalid booking fails closed: {"user_id":"other-owner"}
+PASS: invalid booking fails closed: {"transaction_id":"unknown"}
+PASS: invalid booking fails closed: {"transaction_id":"native"}
+PASS: invalid booking fails closed: {"transaction_id":"old"}
+PASS: invalid booking fails closed: {"transaction_id":"foreign"}
+PASS: invalid booking fails closed: {"invoice_id":""}
+PASS: invalid booking fails closed: {"id":""}
+PASS: invalid booking fails closed: {"booking_kind":"payment_same_year"}
+PASS: invalid booking fails closed: {"fiscal_year":2025}
+PASS: invalid booking fails closed: {"booking_date":"2026-02-04"}
+PASS: invalid booking fails closed: {"booking_date":"2026-02-30"}
+PASS: invalid booking fails closed: {"booking_date":"2026-2-03"}
+PASS: invalid booking fails closed: {"reverses_booking_id":"reversal"}
+PASS: unexpected booking kind for a manual transaction is not silently excluded by a query filter
+PASS: duplicate booking, transaction or historical invoice fails closed
+PASS: duplicate booking, transaction or historical invoice fails closed
+PASS: duplicate booking, transaction or historical invoice fails closed
+PASS: missing, foreign, unexpected or duplicate invoice fails closed
+PASS: missing, foreign, unexpected or duplicate invoice fails closed
+PASS: missing, foreign, unexpected or duplicate invoice fails closed
+PASS: missing, foreign, unexpected or duplicate invoice fails closed
+PASS: customer_invoice_bookings: absent count, incomplete pagination or read error fails closed
+PASS: customer_invoice_bookings: absent count, incomplete pagination or read error fails closed
+PASS: customer_invoice_bookings: absent count, incomplete pagination or read error fails closed
+PASS: customer_invoices: absent count, incomplete pagination or read error fails closed
+PASS: customer_invoices: absent count, incomplete pagination or read error fails closed
+PASS: customer_invoices: absent count, incomplete pagination or read error fails closed
+PASS: no link initially
+PASS: refresh discovers a new link without new bookkeeping
+PASS: refresh rebuilds all temporary classifications
+PASS: delayed invoice existence check finishes its own snapshot
+PASS: late link verification cannot mutate a newer history snapshot
+PASS: all historical links load beyond both 200 and 1000 rows
+PASS: booking queries are safely chunked
+PASS: invoice existence checks are safely chunked
+PASS: no extra requests without manual candidates
+
+All transaction history loader tests passed.
+

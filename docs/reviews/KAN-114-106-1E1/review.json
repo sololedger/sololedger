@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "issue": "KAN-114",
+  "coordinatedIssue": "KAN-106",
+  "branch": "codex/KAN-114-1b-bookkeeping-presentation",
+  "baseRevision": "56396362634522359fc10c76c3f856d48578ef0c",
+  "integrityRevision": "96c32748acf0136a47f7201566b87919c6812397",
+  "protectedFiles": 352,
+  "candidateProductFiles": 9,
+  "unchangedProtectedFiles": 343,
+  "candidateManifestSha256": "e955afa8a60408c57f730f2dac9fb156216ebf937fcbd0343b8a1f04119dea6f",
+  "supportFiles": 125,
+  "verificationInputs": 212,
+  "sourceImportAudit": {
+    "modules": 176,
+    "resolvedLocalImports": 468,
+    "importsOutsideSrc": 0,
+    "previewMarkersInProduct": 0
+  },
+  "approvalStatus": "APPROVED_FOR_1E6_THEN_REVOKED",
+  "approvalRegistryEmpty": true,
+  "verificationStatus": "1E6_COMPLETED_LOCAL_FUNCTIONAL_PASS_WITH_EXISTING_LINT_BASELINE",
+  "unchangedReviewedHandlers": {
+    "page": [
+      "handleExportSIE",
+      "handleFileUpload",
+      "handleVatV2RuntimeBooking",
+      "finishStandardBooking",
+      "runStandardBooking",
+      "handleAddTransaction",
+      "handleDelete",
+      "handleEdit",
+      "handleLockYear"
+    ],
+    "form": [
+      "handleOrdinarySubmit",
+      "handleVatV2Toggle",
+      "handleVatV2Submit",
+      "selectCategory",
+      "handleFavoriteSelect",
+      "guideChangesCategoryFields",
+      "guideVatChange"
+    ],
+    "tax": [
+      "AnnualRateEditor.save"
+    ],
+    "profile": [
+      "handleSave",
+      "handleSavePaymentRole",
+      "handleClearPaymentRole"
+    ],
+    "withdrawal": [
+      "submit",
+      "openControls"
+    ]
+  },
+  "limitations": [
+    "AST/body and import review is static evidence, not final functional acceptance.",
+    "No live database or external environment inspected.",
+    "Existing lint findings are not fixed or treated as a full lint pass.",
+    "Public smoke requires separately verified actual local Next server, not synthetic preview on 3114."
+  ],
+  "preparationChecks": {
+    "manifestBeforeAfterSupportHashes": "PASS",
+    "testScriptSyntax": "PASS",
+    "verificationInputs": "PASS (read-only preparation, no candidate tests)",
+    "typeScript": "PASS --noEmit --incremental false",
+    "diffCheck": "PASS",
+    "failClosed": [
+      {
+        "mode": "strict",
+        "exitCode": 1,
+        "expectedDenial": "Protected product file changed:"
+      },
+      {
+        "mode": "candidate",
+        "exitCode": 1,
+        "expectedDenial": "Candidate has no project-owner approval"
+      }
+    ]
+  },
+  "previousManifestSha256": "90a2cb9bcaf5f3f5d860ccca1cb5ffb4c415bd633b6f7880c5bce87aa73f1288",
+  "visualAcceptance": "1B–1D and 1C.2 explicitly accepted PASS by product owner and project manager",
+  "refresh": {
+    "productChangesSincePriorManifest": [
+      "src/components/PurchaseCategoryGuide.tsx",
+      "src/components/TransactionForm.tsx"
+    ],
+    "verificationInputChangesSincePriorManifest": [
+      "scripts/kan114-local-preview.mjs",
+      "scripts/test-standard-booking-browser.mjs"
+    ],
+    "scopeAndRawHashes": "PASS",
+    "verificationInputs": "PASS",
+    "missingApprovalDenied": true,
+    "previousUnchangedReviewReused": true,
+    "priorTargetedEvidence": "1C2.md",
+    "finalRegressionExecuted": false
+  },
+  "refresh1E3": {
+    "productFilesByteIdentical": true,
+    "changedTests": [
+      "scripts/kan114-local-preview.mjs",
+      "scripts/test-standard-booking-browser.mjs",
+      "scripts/test-transaction-attachment-ui.mjs"
+    ],
+    "preservedPassResults": 109,
+    "functionalReruns": 0,
+    "review": "../KAN-114-106-1E3/review.json"
+  },
+  "refresh1E5": {
+    "productFilesByteIdentical": true,
+    "changedTests": [
+      "scripts/test-standard-booking-browser.mjs",
+      "scripts/test-transaction-attachment-ui.mjs"
+    ],
+    "preservedPassResults": 110,
+    "functionalReruns": 0,
+    "review": "../KAN-114-106-1E5/review.json"
+  },
+  "latestVerification": "../KAN-114-106-1E6/summary.json"
+}

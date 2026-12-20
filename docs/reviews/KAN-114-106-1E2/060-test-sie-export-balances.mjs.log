@@ -1,0 +1,23 @@
+PASS normal export 2026 accepted by unchanged strict parser
+PASS normal export 2027 accepted by unchanged strict parser
+PASS normal export 2028 accepted by unchanged strict parser
+PASS current year zero result with retained prior capital
+PASS exact cents preserve small accumulated results
+PASS original 800 kr failure reproduced by removing export-only carry
+PASS profit / empty intermediate year / memory round-trip
+PASS loss / empty intermediate year / memory round-trip
+PASS zero / empty intermediate year / memory round-trip
+PASS correction / empty intermediate year / memory round-trip
+PASS imported IB / empty intermediate year / memory round-trip
+PASS full result transfer / empty intermediate year / memory round-trip
+PASS partial result transfer / empty intermediate year / memory round-trip
+PASS current-year transfer of prior result / empty intermediate year / memory round-trip
+PASS zeroed closing / empty intermediate year / memory round-trip
+PASS empty export year preserves balances without inventing a verification
+PASS current-year imported IB excluded from VER and included exactly once
+PASS unbalanced journal fails closed
+PASS invalid amount fails closed
+PASS unsupported account fails closed
+PASS conflicting/concurrent balance reads cannot become capital
+PASS owner filters exclude foreign history
+PASS 22 KAN108 export balance checks

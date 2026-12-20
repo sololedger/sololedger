@@ -19,7 +19,7 @@ if(technicalOnly){
  assert.match(neSource,/<button\s+onClick=\{onLockYear\}/)
  const homeSource=fs.readFileSync('src/app/page.tsx','utf8')
  assert.equal((homeSource.match(/aria-label="Ekonomikontroller"/g)??[]).length,1)
- assert.match(homeSource,/<select\s+value=\{selectedYear\}/)
+ assert.match(homeSource,/<select\s+aria-label="Räkenskapsår"\s+value=\{selectedYear\}/)
  const invoiceSource=fs.readFileSync('src/components/CustomerInvoicesPanel.tsx','utf8')
  assert.match(invoiceSource,/expandedInvoiceId === invoice.id/)
  assert.match(invoiceSource,/obetalda fakturor är bokförda som kundfordran vid bokslut/)
@@ -77,7 +77,7 @@ const bundle=await build({stdin:{contents:compiledEntry,resolveDir:process.cwd()
  b.onResolve({filter:/.*/},a=>{const leaf=a.path.split('/').at(-1).replace(/\.(?:tsx?|jsx?)$/,'');if(mock[leaf])return{path:leaf,namespace:'synthetic'};
   if(leaf==='AccountingAttachmentHistory')return{path:'empty',namespace:'synthetic'};
   if(a.importer.replaceAll('\\','/').endsWith('/src/app/page.tsx')&&a.path.startsWith('@/components/')&&!['NEBilaga','CustomerInvoicesPanel','AccountingDataBoundary'].includes(leaf))return{path:'empty',namespace:'synthetic'};});
- b.onLoad({filter:/.*/,namespace:'synthetic'},a=>({contents:mock[a.path]??'export default function Empty(p){return <>{p.children}</>}',loader:'tsx',resolveDir:process.cwd()}));
+ b.onLoad({filter:/.*/,namespace:'synthetic'},a=>({contents:mock[a.path]??'export default function Empty(p){return <>{p.children}</>} export function TaxSettingsSection(){throw Error("Tax settings outside KAN-141 fixture scope")}',loader:'tsx',resolveDir:process.cwd()}));
 }}]})
 assert(!Object.keys(bundle.metafile.inputs).some(p=>/(?:^|\/)src\/lib\/(supabaseClient|accountingService)\.ts$/.test(p.replaceAll('\\','/'))),'Live services must not enter the harness')
 const browser=await chromium.launch({headless:true})

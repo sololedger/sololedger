@@ -124,7 +124,11 @@ try {
     const group = page.getByRole('region', { name: 'Gemensamt underlag' }).filter({ visible: true })
     await group.getByRole('button', { name: 'Visa verifikationer', exact: true }).click()
     await expect(group.getByRole('article', { name: 'VER-203', exact: true })).toContainText('Rättad med korrigeringsverifikation')
-    await expect(group.getByRole('article', { name: 'VER-203', exact: true }).getByRole('button')).toHaveCount(0)
+    const correctedMember = group.getByRole('article', { name: 'VER-203', exact: true })
+    // Account tooltips are read-only. Every other button remains forbidden.
+    await expect(correctedMember.getByRole('button', { name: /^Konto [0-9]+, (?:Debet|Kredit), visa kontodetaljer$/ })).toHaveCount(2)
+    await expect(correctedMember.getByRole('button', { name: /^(?!Konto [0-9]+, (?:Debet|Kredit), visa kontodetaljer$)/ })).toHaveCount(0)
+    await expect(correctedMember.getByRole('button', { name: /^(?:Hantera bilaga|Redigera|Korrigera)$/ })).toHaveCount(0)
     await group.getByRole('button', { name: 'Visa gemensam bilaga' }).click()
     await expect.poll(() => page.evaluate(() => window.fixtureCalls.slice(-2))).toEqual([
       ['signed', 'attachments', 'fixture-owner/shared.pdf', 60], ['open', 'https://attachment.invalid/view', '_blank'],
@@ -183,7 +187,23 @@ try {
     await expect(group).toContainText('Belopp: 228,00 kr')
     await expect(group).toContainText('Konto 5420')
     await expect(group).toContainText('Konto 1930')
-    await expect(group).toContainText('Debet: 228,00 kr · Kredit: 0,00 kr')
+    // Posting amounts live in a portal tooltip, outside the group text/layout.
+    const posting = group.getByRole('article', { name: 'VER-201', exact: true })
+    for (const [name, expected] of [
+      ['Konto 5420, Debet, visa kontodetaljer', 'Debet: 228,00 kr · Kredit: 0,00 kr'],
+      ['Konto 1930, Kredit, visa kontodetaljer', 'Debet: 0,00 kr · Kredit: 228,00 kr'],
+    ]) {
+      const account = posting.getByRole('button', { name, exact: true })
+      await account.scrollIntoViewIfNeeded()
+      await account.focus()
+      await expect(account).toHaveAttribute('aria-describedby', /.+/)
+      const tooltip = page.getByRole('tooltip')
+      await expect(tooltip).toBeVisible()
+      await expect(tooltip).toHaveAttribute('id', await account.getAttribute('aria-describedby'))
+      await expect(tooltip).toContainText(expected)
+      await account.press('Escape')
+      await expect(tooltip).toHaveCount(0)
+    }
     await expect(group.getByRole('button', { name: 'Visa gemensam bilaga', exact: true })).toHaveCount(1)
     await group.getByRole('button', { name: 'Visa gemensam bilaga', exact: true }).click()
     await expect.poll(() => page.evaluate(() => window.fixtureCalls)).toEqual([

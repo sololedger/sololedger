@@ -1,0 +1,1 @@
+PASS archive client: same-origin cookies on index/version/preview/export/save; bearer and request identity preserved; empty success, API 401/503, proxy/JSON/network errors, uncertain saves and owner/session isolation remain distinct. Offline only.

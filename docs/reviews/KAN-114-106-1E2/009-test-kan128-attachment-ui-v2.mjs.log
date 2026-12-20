@@ -1,0 +1,25 @@
+PASS 1280: discreet management and no unrequested history load
+PASS 1280: separate dialog, truthful reference text and collapsed technical details
+PASS 1280: original actually displays in Chrome PDF viewer
+PASS 1280: real browser upload to localhost, idempotent retry and actual PDF display
+PASS 1280: original and replacement remain individually readable
+PASS 1280: locked year stays readable without additions
+PASS 1280: owner change discards original history and denies foreign file access
+PASS 1280: failed history read offers no upload
+PASS 1280: delayed old-owner response never appears for new owner
+PASS 1280: list keeps primary link, only actual changes get History, dialog outside table
+PASS 1280: initial-only history is quiet and corrected original remains accessible (KAN-129)
+PASS 1280: invalid PDF fails both parser and actual Chrome viewer despite HTTP 200
+PASS 390: discreet management and no unrequested history load
+PASS 390: separate dialog, truthful reference text and collapsed technical details
+PASS 390: original actually displays in Chrome PDF viewer
+PASS 390: real browser upload to localhost, idempotent retry and actual PDF display
+PASS 390: original and replacement remain individually readable
+PASS 390: locked year stays readable without additions
+PASS 390: owner change discards original history and denies foreign file access
+PASS 390: failed history read offers no upload
+PASS 390: delayed old-owner response never appears for new owner
+PASS 390: list keeps primary link, only actual changes get History, dialog outside table
+PASS 390: initial-only history is quiet and corrected original remains accessible (KAN-129)
+PASS 390: invalid PDF fails both parser and actual Chrome viewer despite HTTP 200
+{"status":"PASS","checks":25,"browser":{"channel":"chrome","version":"159.0.8154.108","pdfViewer":"native Chrome PDF viewer, loadState plus page dimensions and error dialog"},"evidence":"C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\test-results\\kan128-ui-v2-1797792097361"}

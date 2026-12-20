@@ -1,0 +1,16 @@
+PASS 2026 successful load; real dashboard and NE rendered
+PASS 2026 -> 2027 success, immediate masking
+PASS balances failure hides all financial views; retry recovers
+PASS cumulative failure hides all financial views; retry recovers
+PASS ne failure hides all financial views; retry recovers
+PASS history failure hides all financial views; retry recovers
+PASS vat failure hides all financial views; retry recovers
+PASS lock failure hides all financial views; retry recovers
+PASS missing-ne failure hides all financial views; retry recovers
+PASS rapid A -> B -> A, replies out of order
+PASS overlapping refreshes in same year, stale failure ignored
+PASS user/company switch in same year
+PASS logout invalidates pending replies
+PASS genuine empty year remains distinct from read failure
+PASS initial account lookup failure and retry; React StrictMode
+PASS application coverage: dashboard/NE boundary and owner/year keys
