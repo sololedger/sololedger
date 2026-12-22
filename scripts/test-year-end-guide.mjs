@@ -56,7 +56,9 @@ try {
   await page.goto('https://kan99.test/');await page.addScriptTag({content:bundle.outputFiles[0].text})
   await page.evaluate(()=>{window.scrollCalls=[];window.scrollEvents=[];window.focusEvents=[];addEventListener('scroll',()=>window.scrollEvents.push(scrollY));addEventListener('focusin',event=>window.focusEvents.push(event.target.tagName));const original=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(options){window.scrollCalls.push({text:this.textContent,options});return original.call(this,options)}})
   async function navigate(label){
-   await expect(page.getByRole('heading',{name:/^SoloLedger$/i})).toBeVisible()
+   const pageTitle=page.locator('.sl-page-header').getByRole('heading',{level:1})
+   await expect(pageTitle).toHaveCount(1)
+   await expect(pageTitle).toBeVisible()
    let b=page.getByRole('button',{name:label,exact:true}).filter({visible:true})
    if(!await b.count()){const mobile=page.getByRole('button',{name:'Öppna meny',exact:true});if(await mobile.isVisible())await mobile.click();else await page.getByRole('button',{name:/^Mer/}).click();b=page.getByRole('button',{name:label,exact:true}).filter({visible:true});if(!await b.count())b=page.getByRole('menuitem',{name:label,exact:true})}
    await b.click()

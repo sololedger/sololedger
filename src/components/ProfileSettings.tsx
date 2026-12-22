@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, type Dispatch, type SetStateAction, type ReactNode } from 'react'
+import { useState, useEffect, useRef, type Dispatch, type SetStateAction, type ReactNode } from 'react'
 import { supabase } from '@/lib/supabaseClient'
 import { validateCompanyVatNumber } from '@/lib/companyProfile'
 import type {
@@ -19,6 +19,8 @@ import {
 } from '@/lib/paymentAccountRoleStatus'
 import { changeProfileDraft, clearSavedDraftFields, type ProfileDraftFields, type ProfileSettingsDraft } from '@/lib/profileSettingsDraft'
 import SwedishDateInput from './SwedishDateInput'
+import SieImportUndoAction from './SieImportUndoAction'
+import { parseSvDateToIso } from '@/lib/dateUi'
 
 type PersistedDefaultDeductionEntitlement = Exclude<DeductionEntitlement, 'partial'>
 
@@ -96,6 +98,7 @@ export default function ProfileSettings({
   const [domesticSalesVatTreatment, setDomesticSalesVatTreatment] = draftField('domesticSalesVatTreatment', profile?.domestic_sales_vat_treatment || 'unknown')
   const [foreignPurchaseReporting, setForeignPurchaseReporting] = draftField('foreignPurchaseReporting', profile?.foreign_purchase_reporting || 'unknown')
   const [defaultDeductionEntitlement, setDefaultDeductionEntitlement] = draftField('defaultDeductionEntitlement', profile?.default_deduction_entitlement || 'unknown')
+  const vatStartField = useRef<HTMLDivElement>(null)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [portalLoading, setPortalLoading] = useState(false)
@@ -104,6 +107,10 @@ export default function ProfileSettings({
   const [sieImportsError, setSieImportsError] = useState<string | null>(null)
   const [undoingImportId, setUndoingImportId] = useState<string | null>(null)
   const [sieUndoNotice, setSieUndoNotice] = useState<{ type: 'error' | 'success'; text: string } | null>(null)
+  const sieUndoNoticeRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (sieUndoNotice?.type === 'success') sieUndoNoticeRef.current?.focus()
+  }, [sieUndoNotice])
   const [paymentRoleSaving, setPaymentRoleSaving] =
     useState<PaymentAccountRole | null>(null)
   const [paymentRoleNotice, setPaymentRoleNotice] =
@@ -191,16 +198,7 @@ export default function ProfileSettings({
 
 
   async function handleUndoSieImport(item: SieImportBatch) {
-    if (item.status !== 'completed') return
-
-    const ok = window.confirm(
-      `Ångra SIE-importen "${item.filename}"?\n\n` +
-      `${item.imported_count ?? item.verification_count ?? 0} importerade verifikationer kommer att rättas automatiskt med KORRVER. ` +
-      `Originalverifikationerna ligger kvar för spårbarhet.\n\n` +
-      `Momsrelevanta verifikationer kan bara återställas inom samma verifierade öppna momsperiod. Historiska momsperioder kräver separat hantering. Ångringen stoppas också vid låst år, osäker omvänd moms eller tidigare rättelser.`
-    )
-
-    if (!ok) return
+    if (item.status !== 'completed' || undoingImportId !== null) return
 
     setUndoingImportId(item.id)
     setSieUndoNotice(null)
@@ -227,7 +225,7 @@ export default function ProfileSettings({
 
       setSieUndoNotice({
         type: 'success',
-        text: `✓ Importen "${item.filename}" är ångrad. ${data.correction_count ?? 0} rättelseverifikationer skapades automatiskt.`,
+        text: `✓ Importen "${item.filename}" är ångrad. ${data.correction_count ?? 0} ${data.correction_count === 1 ? 'rättelseverifikation skapades' : 'rättelseverifikationer skapades'} automatiskt.`,
       })
     } catch (err: any) {
       setSieUndoNotice({
@@ -242,7 +240,9 @@ export default function ProfileSettings({
   async function handleSave(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!user?.id || profile?.id !== user.id) return
-    if (vatStatus === 'registered' && (!vatPeriodType || !vatManagementFrom)) {
+    const visibleDate = vatStartField.current?.querySelector<HTMLInputElement>('input[type="text"]')
+    if (vatStatus === 'registered' && (!vatPeriodType || !vatManagementFrom ||
+      !visibleDate?.checkValidity() || parseSvDateToIso(visibleDate.value) !== vatManagementFrom)) {
       alert('Välj hur ofta företaget redovisar moms och från vilket datum SoloLedger ska hantera momsen.')
       return
     }
@@ -465,7 +465,7 @@ export default function ProfileSettings({
   const profileGroupCardClass = 'rounded-2xl border border-gray-200 bg-gray-50/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5'
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="profile-proposal max-w-7xl mx-auto space-y-6">
       {(hasChanges || paymentRolesChanged || newPassword || confirmPassword) && <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-bold text-amber-900">Osparade ändringar i Profil. De finns kvar när du byter sida under den här inloggningen. Bokföringen använder bara sparade inställningar.</p>}
 
       {/* Kontoinformation */}
@@ -492,151 +492,6 @@ export default function ProfileSettings({
         </div>
       </div>
 
-      {/* Betalningskonton */}
-      <div id="betalningskonton" className="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-5 sm:p-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-6">
-          <div>
-            <h2 className="text-xs font-black uppercase tracking-widest text-gray-400">Betalningskonton</h2>
-            <p className="text-[10px] text-gray-400 font-bold mt-2 max-w-2xl">
-              Välj vilka konton SoloLedger ska använda när betalningar görs från företaget eller med privata pengar. 1930 och 2018 är rekommendationer - du väljer själv vilka konton som ska användas.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => void onRefreshPaymentAccountRoles()}
-            disabled={paymentAccountRolesLoading}
-            className="h-10 rounded-xl border border-gray-200 bg-gray-50 px-4 text-[10px] font-black uppercase tracking-wider text-gray-500 transition-colors hover:bg-gray-100 disabled:opacity-50"
-          >
-            Uppdatera
-          </button>
-        </div>
-
-        {paymentRoleNotice && (
-          <div className={`mb-4 rounded-xl px-4 py-3 text-[11px] font-bold ${
-            paymentRoleNotice.type === 'error'
-              ? 'border border-red-200 bg-red-50 text-red-600'
-              : 'border border-emerald-200 bg-emerald-50 text-emerald-700'
-          }`}>
-            {paymentRoleNotice.text}
-          </div>
-        )}
-
-        {paymentAccountRolesError && (
-          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[11px] font-bold text-red-600">
-            {paymentAccountRolesError}
-          </div>
-        )}
-
-        {kontoplanError && (
-          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[11px] font-bold text-red-600">
-            {kontoplanError}
-          </div>
-        )}
-
-        {paymentAccountRolesLoading || !paymentAccountRolesLoaded || kontoplanLoading || (!kontoplanLoaded && !kontoplanError) ? (
-          <p className="text-[11px] font-bold text-gray-400">Laddar betalningskonton...</p>
-        ) : kontoplanError ? (
-          <p className="text-[11px] font-bold text-gray-400">
-            Kontoplanen behöver laddas innan betalningskonton kan kontrolleras.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {paymentRoleSetups.map(setup => {
-              const savingThisRole = paymentRoleSaving === setup.role
-              const selected = paymentRoleDrafts[setup.role]
-              const selectedIsValid = setup.options.some(
-                option => option.accountNumber === selected
-              )
-              const canSave =
-                selectedIsValid &&
-                !savingThisRole &&
-                selected !== (setup.accountNumber ?? '')
-
-              return (
-                <div key={setup.role} className="rounded-2xl border border-gray-100 bg-gray-50 px-4 py-4">
-                  <div className="flex flex-col gap-3">
-                    <div>
-                      <p className="text-[10px] font-black uppercase tracking-wider text-gray-500">
-                        {setup.label}
-                      </p>
-                      <p className="mt-1 text-[11px] font-bold text-gray-600">
-                        {setup.purpose}
-                      </p>
-                      <p className="mt-2 text-[10px] font-bold text-gray-400">
-                        Rekommendation: {setup.recommendation.accountNumber} ({setup.recommendation.label}).
-                      </p>
-                    </div>
-
-                    <div className={`rounded-xl border px-3 py-2 text-[10px] font-bold ${
-                      setup.status === 'configured'
-                        ? 'border-emerald-100 bg-emerald-50 text-emerald-700'
-                        : 'border-amber-100 bg-amber-50 text-amber-700'
-                    }`}>
-                      {paymentAccountRoleSetupSummary(setup)}
-                      {setup.validationMessage && (
-                        <span className="block mt-1">{setup.validationMessage}</span>
-                      )}
-                    </div>
-
-                    {kontoplanLoaded && !kontoplanLoading && !kontoplanError && !setup.recommendedOption && (
-                      <div className="rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-[10px] font-bold text-blue-700">
-                        Rekommenderat konto {setup.recommendation.accountNumber} finns inte som giltigt val i din nuvarande kontoplan. Välj ett annat giltigt konto, eller lägg först till kontot i Kontoplan.
-                      </div>
-                    )}
-
-                    <div>
-                      <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 mb-1">
-                        Välj konto
-                      </label>
-                      <select aria-label={`Välj konto för ${setup.label.toLowerCase()}`}
-                        value={selected}
-                        onChange={e => {
-                          setPaymentRoleDraft(setup.role, e.target.value)
-                          setPaymentRoleNotice(null)
-                        }}
-                        disabled={paymentAccountRolesLoading || kontoplanLoading || savingThisRole}
-                        className="w-full bg-white rounded-xl px-4 py-3 text-sm font-medium outline-none border border-transparent focus:border-emerald-300 transition-colors disabled:text-gray-300"
-                      >
-                        <option value="">
-                          {setup.options.length === 0
-                            ? 'Inga giltiga konton i kontoplanen'
-                            : 'Välj konto'}
-                        </option>
-                        {setup.options.map(option => (
-                          <option key={option.accountNumber} value={option.accountNumber}>
-                            {paymentAccountRoleOptionLabel(option)}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="flex flex-col gap-2 sm:flex-row">
-                      <button
-                        type="button"
-                        onClick={() => void handleSavePaymentRole(setup.role)}
-                        disabled={!canSave}
-                        className="h-10 flex-1 rounded-xl bg-emerald-600 px-4 text-[10px] font-black uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:bg-gray-200 disabled:text-gray-400"
-                      >
-                        {savingThisRole ? 'Sparar...' : 'Spara valt konto'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void handleClearPaymentRole(setup.role)}
-                        disabled={savingThisRole || setup.status === 'unconfigured'}
-                        className="h-10 rounded-xl border border-gray-200 bg-white px-4 text-[10px] font-black uppercase tracking-wider text-gray-500 transition-colors hover:bg-gray-100 disabled:opacity-40"
-                      >
-                        Rensa
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        )}
-      </div>
-
       {/* Företagsinformation */}
       <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-5 sm:p-8">
         <div className="mb-8">
@@ -650,7 +505,7 @@ export default function ProfileSettings({
           <section className={`${profileGroupCardClass} space-y-4`}>
             <h3 className={profileSectionHeadingClass}>Företagsuppgifter</h3>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <div className={profileFieldClass}>
                 <label htmlFor="company-name" className={profileLabelClass}>Företagsnamn</label>
                 <input
@@ -658,7 +513,7 @@ export default function ProfileSettings({
                   type="text"
                   value={companyName}
                   onChange={e => setCompanyName(e.target.value)}
-                  placeholder="Din Firma AB"
+                  placeholder="Företagets namn"
                   className={profileControlClass}
                 />
               </div>
@@ -740,11 +595,12 @@ export default function ProfileSettings({
                     </select>
                   </div>
 
-                  <div className={profileFieldClass}>
+                  <div ref={vatStartField} className={profileFieldClass}>
                     <label htmlFor="vat-management-from" className={profileLabelClass}>SoloLedger hanterar momsperioder från</label>
                     <p className={profileHelpClass}>Från detta datum får SoloLedger skapa och guida nya momsperioder. Importerad historik ändras inte.</p>
                     <SwedishDateInput
                       id="vat-management-from"
+                      required
                       value={vatManagementFrom}
                       onChange={setVatManagementFrom}
                       className={profileControlClass}
@@ -843,6 +699,152 @@ export default function ProfileSettings({
         </form>
       </div>
 
+      {/* Betalningskonton */}
+      <div id="betalningskonton" className="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-5 sm:p-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-6">
+          <div>
+            <h2 className="text-xs font-black uppercase tracking-widest text-gray-400">Betalningskonton</h2>
+            <p className="text-[10px] text-gray-400 font-bold mt-2 max-w-2xl">
+              Välj vilka konton SoloLedger ska använda när betalningar görs från företaget eller med privata pengar. 1930 och 2018 är rekommendationer - du väljer själv vilka konton som ska användas.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => void onRefreshPaymentAccountRoles()}
+            disabled={paymentAccountRolesLoading}
+            className="h-10 rounded-xl border border-gray-200 bg-gray-50 px-4 text-[10px] font-black uppercase tracking-wider text-gray-500 transition-colors hover:bg-gray-100 disabled:opacity-50"
+          >
+            Uppdatera
+          </button>
+        </div>
+
+        {paymentRoleNotice && (
+          <div className={`mb-4 rounded-xl px-4 py-3 text-[11px] font-bold ${
+            paymentRoleNotice.type === 'error'
+              ? 'border border-red-200 bg-red-50 text-red-600'
+              : 'border border-emerald-200 bg-emerald-50 text-emerald-700'
+          }`}>
+            {paymentRoleNotice.text}
+          </div>
+        )}
+
+        {paymentAccountRolesError && (
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[11px] font-bold text-red-600">
+            {paymentAccountRolesError}
+          </div>
+        )}
+
+        {kontoplanError && (
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[11px] font-bold text-red-600">
+            {kontoplanError}
+          </div>
+        )}
+
+        {paymentAccountRolesLoading || !paymentAccountRolesLoaded || kontoplanLoading || (!kontoplanLoaded && !kontoplanError) ? (
+          <p className="text-[11px] font-bold text-gray-400">Laddar betalningskonton...</p>
+        ) : kontoplanError ? (
+          <p className="text-[11px] font-bold text-gray-400">
+            Kontoplanen behöver laddas innan betalningskonton kan kontrolleras.
+          </p>
+        ) : (
+          <div className="payment-role-grid grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {paymentRoleSetups.map(setup => {
+              const savingThisRole = paymentRoleSaving === setup.role
+              const selected = paymentRoleDrafts[setup.role]
+              const selectedIsValid = setup.options.some(
+                option => option.accountNumber === selected
+              )
+              const canSave =
+                selectedIsValid &&
+                !savingThisRole &&
+                selected !== (setup.accountNumber ?? '')
+
+              return (
+                <div key={setup.role} className="payment-role-card rounded-2xl border border-gray-100 bg-gray-50 px-4 py-4">
+                  <div className="payment-role-content flex flex-col gap-3">
+                    <div>
+                      <p className="text-[10px] font-black uppercase tracking-wider text-gray-500">
+                        {setup.label}
+                      </p>
+                      <p className="mt-1 text-[11px] font-bold text-gray-600">
+                        {setup.purpose}
+                      </p>
+                      <p className="mt-2 text-[10px] font-bold text-gray-400">
+                        Rekommendation: {setup.recommendation.accountNumber} ({setup.recommendation.label}).
+                      </p>
+                    </div>
+
+                    <div className="payment-role-status"><div className={`rounded-xl border px-3 py-2 text-[10px] font-bold ${
+                      setup.status === 'configured'
+                        ? 'border-emerald-100 bg-emerald-50 text-emerald-700'
+                        : 'border-amber-100 bg-amber-50 text-amber-700'
+                    }`}>
+                      {paymentAccountRoleSetupSummary(setup)}
+                      {setup.validationMessage && (
+                        <span className="block mt-1">{setup.validationMessage}</span>
+                      )}
+                    </div>
+
+                    {kontoplanLoaded && !kontoplanLoading && !kontoplanError && !setup.recommendedOption && (
+                      <div className="rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-[10px] font-bold text-blue-700">
+                        Rekommenderat konto {setup.recommendation.accountNumber} finns inte som giltigt val i din nuvarande kontoplan. Välj ett annat giltigt konto, eller lägg först till kontot i Kontoplan.
+                      </div>
+                    )}
+
+                    </div>
+                    <div className="payment-role-choice">
+                      <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 mb-1">
+                        Välj konto
+                      </label>
+                      <select aria-label={`Välj konto för ${setup.label.toLowerCase()}`}
+                        value={selected}
+                        onChange={e => {
+                          setPaymentRoleDraft(setup.role, e.target.value)
+                          setPaymentRoleNotice(null)
+                        }}
+                        disabled={paymentAccountRolesLoading || kontoplanLoading || savingThisRole}
+                        className="w-full bg-white rounded-xl px-4 py-3 text-sm font-medium outline-none border border-transparent focus:border-emerald-300 transition-colors disabled:text-gray-300"
+                      >
+                        <option value="">
+                          {setup.options.length === 0
+                            ? 'Inga giltiga konton i kontoplanen'
+                            : 'Välj konto'}
+                        </option>
+                        {setup.options.map(option => (
+                          <option key={option.accountNumber} value={option.accountNumber}>
+                            {paymentAccountRoleOptionLabel(option)}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="payment-role-actions flex flex-col gap-2 sm:flex-row">
+                      <button
+                        type="button"
+                        onClick={() => void handleSavePaymentRole(setup.role)}
+                        disabled={!canSave}
+                        className="h-10 flex-1 rounded-xl bg-emerald-600 px-4 text-[10px] font-black uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:bg-gray-200 disabled:text-gray-400"
+                      >
+                        {savingThisRole ? 'Sparar...' : 'Spara valt konto'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleClearPaymentRole(setup.role)}
+                        disabled={savingThisRole || setup.status === 'unconfigured'}
+                        className="h-10 rounded-xl border border-gray-200 bg-white px-4 text-[10px] font-black uppercase tracking-wider text-gray-500 transition-colors hover:bg-gray-100 disabled:opacity-40"
+                      >
+                        Rensa
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </div>
+
       {taxSettings}
 
       {/* SIE-importhistorik */}
@@ -860,7 +862,7 @@ export default function ProfileSettings({
         </div>
 
         {sieUndoNotice && (
-          <div className={`mb-4 rounded-xl px-4 py-3 text-[11px] font-bold ${
+          <div ref={sieUndoNoticeRef} tabIndex={-1} role={sieUndoNotice.type === 'error' ? 'alert' : 'status'} className={`mb-4 rounded-xl px-4 py-3 text-[11px] font-bold ${
             sieUndoNotice.type === 'error'
               ? 'bg-red-50 text-red-600 border border-red-200'
               : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
@@ -890,7 +892,7 @@ export default function ProfileSettings({
                     </p>
                     <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1 text-[10px] font-bold text-gray-400">
                       <span>Räkenskapsår: {item.fiscal_year ?? '—'}</span>
-                      <span>{item.imported_count ?? item.verification_count ?? 0} verifikationer</span>
+                      <span>{item.imported_count ?? item.verification_count ?? 0} {(item.imported_count ?? item.verification_count ?? 0) === 1 ? 'verifikation' : 'verifikationer'}</span>
                       {item.completed_at && (
                         <span>Importerad {new Date(item.completed_at).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })}</span>
                       )}
@@ -912,14 +914,13 @@ export default function ProfileSettings({
                     </span>
 
                     {item.status === 'completed' && (
-                      <button
-                        type="button"
-                        onClick={() => handleUndoSieImport(item)}
+                      <SieImportUndoAction
+                        key={user.id + ':' + item.id}
+                        filename={item.filename || 'SIE-fil'}
+                        verificationCount={item.imported_count ?? item.verification_count ?? 0}
                         disabled={undoingImportId !== null}
-                        className="text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        {undoingImportId === item.id ? 'Ångrar...' : 'Ångra import'}
-                      </button>
+                        onConfirm={() => handleUndoSieImport(item)}
+                      />
                     )}
                   </div>
                 </div>
@@ -949,9 +950,9 @@ export default function ProfileSettings({
 
         <form onSubmit={handleUpdatePassword} className="space-y-4">
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 mb-1">Nytt lösenord</label>
+            <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 mb-1" htmlFor="profile-new-password">Nytt lösenord</label>
             <input
-              type="password"
+              type="password" id="profile-new-password"
               value={newPassword}
               onChange={e => setNewPassword(e.target.value)}
               placeholder="Minst 6 tecken"
@@ -960,9 +961,9 @@ export default function ProfileSettings({
           </div>
 
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 mb-1">Bekräfta nytt lösenord</label>
+            <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 mb-1" htmlFor="profile-confirm-password">Bekräfta nytt lösenord</label>
             <input
-              type="password"
+              type="password" id="profile-confirm-password"
               value={confirmPassword}
               onChange={e => setConfirmPassword(e.target.value)}
               placeholder="Upprepa lösenordet"

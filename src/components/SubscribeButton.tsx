@@ -48,7 +48,7 @@ export default function SubscribeButton({ user }: SubscribeButtonProps) {
     <button
       onClick={handleSubscribe}
       disabled={loading}
-      className="bg-emerald-600 hover:bg-emerald-700 text-white font-black uppercase text-xs tracking-widest px-6 py-4 rounded-2xl transition-all shadow-md disabled:bg-gray-300 w-full"
+      className="sl-subscribe-button bg-emerald-600 hover:bg-emerald-700 text-white font-black uppercase text-xs tracking-widest px-6 py-4 rounded-2xl transition-all shadow-md disabled:bg-gray-300 w-full"
     >
       {loading ? 'Laddar...' : 'Aktivera SoloLedger Premium 💳'}
     </button>

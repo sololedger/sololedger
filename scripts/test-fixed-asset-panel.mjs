@@ -24,7 +24,7 @@ export async function getFixedAssetDepreciationPreview(){return window.assetFixt
 export async function getTaxRuleParametersForYear(){return window.assetFixture.rules}
 export async function bookFixedAssetAcquisition(input){window.assetFixture.sent.push(input);throw Error('Synthetic transport stopped before booking')}
 export async function bookFixedAssetDepreciation(...args){window.assetFixture.annual=args;throw Error('Synthetic annual transport stopped')}
-export async function retireFixedAsset(...args){window.assetFixture.retired=args;return {success:true}}`
+export async function retireFixedAsset(...args){window.assetFixture.retireCalls=(window.assetFixture.retireCalls||0)+1;window.assetFixture.retired=args;await new Promise(r=>setTimeout(r,150));return {success:true}}`
 const bundle = await build({ stdin: { contents: entry, loader: 'tsx', resolveDir: process.cwd() }, bundle: true,
   write: false, platform: 'browser', format: 'iife', jsx: 'automatic', plugins: [{ name: 'synthetic-asset-service', setup(b) {
     b.onResolve({ filter: /(?:^|\/)accountingService$/ }, () => ({ path: 'asset-service', namespace: 'synthetic' }))
@@ -42,6 +42,7 @@ try {
   await page.addStyleTag({content:css.css})
   await page.addScriptTag({ content: bundle.outputFiles[0].text })
   const setup = async (gross, connected = false) => {
+    const disclosure=page.locator('.asset-acquisition');if(await disclosure.getAttribute('open')===null)await disclosure.locator(':scope>summary').click()
     await page.getByLabel('Datum', { exact: true }).fill('2026-03-01')
     await page.getByLabel('Beskrivning', { exact: true }).fill('Synthetic equipment')
     await page.getByLabel('Belopp inkl. moms', { exact: true }).fill(String(gross))
@@ -81,14 +82,15 @@ try {
   await page.evaluate(() => {
     window.assetFixture.assets = [{id:'CAP',fiscalYear:2025,acquisitionDate:'2025-01-01',assetStatus:'active',
       decisionType:'capitalized',capitalizedAmount:40000,expensedAmount:0,description:'Capital asset',paymentAccountRole:'business_payment_account',ruleYear:2025}]
-    window.assetFixture.runs = [{id:'prior',fiscalYear:2025,depreciationAmount:12000}]
+    window.assetFixture.runs = [{id:'prior',fiscalYear:2025,depreciationAmount:12000,depreciationDate:'2025-12-31',depreciationBasis:40000,ruleYear:2025,method:'k1_main_rule_30_percent'}]
     window.assetFixture.preview = {status:'ready',basis_amount:28000,depreciation_amount:28000,book_value:28000,
       signature:'reviewed-snapshot',method:'k1_half_pbb_full_writeoff'}
     window.renderAssetPanel()
   })
+  await page.locator('.asset-alt-annual-toggle>summary').click()
   const annualButton=page.getByRole('button',{name:'Bokför årsavskrivning',exact:true})
   await expect(annualButton).toBeDisabled()
-  await expect(page.getByText(/Preliminär avskrivning 28\s*000,00/)).toBeVisible()
+  await expect(page.locator('.asset-annual').getByText(/Preliminär avskrivning 28\s*000,00/)).toBeVisible()
   await page.getByRole('checkbox',{name:/Jag bekräftar att räkenskapsåret/}).check()
   await annualButton.click()
   await expect.poll(()=>page.evaluate(()=>window.assetFixture.annual?.[1]?.signature)).toBe('reviewed-snapshot')
@@ -136,9 +138,16 @@ try {
   console.log('PASS purchase effects full/none/partial/private/blocked and mobile keyboard/touch help; screenshots '+screenshots)
   const sentCount=await page.evaluate(()=>window.assetFixture.sent.length)
   await page.evaluate(member=>{Object.assign(window.assetFixture,{deduction:'none',assets:[{...member,id:'E',description:'Unused equipment'}]});window.renderAssetPanel()},member)
-  await page.getByRole('button',{name:'Inte längre i bruk',exact:true}).click()
+  const retire=page.getByRole('button',{name:'Inte längre i bruk',exact:true});await retire.click()
+  const dialog=page.getByRole('dialog',{name:'Markera som inte längre i bruk?',exact:true}),cancel=dialog.getByRole('button',{name:'Avbryt',exact:true}),confirm=dialog.getByRole('button',{name:'Bekräfta',exact:true})
+  await expect(dialog).toContainText('Unused equipment');await expect(dialog).toContainText('31/12/2026');await expect(dialog).toContainText('Befintlig bokföring, moms och bokförda avskrivningar ändras inte');await expect(dialog).toContainText('framtida paketköp');await expect(dialog).toContainText('kan inte ångras i appen idag');await expect(cancel).toBeFocused();assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls||0),0)
+  await cancel.press('Enter');await expect(dialog).not.toBeVisible();await expect(retire).toBeFocused();assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls||0),0)
+  await retire.click();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(retire).toBeFocused();assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls||0),0)
+  await retire.click();await cancel.click();await expect(dialog).not.toBeVisible();assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls||0),0)
+  await retire.click();await confirm.evaluate(button=>{button.click();button.click()});await expect(dialog.getByRole('button',{name:'Bekräftar…',exact:true})).toBeDisabled();await expect(cancel).toBeDisabled()
   await expect(page.getByText('Utrustningen markerades som inte längre i bruk. Bokföringen är oförändrad.')).toBeVisible()
   assert.equal(await page.evaluate(()=>window.assetFixture.retired[0]),'E')
+  assert.equal(await page.evaluate(()=>window.assetFixture.retired[1]),'2026-12-31');assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls),1)
   assert.equal(await page.evaluate(()=>window.assetFixture.sent.length),sentCount)
   console.log('PASS register-only retirement label/help and unchanged acquisition write path')
   assert.deepEqual(errors, [])

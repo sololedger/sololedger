@@ -1,5 +1,9 @@
 # SoloLedger - Arkitektur
 
+## Aktuell lokal produktreferens – KAN-152 9C
+
+Verifierad lokal produktcheckpoint/permanent integritetsreferens är `74af580db7f8367848c71a8c220d64c52e65fc0c`, 358 skyddade filer. Samma KAN-124-förfarande omfattar samtliga tidigare filer samt sex nya produktfiler, godkänd CSS och paketkonfiguration. Produktens ekonomiska motorer/RPC-/Auth-/Stripe-gränser är bevarade; moderniserade presentationer och uttryckligen godkända klientspärrar har verifierats lokalt med syntetiska data. [Aktuella fasta pinnar och regler](docs/PRODUCT-INTEGRITY.md), [9C och Staging-plan](docs/reviews/KAN-152-9C/README.md). Detta är inte en uppgift om publicerad Staging eller Production. Äldre ärendespecifika referenser nedan är historik; aktuell leveransstatus finns i PROJECT_STATE.md.
+
 ## KAN-141 – lokal årslåskontroll och integritetsreferens
 
 `page.tsx` äger en enda kundfakturakontroll för årslås. Varje NE-besök,
