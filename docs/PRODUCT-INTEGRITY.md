@@ -41,13 +41,13 @@ det monterar endast en syntetisk provvy och ger ingen produktregressions-PASS.
 1. Projektledaren ger ett avgränsat implementations-GO. Ordinarie kontroll ska
    fortsatt avvisa ändringar tills exakt kandidat godkänts. Kontrollkod och
    teständringar måste granskas tillsammans med produktdiffen.
-2. Förbered en separat manifestfil med `version:1`, ärende, exakt `baseRevision`,
+2. Förbered en separat manifestfil med `version:2`, ärende, exakt `baseRevision`,
    aktuell fast `integrityRevision`, produktfilernas exakta sökvägar samt
    `beforeSha256`/`afterSha256`. Förehashar ska matcha både den fasta referensen
    och den angivna arbetsbasens Git-bytes. Basen måste vara ett faktiskt commit-
    objekt, inte HEAD, en tagg eller ett träd.
-3. Ange exakta kontroll-/testfiler under `supportFiles` med SHA-256. Kontroll-
-   skriptet och NE-UX-skriptet måste ingå. Registret får inte ingå i manifestet,
+3. Ange exakta kontroll-/test-/fixturfiler under `supportFiles` med SHA-256. Kontroll-
+   skriptet, kandidatmekanismprovet och NE-UX-skriptet måste ingå. Registret får inte ingå i manifestet,
    så att godkännandet inte blir självrefererande. Kandidatbytes hashas rått;
    även radslutsändringar kräver ny granskning.
 4. Projektledaren godkänner **exakt manifesthash**, lokal omfattning och
@@ -58,6 +58,7 @@ det monterar endast en syntetisk provvy och ger ingen produktregressions-PASS.
 {
   "KAN-xx": {
     "manifestSha256": "exakt godkänd SHA-256",
+    "approvedAt": "uttryckligen godkänd UTC-starttid med millisekunder och Z",
     "expiresAt": "uttryckligen godkänd UTC-tid i ISO-format"
   }
 }
@@ -65,9 +66,11 @@ det monterar endast en syntetisk provvy och ger ingen produktregressions-PASS.
 
 5. Välj kandidatläge uttryckligen. Ingen miljövariabel eller manifestfil kan
    godkänna sig själv. Övriga skyddade filer och migrationslås kontrolleras
-   fortfarande strikt; kandidater kan endast omfatta befintliga källfiler,
-   aldrig SQL/migrationer. Migrations-/nyfilsändringar behöver ett separat,
-   uttryckligen godkänt kontrollförfarande. Ingen generell kataloglista öppnas.
+   fortfarande strikt. Version 2 kan omfatta ändrade/nya TS-/TSX-/CSS-filer i
+   `src` samt de redan skyddade konfigurationsfilerna i projektroten, aldrig
+   Supabase-/SQL-/migrationsfiler. Varje fil måste vara uttryckligen bunden i
+   godkänt manifest; katalogtillhörighet ger inget godkännande. Borttagning/
+   omdöpning stöds inte. Ingen ärendespecifik undantagslista öppnas.
 
 ```text
 node scripts/check-kan124-product-integrity.mjs --candidate <manifest>
@@ -84,6 +87,59 @@ npm run test:ne-ux -- --integrity-candidate <manifest>
    produktcheckpoint först, beräkna därefter nya fasta referensvärden, bevisa
    bevarad skyddsomfattning/migrationslås och kör positiva/negativa prov.
    Ny referens ersätter inte separata commit-/Staging-/Productionbeslut.
+
+## Manifestversion 2 – KAN-152 9A.2
+
+Samma `check-kan124-product-integrity.mjs`, register och uttryckliga anrop används.
+Det vanliga läget är fortsatt strikt. Det finns ingen ny aktiveringsväg, automatisk
+referens från HEAD eller parallell indatakontroll. Befintliga exports och CLI-flaggor
+är kvar. Version 1 stöds fortsatt med sin tidigare snäva TS/TSX-omfattning; även
+ett nytt v1-godkännande måste nu ha ett giltigt `approvedAt`/`expiresAt`-fönster.
+Historiska manifest ger aldrig ett aktuellt godkännande av sig själva.
+
+V2 har samma toppfält `issue`, `baseRevision`, `integrityRevision`, `files` och
+`supportFiles`. Varje produktpost har `operation`, `path`, `beforeSha256` och
+`afterSha256`. För `modify` måste förebytes matcha både fast referens och exakt
+Git-arbetsbas; efterhashen måste skilja sig och matcha arbetsfilens råa bytes.
+För `add` är förehashen null och sökvägen måste saknas i **båda** baserna samt
+finnas i arbetsinventeringen. Alla olistade skyddade ändringar/tillägg och saknade
+filer nekas. Samma interna filverifiering används i vanligt läge och kandidatläge.
+
+V2 binder hela skript-/fixturinventeringen direkt: MJS/JSON/TS/TSX under `scripts`
+och `tests/fixtures`, enligt samma kanoniska filformat. Ingen separat ärendeindex-
+kontroll behövs. Hashbindning tillåter inte att skript körs; test-/DB-/miljö-GO
+gäller fortfarande separat. Registret kan inte tas med som produkt- eller supportfil
+och kan inte godkänna sig självt. Kontrollens egen kod och mekanismprov binds.
+
+UTC-tider anges som `YYYY-MM-DDTHH:mm:ss.sssZ`. Kontrollen kräver start senast nu,
+slut efter nu och en positiv total längd på högst 24 timmar. Saknad/ogiltig tid,
+framtida start eller längre fönster nekas. Registret läses på nytt vid varje
+kandidatkontroll, så återkallande gäller också nästa kontroll i samma process.
+Ingen automatisk förnyelse eller registerskrivning finns i kontrollkoden.
+
+Verkliga kontroller använder Git-inventering och läser ordinarie filer med exakt
+namnstavning. Sökvägstraversering, absoluta sökvägar, alternativa dataströmmar,
+skiftlägesalias, dubbleringar och symboliska länkar/junctions nekas. Ignorerad
+ny källkod i `src` kan inte döljas med en ändrad `.gitignore`; skript-/fixturkällor
+inventeras också utan sådant bortfall. Okända skyddade filer nekas före läsning.
+
+Fasta referenspinnar och KAN-122/124/145:s migrationskrav är **oförändrade** i
+9A.2. V2:s tillägg blir permanent skyddade först efter separat referens-GO och
+verifierad produktcheckpoint. Övergången måste bevara alla tidigare skyddade
+sökvägar, ta med samtliga godkända nya filer, kontrollera Git-/arbetsbytes och
+radslut samt prova gamla godkännandens avslag. Nya hash-/träd-/antalspinnar får
+inte räknas fram som ett automatiskt godkännande. 9A.2 gör ingen sådan övergång.
+
+Positiva/negativa mekanismprov använder enbart isolerade modulkopior och
+syntetiska godkännanden i minnet. Fysiska länkprov använder syntetiska filer under
+`coverage`; de behöver på Windows rättighet att skapa junctions. Inget sådant prov
+får skriva ett verkligt godkännande. NE-UX/KAN-141-ingångarnas negativa kontrollprov
+ska stanna före produktregression när registret är tomt.
+
+Granskad kontrollkod och projektledarens separata beslut är fortfarande
+förtroendegrunden. En lokal hashkontroll är ingen extern signaturtjänst eller
+kontinuerlig filövervakning. Kontrollera samma bundna bytes före och efter körning;
+en ny kontroll-/test-/produktändring kräver nytt manifest och nytt godkännande.
 
 ## KAN-141:s verifieringsgräns
 

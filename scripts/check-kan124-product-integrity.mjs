@@ -7,7 +7,7 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import candidateApprovals from './product-candidate-approvals.json' with {type:'json'}
+const readCandidateApprovals=()=>JSON.parse(readRegularFile(fs.realpathSync(process.cwd()),'scripts/product-candidate-approvals.json').toString('utf8'))
 
 // Historical export name retained for callers. This pins the explicitly
 // approved local product checkpoint; it does not assert a Production release.
@@ -42,6 +42,28 @@ const verifyBaseline=baselineFiles=>{
  assert.equal(approved.size,0,'Local product exceptions are not approved')
 }
 const paths=b=>b.toString('utf8').split('\0').filter(Boolean)
+const configPaths=new Set(scopes.filter(p=>p!=='src'&&p!=='supabase'))
+const digestPattern=/^[a-f0-9]{64}$/
+const sourcePath=p=>/^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:ts|tsx|css)$/.test(p)
+const supportPath=p=>/^(?:scripts\/[A-Za-z0-9_-]+\.(?:mjs|json|ts|tsx)|tests\/fixtures\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:mjs|json|ts|tsx))$/.test(p)&&p!=='scripts/product-candidate-approvals.json'
+const assertUniquePaths=items=>{
+ const seen=new Set()
+ for(const p of items){assert.equal(typeof p,'string','Exact pathname required');const key=p.toLowerCase();assert(!seen.has(key),'Duplicate or case-aliased path: '+p);seen.add(key)}
+}
+// Every physical segment must retain its exact spelling and be a regular path.
+// This rejects symlinks/junctions, Windows case aliases and alternate data streams.
+function readRegularFile(root,p){
+ assert(typeof p==='string'&&!p.includes('\\')&&!p.includes(':')&&!path.isAbsolute(p),'Invalid bound path')
+ const parts=p.split('/');assert(parts.every(s=>s&&s!=='.'&&s!=='..'),'Invalid bound path')
+ let current=root
+ for(let i=0;i<parts.length;i++){
+  assert(fs.readdirSync(current).includes(parts[i]),'Non-canonical or missing bound path: '+p)
+  current=path.join(current,parts[i]);const stat=fs.lstatSync(current)
+  assert(!stat.isSymbolicLink()&&(i===parts.length-1?stat.isFile():stat.isDirectory()),'Bound path must be regular, without links: '+p)
+ }
+ assert.equal(fs.realpathSync(current),current,'Bound path resolves outside its canonical location: '+p)
+ return fs.readFileSync(current)
+}
 
 export function loadIntegrityContext(){
  assert.equal(execFileSync('git',['rev-parse',productionRevision+'^{tree}'],{encoding:'utf8'}).trim(),productionTree,'Accepted Git tree changed')
@@ -54,63 +76,93 @@ export function loadIntegrityContext(){
  for(const p of baselinePaths){const end=batch.stdout.indexOf(10,offset);const header=batch.stdout.subarray(offset,end).toString();assert.match(header,/^[a-f0-9]+ blob \d+$/);const size=Number(header.split(' ')[2]);baselineFiles.set(p,batch.stdout.subarray(end+1,end+1+size));offset=end+size+2}
  assert.equal(offset,batch.stdout.length)
  verifyBaseline(baselineFiles)
- return {baselineFiles,currentFiles:new Set(paths(execFileSync('git',['ls-files','-z','--cached','--others','--exclude-standard','--',...scopes]))),readWorkingFile:p=>fs.readFileSync(p)}
+ const root=fs.realpathSync(process.cwd())
+ const supportPaths=new Set(paths(execFileSync('git',['ls-files','-z','--cached','--others','--','scripts','tests/fixtures'])).filter(supportPath))
+ const currentFiles=new Set(paths(execFileSync('git',['ls-files','-z','--cached','--others','--exclude-standard','--',...scopes])))
+ // Ignoring a new source in .gitignore must not hide it from product integrity.
+ const sourcePaths=paths(execFileSync('git',['ls-files','-z','--cached','--others','--','src']))
+ for(const p of sourcePaths)currentFiles.add(p)
+ return {baselineFiles,currentFiles,supportPaths,readWorkingFile:p=>readRegularFile(root,p),readSupportFile:p=>readRegularFile(root,p)}
 }
 
-export function verifyProductIntegrity({baselineFiles,currentFiles,readWorkingFile}){
+function verifyWorkingProduct({baselineFiles,currentFiles,readWorkingFile},changes=new Map()){
  verifyBaseline(baselineFiles)
- const all=new Set([...baselineFiles.keys(),...currentFiles,requiredMigration])
+ const all=new Set([...baselineFiles.keys(),...currentFiles,...changes.keys(),requiredMigration])
+ assertUniquePaths(all)
  // Reject unknown paths BEFORE reading them, including untracked protected files.
- for(const p of all)assert(baselineFiles.has(p)||p===requiredMigration,'Unapproved new protected file: '+p)
+ for(const p of all)assert(baselineFiles.has(p)||p===requiredMigration||changes.get(p)?.operation==='add','Unapproved new protected file: '+p)
  for(const p of all){
   let actual;try{actual=readWorkingFile(p)}catch{assert.fail('Missing protected product file: '+p)}
-  if(p===requiredMigration)assert.equal(hash(actual),requiredMigrationHash,'Required migration hash changed: '+p)
+  if(changes.has(p))assert.equal(hash(actual),changes.get(p).afterSha256,'Candidate product bytes changed: '+p)
+  else if(p===requiredMigration)assert.equal(hash(actual),requiredMigrationHash,'Required migration hash changed: '+p)
   else assert(matchesBaseline(actual,baselineFiles.get(p)),'Protected product file changed: '+p)
  }
  return {productionRevision,productionTree,manifestHash,protectedFiles:all.size,approvedChanges:[],kan122Unchanged:true,kan124Unchanged:true,requiredMigration:{file:requiredMigration,sha256:requiredMigrationHash}}
 }
+export function verifyProductIntegrity(context){return verifyWorkingProduct(context)}
 // Approval is deliberately separate from the proposed manifest. This registry
 // stays empty until the project owner approves exact bytes and an expiry. A
 // manifest, CLI flag, environment variable or current HEAD cannot approve itself.
 export function verifyCandidateIntegrity(context,manifestBytes){
  verifyBaseline(context.baselineFiles)
  const candidate=JSON.parse(manifestBytes.toString('utf8'))
+ const candidateApprovals=readCandidateApprovals()
  const approval=Object.hasOwn(candidateApprovals,candidate.issue)?candidateApprovals[candidate.issue]:null
  assert(approval,'Candidate has no project-owner approval')
  const digest=hash(manifestBytes)
  assert.equal(digest,approval.manifestSha256,'Candidate manifest differs from approval')
- assert(Number.isFinite(Date.parse(approval.expiresAt))&&Date.parse(approval.expiresAt)>Date.now(),'Candidate approval expired or missing expiry')
- assert.equal(candidate.version,1,'Unsupported candidate manifest')
+ const utc=value=>typeof value==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString()===value
+ assert(utc(approval.approvedAt)&&utc(approval.expiresAt),'Approval requires exact UTC approvedAt and expiresAt')
+ const now=Date.now(),start=Date.parse(approval.approvedAt),end=Date.parse(approval.expiresAt)
+ assert(start<=now&&end>now&&end>start&&end-start<=24*60*60*1000,'Approval window must be current and at most 24 hours')
+ assert(candidate.version===1||candidate.version===2,'Unsupported candidate manifest')
  assert.equal(candidate.integrityRevision,productionRevision,'Candidate integrity reference changed')
  assert.match(candidate.baseRevision,/^[a-f0-9]{40}$/,'Exact candidate base required')
- const baseType=execFileSync('git',['cat-file','-t',candidate.baseRevision],{encoding:'utf8'}).trim()
+ const baseType=execFileSync('git',['cat-file','-t',candidate.baseRevision],{encoding:'utf8',stdio:'pipe',windowsHide:true}).trim()
  assert.equal(baseType,'commit','Candidate base is not an exact commit')
  assert(Array.isArray(candidate.files)&&candidate.files.length>0,'Candidate files required')
+ assertUniquePaths(candidate.files.map(file=>file.path))
+ const basePaths=new Set(paths(execFileSync('git',['ls-tree','-r','-z','--name-only',candidate.baseRevision,'--',...scopes])))
  const changes=new Map()
  for(const file of candidate.files){
-  assert(/^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx)$/.test(file.path),'Only existing source files may be candidates')
-  assert(context.baselineFiles.has(file.path)&&!changes.has(file.path),'Unknown or duplicate candidate path')
-  assert.match(file.beforeSha256,/^[a-f0-9]{64}$/)
-  assert.match(file.afterSha256,/^[a-f0-9]{64}$/)
-  assert.notEqual(file.beforeSha256,file.afterSha256,'Candidate must change listed file')
-  assert.equal(hash(context.baselineFiles.get(file.path)),file.beforeSha256,'Candidate before hash differs from integrity reference')
-  const before=execFileSync('git',['cat-file','blob',candidate.baseRevision+':'+file.path],{maxBuffer:10e6,windowsHide:true})
-  assert.equal(hash(before),file.beforeSha256,'Candidate before hash differs from work base')
-  changes.set(file.path,file.afterSha256)
+  const legacy=candidate.version===1,operation=legacy?'modify':file.operation
+  assert(legacy?/^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx)$/.test(file.path):sourcePath(file.path)||configPaths.has(file.path),'Invalid candidate product path')
+  assert(operation==='modify'||operation==='add','Unsupported candidate operation')
+  assert.equal(typeof file.afterSha256,'string');assert.match(file.afterSha256,digestPattern)
+  if(operation==='add'){
+   assert.equal(file.beforeSha256,null,'Added file must have no before hash')
+   const folded=file.path.toLowerCase()
+   assert(![...context.baselineFiles.keys(),...basePaths].some(p=>p.toLowerCase()===folded),'Added file already exists in a base')
+   assert(context.currentFiles.has(file.path),'Added file missing from working inventory')
+  }else{
+   assert(context.baselineFiles.has(file.path),'Unknown candidate path')
+   assert.equal(typeof file.beforeSha256,'string');assert.match(file.beforeSha256,digestPattern)
+   assert.notEqual(file.beforeSha256,file.afterSha256,'Candidate must change listed file')
+   assert.equal(hash(context.baselineFiles.get(file.path)),file.beforeSha256,'Candidate before hash differs from integrity reference')
+   const before=execFileSync('git',['cat-file','blob',candidate.baseRevision+':'+file.path],{maxBuffer:10e6,windowsHide:true})
+   assert.equal(hash(before),file.beforeSha256,'Candidate before hash differs from work base')
+  }
+  changes.set(file.path,{operation,afterSha256:file.afterSha256})
  }
- // Verify the ordinary immutable reference and every migration lock first,
- // substituting baseline bytes ONLY for exact approved candidate paths. Actual
- // candidate bytes are checked separately below, never accepted by filename.
- const strict=verifyProductIntegrity({...context,readWorkingFile:p=>changes.has(p)?context.baselineFiles.get(p):context.readWorkingFile(p)})
- for(const [file,expected] of changes)assert.equal(hash(context.readWorkingFile(file)),expected,'Candidate product bytes changed: '+file)
+ // One policy for both modes: unchanged files stay strict; every approved change
+ // and addition is checked by exact raw bytes. No file is masked or ignored.
+ const strict=verifyWorkingProduct(context,changes)
  assert(Array.isArray(candidate.supportFiles)&&candidate.supportFiles.length>0,'Reviewable control/test hashes required')
+ assertUniquePaths(candidate.supportFiles.map(file=>file.path))
  const support=new Set()
  for(const file of candidate.supportFiles){
-  assert(/^scripts\/[A-Za-z0-9_-]+\.(?:mjs|json)$/.test(file.path)&&file.path!=='scripts/product-candidate-approvals.json','Invalid candidate support path')
-  assert(!support.has(file.path),'Duplicate support path');support.add(file.path)
-  assert.equal(hash((context.readSupportFile??(p=>fs.readFileSync(p)))(file.path)),file.sha256,'Candidate control/test bytes changed: '+file.path)
+  assert(candidate.version===1?/^scripts\/[A-Za-z0-9_-]+\.(?:mjs|json)$/.test(file.path)&&file.path!=='scripts/product-candidate-approvals.json':supportPath(file.path),'Invalid candidate support path')
+  support.add(file.path)
+  assert.equal(typeof file.sha256,'string');assert.match(file.sha256,digestPattern)
+  assert.equal(hash((context.readSupportFile??(p=>readRegularFile(fs.realpathSync(process.cwd()),p)))(file.path)),file.sha256,'Candidate control/test bytes changed: '+file.path)
  }
  for(const file of ['scripts/check-kan124-product-integrity.mjs','scripts/test-ne-ux.mjs'])assert(support.has(file),'Required control/test hash missing: '+file)
+ if(candidate.version===2){
+  assert(context.supportPaths instanceof Set,'Complete support inventory required')
+  assertUniquePaths(context.supportPaths)
+  assert.deepEqual([...support].sort(),[...context.supportPaths].sort(),'Candidate support inventory incomplete or unknown')
+  assert(support.has('scripts/test-product-candidate-integrity.mjs'),'Candidate mechanism test hash required')
+ }
  return {...strict,mode:'candidate',issue:candidate.issue,manifestSha256:digest,expiresAt:approval.expiresAt,approvedChanges:[...changes.keys()]}
 }
 export function checkProductIntegrity(options={}){
@@ -171,14 +223,14 @@ if(import.meta.url.startsWith('file:')&&process.argv[1]&&path.resolve(process.ar
   const source=fs.readFileSync(fileURLToPath(import.meta.url),'utf8')
   // data: modules cannot resolve the real relative JSON import. The isolated
   // negative probes get an empty registry, never a saved approval or bypass.
-  const isolatedSource=source.replace("import candidateApprovals from './product-candidate-approvals.json' with {type:'json'}",'const candidateApprovals=Object.freeze({})')
+  const isolatedSource=source.replace("const readCandidateApprovals=()=>JSON.parse(readRegularFile(fs.realpathSync(process.cwd()),'scripts/product-candidate-approvals.json').toString('utf8'))",'const readCandidateApprovals=()=>Object.freeze({})')
   for(const [pin,replacement,error] of [
    [productionRevision,'6cbba7b8437d6424de408882408583054e0bd802',/Accepted Git tree changed/],
    [productionTree,'0'.repeat(40),/Accepted Git tree changed/],
    [manifestHash,'0'.repeat(64),/Protected baseline manifest changed/],
   ]){
-   const module=await import('data:text/javascript;base64,'+Buffer.from(isolatedSource.replace(pin,replacement)).toString('base64'))
-   assert.throws(()=>module.loadIntegrityContext(),error)
+   const isolatedModule=await import('data:text/javascript;base64,'+Buffer.from(isolatedSource.replace(pin,replacement)).toString('base64'))
+   assert.throws(()=>isolatedModule.loadIntegrityContext(),error)
   }
   const wrongHash=await import('data:text/javascript;base64,'+Buffer.from(isolatedSource.replace(requiredMigrationHash,'0'.repeat(64))).toString('base64'))
   assert.throws(()=>wrongHash.verifyProductIntegrity(synthetic),/Required migration hash changed/)

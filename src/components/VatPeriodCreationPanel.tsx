@@ -113,10 +113,10 @@ export default function VatPeriodCreationPanel({ year, busy, onCreated }: {
       <p className="text-sm font-bold text-gray-900">Saknade momsperioder för {year}</p>
       <p className="mt-1 text-sm text-gray-600">Perioderna behövs för att samla momsrapporten och kunna avsluta året. Granska datumen innan du skapar dem.</p>
       <Dates periods={plan.missing} />
-      <button ref={reviewButton} type="button" disabled={busy || saving} onClick={() => { setError(null); setPreview(plan) }}
+      <div className="vat-action"><button aria-describedby={(busy || saving) ? 'vat-create-reason-0' : undefined} ref={reviewButton} type="button" disabled={busy || saving} onClick={() => { setError(null); setPreview(plan) }}
         className="mt-4 min-h-11 w-full rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-50 sm:w-auto">
         Granska saknade momsperioder
-      </button>
+      </button>{(busy || saving) && <p id="vat-create-reason-0" className="vat-disabled-reason" role="status">{saving ? 'Periodskapandet behandlas. Vänta på resultatet innan du försöker igen.' : 'En annan momsåtgärd pågår. Vänta tills den är klar innan du granskar saknade perioder.'}</p>}</div>
     </div>}
     {!checking && plan?.state === 'blocked' && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
       <p>{plan.message}</p>
@@ -141,7 +141,7 @@ export default function VatPeriodCreationPanel({ year, busy, onCreated }: {
       {saving && <p role="status" className="mt-3 text-sm text-amber-950">Bekräftelsen behandlas. Stängning av visningen avbryter inte serveranropet; resultatet kontrolleras innan nytt försök.</p>}
       <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <button type="button" onClick={cancel} className="min-h-11 rounded-xl border border-gray-300 px-5 py-3 text-sm font-bold text-gray-700">{saving ? 'Stäng visning' : 'Avbryt'}</button>
-        <button type="button" disabled={saving || busy || !preview} onClick={() => void confirm()} className="min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-50">{saving ? 'Skapar…' : 'Bekräfta och skapa'}</button>
+        <div className="vat-action"><button aria-describedby={(saving || busy || !preview) ? 'vat-create-reason-1' : undefined} type="button" disabled={saving || busy || !preview} onClick={() => void confirm()} className="min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-50">{saving ? 'Skapar…' : 'Bekräfta och skapa'}</button>{(saving || busy || !preview) && <p id="vat-create-reason-1" className="vat-disabled-reason" role="status">{saving ? 'Perioderna skapas. Vänta på resultatet; stängning av visningen avbryter inte anropet.' : busy ? 'En annan momsåtgärd pågår. Vänta tills den är klar innan du bekräftar.' : 'Granskningsunderlaget saknas. Stäng dialogen och granska saknade perioder på nytt.'}</p>}</div>
       </div>
     </dialog>
   </section>

@@ -33,7 +33,7 @@ export default function Paywall({ feature, user }: PaywallProps) {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[400px] p-4 sm:p-8">
+    <div className="sl-premium flex flex-col items-center justify-center min-h-[400px] p-4 sm:p-8">
       <div className="bg-white rounded-[2.5rem] border-2 border-dashed border-gray-200 p-6 sm:p-10 max-w-md w-full text-center shadow-sm">
         
         {/* Ikon */}

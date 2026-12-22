@@ -1,5 +1,6 @@
 'use client'
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
+import SieImportDialogFrame from './SieImportDialogFrame'
 import { decodeSieBuffer, parseSieFile, MAX_SIE_FILE_BYTES } from '@/lib/sieParser'
 import type { SieParseResult } from '@/lib/sieParser'
 import { collectSieNeChartReviews } from '@/lib/neChartReview'
@@ -44,7 +45,15 @@ export default function SieImportModal({
   const [importErrorIsInfo, setImportErrorIsInfo] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
+  const active = useRef(true)
+  const generation = useRef(0)
+  useEffect(() => {
+    active.current = true
+    return () => { active.current = false; generation.current += 1 }
+  }, [userId])
+  const importPending = useRef(false)
   const reset = () => {
+    generation.current += 1
     setStep('select')
     setFilename('')
     setOriginalFile(null)
@@ -57,17 +66,21 @@ export default function SieImportModal({
   }
 
   const handleClose = () => {
+    if (importPending.current) return
     reset()
     onClose()
   }
 
   const handleFile = useCallback(async (file: File) => {
+    if (importPending.current || !active.current) return
+    const request = ++generation.current
     setFilename(file.name)
     setOriginalFile(null)
     setStep('parsing')
     try {
       if (file.size > MAX_SIE_FILE_BYTES) throw new Error('Filen får vara högst 4 MB.')
       const buffer = await file.arrayBuffer()
+      if (!active.current || request !== generation.current) return
       const decoded = decodeSieBuffer(buffer)
       const result = parseSieFile(decoded.content, { strictImport: true })
       setEncoding(decoded.encoding)
@@ -76,6 +89,7 @@ export default function SieImportModal({
       setParseResult(result)
       setStep('preview')
     } catch (err) {
+      if (!active.current || request !== generation.current) return
       setImportErrorMessage(
         'Filen kunde inte läsas: ' + (err instanceof Error ? err.message : 'okänt fel.')
       )
@@ -98,7 +112,10 @@ export default function SieImportModal({
   }
 
   const handleImport = async () => {
-    if (!parseResult || !originalFile) return
+    if (!active.current || !parseResult || !originalFile || parseResult.errors.length > 0) return
+    const request = generation.current
+    if (importPending.current) return
+    importPending.current = true
     setStep('importing')
     setImportErrorMessage(null)
     setImportErrorIsInfo(false)
@@ -108,6 +125,7 @@ export default function SieImportModal({
       // Varje #VER i SIE-filen räknas som en riktig verifikation.
       // #IB räknas inte, eftersom den skapas separat som teknisk ingående balans.
       const currentUsage = await getFreeTransactionUsage(userId)
+      if (!active.current || request !== generation.current) return
       const allowed = canCreateTransactions(
         profile ?? { subscription_type: 'free', subscription_end: null },
         currentUsage,
@@ -115,17 +133,22 @@ export default function SieImportModal({
       )
 
       if (!allowed) {
+        importPending.current = false
         reset()
         onLimitReached()
         return
       }
 
       const result = await importSieBatch(originalFile)
+      if (!active.current || request !== generation.current) return
       setImportResult(result)
       await refreshData()
+      if (!active.current || request !== generation.current) return
       await onUsageChanged()
+      if (!active.current || request !== generation.current) return
       setStep('done')
     } catch (err) {
+      if (!active.current || request !== generation.current) return
       if (err instanceof SieImportError) {
         setImportErrorMessage(err.message)
         setImportErrorIsInfo(err.code === 'ALREADY_IMPORTED')
@@ -136,7 +159,7 @@ export default function SieImportModal({
         setImportErrorIsInfo(false)
       }
       setStep('preview')
-    }
+    } finally { importPending.current = false }
   }
 
   const hasBlockingErrors = (parseResult?.errors.length ?? 0) > 0
@@ -145,7 +168,7 @@ export default function SieImportModal({
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4">
+    <SieImportDialogFrame busy={step === 'importing'} onCancel={handleClose}>
       <div className="w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[85vh] overflow-y-auto bg-white rounded-t-[2rem] sm:rounded-[2rem] shadow-xl border border-gray-100">
 
         {/* ── HEADER ── */}
@@ -155,6 +178,7 @@ export default function SieImportModal({
             <h2 className="text-xl font-black text-gray-800">Importera bokföring</h2>
           </div>
           <button
+            disabled={step === 'importing'}
             onClick={handleClose}
             className="w-9 h-9 rounded-full flex items-center justify-center text-gray-300 hover:text-gray-600 hover:bg-gray-50 transition-colors text-lg font-bold"
             aria-label="Stäng"
@@ -164,6 +188,7 @@ export default function SieImportModal({
         </div>
 
         <div className="p-6 sm:p-8">
+          <ol className="sie-steps" aria-label="Importsteg">{['Välj fil','Granska','Importerar','Kvitto'].map((label,i)=><li key={label} aria-current={i === (step === 'select' || step === 'parsing' ? 0 : step === 'preview' ? 1 : step === 'importing' ? 2 : 3) ? 'step' : undefined}>{i+1}. {label}</li>)}</ol>
 
           {/* ── STEG 1: VÄLJ FIL ── */}
           {step === 'select' && (
@@ -171,7 +196,7 @@ export default function SieImportModal({
               onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
               onDragLeave={() => setIsDragging(false)}
               onDrop={handleDrop}
-              onClick={() => fileInputRef.current?.click()}
+
               className={`rounded-2xl border-2 border-dashed p-10 sm:p-14 text-center cursor-pointer transition-colors ${
                 isDragging
                   ? 'border-sky-400 bg-sky-50'
@@ -185,9 +210,9 @@ export default function SieImportModal({
                 onChange={handleFileInputChange}
                 className="hidden"
               />
-              <p className="text-3xl mb-3">📄</p>
+              <p className="text-3xl mb-3" aria-hidden="true">📄</p><button type="button" className="choose-file" onClick={() => fileInputRef.current?.click()}>Välj SIE-fil</button>
               <p className="font-bold text-gray-700 mb-1">
-                Släpp din SIE-fil här, eller klicka för att välja
+                Släpp din SIE-fil här eller använd Välj SIE-fil
               </p>
               <p className="text-sm text-gray-400">
                 Stöder .se och .sie-filer (SIE Typ 4)
@@ -260,11 +285,12 @@ export default function SieImportModal({
               {importErrorMessage && (
                 <MessageList
                   tone={importErrorIsInfo ? 'info' : 'error'}
-                  title={importErrorIsInfo ? 'Redan importerad' : 'Importen misslyckades'}
+                  title={importErrorIsInfo ? 'Redan importerad' : 'Importbesked'}
                   items={[importErrorMessage]}
                 />
               )}
 
+              {importErrorMessage && !importErrorIsInfo && <p className="text-sm text-slate-700" role="status">Vid oklart importutfall: kontrollera importhistoriken i Profil innan ett nytt försök. Använd samma oförändrade originalfil. Importera inte en ändrad kopia för att försöka igen.</p>}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   onClick={reset}
@@ -282,7 +308,7 @@ export default function SieImportModal({
                       : 'bg-sky-500 hover:bg-sky-600 text-white'
                   }`}
                 >
-                  Importera {parseResult.verificationCount} verifikationer
+                  Importera {parseResult.verificationCount} {parseResult.verificationCount === 1 ? 'verifikation' : 'verifikationer'}
                 </button>
               </div>
             </div>
@@ -293,7 +319,7 @@ export default function SieImportModal({
             <div className="py-16 text-center">
               <div className="w-8 h-8 mx-auto mb-4 border-[3px] border-sky-200 border-t-sky-500 rounded-full animate-spin" />
               <p className="font-bold text-gray-500">Importerar bokföring...</p>
-              <p className="text-xs text-gray-400 mt-1">Detta kan ta en liten stund för stora filer.</p>
+              <p className="text-xs text-gray-400 mt-1">Vänta på kvittot. Stängning är spärrad medan importen behandlas; ett anrop kan inte avbrytas här.</p>
             </div>
           )}
 
@@ -306,7 +332,7 @@ export default function SieImportModal({
                     <p className="text-3xl mb-2">✓</p>
                     <p className="font-black text-lg text-gray-800">Importen lyckades</p>
                     <p className="text-sm text-gray-400 mt-1">
-                      {importResult.importedCount} av {importResult.verificationCount} verifikationer importerade
+                      {importResult.importedCount} av {importResult.verificationCount} {importResult.verificationCount === 1 ? 'verifikation' : 'verifikationer'} {importResult.importedCount === 1 ? 'importerad' : 'importerade'}
                     </p>
                   </div>
                   <button
@@ -344,7 +370,7 @@ export default function SieImportModal({
 
         </div>
       </div>
-    </div>
+    </SieImportDialogFrame>
   )
 }
 
