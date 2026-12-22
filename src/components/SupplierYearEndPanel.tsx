@@ -130,7 +130,11 @@ export default function SupplierYearEndPanel({owner,selectedYear,isYearLocked,ac
       : 'Skapa en spårbar spegelbokning på ursprungsdatumet? Låst år eller momsperiod ändras inte.'))return
     void perform(command)
   }
-  return <section aria-label="Bokslutsskulder" className="min-w-0 w-full space-y-5 pb-6">
+  const blockedReason = busy ? 'Bokning pågår. Vänta på bekräftelsen innan du fortsätter.'
+    : pending ? 'Ett tidigare försök behöver bekräftas. Välj Återuppta samma försök först.'
+    : !storageReady ? 'Säker bokningslagring kunde inte kontrolleras. Kontrollera det sparade försöket innan du fortsätter.' : ''
+  const registrationReason = blockedReason || (isYearLocked ? 'Året är låst. Nya bokslutsskulder kan inte läggas till.' : '')
+  return <section aria-label="Bokslutsskulder" className="sl-supplier min-w-0 w-full space-y-5 pb-6">
     <header className="space-y-4 rounded-[2rem] border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
     <h2 className="text-xl font-bold">Obetalda leverantörsfakturor vid bokslut {selectedYear}</h2>
     <div className="grid gap-6 text-sm leading-relaxed text-gray-700 lg:grid-cols-2">
@@ -173,12 +177,12 @@ export default function SupplierYearEndPanel({owner,selectedYear,isYearLocked,ac
         {row.status==='booked' && <form onSubmit={e=>{e.preventDefault();act(row,'pay',e.currentTarget)}} className="grid min-w-0 gap-3 rounded-xl bg-gray-50 p-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] xl:items-end sm:p-4">
           <label className="block min-w-0 text-sm font-medium">Betalningsdatum <SwedishDateInput ariaLabel="Betalningsdatum" value={paymentDates[row.id]??''} onChange={v=>setPaymentDates(p=>({...p,[row.id]:v}))} required min={`${row.fiscal_year+1}-01-01`} className={inputClass}/><input type="hidden" name="payment_date" value={paymentDates[row.id]??''}/></label>
           <label className="block min-w-0 text-sm font-medium">Hela beloppet som betalats (kr) <input name="paid_amount" type="number" step="0.01" required defaultValue={row.gross_amount} className={inputClass}/></label>
-          <button disabled={busy||!!pending||!storageReady} className={buttonClass+' w-full border-emerald-700 bg-emerald-700 text-white md:col-span-2 xl:col-span-1'}>Bokför betalning av denna skuld</button>
+          <button disabled={busy||!!pending||!storageReady} className={buttonClass+' w-full border-emerald-700 bg-emerald-700 text-white md:col-span-2 xl:col-span-1'} aria-describedby={blockedReason ? `pay-block-${row.id}` : undefined}>Bokför betalning av denna skuld</button>{blockedReason && <p id={`pay-block-${row.id}`} role="status" className="block-reason md:col-span-2 xl:col-span-3">{blockedReason}</p>}
         </form>}
         {row.status!=='cancelled' && <details className="min-w-0 border-t border-gray-100 pt-2 text-sm"><summary className="min-h-11 cursor-pointer py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2">Rätta en felbokning</summary><p className="max-w-prose leading-relaxed">Historiken sparas. Rättelse görs på ursprungsdatum och stoppas om året eller relevant momsperiod är låst. En betald skuld behöver först få betalningen återförd. Registrera sedan korrekt underlag om själva skulden var fel.</p>
           <form onSubmit={e=>{e.preventDefault();act(row,row.status==='paid'?'undo_payment':'cancel',e.currentTarget)}} className="mt-3 max-w-3xl space-y-3">
             <label className="block min-w-0">Orsak <input name="reason" required minLength={5} maxLength={300} className={inputClass}/></label>
-            <button disabled={busy||!!pending||!storageReady} className={buttonClass+' w-full border-gray-300 sm:w-auto'}>{row.status==='paid'?'Återför felaktig betalning':'Återför felaktig bokslutsskuld'}</button>
+            <button disabled={busy||!!pending||!storageReady} className={buttonClass+' w-full border-gray-300 sm:w-auto'}>{row.status==='paid'?'Återför felaktig betalning':'Återför felaktig bokslutsskuld'}</button>{blockedReason && <p className="block-reason" role="status">{blockedReason}</p>}
           </form></details>}
       </article>)}
     </>}
@@ -215,7 +219,7 @@ export default function SupplierYearEndPanel({owner,selectedYear,isYearLocked,ac
             <label className="flex max-w-prose items-start gap-4 rounded-xl bg-gray-50 p-3 text-base leading-7 md:col-span-2"><input type="checkbox" required className="mt-1 size-5 shrink-0"/> <span>Jag har kontrollerat att detta är en svensk vanlig kostnad i SEK för leverans under {selectedYear}, helt obetald 31 december, inte tidigare bokförd och utan kredit eller delbetalning. Moms och avdragsrätt är klara.</span></label>
             <p className="max-w-prose text-sm leading-relaxed md:col-span-2">Bekräfta först när årets underlag är klart. Knappen bokför skulden den 31 december; den betalar inte fakturan och låser inte året.</p>
             <button className={buttonClass+' w-full justify-self-start border-emerald-700 bg-emerald-700 text-white sm:w-auto md:col-span-2'}>Registrera och bokför bokslutsskulden</button>
-          </fieldset>
+          </fieldset>{registrationReason && <p className="block-reason" role="status">{registrationReason}</p>}
         </form>
       </details>}
   </section>

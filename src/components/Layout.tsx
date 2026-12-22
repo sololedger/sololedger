@@ -143,7 +143,7 @@ export default function Layout({ children, activeTab, setActiveTab, onLogout, is
   )
 
   return (
-    <main className="w-full max-w-7xl mx-auto p-4 md:p-8 bg-gray-50/50 min-h-screen">
+    <main className="sl-layout w-full max-w-7xl mx-auto p-4 md:p-8 bg-gray-50/50 min-h-screen">
       <div className="mb-8 bg-white rounded-3xl border shadow-sm overflow-visible">
         <div className="flex flex-col gap-3 p-4 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex w-full flex-wrap items-center justify-between gap-3 sm:flex-nowrap xl:w-auto xl:shrink-0">
@@ -152,9 +152,9 @@ export default function Layout({ children, activeTab, setActiveTab, onLogout, is
                 S
               </div>
               <div className="flex flex-col min-w-0">
-                <h1 className="break-all text-xl font-black italic uppercase tracking-tighter text-gray-800 leading-none sm:break-normal sm:whitespace-nowrap">
+                <p className="break-all text-xl font-black italic uppercase tracking-tighter text-gray-800 leading-none sm:break-normal sm:whitespace-nowrap">
                   SoloLedger
-                </h1>
+                </p>
                 <span className="mt-1 text-[10px] font-medium leading-snug text-gray-400 sm:text-xs sm:whitespace-nowrap">
                   Bokföring för enskild firma – utan anställda
                 </span>

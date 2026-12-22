@@ -163,7 +163,7 @@ function findGuards(node) {
 findGuards(vatTree)
 assert.equal(expressions.size, 4); assert.equal(disabledExpressions.size, 2)
 assert.match(vatSource, /\{currentVatReport && selectedPeriod && \(/, 'report amounts stay behind the current-report gate')
-function reportGuards() {
+function reportGuards(dateValid = true) {
   const code = guardNames.map(name => `const ${name} = ${expressions.get(name)};`).join('\n') + `
     ({hasCurrentReport,currentVatReport,closeDisabled:${disabledExpressions.get('handleClosePeriod')},declareDisabled:${disabledExpressions.get('handleDeclarePeriod')}})`
   const result = vm.runInNewContext(code, {
@@ -171,7 +171,7 @@ function reportGuards() {
     fetched: vat.state.setFetched, loading: vat.state.setLoading, vatReport: vat.state.setVatReport,
     reportPeriodId: vat.state.setReportPeriodId, reportContextKey: vat.state.setReportContextKey,
     lifecycleCanCloseSelectedPeriod: true, lifecycleCanDeclareSelectedPeriod: true,
-    reportNeedsReview: false, declarationSubmittedOnIsValid: true,
+    reportNeedsReview: false, declarationSubmittedOnIsValid: true, declarationDateField: { valid: dateValid },
     closing: false, declaring: false, periodsLoading: false,
   })
   return JSON.parse(JSON.stringify(result))
@@ -179,6 +179,7 @@ function reportGuards() {
 first = vat.fetchMomsForPeriod(period(2027)[0], '2027')
 reportReads.requests.shift().resolve({ status: 'ready', report: { netVat: 126 } }); await first
 assert.deepEqual(reportGuards(), { hasCurrentReport: true, currentVatReport: { netVat: 126 }, closeDisabled: false, declareDisabled: false })
+assert.deepEqual(reportGuards(false), { hasCurrentReport: true, currentVatReport: { netVat: 126 }, closeDisabled: false, declareDisabled: true }, 'invalid visible declaration date blocks declaration without hiding a ready report')
 for (const [code, fragment] of [
   ['customer_invoice_voucher_inconsistent', 'Fakturor/Bokföring'], ['customer_invoice_vat_unsupported', 'kundfakturas momsunderlag'],
   ['vat_v2_snapshot_missing', 'omvänd moms'], ['legacy_reverse_charge_ambiguous', 'Äldre eller importerad'],
@@ -197,6 +198,13 @@ for (const [code, fragment] of [
 const blockedActions = await callbacks('src/components/Momsrapport.tsx', ['handleClosePeriod', 'handleDeclarePeriod'], {
   selectedPeriod: period(2027)[0], canCloseSelectedPeriod: false, canDeclareSelectedPeriod: false,
   closeInFlightRef: { current: false }, declareInFlightRef: { current: false },
+  declarationSubmittedOnValue: '2027-12-31',
+  declarationDateField: { checkValidity: value => { assert.equal(value, '2027-12-31'); return true } },
 })
 await blockedActions.handleClosePeriod(); await blockedActions.handleDeclarePeriod()
+const invalidDateAction = await callbacks('src/components/Momsrapport.tsx', ['handleDeclarePeriod'], {
+  selectedPeriod: period(2027)[0], canDeclareSelectedPeriod: true,
+  declarationSubmittedOnValue: '', declarationDateField: { checkValidity: () => false },
+})
+await invalidDateAction.handleDeclarePeriod()
 console.log('PASS KAN81 actual report callback and guards: correct reasons, no old amounts, disabled closing/declaration, blocked action handlers return without writes')

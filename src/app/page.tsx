@@ -36,6 +36,7 @@ import SieImportModal from '@/components/SieImportModal'
 
 import SubscriptionGuard from '@/components/SubscriptionGuard'
 import Paywall from '@/components/Paywall'
+import PremiumQuotaDialog from '@/components/PremiumQuotaDialog'
 import AdminPanel from '@/components/AdminPanel'
 
 import { canCreateTransactions, FREE_TRANSACTION_LIMIT, getFreeTransactionUsage } from '@/lib/subscriptionLimits'
@@ -892,7 +893,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   // egentligen är inloggade.
   if (passwordRecoveryMode) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+      <div className="sl-auth min-h-screen bg-gray-50 flex items-center justify-center p-6">
         <form
           onSubmit={async (e) => {
             e.preventDefault()
@@ -921,10 +922,10 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         >
           <div className="w-14 h-14 bg-emerald-600 rounded-2xl flex items-center justify-center text-white font-black text-2xl italic mx-auto mb-6">S</div>
           <h1 className="text-lg font-black uppercase tracking-tighter italic text-gray-800 mb-2">SoloLedger</h1>
-          <p className="text-[10px] font-black uppercase text-emerald-600 mb-6 tracking-wider">Sätt nytt lösenord</p>
+          <h2 className="auth-title">Sätt nytt lösenord</h2>
 
           {recoveryNotice && (
-            <div className={`mb-4 rounded-2xl px-4 py-3 text-[11px] font-bold text-left ${
+            <div role={recoveryNotice.type === 'error' ? 'alert' : 'status'} className={`mb-4 rounded-2xl px-4 py-3 text-[11px] font-bold text-left ${
               recoveryNotice.type === 'error'
                 ? 'bg-red-50 text-red-600 border border-red-200'
                 : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
@@ -933,22 +934,22 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
             </div>
           )}
 
-          <input
+          <label className="auth-label">Nytt lösenord (minst 6 tecken)<input
             type="password"
             value={recoveryPassword}
             onChange={e => setRecoveryPassword(e.target.value)}
-            placeholder="Nytt lösenord (minst 6 tecken)"
+            autoComplete="new-password" placeholder="Nytt lösenord (minst 6 tecken)"
             className="w-full bg-gray-50 rounded-2xl p-4 mb-3 text-center font-bold outline-none text-sm border border-transparent focus:border-emerald-300"
             required
-          />
-          <input
+          /></label>
+          <label className="auth-label">Bekräfta nytt lösenord<input
             type="password"
             value={recoveryPasswordConfirm}
             onChange={e => setRecoveryPasswordConfirm(e.target.value)}
-            placeholder="Bekräfta nytt lösenord"
+            autoComplete="new-password" placeholder="Bekräfta nytt lösenord"
             className="w-full bg-gray-50 rounded-2xl p-4 mb-6 text-center font-bold outline-none text-sm border border-transparent focus:border-emerald-300"
             required
-          />
+          /></label>
           <button
             type="submit"
             disabled={recoverySaving}
@@ -963,7 +964,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+      <div className="sl-auth min-h-screen bg-gray-50 flex items-center justify-center p-6">
         <div className="bg-white p-10 rounded-[2.5rem] shadow-xl border-2 border-emerald-500 w-full max-w-sm text-center">
           <div className="w-14 h-14 bg-emerald-600 rounded-2xl flex items-center justify-center text-white font-black text-2xl italic mx-auto mb-6">
             S
@@ -973,16 +974,16 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
             SoloLedger
           </h1>
   
-          <p className="text-[10px] font-black uppercase text-emerald-600 mb-6 tracking-wider">
+          <h2 className="auth-title">
             {showResetForm
               ? 'Återställ lösenord'
               : isRegistering
                 ? 'Skapa nytt konto'
-                : 'Fleranvändarsystem'}
-          </p>
+                : 'Logga in'}
+          </h2>
   
           {authNotice && (
-            <div
+            <div role={authNotice.type === 'error' ? 'alert' : 'status'}
               className={`mb-4 rounded-2xl px-4 py-3 text-[11px] font-bold text-left ${
                 authNotice.type === 'error'
                   ? 'bg-red-50 text-red-600 border border-red-200'
@@ -995,14 +996,14 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   
   {showResetForm ? (
             <form>
-              <input
+              <label className="auth-label">E-postadress<input
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="E-postadress"
+                autoComplete="email" placeholder="E-postadress"
                 className="w-full bg-gray-50 rounded-2xl p-4 mb-3 text-center font-bold outline-none text-sm border border-transparent focus:border-emerald-300"
                 required
-              />
+              /></label>
 
               <p className="text-[10px] text-gray-400 font-bold mb-6 leading-relaxed">
                 Vi skickar en länk till din e-post där du kan sätta ett nytt lösenord.
@@ -1034,23 +1035,23 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
                 })
               }
             >
-              <input
+              <label className="auth-label">E-postadress<input
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="E-postadress"
+                autoComplete="email" placeholder="E-postadress"
                 className="w-full bg-gray-50 rounded-2xl p-4 mb-3 text-center font-bold outline-none text-sm border border-transparent focus:border-emerald-300"
                 required
-              />
+              /></label>
   
-              <input
+              <label className="auth-label">Lösenord<input
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder="Lösenord"
+                autoComplete={isRegistering ? 'new-password' : 'current-password'} placeholder="Lösenord"
                 className="w-full bg-gray-50 rounded-2xl p-4 mb-2 text-center font-bold outline-none text-sm border border-transparent focus:border-emerald-300"
                 required
-              />
+              /></label>
   
               {!isRegistering && (
                 <button
@@ -1103,19 +1104,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       {correctionBlocked && <CorrectionBlockedDialog notice={correctionBlocked}
         onClose={() => setCorrectionBlocked(null)}
         onOpenVatReport={() => { setCorrectionBlocked(null); setActiveTab('moms') }} />}
-      {showLimitPaywall && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative bg-white rounded-[2.5rem] p-8 max-w-lg w-full shadow-2xl border-2 border-amber-400 animate-in zoom-in-95 duration-200">
-            <button
-              onClick={() => setShowLimitPaywall(false)}
-              className="absolute top-6 right-6 w-8 h-8 bg-gray-100 hover:bg-gray-200 text-gray-500 font-black rounded-full flex items-center justify-center transition-all"
-            >
-              ✕
-            </button>
-            <Paywall feature="Obegränsat antal transaktioner" user={user} />
-          </div>
-        </div>
-      )}
+      {showLimitPaywall && <PremiumQuotaDialog user={user} onClose={() => setShowLimitPaywall(false)} />}
 
       <SieImportModal
         isOpen={showSieImport}
@@ -1130,7 +1119,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         onUsageChanged={async () => { await refreshFreeUsageCount() }}
       />
 
-<div className="mb-5 px-4 sm:px-6 lg:px-8">
+<div className="sl-page-header mb-5 px-4 sm:px-6 lg:px-8">
   <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
     <div className="min-w-0">
       <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900">

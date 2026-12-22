@@ -1,5 +1,6 @@
 'use client'
 
+import FixedAssetRetirementAction from './FixedAssetRetirementAction'
 import { useCallback, useEffect, useMemo, useRef, useState, useId, type FormEvent } from 'react'
 import {
   bookFixedAssetAcquisition,
@@ -141,6 +142,19 @@ export default function FixedAssetsPanel({
   onOpenPaymentAccountSettings,
   onBookkeepingChanged,
 }: FixedAssetsPanelProps) {
+
+  // Native field readiness only; original financial gates remain.
+  const purchaseFormRef = useRef<HTMLFormElement | null>(null)
+  const [purchaseFormValid, setPurchaseFormValid] = useState(false)
+  const refreshPurchaseValidity = useCallback(() => {
+    const form = purchaseFormRef.current
+    requestAnimationFrame(() => { if (form?.isConnected) setPurchaseFormValid(form.checkValidity()) })
+  }, [])
+  const observePurchaseForm = useCallback((form: HTMLFormElement | null) => {
+    purchaseFormRef.current = form
+    if (form) requestAnimationFrame(() => setPurchaseFormValid(form.checkValidity()))
+  }, [])
+
   const panelLoadSequence = useRef(0)
   const [panelLoadError, setPanelLoadError] = useState<string | null>(null)
   const [taxRules, setTaxRules] = useState<FixedAssetTaxRuleParameters | null>(null)
@@ -539,9 +553,15 @@ export default function FixedAssetsPanel({
   }
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
-        <form
+    <div className="sl-assets">{message && (
+            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-800">
+              {message}
+            </div>
+          )}{error && (
+            <div className="mt-4 rounded-xl border-2 border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
+              {error}
+            </div>
+          )}{(isYearLocked || supplierCountry !== 'SE' || connectionAssessment === 'uncertain' || purchaseBlockReason?.includes('fastställt')) && <p className="asset-persistent-warning" role="status">{purchaseBlockReason}</p>}<div className="asset-alt-top"><section className="asset-alt-purchase asset-card"><details className="asset-acquisition"><summary><span>Registrera inköp</span><small>Uppgifter, samband och bedömning</small></summary><form ref={observePurchaseForm} onInputCapture={refreshPurchaseValidity} onChangeCapture={refreshPurchaseValidity} onBlurCapture={refreshPurchaseValidity}
           onSubmit={handleSubmit}
           className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
         >
@@ -551,7 +571,7 @@ export default function FixedAssetsPanel({
                 Köp av utrustning
               </p>
               <h2 className="mt-1 text-lg font-black text-gray-900">
-                Nytt köp
+                Uppgifter om köpet
               </h2>
             </div>
             <div className="rounded-xl bg-emerald-50 px-3 py-2 text-right">
@@ -841,17 +861,9 @@ export default function FixedAssetsPanel({
             </div>
           )}
 
-          {message && (
-            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-800">
-              {message}
-            </div>
-          )}
 
-          {error && (
-            <div className="mt-4 rounded-xl border-2 border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
-              {error}
-            </div>
-          )}
+
+
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-xs font-bold text-gray-500">
@@ -876,18 +888,16 @@ export default function FixedAssetsPanel({
               >
                 Uppdatera konton
               </button>
-              <button
+              <div className="asset-action"><button aria-describedby={((saving || purchaseBlockReason !== null) || !purchaseFormValid || !paymentAccountRolesLoaded || paymentAccountRolesLoading || Boolean(paymentAccountRolesError)) ? 'asset-purchase-reason' : undefined}
                 type="submit"
-                disabled={saving || purchaseBlockReason !== null}
+                disabled={(saving || purchaseBlockReason !== null) || !purchaseFormValid || !paymentAccountRolesLoaded || paymentAccountRolesLoading || Boolean(paymentAccountRolesError)}
                 className="h-10 rounded-xl bg-emerald-600 px-5 text-[10px] font-black uppercase tracking-wider text-white shadow-sm hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-gray-300"
               >
                 Bokför
-              </button>
+              </button>{((saving || purchaseBlockReason !== null) || !purchaseFormValid || !paymentAccountRolesLoaded || paymentAccountRolesLoading || Boolean(paymentAccountRolesError)) && <p id={'asset-purchase-reason'} className="asset-disabled-reason" role="status">{isYearLocked ? 'Året är låst. Kontrollera årslåset innan du går vidare.' : saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : paymentAccountRolesLoading || !paymentAccountRolesLoaded ? 'Betalningskontona läses in. Vänta tills kontrollen är klar.' : paymentAccountRolesError ? 'Betalningskontona kunde inte läsas. Välj Uppdatera konton innan du fortsätter.' : purchaseBlockReason || 'Fyll i ett giltigt datum och en beskrivning av köpet.'}</p>}</div>
             </div>
           </div>
-        </form>
-
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        </form></details><p className="asset-alt-closed-note" role="status">{isYearLocked ? 'Året är låst. Kontrollera årslåset innan du går vidare.' : saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : paymentAccountRolesLoading || !paymentAccountRolesLoaded ? 'Betalningskontona läses in. Vänta tills kontrollen är klar.' : paymentAccountRolesError ? 'Betalningskontona kunde inte läsas. Välj Uppdatera konton innan du fortsätter.' : !configuredPaymentRole ? 'Betalningskonto saknas. Öppna inköpet och gå vidare till Profil för att välja konto.' : purchaseBlockReason?.includes('fastställt') || supplierCountry !== 'SE' || connectionAssessment === 'uncertain' ? purchaseBlockReason : 'Öppna inköpet för uppgifter, samband och bedömning. Utkastet finns kvar när du fäller in.'}</p></section><section className="asset-alt-annual asset-card"><details className="asset-alt-annual-toggle"><summary><span>Årsavskrivning</span><span className="asset-alt-peek" aria-label="Sammanfattning av årsavskrivning">{depreciationPreview?.status === 'blocked' ? <span>Underlag kräver kontroll</span> : latestRun ? <span>Bokförd avskrivning <strong>{formatMoney(latestRun.depreciationAmount)} kr</strong></span> : estimatedDepreciation ? <span>Preliminär avskrivning <strong>{formatMoney(estimatedDepreciation.depreciationAmount)} kr</strong><small>Underlag {formatMoney(estimatedDepreciation.basis)} kr · {selectedYear}</small></span> : <span>Inget underlag att skriva av för {selectedYear}</span>}</span></summary><section className="asset-annual"><div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <p className="text-[11px] font-black uppercase tracking-widest text-gray-400">
             Årsavskrivning
           </p>
@@ -918,28 +928,26 @@ export default function FixedAssetsPanel({
                 </p>
               </div>
               <p className="text-sm text-gray-700">Årets resultat och bokfört inventarievärde minskar med {formatMoney(estimatedDepreciation.depreciationAmount)} kr. Ingen ny bankbetalning görs och momsen påverkas inte.</p>
-              <button
+              <div className="flex items-start gap-2"><label className="flex gap-2 text-xs font-bold text-gray-600">
+                <input type="checkbox" checked={normalYearConfirmed} onChange={event => setNormalYearConfirmed(event.target.checked)} />
+                Jag bekräftar att räkenskapsåret är 1 januari–31 december, tolv månader, och att årets inventarieköp är färdiga. Beloppet ovan ska bokföras per 31 december. Senare aktivering och automatisk rättelse av årets avskrivning stöds inte.</label> <HelpHint text="Årtalet i registret bevisar inte årslängden. Bekräfta att året verkligen är tolv månader, 1 januari–31 december, och att alla årets inventarieköp är klara. Bokningen fastställer underlaget; senare aktiveringar eller omklassningar som påverkar det spärras. Automatisk rättelse stöds inte." />
+              </div>
+<div className="asset-action"><button aria-describedby={(saving || isYearLocked || !normalYearConfirmed) ? 'asset-depreciation-reason' : undefined}
                 type="button"
                 onClick={handleDepreciation}
                 disabled={saving || isYearLocked || !normalYearConfirmed}
                 className="h-10 w-full rounded-xl bg-gray-900 px-4 text-[10px] font-black uppercase tracking-wider text-white hover:bg-black disabled:cursor-not-allowed disabled:bg-gray-300"
               >
                 Bokför årsavskrivning
-              </button>
-              <div className="flex items-start gap-2"><label className="flex gap-2 text-xs font-bold text-gray-600">
-                <input type="checkbox" checked={normalYearConfirmed} onChange={event => setNormalYearConfirmed(event.target.checked)} />
-                Jag bekräftar att räkenskapsåret är 1 januari–31 december, tolv månader, och att årets inventarieköp är färdiga. Beloppet ovan ska bokföras per 31 december. Senare aktivering och automatisk rättelse av årets avskrivning stöds inte.</label> <HelpHint text="Årtalet i registret bevisar inte årslängden. Bekräfta att året verkligen är tolv månader, 1 januari–31 december, och att alla årets inventarieköp är klara. Bokningen fastställer underlaget; senare aktiveringar eller omklassningar som påverkar det spärras. Automatisk rättelse stöds inte." />
-              </div>
+              </button>{(saving || isYearLocked || !normalYearConfirmed) && <p id={'asset-depreciation-reason'} className="asset-disabled-reason" role="status">{saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : isYearLocked ? 'Året är låst. Kontrollera årslåset innan du går vidare.' : 'Bekräfta först att året är tolv månader och att årets inventarieköp är färdiga.'}</p>}</div>
+
             </div>
           ) : (
             <p className="mt-5 text-sm font-bold text-gray-500">
               Det finns inget aktivt inventarieunderlag att skriva av för {selectedYear}.
             </p>
           )}
-        </div>
-      </div>
-
-      <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        </div></section></details>{depreciationPreview?.status === 'blocked' ? <p className="asset-alt-closed-note asset-alt-warning" role="alert">{depreciationPreview.reason}</p> : estimatedDepreciation && !latestRun ? <p className="asset-alt-closed-note" role="status">{saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : isYearLocked ? 'Året är låst. Årsavskrivning kan inte bokföras.' : !normalYearConfirmed ? 'Öppna årsavskrivningen och bekräfta att året är tolv månader och att årets inventarieköp är färdiga.' : 'Bekräftelsen finns kvar. Öppna årsavskrivningen för att granska och bokföra.'}</p> : null}</section></div><section className="asset-register"><div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-[11px] font-black uppercase tracking-widest text-gray-400">
@@ -987,23 +995,23 @@ export default function FixedAssetsPanel({
             )}
 
             <div className="mt-5 overflow-x-auto">
-              <table className="w-full min-w-[760px] text-left text-sm">
+              <table aria-label="Inventarieregister" className="w-full min-w-[760px] text-left text-sm">
               <thead>
                 <tr className="border-b border-gray-100 text-[10px] font-black uppercase tracking-wider text-gray-400">
-                  <th className="py-3 pr-4">Datum</th>
-                  <th className="py-3 pr-4">Inventarie</th>
-                  <th className="py-3 pr-4">Beslut</th>
-                  <th className="py-3 pr-4 text-right">Kostnad</th>
-                  <th className="py-3 pr-4 text-right">Anskaffningsvärde</th>
-                  <th className="py-3 pr-4">Status</th>
-                  <th className="py-3 text-right">Åtgärd</th>
+                  <th scope="col" className="py-3 pr-4">Datum</th>
+                  <th scope="col" className="py-3 pr-4">Inventarie</th>
+                  <th scope="col" className="py-3 pr-4">Beslut</th>
+                  <th scope="col" className="py-3 pr-4 text-right">Kostnad</th>
+                  <th scope="col" className="py-3 pr-4 text-right">Anskaffningsvärde</th>
+                  <th scope="col" className="py-3 pr-4">Status</th>
+                  <th scope="col" className="py-3 text-right">Åtgärd</th>
                 </tr>
               </thead>
               <tbody>
                 {assets.map(asset => (
                   <tr key={asset.id} className="border-b border-gray-50 font-bold text-gray-700">
-                    <td className="py-3 pr-4">{asset.acquisitionDate}</td>
-                    <td className="py-3 pr-4">
+                    <td data-label="Datum" className="py-3 pr-4">{asset.acquisitionDate}</td>
+                    <td data-label="Inventarie" className="py-3 pr-4">
                       <div className="font-black text-gray-900">{asset.description}</div>
                       <div className="text-xs text-gray-400">
                         {paymentSourceLabels[
@@ -1013,31 +1021,23 @@ export default function FixedAssetsPanel({
                         ]} · regel {asset.ruleYear}
                       </div>
                     </td>
-                    <td className="py-3 pr-4">{decisionLabel(asset.decisionType)}</td>
-                    <td className="py-3 pr-4 text-right tabular-nums">
+                    <td data-label="Bedömning" className="py-3 pr-4">{decisionLabel(asset.decisionType)}</td>
+                    <td data-label="Direkt kostnad" className="py-3 pr-4 text-right tabular-nums">
                       {formatMoney(asset.expensedAmount)}
                     </td>
-                    <td className="py-3 pr-4 text-right tabular-nums">
+                    <td data-label="Anskaffningsvärde" className="py-3 pr-4 text-right tabular-nums">
                       {formatMoney(asset.capitalizedAmount)}
                     </td>
-                    <td className="py-3 pr-4">
+                    <td data-label="Status" className="py-3 pr-4">
                       {asset.assetStatus === 'active'
                         ? 'Aktiv'
                         : asset.assetStatus === 'retired'
                           ? 'Avslutad'
                           : 'Direkt kostnadsförd'}
                     </td>
-                    <td className="py-3 text-right">
+                    <td data-label="Åtgärd" className="py-3 text-right">
                       {asset.assetStatus === 'expensed' ? (
-                        <button
-                          type="button"
-                          title="Ändrar bara registerstatus. Ingen försäljning, kreditnota eller bokföringsrättelse skapas."
-                          onClick={() => void handleRetire(asset)}
-                          disabled={saving || isYearLocked}
-                          className="rounded-lg border border-gray-200 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-gray-500 hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100"
-                        >
-                          Inte längre i bruk
-                        </button>
+                        <div className="asset-action"><FixedAssetRetirementAction key={selectedYear + ':' + asset.id} assetName={asset.description} retirementDate={`${selectedYear}-12-31`} disabled={saving || isYearLocked} disabledReasonId={'asset-retire-' + asset.id} onConfirm={() => handleRetire(asset)} />{(saving || isYearLocked) && <p id={'asset-retire-'+asset.id} className="asset-disabled-reason" role="status">{saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : 'Året är låst. Registerstatus kan inte ändras för det låsta året.'}</p>}</div>
                       ) : (
                         <span className="text-xs font-bold text-gray-400">
                           Avyttring stöds inte
@@ -1051,7 +1051,6 @@ export default function FixedAssetsPanel({
             </div>
           </>
         )}
-      </div>
-    </div>
+      </div></section><details className="asset-alt-history asset-card"><summary><span>Avskrivningshistorik</span><small>{depreciationRuns.length} {depreciationRuns.length === 1 ? 'bokförd årsavskrivning' : 'bokförda årsavskrivningar'} · visa belopp och underlag</small></summary><section className="asset-history asset-card" aria-label="Avskrivningshistorik"><p className="asset-copy">Tidigare bokförda årsavskrivningar. Registrets anskaffningar visas separat.</p>{depreciationRuns.length === 0 ? <p className="asset-copy">Ingen årsavskrivning är registrerad.</p> : <ul>{depreciationRuns.map(run => <li key={run.id}><div><strong>{run.fiscalYear}</strong><span>{run.depreciationDate}</span></div><strong className="asset-money">{formatMoney(run.depreciationAmount)} kr</strong><p>{depreciationMethodLabel(run.method)}</p><details><summary>Visa underlag</summary><dl><div><dt>Underlag för avskrivning</dt><dd>{formatMoney(run.depreciationBasis)} kr</dd></div><div><dt>Regelår</dt><dd>{run.ruleYear}</dd></div></dl></details></li>)}</ul>}</section></details></div>
   )
 }

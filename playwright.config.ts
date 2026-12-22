@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { randomUUID } from 'node:crypto'
 
 const port = Number(process.env.PLAYWRIGHT_PORT ?? 3000)
 const host = process.env.PLAYWRIGHT_HOST ?? '127.0.0.1'
@@ -14,6 +15,9 @@ const webServer = process.env.PLAYWRIGHT_SKIP_WEB_SERVER === '1'
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // Playwright clears outputDir before a run. Keep each run isolated from
+  // saved evidence and generated source files in the historical test-results.
+  outputDir: `./coverage/playwright/${randomUUID()}`,
   timeout: 30_000,
   expect: {
     timeout: 10_000,
