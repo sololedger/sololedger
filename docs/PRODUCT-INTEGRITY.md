@@ -2,14 +2,16 @@
 
 ## Permanent referens
 
-Projektledaren godkände KAN-114/KAN-106:s lokala slutverifiering och gav separat GO i etapp 2A för produktcheckpoint, ny permanent referens och Staging-publicering. Referensen nedan är en godkänd lokal produktcheckpoint. Den påstår inte att Production redan är uppdaterad; Staging verifieras separat.
+Projektledaren godkände KAN-152:s hela lokala slutverifiering (113/113 plansteg och tidigare visuella acceptanser) och gav separat GO i 9C för lokal produktcheckpoint och permanent referensövergång. Referensen nedan är den godkända lokala produktcheckpointen. Ingen Staging-/Production-publicering ingår i 9C.
 
-- Produktcheckpoint: `ba24113c5e5794f3b42de317cd828a0383221d50`.
-- Git-träd: `fb4561636fa5d8d8b2b097bb0d0dc8555726f30c`.
-- Manifest-SHA-256: `8da59e72941c7954d901faa3e494dbe4d1ce51bfea704d3acb716873d89df31e`.
-- 352 basfiler. Samtliga tidigare skyddade sökvägar och KAN-122/124/145:s migrationslås bevaras.
+- Produktcheckpoint: `74af580db7f8367848c71a8c220d64c52e65fc0c`.
+- Git-träd: `cf36e813d4daf649884e421e1551a21d632f18cb`.
+- Manifest-SHA-256: `c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3`.
+- 358 basfiler. Alla tidigare 352 sökvägar och sex godkända nya produktfiler ingår; ändrad CSS och paketkonfiguration omfattas. KAN-122/124/145:s migrationslås bevaras.
 
-Föregående fasta referens `96c32748acf0136a47f7201566b87919c6812397` bevaras som historik i [KAN-141 C](reviews/KAN-141-C/README.md). [KAN-114/KAN-106 2A](reviews/KAN-114-106-2A/README.md) redovisar checkpoint, skyddsomfattning och publiceringsstatus.
+Föregående fasta referens `ba24113c5e5794f3b42de317cd828a0383221d50` redovisas i [KAN-114/KAN-106 2A](reviews/KAN-114-106-2A/README.md). Den äldre referensen `96c32748acf0136a47f7201566b87919c6812397` bevaras i [KAN-141 C](reviews/KAN-141-C/README.md). [KAN-152 9C](reviews/KAN-152-9C/README.md) redovisar den nya övergången och Staging-beredningen.
+
+Godkänt kandidatmanifest före checkpoint var `9e43cf7018b5e661a2c95a1ff5bb394eccb280263b5372e2d800456f8b459fa2`. Befintlig Git-normalisering av radslut och rent kosmetiska EOF-/Markdown-fynd hanterades med bevarade råkopior och innehålls-/testprogramjämförelse. Historiska kandidathashar beskriver dåvarande arbetsbytes och får inte användas som nya godkännanden efter övergången. Gamla godkännanden nekas både med tomt register och, i isolerade prov, efter simulerad återinföring mot den nya referensen. Inget riktigt kandidatgodkännande sparades i 9C.
 
 Sökvägsomfattningen är oförändrad: `src`, `supabase`, `package.json`,
 `package-lock.json`, `next.config.ts/js/mjs`, `tsconfig.json`,
