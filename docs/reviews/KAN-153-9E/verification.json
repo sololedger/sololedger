@@ -1,0 +1,199 @@
+{
+  "status": "PASS_LOCAL_CHECKPOINT",
+  "checkedAt": "2026-12-30T14:49:22.354Z",
+  "productCommit": "08976d7ebecb11ab983defe2b76c6b046ddb9d22",
+  "productTree": "ad2551b049692707eb4184a3522892683de4ba64",
+  "permanentManifestSha256": "2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e",
+  "protectedFiles": 445,
+  "oldProtectedPathsRetained": 358,
+  "kan153Migrations": 21,
+  "activeMigrations": 98,
+  "rawBeforeFilesCompared": 2989,
+  "authorizedChangedPaths": [
+    ".gitattributes",
+    "PROJECT_ARCHIVE.md",
+    "PROJECT_STATE.md",
+    "docs/PRODUCT-INTEGRITY.md",
+    "scripts/check-kan124-product-integrity.mjs",
+    "scripts/test-product-candidate-integrity.mjs",
+    "scripts/test-product-server-candidate-integrity.mjs"
+  ],
+  "productSqlEdgeAndFunctionalTestBytesUnchanged": true,
+  "referenceOnlyCodeChanges": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "referenceOnly": true
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "referenceOnly": true
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "referenceOnly": true
+    }
+  ],
+  "selectedProductFiles": 690,
+  "preservedOutsideDelivery": 252,
+  "mechanismCommands": 6,
+  "registry": "EXACT_EMPTY",
+  "realCandidateDenial": "Candidate has no project-owner approval",
+  "reused": {
+    "ordinary": {
+      "pass": 140,
+      "fail": 0,
+      "reused": 140,
+      "rerun": 0,
+      "evidence": "docs/reviews/KAN-153-9D17/reuse-results.json"
+    },
+    "wholeKan141": {
+      "status": "PASS",
+      "attempts": 1,
+      "fullCandidateCommandInvoked": true,
+      "completedProductFlow": true,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-kan141-client.mjs",
+        "--candidate",
+        "docs/reviews/KAN-153-9D17/candidate-manifest.json"
+      ],
+      "startedAt": "2026-12-30T14:21:41.322Z",
+      "endedAt": "2026-12-30T14:21:53.564Z",
+      "receipt": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/kan141.json",
+      "coverage": [
+        "real Home/invoice/NE components with synthetic service boundaries",
+        "review creates no booking before explicit confirmation",
+        "one confirmed synthetic receivable and NE lock clearance",
+        "loading and delayed response ordering",
+        "read failure and explicit retry",
+        "owner/year scope isolation",
+        "review/summary one-öre boundaries",
+        "zero forbidden transport/write calls and external requests"
+      ]
+    },
+    "typeScript": "REUSED_PASS",
+    "productionBuild": "REUSED_FULL_PASS",
+    "writeProtection": "REUSED_PASS",
+    "offlineSmoke": "REUSED_PASS_3_OF_3",
+    "lint": {
+      "status": "FAIL",
+      "errors": 43,
+      "warnings": 118,
+      "acceptedWithinKAN153ByProjectOwner": true,
+      "rerun": false,
+      "furtherActionsRequired": false
+    },
+    "mechanismMigrationIntegration": "PRIOR_ACCEPTED_EVIDENCE_REUSED"
+  },
+  "networkIsolation": "SAME_VERIFIED_MXC_PROFILE",
+  "newCandidateActivation": false,
+  "newFullRegression": false,
+  "newBuild": false,
+  "newLint": false,
+  "databaseConnections": 0,
+  "push": false,
+  "deployment": false,
+  "jira": false,
+  "admin": "OFF_UNCHANGED_PRIOR_EVIDENCE_AND_INSTALL_DEFAULT",
+  "kan127": "PAUSED",
+  "next": "Separate GO for 9F – Staging",
+  "phase": "KAN-153 9E",
+  "referenceCommit": "PENDING_LOCAL_CONTROL_COMMIT",
+  "productCommitFileCount": 690,
+  "referenceOnlyCodeFiles": [
+    "scripts/check-kan124-product-integrity.mjs",
+    "scripts/test-product-candidate-integrity.mjs",
+    "scripts/test-product-server-candidate-integrity.mjs"
+  ],
+  "mechanismChecks": {
+    "v1v2": 119,
+    "v3": 118,
+    "ordinary": "PASS",
+    "selfTest": "PASS_445_FILES",
+    "oldManifestReapproval": "THREE_MANIFESTS_DENIED_EMPTY_AND_ISOLATED_OLD_APPROVAL"
+  },
+  "knownEnvironmentLimit": "Original assertions executed against same accepted synthetic junctions read-only; MXC creation EPERM retained as environment limit",
+  "gitWhitespace": "12 cosmetic diagnostics in nine approved files preserved, no functionality changed",
+  "gitNormalization": {
+    "exactScopedPaths": 29,
+    "crlfToLfOnlyFiles": 75,
+    "all690CommittedBlobsMatchReviewedIndex": true
+  },
+  "secretReview": {
+    "excludedCredentialLocationsNotReadOrHashed": true,
+    "highConfidenceSecretLiteralsFound": 0,
+    "onlySyntheticEmailDomains": true,
+    "syntheticSieFixture": true,
+    "realCustomerDataIncluded": false
+  },
+  "evidence": [
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/preflight.json",
+      "sha256": "d704323ec37a2a192001f63d098b0fb293770cdd2b2413ab4239ef5c0c030735"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/staged-review.json",
+      "sha256": "b4cdc69cd086dbf10bee49b7eee417b2676a64af59ea343073108bffa1a61d8b"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/content-review.json",
+      "sha256": "7490b59549262177bc795e7706259bef7295608ad3d33efae70ad8775aae2630"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/commit-object-proof.json",
+      "sha256": "b7c82adc6e2f2848583d59645dd7f05f84ebc5a8434cb7ef8e276b58139fe6b6"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/mechanism-attempt1.json",
+      "sha256": "3627a4b9f9e04c08a981a3fcb768b02eec5c150bef583e4c5c179d160c480042"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/mechanism-attempt2.json",
+      "sha256": "0a2dd234bc405f62b981124657dd149fca06e827cc88c0d9df326f08138adf91"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/mechanism-results.json",
+      "sha256": "31772b9202885acbf01a92f703bb27fc26d4f965b412f7147c2a35cf905dd7e7"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/mxc-job.json",
+      "sha256": "ab4746f224e7a1a75ef721f36531124b96a9b2723f394e32bc6ed106d1ad230f"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/mxc-resume-job.json",
+      "sha256": "bd10bf2a6d90c7dd9055ba54b22b61a94190b8eb02527c4a26bc4f3fcf66546a"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/mxc-final-job.json",
+      "sha256": "04830a706c139cab7a5d0721efc0b06a678406feda13a5676b2e53224df0678f"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/physical-fixture-reuse.json",
+      "sha256": "1011d5a1fbe525504709bc02d6fba3f822d17bb745149d5ef6be718da9f45875"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/physical-fixture-reuse-final.json",
+      "sha256": "50a9b640550b5ba162b4f4439bed7c14bd376448f899c939902deed68fe7ab8d"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/old-approval-probe.json",
+      "sha256": "731612541d5959571ab412bf87b2b0822c41cf6c62125f045873879d6001ee78"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/closure.json",
+      "sha256": "c726e4daa6ab971d1acc91f6e3c94df49a81f1bd7d6e970d663adc4ceef0ec52"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/self-test.stdout.log",
+      "sha256": "c26175696b69023a139bedcae3d59fc563186a8c0dc4cbfd79e432f4a39497f2"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/candidate-v1-v2-fixture-reuse-final.stdout.log",
+      "sha256": "c73b986c642b9ba4c00f1ab2bb60f5aadd8f16cc705d8890b8e2511b7ea2d5f2"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/candidate-v3-fixture-reuse.stdout.log",
+      "sha256": "91609d73c579cefdd5fa9bd65e451c9b82c713cbb65d92954e1040da914edc6d"
+    }
+  ]
+}

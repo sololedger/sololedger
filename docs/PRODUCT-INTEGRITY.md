@@ -1,23 +1,24 @@
 # Produktintegritet – godkänd referens och tillfälliga kandidater
 
-## Permanent referens
+## Permanent referens – KAN-153 9E
 
-Projektledaren godkände KAN-152:s hela lokala slutverifiering (113/113 plansteg och tidigare visuella acceptanser) och gav separat GO i 9C för lokal produktcheckpoint och permanent referensövergång. Referensen nedan är den godkända lokala produktcheckpointen. Ingen Staging-/Production-publicering ingår i 9C.
+Projektledaren slutgodkände hela 9D (140/140 ordinarie prov, hela KAN-141, TypeScript, full produktionsbuild och skrivskyddsprov) och gav uttryckligt GO för lokal produktcheckpoint och separat permanent referensövergång. Lint kvarstår som accepterad FAIL: 43 historiska fel/118 varningar. Detta är en lokal referens, ingen publicering.
 
-- Produktcheckpoint: `74af580db7f8367848c71a8c220d64c52e65fc0c`.
-- Git-träd: `cf36e813d4daf649884e421e1551a21d632f18cb`.
-- Manifest-SHA-256: `c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3`.
-- 358 basfiler. Alla tidigare 352 sökvägar och sex godkända nya produktfiler ingår; ändrad CSS och paketkonfiguration omfattas. KAN-122/124/145:s migrationslås bevaras.
+- Produktcheckpoint: `08976d7ebecb11ab983defe2b76c6b046ddb9d22`.
+- Git-träd: `ad2551b049692707eb4184a3522892683de4ba64`.
+- Manifest-SHA-256: `2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e`.
+- **445 skyddade filer**: samtliga tidigare 358 sökvägar plus exakt 87 godkända nya filer. 98 aktiva migrationer, inklusive samtliga 21 KAN-153 i godkänd ordning.
+- Kandidat före checkpoint: `bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee`. Detta historiska godkännande är återkallat och gäller inte den nya referensen. Registret ska förbli exakt tomt.
 
-Föregående fasta referens `ba24113c5e5794f3b42de317cd828a0383221d50` redovisas i [KAN-114/KAN-106 2A](reviews/KAN-114-106-2A/README.md). Den äldre referensen `96c32748acf0136a47f7201566b87919c6812397` bevaras i [KAN-141 C](reviews/KAN-141-C/README.md). [KAN-152 9C](reviews/KAN-152-9C/README.md) redovisar den nya övergången och Staging-beredningen.
+Alla produkt-/SQL-/Edge-arbetsbytes är bevarade; 29 exakta Git-attribut bevarar 21 migrationers och åtta ytterligare filers granskade råbytes. Andra CRLF→LF-normaliseringar verifieras mot råkopior och identiskt exekverbart program. Alla KAN-122/124/145-lås är oförändrade. Fasta fyra referensvärden och motsvarande syntetiska testpinnar uppdateras efter verifierad produktcommit; ingen godkännande-/valideringslogik ändras. [Checkpoint, prov och begränsningar](reviews/KAN-153-9E/README.md).
 
-Godkänt kandidatmanifest före checkpoint var `9e43cf7018b5e661a2c95a1ff5bb394eccb280263b5372e2d800456f8b459fa2`. Befintlig Git-normalisering av radslut och rent kosmetiska EOF-/Markdown-fynd hanterades med bevarade råkopior och innehålls-/testprogramjämförelse. Historiska kandidathashar beskriver dåvarande arbetsbytes och får inte användas som nya godkännanden efter övergången. Gamla godkännanden nekas både med tomt register och, i isolerade prov, efter simulerad återinföring mot den nya referensen. Inget riktigt kandidatgodkännande sparades i 9C.
+Tidigare fast referens `74af580db7f8367848c71a8c220d64c52e65fc0c`, träd `cf36e813d4daf649884e421e1551a21d632f18cb`, manifest `c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3` och 358 filer bevaras i [KAN-152 9C](reviews/KAN-152-9C/README.md). Äldre referenser/övergångar finns i [KAN-114/KAN-106 2A](reviews/KAN-114-106-2A/README.md) och [KAN-141 C](reviews/KAN-141-C/README.md). Historiska kandidatfiler förnyas inte och är inga aktuella godkännanden.
 
 Sökvägsomfattningen är oförändrad: `src`, `supabase`, `package.json`,
 `package-lock.json`, `next.config.ts/js/mjs`, `tsconfig.json`,
 `eslint.config.mjs`, `.gitignore`. Ändrat/saknat innehåll och okända skyddade
 sökvägar nekas. Kända rena LF→CRLF-varianter av basfiler accepteras fortfarande;
-blandade radslut och ensamt CR nekas. KAN-145-migrationen kräver alltid exakta
+avvikande blandade radslut och ensamt CR nekas. Exakta Git-bytes accepteras även när den uttryckligen godkända basfilen har blandade radslut. KAN-145-migrationen kräver alltid exakta
 LF-bytes. KAN-122/124:s separata hashskydd och KAN-145:s obligatoriska
 sökväg/hash kvarstår. Ingen migration har ändrats eller körts i steg C.
 

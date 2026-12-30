@@ -979,5 +979,21 @@
     "supabase/migrations/20261228231525_kan153_asset_status_profile_context.sql"
   ],
   "approvedCandidateSha256": "bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee",
-  "runtimeExclusion": "Historical failure log retained locally, excluded from delivery"
+  "runtimeExclusion": "Historical failure log retained locally, excluded from delivery",
+  "referenceCommitFiles": [
+    "PROJECT_STATE.md",
+    "docs/PRODUCT-INTEGRITY.md",
+    "docs/reviews/KAN-153-9E/README.md",
+    "docs/reviews/KAN-153-9E/commit-scope.json",
+    "docs/reviews/KAN-153-9E/permanent-reference.json",
+    "docs/reviews/KAN-153-9E/verification.json",
+    "scripts/check-kan124-product-integrity.mjs",
+    "scripts/test-product-candidate-integrity.mjs",
+    "scripts/test-product-server-candidate-integrity.mjs"
+  ],
+  "handoffCommitFiles": [
+    "PROJECT_STATE.md",
+    "docs/reviews/KAN-153-9E/README.md",
+    "docs/reviews/KAN-153-9E/verification.json"
+  ]
 }
