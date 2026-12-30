@@ -1,0 +1,19 @@
+{
+  "stage": "KAN-153 9F.5",
+  "migration": "supabase/migrations/20261224110000_kan153_foreign_core_exact_preimage.sql",
+  "sha256": "e2a5b2969b5d633f9eb3f6fd8644855f26974b8e8a5d2143970c045e5b113525",
+  "version": "20261224110000",
+  "cliOriginal": "coverage/kan153-9F5/d066c30d-3f82-418e-a71c-6cad16d8091b/cli/supabase/migrations/20261230184720_kan153_foreign_core_exact_preimage.sql",
+  "sourceCurrent": {
+    "md5": "77343713b083712e028c224c64cefcf7",
+    "sha256": "063fa3051cbee73c00a5e92aca1547c2479e049035eb84f641a84cff44844ece"
+  },
+  "sourceExpected": {
+    "md5": "c6642dc9042f605f85bc112ded2e5187",
+    "sha256": "7388acf6c3d0e416316569ea734c7236f60538cb814df1f910e5d51de3ab5982"
+  },
+  "changedBytes": 1,
+  "changedLine": 239,
+  "existingMigrationsUnchanged": true,
+  "externalWrites": false
+}

@@ -1,0 +1,87 @@
+{
+  "stage": "KAN-153 9F.5",
+  "status": "PASS_LOCAL_COMPLEMENT_AND_PREPARATION_ONLY",
+  "proposalSha256": "3adc659ace6107ad166361979067193bb6d45f79f77387ed7a0dbafa6887aaaf",
+  "migration": "supabase/migrations/20261224110000_kan153_foreign_core_exact_preimage.sql",
+  "migrationSha256": "e2a5b2969b5d633f9eb3f6fd8644855f26974b8e8a5d2143970c045e5b113525",
+  "proposedPermanentManifestSha256": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f",
+  "proposedProtectedFiles": 446,
+  "activeMigrations": 99,
+  "oldMigrationsPreserved": 21,
+  "synthetic": {
+    "status": "PASS",
+    "database": "sololedger_kan153_9c_20261229_0c4b6c76",
+    "oid": "116922",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "checks": 7,
+    "results": [
+      {
+        "label": "inspected-staging",
+        "status": "PASS",
+        "rollbackRestored": true
+      },
+      {
+        "label": "already-correct",
+        "status": "PASS",
+        "rollbackRestored": true
+      },
+      {
+        "label": "normalized-LF-denied",
+        "status": "PASS",
+        "rollbackRestored": true
+      },
+      {
+        "label": "other-CR-change-denied",
+        "status": "PASS",
+        "rollbackRestored": true
+      },
+      {
+        "label": "functional-change-denied",
+        "status": "PASS",
+        "rollbackRestored": true
+      },
+      {
+        "label": "missing-core-denied",
+        "status": "PASS",
+        "rollbackRestored": true
+      },
+      {
+        "label": "changed-wrapper-denied",
+        "status": "PASS",
+        "rollbackRestored": true
+      }
+    ],
+    "positiveBranches": 2,
+    "idempotentReexecution": true,
+    "metadataAndExistingLedgerPreserved": true,
+    "allWritesRolledBack": true,
+    "externalConnections": 0
+  },
+  "preimageAnalysis": {
+    "checked": 37,
+    "unresolved": 0,
+    "details": "docs/reviews/KAN-153-9F5/remaining-preimages.json"
+  },
+  "denied": [
+    {
+      "mode": "ordinary",
+      "exitCode": 1,
+      "expectedDenial": true
+    },
+    {
+      "mode": "candidate",
+      "exitCode": 1,
+      "expectedDenial": true
+    }
+  ],
+  "register": "EXACT_EMPTY",
+  "fixedPinsUnchanged": true,
+  "externalWrites": 0,
+  "productionConnections": 0,
+  "push": false,
+  "deployment": false,
+  "commit": false,
+  "stagingPublication": "STILL_STOPPED_PENDING_SEPARATE_GO",
+  "next": "Exact integrity/reference-transition GO and continued Staging publication"
+}

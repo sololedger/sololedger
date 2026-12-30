@@ -38,3 +38,6 @@ supabase/migrations/20261228082406_kan153_sie_undo_plan_aliases.sql -text
 supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql -text
 supabase/migrations/20261228230316_kan153_fixed_asset_status.sql -text
 supabase/migrations/20261228231525_kan153_asset_status_profile_context.sql -text
+
+# KAN-153 9F.5: exact LF-only compatibility migration; embedded CR uses chr(13).
+supabase/migrations/20261224110000_kan153_foreign_core_exact_preimage.sql text eol=lf

@@ -1,5 +1,31 @@
 # SoloLedger Project State
 
+## Aktuellt – KAN-153 9F.5, lokal kompatibilitetsrättning klar; integritets-GO återstår
+
+Produktmålet/prioriteringarna i AGENTS.md gäller. [Komplettering, samlad förbildsanalys och integritetsförslag](docs/reviews/KAN-153-9F5/README.md). Ny exakt migration **20261224110000_kan153_foreign_core_exact_preimage.sql** före gamla migration 6: bara den verifierade en-CR-avvikelsen rättas, redan korrekt definition accepteras utan omskrivning. Båda förbilderna binds med MD5/SHA256; OID/ägare/ACL/säkerhet/katalog bevaras. Alla 21 gamla migrationsfiler/krav oförändrade.
+
+- **7/7 riktade syntetiska prov PASS**, enbart befintlig lokal databas OID 116922, 127.0.0.1:5432, identitetsguard och rollback. Positiva grenar/upprepning och fem avslagsfall. Alla lokala fixtureändringar återställda; inga externa skrivningar.
+- **37 återstående funktionsförbildskrav** analyserade: 29 aktuella Staging-matchningar, en ny CR-komplettering, en befintlig 9C.2-LF-rättning, sex tidigare accepterade föregående definitionsprojektioner med oförändrade SQL-bytes. Inga ytterligare olösta motsvarande avvikelser i kontrollerad omfattning; ingen ny full kedjeinstallation påstås.
+- Permanent bas/kontrollkod/pinnar fortsatt oförändrade. Ordinarie kontroll nekar nya filen som avsett; register tomt och verkligt kandidatavslag. Nytt bytebundet permanent-referensövergångsförslag för **446 skyddade filer/99 migrationer**, ingen aktivering/commit. V3:s bevarade append-regel tillåter inte detta historiska versionsinslag mot nuvarande bas; separat exakt referensövergång kräver GO, ingen bypass.
+- Staging fortsatt **83 ledgerposter, fem installerade KAN-153-migrationer, Admin false**, befintlig version 29-underhållsspärr orörd. Ingen migration, extern skrivning, rollback, push, deployment, Jira-ändring eller Production-anslutning i 9F.5. Totalt 22 KAN-153-migrationer efter kompletteringen, 17 återstår i Staging.
+- Tidigare giltiga funktionsprov återanvänds; ingen full regression/build/lint. Produkt/Edge/ekonomiska regler oförändrade; lint accepterad FAIL 43/118. Adminaktivering NO-GO; KAN-127 pausat. Bevis: coverage/kan153-9F5/d066c30d-3f82-418e-a71c-6cad16d8091b/.
+- **Nästa: separat GO för integritetsgodkännande/referensövergång och fortsatt Staging-publicering.** Hela tidigare 9F.3-stoppet och dess bevis bevaras nedan. Aktuell arbetsbranch/HEAD oförändrade; nya filer/status ännu ocommittade. Alla äldre arbetsmaterial bevarade.
+
+## Aktuellt – KAN-153 9F.3 PARTIAL, Staging stoppad vid migration 6
+
+Produktmålet/prioriteringarna i AGENTS.md gäller. Projektledaren godkände samlad Staging-publicering och praktisk riskreducering utan formell dräneringsgaranti. **Publiceringen är stoppad och inte klar för produktägaracceptans.** [Exakt resultat och nästa säkra steg](docs/reviews/KAN-153-9F3/README.md).
+
+- Supabase Staging fzxqiqenqjzhlyxxpvhg: tillfällig deny-all delete-user **version 29**, verify_jwt=true, verifierat **503 underhåll**. Gamla version 28/koden sparad. Spärren lämnas kvar; slutlig kandidat-Edge ej publicerad.
+- 480 sekunders säkerhetsväntan efter spärr 2026-12-30T15:03:00.781Z. Tillgängliga loggar visar endast vårt OPTIONS/503 och Boot/Shutdown för version 29, inga tecken på pågående gammal radering. Detta är riskreducering enligt accepterat beslut, ingen formell dräneringsgaranti.
+- Officiell CLI 2.120.0 dry-run planerade exakt 21 migrationer. Skrivning 15:11:01.628–15:11:07.940Z installerade **5/21**, stoppade på **20261224110914_kan153_foreign_booking_review.sql**: Unexpected foreign booking preimage, SQLSTATE P0001, första DO-förkontrollen. Inga omförsök/hashändringar/rättningar/rollback.
+- Ledger **78→83**: alla tidigare 78 poster/statement-kontrollsummor bevarade inklusive accepterad KAN-146-avvikelse. Fem nya registrerade till och med 20261224103112. Felande sjätte version ej registrerad; 15 efterföljande ej körda. **Admin enabled=false verifierat** efter stopp.
+- Ingen slutlig Edge-publicering, staging-push, aliasomkoppling, ny deployment eller ny klientröktestkörning. GitHub staging kvar e63097fb2d6ba40d85eeb97555bf9b2fd97d47b6; main kvar 68989a7b24f1281918f6da3e6101b1f6824292c4. Production orörd. Ingen verklig radering eller Jira-ändring.
+- Lokal integrationscommit förberedd men opublicerad: f1ff916399c71bc90bee79292e728158f1868d11. Skyddad produkt identisk med godkänd checkpoint; Staging-workflows bevarade. Aktiv arbetsbranch/HEAD fortsatt codex/KAN-153-admin-delete-safety / 880a8f3f56af7b0d5e863dcb48e35049fe697c13. Endast aktuell status och nytt 9F.3-underlag är okommitterade; äldre ospårade/ignorerade material bevarade.
+- Ordinarie integritetskontroll fortsatt PASS: **445 filer**, produktreferens 08976d7ebecb11ab983defe2b76c6b046ddb9d22. Produkt/SQL/Edge-bytes orörda. Tidigare giltiga lokala prov återanvända, ingen full regression/build/lint. Registret oförändrat tomt.
+- Bevisrot: coverage/kan153-9F3/ec72c29a-8279-400d-a126-5b2b940562f7/. **Nästa: separat GO för riktad läsande orsaksanalys av migration 6:s förbilder efter installerade fem migrationer.** Bevara Staging och underhållsspärren. Inget praktiskt acceptanstest startas före slutförd godkänd publicering. Adminaktivering NO-GO; KAN-127 pausat.
+
+Nedan bevaras den godkända lokala 9E-checkpointens underlag; dess äldre vänteläge för 9F är ersatt av stoppstatusen ovan.
+
 ## Aktuell leverans – KAN-153 9E PASS, lokal checkpoint klar
 
 Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: tillförlitliga årsvisa arbetsflöden för Jessika, korrekt bokföring, spårbarhet och användarisolering. **Osäker → SoloLedger gissar inte.**

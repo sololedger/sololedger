@@ -1,0 +1,310 @@
+{
+  "status": "PASS_READ_ONLY_PREIMAGE_ANALYSIS",
+  "existing21MigrationsByteUnchanged": true,
+  "preconditionsChecked": 37,
+  "results": [
+    {
+      "migration": "supabase/migrations/20261224110914_kan153_foreign_booking_review.sql",
+      "signature": "book_vat_v2_eu_service_reverse_charge_atomic(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "c781f3be19b9437806a5b76e9e13b704",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261224110914_kan153_foreign_booking_review.sql",
+      "signature": "book_vat_v2_eu_service_reverse_charge_atomic_unchecked_kan55(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "c6642dc9042f605f85bc112ded2e5187",
+      "status": "PASS_AFTER_NEW_EXACT_CR_COMPLEMENT",
+      "source": "supabase/migrations/20261224110000_kan153_foreign_core_exact_preimage.sql"
+    },
+    {
+      "migration": "supabase/migrations/20261224120220_kan153_fixed_asset_review.sql",
+      "signature": "book_fixed_asset_acquisition_atomic(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "e306a8ee6d4f6843dd30ef10af414e40",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261224120220_kan153_fixed_asset_review.sql",
+      "signature": "book_fixed_asset_acquisition_atomic_unchecked_kan54(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "f55cceecf4bcd3e778764d59004ba61b",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "create_customer_invoice_atomic(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "f62afb2f8337f5f31c5ea9f74760d843",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "record_customer_invoice_payment_atomic(uuid,date,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "7974d725a3791ff1557becc83232ce41",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "settle_customer_invoice_receivable_atomic(uuid,date,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "cb5d121753d06eafa7bf00a3508e2dea",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "undo_customer_invoice_payment_atomic(uuid,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "a4a7b05a6998e09895d91cceeb3d4fb3",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "create_customer_invoice_atomic_core_kan153_3e(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "8603e15dc0ecc7e0b3fe41fb58285191",
+      "status": "PASS_AFTER_EXISTING_APPROVED_9C2_REPAIR",
+      "source": "supabase/migrations/20261225000000_kan153_invoice_registration_lf_preimage.sql"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "record_customer_invoice_payment_atomic_core_kan153_3e(uuid,date,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "6ad0cab5b9195c9544747e5ece92fba9",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "settle_customer_invoice_receivable_atomic_core_kan153_3e(uuid,date,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "d761e36f3c958de5f9a4253faf439c18",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "undo_customer_invoice_payment_atomic_core_kan153_3e(uuid,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "317393386fe0be979bcc9d1bf6d9545f",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "insert_customer_invoice_transaction(uuid,customer_invoices,text,date,integer,uuid,text,jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "6c95cd0b7639b05b8a4a691a66ff6d11",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "signature": "lock_accounting_year_boundary(uuid,boolean)",
+      "kind": "raw-md5",
+      "expectedMd5": "11282f888e3bc863ab03f69813c83750",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227075807_kan153_receivable_review.sql",
+      "signature": "book_customer_invoice_year_end_receivable_atomic(uuid,integer,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "453e7468d219e29fedae21f2b93e3f01",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227075807_kan153_receivable_review.sql",
+      "signature": "book_customer_invoice_year_end_receivable_atomic_core_kan153_3e(uuid,integer,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "dca53be149d9835dc870ea6ab1b05a04",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227075807_kan153_receivable_review.sql",
+      "signature": "customer_invoice_review_plan_v1(text,jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "1ad95008e02838bd39c21ba0d01bb965",
+      "status": "PASS_REUSED_EXACT_PRIOR_WRITER_PROJECTION",
+      "source": "supabase/migrations/20261227070314_kan153_invoice_review.sql"
+    },
+    {
+      "migration": "supabase/migrations/20261227075807_kan153_receivable_review.sql",
+      "signature": "confirm_customer_invoice_review(text,jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "2398b8b190623bd33a91bfcdf5b189d8",
+      "status": "PASS_REUSED_EXACT_PRIOR_WRITER_PROJECTION",
+      "source": "supabase/migrations/20261227070314_kan153_invoice_review.sql"
+    },
+    {
+      "migration": "supabase/migrations/20261227075807_kan153_receivable_review.sql",
+      "signature": "insert_customer_invoice_transaction(uuid,customer_invoices,text,date,integer,uuid,text,jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "6c95cd0b7639b05b8a4a691a66ff6d11",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227173022_kan153_supplier_review.sql",
+      "signature": "manage_supplier_year_end_invoice(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "3b1fe8437402a524abd575202bebb665",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227175040_kan153_supplier_review_event_binding.sql",
+      "signature": "supplier_year_end_review_plan_v1(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "90fddc366aded94c608297ff9bd3febd",
+      "status": "PASS_REUSED_EXACT_PRIOR_WRITER_PROJECTION",
+      "source": "supabase/migrations/20261227173022_kan153_supplier_review.sql"
+    },
+    {
+      "migration": "supabase/migrations/20261227204232_kan153_vat_action_review.sql",
+      "signature": "close_vat_period_atomic(uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "3df8d5116454f7b8e7aea0167083da29",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227204232_kan153_vat_action_review.sql",
+      "signature": "record_vat_settlement_atomic(uuid,date,numeric,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "0b0b8dc124d4f633b066dcdde959860c",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227204232_kan153_vat_action_review.sql",
+      "signature": "record_tax_account_movement_atomic(text,date,numeric,uuid,uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "dd48b4cd04cda6d9dac9fc1767585671",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227204921_kan153_vat_review_native_receipt_guard.sql",
+      "signature": "confirm_vat_action_review(text,jsonb,uuid,integer,jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "7d7c91cb59c8566c8c08d30f6f79a220",
+      "status": "PASS_REUSED_EXACT_PRIOR_WRITER_PROJECTION",
+      "source": "supabase/migrations/20261227204232_kan153_vat_action_review.sql"
+    },
+    {
+      "migration": "supabase/migrations/20261227223312_kan153_correction_review.sql",
+      "signature": "create_correction_transaction_atomic(uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "b867155c4526813d0cba46f959e5eda0",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227223312_kan153_correction_review.sql",
+      "signature": "correction_year_attempt_internal_kan153(uuid,text,jsonb,text)",
+      "kind": "raw-md5",
+      "expectedMd5": "5dcd3a8ec8fd25fe6ed1c4dce07ac481",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227223312_kan153_correction_review.sql",
+      "signature": "guard_legacy_correction_year_kan153()",
+      "kind": "raw-md5",
+      "expectedMd5": "b7043ebbb812f2155e16b7eba070ae76",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261227224243_kan153_correction_preview_source_guard.sql",
+      "signature": "correction_review_plan_v1(jsonb)",
+      "kind": "raw-md5",
+      "expectedMd5": "1a0217fa89422db7aa198b03d89a9e95",
+      "status": "PASS_REUSED_EXACT_PRIOR_WRITER_PROJECTION",
+      "source": "supabase/migrations/20261227223312_kan153_correction_review.sql"
+    },
+    {
+      "migration": "supabase/migrations/20261228082131_kan153_sie_undo_review.sql",
+      "signature": "undo_sie_import_atomic(uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "e3c91dd21367723fce63c0a431a7be4d",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261228082406_kan153_sie_undo_plan_aliases.sql",
+      "signature": "sie_undo_plan_v1(uuid)",
+      "kind": "raw-md5",
+      "expectedMd5": "5e0a3ac1e28a966cd2b667db912558be",
+      "status": "PASS_REUSED_EXACT_PRIOR_WRITER_PROJECTION",
+      "source": "supabase/migrations/20261228082131_kan153_sie_undo_review.sql"
+    },
+    {
+      "migration": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+      "signature": "book_fixed_asset_depreciation_checked(jsonb)",
+      "kind": "literal-definition",
+      "expectedMd5": "566f449634f5c1ab9ca79e9bf4ce0eaf",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+      "signature": "book_fixed_asset_depreciation_unchecked_inventory(integer)",
+      "kind": "literal-definition",
+      "expectedMd5": "af911bb559976102d4589f40b3f8633d",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+      "signature": "get_fixed_asset_depreciation_preview(integer)",
+      "kind": "literal-definition",
+      "expectedMd5": "0a052ea14e9c1da2ad72c25e8e4b94f4",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+      "signature": "inventory_depreciation_state(integer)",
+      "kind": "literal-definition",
+      "expectedMd5": "501fe491d1dd4f4fdb140e745d91bd3b",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+      "signature": "lock_accounting_year_boundary(uuid,boolean)",
+      "kind": "literal-definition",
+      "expectedMd5": "11282f888e3bc863ab03f69813c83750",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    },
+    {
+      "migration": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+      "signature": "lock_inventory_boundary()",
+      "kind": "literal-definition",
+      "expectedMd5": "5a59395dac91bd1b075f4b14509d7360",
+      "status": "PASS_EXACT_CURRENT_STAGING",
+      "source": "Current read-only Staging definition"
+    }
+  ],
+  "additionalUnresolvedMismatches": [],
+  "futureDefinitions": "Prior accepted raw writer body/header projections reused with exact unchanged migration bytes; not a new hosted installation",
+  "knownAdjustments": [
+    "New exact one-CR complement before old migration 6",
+    "Existing exact invoice LF preimage migration from 9C2 before invoice review"
+  ],
+  "externalWrites": false
+}
