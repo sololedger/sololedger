@@ -98,7 +98,7 @@
   "kan127": "PAUSED",
   "next": "Separate GO for 9F – Staging",
   "phase": "KAN-153 9E",
-  "referenceCommit": "PENDING_LOCAL_CONTROL_COMMIT",
+  "referenceCommit": "fd2de35204b7d1141812f54d677d5bdb8baca15b",
   "productCommitFileCount": 690,
   "referenceOnlyCodeFiles": [
     "scripts/check-kan124-product-integrity.mjs",
@@ -194,6 +194,41 @@
     {
       "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/candidate-v3-fixture-reuse.stdout.log",
       "sha256": "91609d73c579cefdd5fa9bd65e451c9b82c713cbb65d92954e1040da914edc6d"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/reference-staged-review.json",
+      "sha256": "932ad244a895c6a1d7b7c654ff692158f5022461170d2929f9ea266cf2032254"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/process-closure-verified.json",
+      "sha256": "862ed615c5bd5a1893387f52d6282411c45d71df43b37947a82dc48744514858"
+    },
+    {
+      "path": "coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/post-reference-verification.json",
+      "sha256": "de7ae03aee5f42eff980f94386cb8b5a04934c296af2a54ef46394bf7e0c4016"
     }
-  ]
+  ],
+  "referenceTree": "2446951960a0b840acb7d14ea9c003d719e067ec",
+  "finalization": {
+    "status": "PASS",
+    "checkedAt": "2026-12-30T14:50:59.374Z",
+    "productCommit": "08976d7ebecb11ab983defe2b76c6b046ddb9d22",
+    "referenceCommit": "fd2de35204b7d1141812f54d677d5bdb8baca15b",
+    "referenceTree": "2446951960a0b840acb7d14ea9c003d719e067ec",
+    "protectedFiles": 445,
+    "permanentManifestSha256": "2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e",
+    "all21MigrationAndSeparateLocksPreserved": true,
+    "protectedDiffBetweenCommits": false,
+    "registry": "EXACT_EMPTY",
+    "actualCandidateDenial": true,
+    "trackedWorkingTree": "CLEAN_BEFORE_DOCUMENTATION_CHECKPOINT",
+    "staged": "EMPTY_BEFORE_DOCUMENTATION_CHECKPOINT",
+    "preservedUntracked": 252,
+    "ownProcesses": 0,
+    "push": false,
+    "database": false,
+    "deployment": false,
+    "jira": false
+  },
+  "documentationCheckpoint": "Subsequent documentation-only Git HEAD; exact SHA is reported in final response to avoid self-referential content"
 }

@@ -1,12 +1,12 @@
 # SoloLedger Project State
 
-## Aktuell leverans – KAN-153 9E, lokal checkpoint
+## Aktuell leverans – KAN-153 9E PASS, lokal checkpoint klar
 
 Produktmålet och prioriteringarna i [AGENTS.md](AGENTS.md) gäller: tillförlitliga årsvisa arbetsflöden för Jessika, korrekt bokföring, spårbarhet och användarisolering. **Osäker → SoloLedger gissar inte.**
 
 Projektledaren har slutgodkänt hela 9D med PASS inom verifierad lokal omfattning och gett GO för lokal checkpoint/permanent integritetsreferens. **9F – Staging kräver separat GO.**
 
-- Checkout: C:/Users/Familjedator/Desktop/Sololedger-NY. Branch: codex/KAN-153-admin-delete-safety. Produktcheckpoint 08976d7ebecb11ab983defe2b76c6b046ddb9d22. Lokala referens-/dokumentationscommits registreras i [9E:s slutunderlag](docs/reviews/KAN-153-9E/README.md).
+- Checkout: C:/Users/Familjedator/Desktop/Sololedger-NY. Branch: codex/KAN-153-admin-delete-safety. Produktcheckpoint 08976d7ebecb11ab983defe2b76c6b046ddb9d22. Referens-/kontrollcommit fd2de35204b7d1141812f54d677d5bdb8baca15b. Slutlig dokumentationscheckpoint är Git HEAD och registreras i [9E:s slutunderlag](docs/reviews/KAN-153-9E/README.md).
 - Slutgodkänd V3-kandidat: bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee. Förkontroll PASS: 713 direkta/2 977 kedjade bindningar, 445 skyddade filer, 98 aktiva migrationer inklusive samtliga 21 KAN-153. [Slutkandidat](docs/reviews/KAN-153-9D17/verification.json).
 - **140/140 ordinarie PASS; hela KAN-141 PASS; TypeScript, full produktionsbuild och skrivskyddsprov PASS; offline-smoke 3/3 PASS.** [Samlat slutresultat](docs/reviews/KAN-153-9D18/README.md), [maskinkvitto](docs/reviews/KAN-153-9D18/verification.json). Godkända resultat återanvänds med verifierade oförändrade produkt-/testbytes; ingen ny full regression/build/lint i 9E.
 - **Lint FAIL: 43 historiska fel/118 varningar**, uttryckligen accepterat inom KAN-153; inga regler försvagade. [Klassificering](docs/reviews/KAN-153-9D13/README.md).
@@ -17,6 +17,8 @@ Projektledaren har slutgodkänt hela 9D med PASS inom verifierad lokal omfattnin
 - **Admin fortsatt av, KAN-127 pausat.** Inga DB-anslutningar, pushar, deployment eller Jira-ändringar i 9E. Ingen ytterligare produktimplementation. Lokala commits/referensövergång är uttryckligen godkända; publicering är inte godkänd.
 
 Permanent referens: 08976d7ebecb11ab983defe2b76c6b046ddb9d22; träd ad2551b049692707eb4184a3522892683de4ba64; manifest 2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e; **445 skyddade filer**. Tidigare 358 sökvägar bevarade. Gamla kandidater nekas även vid isolerat återinfört godkännande. Registret exakt tomt. Fysiska länkassertions PASS mot återanvända syntetiska fixturer; MXC-skapande EPERM dokumenterat, ingen behörighetsändring.
+
+Git-status efter lokal leverans: spårade filer och index rena före/efter den slutliga dokumentationscheckpointen; exakt 252 avsiktligt ospårade äldre/lokala filer enligt 9E:s undantagslista, ignorerade runtime-/miljöunderlag bevarade. Inga egna processer kvar enligt läsande slutkontroll. Ingen push eller publicerad handoff.
 
 ## Nästa säkra steg och gränser
 

@@ -10,7 +10,7 @@ Exakt leveranslista och lokalt undantagna filer redovisas i commit-scope.json. U
 
 Tidigare 140/140, hela KAN-141, TypeScript, full build, skrivskydd och offline-smoke PASS återanvänds med innehållslikhet. Lint är accepterad FAIL: 43 fel/118 varningar. Ingen ny funktionell regression/build/lint. Endast referensmekanismens nödvändiga riktade positiva/negativa prov genomförs efter pinnarnas övergång.
 
-Råkvitton och förebytes: coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/. Lokal före-kopia ersätter inte en publicerad backup. Aktuellt commit-/referensresultat läggs till efter verifieringen.
+Råkvitton och förebytes: coverage/kan153-9E/4383cf2d-dff3-414a-8875-5823b8835798/. Lokal före-kopia ersätter inte en publicerad backup. Slutligt commit-/referensresultat redovisas nedan.
 
 Ingen kandidataktivering, DB-anslutning, push, deployment eller Jira-ändring. Admin av; KAN-127 pausat. **Inväntar separat GO för 9F – Staging efter avslutad lokal checkpoint.**
 
@@ -24,7 +24,7 @@ Git diff --check rapporterar enbart redan godkända kosmetiska blanktecken/EOF-r
 
 Ordinarie permanent kontroll PASS. Självtest PASS för 445 ändrade och 445 saknade filer, 434 rena CRLF-varianter/434 nekade avvikande blandningar, tio okända sökvägar, förfalskad bas, felaktiga fasta pinnar och KAN-122/124/145-lås. Den nya permanenta manifesthashen är `2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e`. Alla tidigare 358 skyddade sökvägar och exakt 87 godkända tillägg ingår.
 
-Det första V1/V2-försöket i MXC nådde fysisk junction-uppsättning och stoppade med EPERM, samma kända miljögräns som 9B. Tidigare accepterade fysiska fixturer återanvänds därför läsande i isolerade lokala testkopior: importadress och endast fixture-uppsättning anpassas. Alla ursprungliga assertion-uttryck och samma verkliga kontrollkod bevaras, inklusive fysiskt länkavslag. Inga permanenta teständringar, nya behörigheter eller ändrade nätverksskydd införs. Försöket och återupptagandet har separata råloggar. Verklig kandidataktivering sker aldrig. Fulla slutresultat registreras efter slutförd kontroll.
+Det första V1/V2-försöket i MXC nådde fysisk junction-uppsättning och stoppade med EPERM, samma kända miljögräns som 9B. Tidigare accepterade fysiska fixturer återanvänds därför läsande i isolerade lokala testkopior: importadress och endast fixture-uppsättning anpassas. Alla ursprungliga assertion-uttryck och samma verkliga kontrollkod bevaras, inklusive fysiskt länkavslag. Ingen permanent ändring av fixturuppsättningen, nya behörigheter eller ändrade nätverksskydd införs. Försöket och återupptagandet har separata råloggar. Verklig kandidataktivering sker aldrig. Slutresultaten redovisas nedan. Ett återupptaget försök nådde därefter en sista historisk 358-filsassertion; även denna fasta testpinne ändrades till exakt 445 med assertionen bevarad. Den slutliga kompletta körningen passerade. Alla försök är bevarade.
 
 ## Slutligt verifierat resultat
 
@@ -32,6 +32,18 @@ Det första V1/V2-försöket i MXC nådde fysisk junction-uppsättning och stopp
 
 Slutlig råjämförelse: 2989 kända filer kontrollerade; endast sju tillåtna policy-/status-/referens-/testpinnfiler ändrade under 9E. Produkt-, SQL-, Edge- och övriga funktionella testbytes oförändrade. Godkännanderegistret byteexakt ursprungligt tomt. Tidigare 140/140, hela KAN-141, TypeScript, full produktionsbuild, skrivskydd och offline-smoke PASS fortsätter gälla. Ingen funktionell omkörning krävs för fyra fasta pinnvärden och motsvarande syntetiska testdata. Validerings-/godkännandelogiken är exakt bevarad.
 
-[Permanent referens och alla 445 filhashar](permanent-reference.json), [samlat verifieringskvitto](verification.json), [exakt commitomfattning och lokala undantag](commit-scope.json). Referens-/kontrollcommiten skapas efter detta PASS; exakt SHA registreras i efterföljande dokumentationscheckpoint.
+[Permanent referens och alla 445 filhashar](permanent-reference.json), [samlat verifieringskvitto](verification.json), [exakt commitomfattning och lokala undantag](commit-scope.json). Referens-/kontrollcommiten skapades efter detta PASS; exakt SHA redovisas nedan.
 
 Begränsningar består: lint FAIL 43/118 accepterat, MXC:s junction-skapande kräver annan behörighet (inga behörigheter ändrade här), separat UDPv6-paketspår saknas enligt accepterat beslut, lokala råartefakter följer inte med Git och ingen ny hosted databas-/Auth-/Storage-/Stripe-paritet påstås. Fulla tidigare lokala prov och migrations-/samverkansbevis återanvänds inom sin dokumenterade omfattning. Staging, Production och Admin-aktivering kräver separata GO.
+
+## Exakta lokala commits och leveransstatus
+
+- Produktcheckpoint/permanent produktreferens: `08976d7ebecb11ab983defe2b76c6b046ddb9d22` (**690 filer**).
+- Referens-/kontrollcommit: `fd2de35204b7d1141812f54d677d5bdb8baca15b` (**nio filer**).
+- Därefter dokumentationscheckpoint med endast PROJECT_STATE.md, denna README och verification.json; exakt slutlig SHA är Git HEAD och redovisas i slutrapporten.
+
+Referenscommiten har ingen diff i skyddade produktfiler eller Git-attribut mot produktcheckpointen. Ordinarie kontroll PASS för alla 445 filer; registret exakt tomt och verkligt kandidatavslag verifierat efter commit. Egna MXC-jobb har avslutats; separat läsande CIM-kontroll verifierade noll egna processer (första inventeringen nekades i föräldrasandboxen, ingen felaktig tomlista används som bevis). Ingen process behövde dödas och ingen persistent isoleringsprofil skrevs.
+
+Git före sista dokumentationscheckpoint: inga staged eller ändrade spårade filer; exakt **252 avsiktligt ospårade äldre/lokala filer** enligt undantagslistan, plus oförändrade ignorerade lokala artefakter. Inget har raderats. Detta är inte en ren total arbetskopia eller en publicerad handoff; leveransen är lokalt checkpointad.
+
+Nästa steg är uttryckligen **separat GO för 9F – Staging**. Ingen push, databasanslutning, deployment eller Jira-ändring har gjorts. Admin fortsatt av enligt oförändrad installation/tidigare bevis; KAN-127 fortsatt pausat.
