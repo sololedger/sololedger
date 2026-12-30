@@ -1,0 +1,127 @@
+{
+  "stage": "KAN-153 9G",
+  "status": "PASS_TECHNICAL_PRODUCTION_AWAIT_OWNER_ACCEPTANCE",
+  "completedAt": "2026-12-30T19:52:10.505Z",
+  "approvedStaging": "168f0f52da0a0c3a8e9c42fa04db8011fe76e9fb",
+  "productionCommit": "0f49cc78dc0c038ced81572e62dc4278967c3b76",
+  "productReference": "66e0434b2dd85959aafdb8e81ef739f6161da630",
+  "permanentManifestSha256": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f",
+  "protectedFiles": 446,
+  "repositoryMigrations": 99,
+  "kan153Migrations": 22,
+  "preflight": {
+    "functionPreconditions": 47,
+    "originalFunctionsMatched": 8,
+    "acceptedKan146HistoryPreserved": true
+  },
+  "backup": {
+    "runId": 52719676601,
+    "status": "VERIFIED",
+    "completedAt": "2026-12-30T09:20:07Z",
+    "encryptedSha256": "e3ea47ab682aeb1564c9c400cb71d8bd0fca94f6dddd3f958dcf5aada91b1442",
+    "newBackupOrRestore": false
+  },
+  "maintenance": {
+    "version": 24,
+    "blockedAt": "2026-12-30T19:36:36.378Z",
+    "notBefore": "2026-12-30T19:44:36.378Z",
+    "waitSeconds": 480,
+    "optionsStatus": 503,
+    "codeVerified": true,
+    "riskAcceptedByOwner": true,
+    "formalDrainGuarantee": false
+  },
+  "installation": {
+    "status": "PASS",
+    "installed": 22,
+    "totalKan153": 22,
+    "ledgerBefore": 76,
+    "ledgerAfter": 98,
+    "oldLedgerUnchanged": true,
+    "adminEnabled": false,
+    "functionsMatchedLocal": 130,
+    "maintenanceWaitRepeated": false,
+    "formalDrainGuarantee": false,
+    "ownerAcceptedResidualRisk": true
+  },
+  "exactPostInstallStagingFunctionsAndAcl": 130,
+  "adminEnabled": false,
+  "adminTablesRls": true,
+  "metadataPublicExecute": false,
+  "edge": {
+    "status": "PASS",
+    "version": 25,
+    "verify_jwt": true,
+    "exactApprovedFiles": 2,
+    "optionsStatus": 200,
+    "protocol": "admin-delete-v1",
+    "getWithoutJwt": 401,
+    "adminEnabled": false
+  },
+  "deployment": {
+    "id": "dpl_BK9Wn9ZLwRNqr78PsMT4NRjJAZzY",
+    "sha": "0f49cc78dc0c038ced81572e62dc4278967c3b76",
+    "url": "sololedger-rbtvbgrp6-sololedger1.vercel.app",
+    "target": "production",
+    "allOtherAliasesUnchanged": true,
+    "productionSupabaseOnly": true,
+    "clientAssets": 10
+  },
+  "smoke": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "readOnly": true,
+    "originalAssertionsPreserved": true,
+    "customerRowsRead": false
+  },
+  "reused": {
+    "ordinaryRegression": "140/140 PASS",
+    "KAN141": "PASS",
+    "typeScript": "PASS",
+    "productionBuild": "PASS",
+    "writeProtection": "PASS",
+    "fullRegressionRepeated": false,
+    "localBuildRepeated": false,
+    "lintRepeated": false
+  },
+  "lint": {
+    "status": "FAIL_ACCEPTED",
+    "errors": 43,
+    "warnings": 118
+  },
+  "moderate": {
+    "package": "semver",
+    "advisory": "GHSA-rfgr-cjwv-66j6",
+    "vulnerableDevVersions": [
+      "7.8.0",
+      "6.3.1"
+    ],
+    "productionVersion": "7.8.6",
+    "runtimeExposureIdentified": false,
+    "priorAuditRun": 52312514609,
+    "newAuditExecuted": false
+  },
+  "registry": {
+    "status": "EXACT_EMPTY",
+    "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "candidateActivated": false
+  },
+  "boundProductChanged": false,
+  "mainOnlyPush": true,
+  "stagingUnchanged": true,
+  "ownReleaseProcessesRemaining": 0,
+  "jiraChanged": false,
+  "adminActivation": "NO_GO",
+  "KAN127": "PAUSED",
+  "limitations": [
+    "Daily morning backup, not exact new cutover snapshot",
+    "No formal drain guarantee; accepted practical 480s risk reduction",
+    "Full app restore and independent key access not verified",
+    "No authenticated financial, Stripe or destructive production tests",
+    "Unresolved operation retention/manual resolution require separate decision before Admin activation"
+  ],
+  "rawEvidence": "coverage/kan153-9G/69f9c8d0-99a5-47fd-8632-10c5b359f737",
+  "next": "Owner practical Production acceptance"
+}
