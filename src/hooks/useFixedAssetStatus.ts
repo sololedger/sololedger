@@ -1,16 +1,18 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { isCurrentProfileContext, requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { useProfileContextReady } from './useProfileContextReady'
 import { readAssetStatus, runAssetStatus, type AssetStatusAttempt, type AssetStatusRequest } from '@/lib/fixedAssetStatus'
 import { sendAssetStatus } from '@/lib/fixedAssetStatusService'
 
 export function useFixedAssetStatus(owner: string) {
+  const profileReady = useProfileContextReady()
   const [snapshot, setSnapshot] = useState<{ ticket: ProfileTicket; attempt: AssetStatusAttempt | null; error: string | null } | null>(null)
   const [busy, setBusy] = useState(false)
   const flight = useRef(false), alive = useRef(false)
   function refresh() {
-    if (!alive.current) return
+    if (!profileReady || !alive.current) return
     try {
       const ticket = requireProfileContext(); if (ticket.userId !== owner) return
       try { if (!navigator.locks) throw new Error('Webbläsaren saknar stöd för säkra statusförsök.'); setSnapshot({ ticket, attempt: readAssetStatus(localStorage, owner), error: null }) }
@@ -24,9 +26,9 @@ export function useFixedAssetStatus(owner: string) {
     return () => { alive.current = false; clearTimeout(timer); window.removeEventListener('storage', listener); window.removeEventListener('sololedger-asset-status', listener) }
     // Keep stored attempts bound to their original owner/profile.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [owner])
+  }, [owner, profileReady])
   let visible: typeof snapshot = null
-  try { if (snapshot?.ticket === requireProfileContext() && snapshot.ticket.userId === owner) visible = snapshot } catch { /* hidden */ }
+  if (snapshot && isCurrentProfileContext(snapshot.ticket) && snapshot.ticket.userId === owner) visible = snapshot
   async function run(request?: AssetStatusRequest, replay = false) {
     if (flight.current) return null
     const ticket = requireProfileContext(); if (ticket.userId !== owner) return null
@@ -38,5 +40,5 @@ export function useFixedAssetStatus(owner: string) {
         changed: () => window.dispatchEvent(new Event('sololedger-asset-status')), send: sendAssetStatus })
     } finally { flight.current = false; if (alive.current) { setBusy(false); refresh() } }
   }
-  return { attempt: visible?.attempt ?? null, ready: !!visible && !visible.error, error: visible?.error ?? null, busy, run, refresh }
+  return { attempt: visible?.attempt ?? null, ready: profileReady && !!visible && !visible.error, error: visible?.error ?? null, busy, run, refresh }
 }

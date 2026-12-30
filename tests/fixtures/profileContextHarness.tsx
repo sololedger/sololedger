@@ -13,7 +13,7 @@ function Harness() {
   const auth = useAuth()
   useLayoutEffect(() => { latestAuth = auth }, [auth])
   return <><output id="state">{JSON.stringify({ user: auth.user?.id, profile: auth.profile, error: auth.profileError })}</output>
-    {auth.profile && <ProfileSettings key={auth.profileContextKey} user={auth.user} profile={auth.profile}
+    {auth.profile && <ProfileSettings key={auth.user?.id} user={auth.user} profile={auth.profile}
       verifyProfile={auth.verifyProfile} onProfileUpdate={auth.setProfile} onUpdatePassword={async () => ({ success: true })}
       kontoplan={[]} kontoplanLoading={false} kontoplanLoaded={true} kontoplanError={null}
       paymentAccountRoles={[]} paymentAccountRolesLoading={false} paymentAccountRolesLoaded={true} paymentAccountRolesError={null}

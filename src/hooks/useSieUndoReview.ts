@@ -1,8 +1,10 @@
 'use client'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { isCurrentProfileContext, requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { useProfileContextReady } from './useProfileContextReady'
 import { previewSieUndo, readSieUndo, runSieUndo, type SieUndoAttempt, type SieUndoPlan } from '@/lib/sieUndoReview'
 export function useSieUndoReview(owner: string | undefined) {
+  const profileReady = useProfileContextReady()
   const [snapshot, setSnapshot] = useState<{ owner: string; attempt: SieUndoAttempt | null; error: string | null } | null>(null)
   const [draft, setDraft] = useState<{ ticket: ProfileTicket; plan: SieUndoPlan; returnFocus: HTMLElement | null } | null>(null)
   const [failure, setFailure] = useState<{ owner: string; text: string } | null>(null)
@@ -10,7 +12,7 @@ export function useSieUndoReview(owner: string | undefined) {
   const alive = useRef(false), currentOwner = useRef(owner), pending = useRef(false)
   useLayoutEffect(() => { currentOwner.current = owner }, [owner])
   function refresh() {
-    if (!owner || !alive.current) return
+    if (!profileReady || !owner || !alive.current) return
     try { if (requireProfileContext().userId !== owner || !navigator.locks) throw new Error('Profil eller webbläsarstöd behöver kontrolleras.'); setSnapshot({ owner, attempt: readSieUndo(localStorage, owner), error: null }) }
     catch (e) { setSnapshot({ owner, attempt: null, error: e instanceof Error ? e.message : 'Lagringen kunde inte läsas.' }) }
   }
@@ -21,14 +23,15 @@ export function useSieUndoReview(owner: string | undefined) {
     return () => { alive.current = false; disposed = true; window.removeEventListener('storage', listener); window.removeEventListener('sololedger-sie-undo', listener) }
     // The listener must capture this exact owner, never migrate saved attempts.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [owner])
+  }, [owner, profileReady])
   const close = () => setDraft(null)
   const changed = () => window.dispatchEvent(new Event('sololedger-sie-undo'))
   const visible = snapshot?.owner === owner ? snapshot : null
   let review: typeof draft = null
   let attempt = visible?.attempt ?? null
-  try { const t = requireProfileContext(); if (draft?.ticket === t && t.userId === owner) review = draft; if (direct?.ticket === t && direct.attempt.id === attempt?.id && direct.attempt.outcome.kind !== 'unknown') attempt = direct.attempt } catch { /* profile unavailable */ }
-  const blocked = !visible || !!visible.error || visible.attempt?.outcome.kind === 'unknown'
+  if (draft && isCurrentProfileContext(draft.ticket) && draft.ticket.userId === owner) review = draft
+  try { const t = requireProfileContext(); if (direct?.ticket === t && direct.attempt.id === attempt?.id && direct.attempt.outcome.kind !== 'unknown') attempt = direct.attempt } catch { /* profile unavailable */ }
+  const blocked = !profileReady || !visible || !!visible.error || visible.attempt?.outcome.kind === 'unknown'
   async function start(batch: string) {
     if (!owner || blocked || pending.current) return
     const ticket = requireProfileContext(), trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null

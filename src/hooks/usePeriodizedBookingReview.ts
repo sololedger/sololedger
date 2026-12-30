@@ -1,4 +1,5 @@
 'use client'
+import { requireProfileContext, isCurrentProfileContext, type ProfileTicket } from '@/lib/profileContext'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { previewPeriodizedBooking } from '@/lib/accountingService'
 import type { PeriodizedReviewInput, ReviewedPeriodizedDraft } from '@/lib/periodizedBookingReview'
@@ -9,6 +10,7 @@ export function usePeriodizedBookingReview(owner: string | undefined, scopeKey: 
   const [error, setError] = useState<string | null>(null)
   const live = useRef({ owner, scopeKey, file })
   useLayoutEffect(() => { live.current = { owner, scopeKey, file } }, [owner, scopeKey, file])
+  const reviewTicket = useRef<ProfileTicket | null>(null)
   const current = useRef<ReviewedPeriodizedDraft | null>(null)
   const request = useRef<object | null>(null)
   const busy = useRef(false)
@@ -22,6 +24,8 @@ export function usePeriodizedBookingReview(owner: string | undefined, scopeKey: 
     return () => { request.current = null }
   }, [owner, scopeKey, file])
   const assertCurrent = (r: ReviewedPeriodizedDraft) => {
+    if (!reviewTicket.current) throw new Error('Granska underlaget igen.')
+    requireProfileContext(reviewTicket.current)
     if (r !== current.current || r.owner !== live.current.owner || r.scopeKey !== live.current.scopeKey || r.file !== live.current.file) {
       throw new Error('Uppgifterna ändrades. Granska bokföringen igen innan du bekräftar.')
     }
@@ -34,11 +38,13 @@ export function usePeriodizedBookingReview(owner: string | undefined, scopeKey: 
     const captured = live.current
     const valid = () => request.current === token && live.current.owner === captured.owner && live.current.scopeKey === captured.scopeKey && live.current.file === captured.file
     try {
+      const ticket = requireProfileContext()
       const input = await prepare()
-      if (!valid()) return
+      if (!valid() || !isCurrentProfileContext(ticket)) return
       const server = await previewPeriodizedBooking(input, owner)
-      if (!valid()) return
+      if (!valid() || !isCurrentProfileContext(ticket)) return
       const result = { owner, scopeKey: captured.scopeKey, input, server, file: captured.file, returnFocus: trigger }
+      reviewTicket.current = ticket
       current.current = result; setReview(result)
     } catch (e) {
       if (valid()) setError(e instanceof Error ? e.message : 'Granskningen kunde inte hämtas. Ingen bokning skickades.')

@@ -144,6 +144,14 @@ export default function CustomerInvoicesPanel({
   const [loadError, setLoadError] = useState<string | null>(null)
   const { action, state: actionState } = useEconomicAction()
   const invoiceAttempt = useInvoiceBookingAttempt(owner)
+  async function verifyInvoiceOwner() {
+    const ticket = requireProfileContext()
+    // verifyProfile returns a bearer token, never an owner id.
+    await verifyProfile()
+    requireProfileContext(ticket)
+    if (!owner || ticket.userId !== owner) throw new Error('Inloggningen har ändrats. Läs in profilen igen.')
+    return ticket.userId
+  }
   const [batchSnapshot,setBatchSnapshot]=useState<{owner:string;progress:ReceivableBatchProgress|null;error:string|null}|null>(null)
   const batchProgress=batchSnapshot && batchSnapshot.owner===owner?batchSnapshot.progress:null
   const batchStorageError=batchSnapshot && batchSnapshot.owner===owner?batchSnapshot.error:null
@@ -339,7 +347,7 @@ export default function CustomerInvoicesPanel({
 
   async function runInvoiceWrite(name: InvoiceAction, args: Record<string, unknown>, onDispatch?:()=>void, onConfirmed?:(receipt:Record<string,unknown>)=>void) {
     const result = await invoiceAttempt.run(false, async () => {
-      const verifiedOwner = await verifyProfile()
+      const verifiedOwner = await verifyInvoiceOwner()
       if (!owner || verifiedOwner !== owner) throw new Error('Inloggningen har ändrats. Läs in profilen igen.')
       return makeInvoiceBookingAttempt(owner, name, args)
     }, () => { onDispatch?.(); action.sent() })
@@ -393,7 +401,7 @@ export default function CustomerInvoicesPanel({
     event.preventDefault()
     if (createAvailability(formActionReason(event.currentTarget)).disabled) return
     await invoiceReview.start(async () => {
-      const verified = await verifyProfile()
+      const verified = await verifyInvoiceOwner()
       if (!owner || verified !== owner || !form.attachment) throw new Error('Kontrollera inloggningen och fakturaunderlaget.')
       const ext: Record<string,string> = {'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp'}
       if (!ext[form.attachment.type]) throw new Error('Endast JPG, PNG, WebP och PDF accepteras.')
@@ -414,7 +422,7 @@ export default function CustomerInvoicesPanel({
     if (!action.begin(wording)) return
     setBusyKey('review-confirm');setNotice(null)
     try {
-      if (await verifyProfile() !== r.owner) throw new Error('Inloggningen har ändrats.')
+      if (await verifyInvoiceOwner() !== r.owner) throw new Error('Inloggningen har ändrats.')
       invoiceReview.assertCurrent(r)
       if (creating) {
         if (!r.file) throw new Error('Fakturaunderlaget saknas.')
@@ -443,7 +451,7 @@ export default function CustomerInvoicesPanel({
   async function handleBookYearEndReceivable(invoice: CustomerInvoice) {
     if(yearEndAvailability().disabled)return
     await invoiceReview.start(async()=>{
-      if(await verifyProfile()!==owner)throw new Error('Inloggningen har ändrats.')
+      if(await verifyInvoiceOwner()!==owner)throw new Error('Inloggningen har ändrats.')
       return {action:'book_customer_invoice_year_end_receivable_atomic',args:{p_invoice_id:invoice.id,p_fiscal_year:selectedYear}}
     })
   }
@@ -459,7 +467,7 @@ export default function CustomerInvoicesPanel({
     let progress:ReceivableBatchProgress|null=null
     try{
       invoiceReview.assertCurrentBatch(draft)
-      const verified=await verifyProfile();if(verified!==owner)throw new Error('Inloggningen har ändrats.')
+      const verified=await verifyInvoiceOwner();if(verified!==owner)throw new Error('Inloggningen har ändrats.')
       if(!navigator.locks)throw new Error('Webbläsaren saknar stöd för säkra fakturalistor.')
       await navigator.locks.request('sololedger.receivableBatch.'+owner,{ifAvailable:true},async lock=>{
         if(!lock)throw new Error('Fakturalistan hanteras i en annan flik.')
@@ -520,7 +528,7 @@ export default function CustomerInvoicesPanel({
     const paymentDate = parseSvDateToIso(paymentDates[invoice.id] ?? '')
     if (!paymentDate) return
     await invoiceReview.start(async () => {
-      if (await verifyProfile() !== owner) throw new Error('Inloggningen har ändrats.')
+      if (await verifyInvoiceOwner() !== owner) throw new Error('Inloggningen har ändrats.')
       return {action:(hasAnyCustomerInvoiceYearEndBooking(invoice)?'settle_customer_invoice_receivable_atomic':'record_customer_invoice_payment_atomic') as CustomerInvoiceReviewAction,args:{p_invoice_id:invoice.id,p_payment_date:paymentDate}}
     })
   }
@@ -592,7 +600,7 @@ export default function CustomerInvoicesPanel({
       const policyReason = editPolicyReason(invoice, attachmentUrl)
       if (policyReason) throw new Error(policyReason)
 
-      await verifyProfile()
+      await verifyInvoiceOwner()
       requireProfileContext(ticket)
       if (!confirmation.isCurrent()) throw new Error('Fakturauppgifterna ändrades. Granska ändringarna igen.')
       await runInvoiceWrite('update_customer_invoice_unbooked_atomic', { p_invoice_id: invoice.id, p_payload: { ...buildCustomerInvoicePayload({
@@ -620,7 +628,7 @@ export default function CustomerInvoicesPanel({
   async function requestUndoPayment(invoice: CustomerInvoice) {
     if (action.current.busy || undoAvailability(invoice).disabled) return
     await invoiceReview.start(async () => {
-      if (await verifyProfile() !== owner) throw new Error('Inloggningen har ändrats.')
+      if (await verifyInvoiceOwner() !== owner) throw new Error('Inloggningen har ändrats.')
       return {action:'undo_customer_invoice_payment_atomic',args:{p_invoice_id:invoice.id}}
     })
   }

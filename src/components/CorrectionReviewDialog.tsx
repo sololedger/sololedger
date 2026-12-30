@@ -1,4 +1,5 @@
 'use client'
+import { useProfileContextReady } from '@/hooks/useProfileContextReady'
 import { useEffect, useId, useRef } from 'react'
 import { BAS_ACCOUNT_HELP } from '@/lib/accountingKnowledge'
 import { formatIsoDateSv } from '@/lib/dateUi'
@@ -8,12 +9,15 @@ import { correctionYearImpact } from '@/lib/correctionReview'
 const money = (value: number) => value.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kr'
 const accountName = (number: string) => BAS_ACCOUNT_HELP[number] ?? 'Kontonamn saknas i kontohjälpen'
 
-export default function CorrectionReviewDialog({ draft, busy, onBack, onConfirm }: {
+export default function CorrectionReviewDialog({ draft, busy: requestedBusy, onBack, onConfirm }: {
   draft: ReviewedCorrectionDraft
   busy: boolean
   onBack: () => void
   onConfirm: () => Promise<void>
 }) {
+  const profileReady = useProfileContextReady()
+  const busy = requestedBusy
+
   const id = useId(), dialog = useRef<HTMLDialogElement>(null), confirming = useRef(false)
   const { server: r } = draft
   useEffect(() => {
@@ -73,7 +77,7 @@ export default function CorrectionReviewDialog({ draft, busy, onBack, onConfirm 
       </div>
       <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-200 bg-white px-4 py-3 sm:flex-row sm:justify-end sm:px-6">
         <button type="button" disabled={busy} onClick={back} className="sl-action min-h-11 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Tillbaka</button>
-        <button type="button" disabled={busy} aria-busy={busy} onClick={() => void confirm()} className="sl-action min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800">{busy ? 'Bokföring pågår…' : 'Bekräfta och bokför rättelse'}</button>
+        <button type="button" disabled={!profileReady || (busy)} aria-busy={busy} onClick={() => void confirm()} className="sl-action min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800">{busy ? 'Bokföring pågår…' : 'Bekräfta och bokför rättelse'}</button>
       </footer>
     </div>
   </dialog>

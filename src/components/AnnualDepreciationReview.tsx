@@ -1,9 +1,13 @@
 'use client'
+import { useProfileContextReady } from '@/hooks/useProfileContextReady'
 import { useEffect, useId, useRef } from 'react'
 import { formatIsoDateSv } from '@/lib/dateUi'
 import type { AnnualDepreciationPlan } from '@/lib/annualDepreciationReview'
 const money = (n: number) => n.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kr'
-export default function AnnualDepreciationReview({ plan: p, returnFocus, busy, confirmDisabled = false, error, onBack, onConfirm }: { plan: AnnualDepreciationPlan; returnFocus: HTMLElement | null; busy: boolean; confirmDisabled?: boolean; error?: string | null; onBack: () => void; onConfirm: () => Promise<void> }) {
+export default function AnnualDepreciationReview({ plan: p, returnFocus, busy: requestedBusy, confirmDisabled = false, error, onBack, onConfirm }: { plan: AnnualDepreciationPlan; returnFocus: HTMLElement | null; busy: boolean; confirmDisabled?: boolean; error?: string | null; onBack: () => void; onConfirm: () => Promise<void> }) {
+  const profileReady = useProfileContextReady()
+  const busy = requestedBusy
+
   const dialog = useRef<HTMLDialogElement>(null), sending = useRef(false), id = useId()
   useEffect(() => { const d = dialog.current; d?.showModal(); d?.querySelector<HTMLButtonElement>('[data-annual-back]')?.focus(); return () => { d?.close(); if (returnFocus?.isConnected) returnFocus.focus() } }, [returnFocus])
   const back = () => { if (!busy && !sending.current) onBack() }
@@ -24,6 +28,6 @@ export default function AnnualDepreciationReview({ plan: p, returnFocus, busy, c
         <p className="rounded-xl bg-slate-50 p-3 text-sm">Årets resultat och inventarievärde minskar med <strong>{money(p.depreciation_amount)}</strong>. Ingen bankbetalning görs och momsen påverkas inte.</p>
         <p role="note" className="text-sm text-amber-900">Du har bekräftat ett tolvmånadersår januari–december och att årets inventarieköp är färdiga. Bokningen fastställer underlaget. Senare aktivering, omklassning och automatisk rättelse av årets avskrivning stöds inte.</p>
         <details className="text-xs text-slate-600"><summary className="cursor-pointer py-2 font-semibold text-emerald-800">Regelunderlag och journaltext</summary><p>{p.rules.sourceName} · Regelår {p.rules.taxYear} · {p.rules.ruleVersion}</p><p>Verifierat regelunderlag {p.rules.sourceVerifiedOn}. {p.rules.sourceUrl}</p><p className="mt-2 break-words">{p.journal.description}</p><p>Anskaffningar totalt {money(p.acquisition_total)} · Tidigare avskrivningar {money(p.prior_depreciation)}. Inga skattebelopp eller uttagsrekommendationer beräknas här.</p></details>
-      </div><footer className="flex shrink-0 flex-col-reverse gap-2 border-t bg-white px-4 py-3 sm:flex-row sm:justify-end sm:px-6"><button data-annual-back type="button" disabled={busy} onClick={back} className="sl-action min-h-11 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold">Tillbaka</button><button type="button" disabled={busy || confirmDisabled} aria-busy={busy} onClick={() => void confirm()} className="sl-action min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white">{busy ? 'Bokför…' : 'Bekräfta och bokför årsavskrivning'}</button></footer></div>
+      </div><footer className="flex shrink-0 flex-col-reverse gap-2 border-t bg-white px-4 py-3 sm:flex-row sm:justify-end sm:px-6"><button data-annual-back type="button" disabled={busy} onClick={back} className="sl-action min-h-11 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold">Tillbaka</button><button type="button" disabled={!profileReady || (busy || confirmDisabled)} aria-busy={busy} onClick={() => void confirm()} className="sl-action min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white">{busy ? 'Bokför…' : 'Bekräfta och bokför årsavskrivning'}</button></footer></div>
   </dialog>
 }

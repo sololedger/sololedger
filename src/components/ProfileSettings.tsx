@@ -25,6 +25,7 @@ import {
   type PaymentAccountRoleAccountLike,
 } from '@/lib/paymentAccountRoleStatus'
 import ConfirmationDialog from './ConfirmationDialog'
+import { useProfileContextReady } from '@/hooks/useProfileContextReady'
 import { useConfirmation } from '@/hooks/useConfirmation'
 import ResultNotice from './ResultNotice'
 import { changeProfileDraft, clearSavedDraftFields, type ProfileDraftFields, type ProfileSettingsDraft } from '@/lib/profileSettingsDraft'
@@ -41,7 +42,7 @@ interface Props {
   user: any
   profile: any
   verifyProfile: () => Promise<string>
-  onProfileUpdate: (updated: any) => void
+  onProfileUpdate: (updated: any) => void | Promise<void>
   onUpdatePassword: (newPassword: string) => Promise<{ success: true } | { success: false; error: string }>
   onBookkeepingChanged?: () => Promise<void> | void
   kontoplan: PaymentAccountRoleAccountLike[]
@@ -110,6 +111,7 @@ export default function ProfileSettings({
   const [defaultDeductionEntitlement, setDefaultDeductionEntitlement] = draftField('defaultDeductionEntitlement', profile?.default_deduction_entitlement || 'unknown')
   const [saving, setSaving] = useState(false)
   const [profileNotice, setProfileNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const profileReady = useProfileContextReady()
   const [portalNotice, setPortalNotice] = useState<string | null>(null)
   const [portalLoading, setPortalLoading] = useState(false)
   const [sieImports, setSieImports] = useState<SieImportBatch[]>([])
@@ -238,7 +240,7 @@ export default function ProfileSettings({
 
     return null
   }
-  const profileAction = useActionForm('profile', { busy: saving, busyReason: 'Sparar profilen…', blockedReason: !hasChanges ? 'Det finns inga ändringar att spara.' : null, validationReason: profileReason(), formValidationReason: form => profileReason(form.querySelector<HTMLInputElement>('[data-vat-start] input[type="text"]')) })
+  const profileAction = useActionForm('profile', { busy: saving, busyReason: 'Sparar profilen…', blockedReason: !profileReady ? 'Företagsprofilen kontrolleras. Vänta tills kontrollen är klar.' : !hasChanges ? 'Det finns inga ändringar att spara.' : null, validationReason: profileReason(), formValidationReason: form => profileReason(form.querySelector<HTMLInputElement>('[data-vat-start] input[type="text"]')) })
   const passwordAction = useActionForm('profile-password', { busy: passwordSaving, busyReason: 'Uppdaterar lösenordet…', validationReason: passwordActionReason(newPassword, confirmPassword) })
 
   async function handleSave(e: React.SubmitEvent<HTMLFormElement>) {
@@ -293,7 +295,7 @@ export default function ProfileSettings({
       if (data?.id !== user.id) throw new Error('Profilen kunde inte sparas för rätt användare.')
       await verifyProfile()
 
-      onProfileUpdate({
+      await onProfileUpdate({
         ...profile,
         company_name: companyName,
         org_nr: orgNr,
