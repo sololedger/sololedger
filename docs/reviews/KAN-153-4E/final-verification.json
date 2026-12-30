@@ -1,0 +1,64 @@
+{
+  "status": "PASS within verified local scope",
+  "ownerAcceptance": "4E clearing visually approved; keep forms open after clear",
+  "cause": {
+    "observedNumber": "synthetic fixture returned ver_nr 42 for every invoice action",
+    "productExposure": "both normal and resume assigned any response ver_nr to displayed receipt",
+    "liveInspection": false,
+    "realBookkeepingDefectConfirmed": false
+  },
+  "change": "Presentation-only suffix excludes create and unbooked update; fixture returns journal details only for booking actions",
+  "checks": {
+    "status": "PASS",
+    "checks": [
+      "all-six-action-copy-rules-including-contaminated-registration-receipt",
+      "normal-and-resume-use-same-copy-rule",
+      "synthetic-create-edit-no-journal-receipt-payment-and-other-bookings-retain-receipt",
+      "real-panel-create-exact-copy",
+      "real-panel-booked-payment-retains-VER-42"
+    ],
+    "errors": [],
+    "external": [],
+    "live": true
+  },
+  "static": {
+    "status": "PASS",
+    "before": {
+      "2:react-hooks/set-state-in-effect": 2
+    },
+    "after": {
+      "2:react-hooks/set-state-in-effect": 2
+    },
+    "productDiff": "only shared suffix helper and two assignments; all other source including reset functions and service calls byte-identical"
+  },
+  "preview": {
+    "status": "PASS",
+    "dir": "coverage/kan153-4E/preview-2026-12-23T17-42-26.664Z",
+    "url": "http://127.0.0.1:3171/",
+    "exactSources": [
+      "index",
+      "invoices",
+      "assets",
+      "category"
+    ],
+    "externalConnectionsDenied": true
+  },
+  "previousTestsReused": true,
+  "fullRegressionOrBuild": false,
+  "productDiff": "helper + 2 receipt assignments only; reset handlers and economic service calls unchanged",
+  "scope": [
+    "src/components/CustomerInvoicesPanel.tsx",
+    "tests/fixtures/actionRemaining.mjs",
+    "scripts/test-invoice-result-copy.mjs",
+    "package.json",
+    "PROJECT_STATE.md",
+    "docs/reviews/KAN-153-4E/"
+  ],
+  "accountingIntegration": "No journal, RPC, payload, VAT, NE, payment/receivable, correction, SIE or locking behavior changed; only receipt presentation. Accounting write-E2E checklist not applicable.",
+  "allStage4": "4A–4B.3 previously approved; 4C/4C.1 and 4D approved locally; 4E visually approved; final text deviation fixed locally. Broader regression/build and release await separate GO.",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "safety": "No server/DB/real bookkeeping/commit/push/deploy/Jira/candidate; admin flag remains off; KAN-127 paused",
+  "manualApprovalRequests": 0,
+  "next": "Await separate GO"
+}

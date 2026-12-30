@@ -1,3 +1,5 @@
+import {assetReviewPlanSource} from '../tests/fixtures/legacyAssetReviewAdapter.mjs'
+import {currentServiceExports,noTransportSdk} from '../tests/fixtures/currentServiceInterface.mjs'
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
 import { readFileSync, mkdirSync } from 'node:fs'
@@ -8,17 +10,18 @@ import { chromium, expect } from '@playwright/test'
 
 // Render the actual panel. All service calls are intercepted in the bundle;
 // all browser requests are fulfilled locally. No live bookkeeping is possible.
+const annualTemplate=JSON.parse(readFileSync('tests/fixtures/annualDepreciationReview.json','utf8')).request.expected_review
 const rules = { taxYear: 2026, priceBaseAmount: 59200, halfPriceBaseAmount: 29600, ruleVersion: 'synthetic',
   rules: { fixedAssetsK1: { smallValueComparison: 'lt', collectiveFullWriteoffComparison: 'lte', ordinaryDecliningBalancePercent: 30 } } }
 const entry = `import React from 'react'; import {createRoot} from 'react-dom/client';
-import Panel from './src/components/FixedAssetsPanel';
+import Panel from './src/components/FixedAssetsPanel';import{beginProfileContext,acceptProfileContext}from'./src/lib/profileContext';
 const root=createRoot(document.getElementById('root'));let key=0;
-window.renderAssetPanel=()=>root.render(<Panel key={++key} verifyProfile={async()=> 'synthetic-owner'} selectedYear={2026} isYearLocked={false}
+window.renderAssetPanel=()=>{const owner='00000000-0153-4000-8000-'+String(++key).padStart(12,'0');window.fixtureServiceOwner=owner;acceptProfileContext(beginProfileContext(owner),owner);root.render(<Panel key={key} owner={owner} onOpenForeignPurchase={()=>{throw Error('Unexpected foreign action')}} verifyProfile={async()=>owner} selectedYear={2026} isYearLocked={false}
 companyVatProfileResult={{profile:{defaultDeductionEntitlement:window.assetFixture.deduction || 'none'}}} paymentAccountRoles={[{role:'business_payment_account',accountNumber:'1930'},{role:'owner_private_payment',accountNumber:'2018'}]}
 paymentAccountRolesLoading={false} paymentAccountRolesLoaded={true} paymentAccountRolesError={null}
-onRefreshPaymentAccountRoles={()=>{}} onOpenPaymentAccountSettings={()=>{}} onBookkeepingChanged={()=>{}}/>);
+onRefreshPaymentAccountRoles={()=>{}} onOpenPaymentAccountSettings={()=>{}} onBookkeepingChanged={()=>{}}/>)};
 window.renderAssetPanel();`
-const service = `export async function getFixedAssets(){return window.assetFixture.assets}
+const service = currentServiceExports(["previewFixedAssetAcquisition","bookPurchaseBookingAttempt","closePurchaseBookingAttempt","buildFixedAssetAcquisitionPayload"])+`export async function getFixedAssets(){return window.assetFixture.assets}
 export async function getFixedAssetDepreciationRuns(){return window.assetFixture.runs || []}
 export async function getFixedAssetDepreciationPreview(){return window.assetFixture.preview || {status:'empty',book_value:0}}
 export async function getTaxRuleParametersForYear(){return window.assetFixture.rules}
@@ -27,8 +30,10 @@ export async function bookFixedAssetDepreciation(...args){window.assetFixture.an
 export async function retireFixedAsset(...args){window.assetFixture.retireCalls=(window.assetFixture.retireCalls||0)+1;window.assetFixture.retired=args;await new Promise(r=>setTimeout(r,150));return {success:true}}`
 const bundle = await build({ stdin: { contents: entry, loader: 'tsx', resolveDir: process.cwd() }, bundle: true,
   write: false, platform: 'browser', format: 'iife', jsx: 'automatic', plugins: [{ name: 'synthetic-asset-service', setup(b) {
+    b.onResolve({filter:/^fixture-current-accounting-service$/},()=>({path:path.resolve('src/lib/accountingService.ts')}))
+    b.onResolve({filter:/supabaseClient$/},()=>({path:'sdk',namespace:'synthetic'}))
     b.onResolve({ filter: /(?:^|\/)accountingService$/ }, () => ({ path: 'asset-service', namespace: 'synthetic' }))
-    b.onLoad({ filter: /.*/, namespace: 'synthetic' }, () => ({ contents: service }))
+    b.onLoad({ filter: /.*/, namespace: 'synthetic' }, args => ({ contents:args.path==='sdk'?noTransportSdk+assetReviewPlanSource+`window.fixtureServiceRpc=async(name,args)=>{if(name==='preview_fixed_asset_acquisition')return{data:fixtureAssetReview(args.p_payload,window.fixtureServiceOwner,window.assetFixture),error:null};if(name==='book_fixed_asset_acquisition_atomic'){window.assetFixture.sent.push(legacyAssetInput(args.p_payload));return{data:{success:false,outcome:'rejected',attempt_closed:true,attempt_user:window.fixtureServiceOwner,attempt_key:args.p_payload.idempotency_key,attempt_kind:'asset',attempt_request:args.p_payload},error:null}}if(name==='get_fixed_asset_depreciation_preview'){const f=window.assetFixture,v=f.preview,p=${JSON.stringify(annualTemplate)};p.user_id=window.fixtureServiceOwner;p.signature=v.signature;p.basis_amount=v.basis_amount;p.depreciation_amount=v.depreciation_amount;p.remaining_book_value=v.basis_amount-v.depreciation_amount;p.method=v.method;p.assets=f.assets.map((a,i)=>({id:'00000000-0153-4000-8000-'+String(100+i).padStart(12,'0'),description:a.description,acquisition_date:a.acquisitionDate,capitalized_amount:a.capitalizedAmount,status:a.assetStatus}));p.journal.debit=v.depreciation_amount;p.journal.credit=v.depreciation_amount;p.journal.rows=p.journal.rows.map((r,i)=>({...r,debit:i===0?v.depreciation_amount:0,credit:i===1?v.depreciation_amount:0}));return{data:{status:'ready',review:p},error:null}}if(name==='book_fixed_asset_depreciation_checked'){window.assetFixture.annual=[args.p_payload.fiscal_year,structuredClone(window.assetFixture.preview),true];throw Error('Synthetic annual transport stopped')}throw Error('Synthetic RPC plan not configured: '+name)};`:service,loader:'ts',resolveDir:process.cwd() }))
   } }] })
 const css = await postcss([tailwindcss()]).process(readFileSync('src/app/globals.css','utf8').replace('@import "tailwindcss";', '@import "tailwindcss" source(none);\n@source "./src/components/FixedAssetsPanel.tsx";\n@source "./src/components/SwedishDateInput.tsx";'), {from:path.resolve('inventory-ux.css')})
 const screenshots='test-results/inventory-ux-'+Date.now();mkdirSync(screenshots,{recursive:true})
@@ -50,7 +55,7 @@ try {
   }
   await setup(35000)
   await expect(page.getByText('Direkt kostnad: mindre värde', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Bokför', exact: true }).click()
+  await page.getByRole('button', { name: 'Granska inventarieköp', exact: true }).click();await page.getByRole('dialog',{name:'Granska inventarieköp',exact:true}).getByRole('button',{name:'Bekräfta och bokför',exact:true}).click()
   await expect.poll(() => page.evaluate(() => window.assetFixture.sent.length)).toBe(1)
   const sent = await page.evaluate(() => window.assetFixture.sent[0])
   assert.equal(sent.thresholdBasisAmount, 28000); assert.equal(sent.grossAmount, 35000)
@@ -72,13 +77,13 @@ try {
   await page.getByLabel(/Beräknad ekonomisk livslängd/).selectOption('more_than_three_years_or_unknown')
   await expect(page.getByText(/Bedömningsvärde exklusive fakturamoms: 30/)).toBeVisible()
   await expect(page.getByText(/Tidigare direktkostnadsförda delar:/)).toContainText(/25\s*000/)
-  await page.getByRole('button', { name: 'Bokför', exact: true }).click()
+  await page.getByRole('button', { name: 'Granska inventarieköp', exact: true }).click();await page.getByRole('dialog',{name:'Granska inventarieköp',exact:true}).getByRole('button',{name:'Bekräfta och bokför',exact:true}).click()
   await expect.poll(() => page.evaluate(() => window.assetFixture.sent.length)).toBe(2)
   const grouped = await page.evaluate(() => window.assetFixture.sent[1])
   assert.deepEqual(grouped.expectedPriorAssetIds, ['A', 'B']); assert.equal(grouped.thresholdBasisAmount, 30000)
   assert.equal(grouped.expectedReclassificationAmount, 25000)
   await page.getByLabel('Datum', { exact: true }).fill('2025-03-01')
-  await expect(page.getByRole('alert')).toContainText('valt bokföringsår')
+  await expect(page.locator('.asset-acquisition').getByRole('alert')).toContainText('valt bokföringsår')
   await page.evaluate(() => {
     window.assetFixture.assets = [{id:'CAP',fiscalYear:2025,acquisitionDate:'2025-01-01',assetStatus:'active',
       decisionType:'capitalized',capitalizedAmount:40000,expensedAmount:0,description:'Capital asset',paymentAccountRole:'business_payment_account',ruleYear:2025}]
@@ -88,20 +93,20 @@ try {
     window.renderAssetPanel()
   })
   await page.locator('.asset-alt-annual-toggle>summary').click()
-  const annualButton=page.getByRole('button',{name:'Bokför årsavskrivning',exact:true})
+  const annualButton=page.getByRole('button',{name:'Granska årsavskrivning',exact:true})
   await expect(annualButton).toBeDisabled()
   await expect(page.locator('.asset-annual').getByText(/Preliminär avskrivning 28\s*000,00/)).toBeVisible()
   await page.getByRole('checkbox',{name:/Jag bekräftar att räkenskapsåret/}).check()
-  await annualButton.click()
+  await annualButton.click();await page.getByRole('dialog',{name:'Granska årsavskrivning',exact:true}).getByRole('button',{name:'Bekräfta och bokför årsavskrivning',exact:true}).click()
   await expect.poll(()=>page.evaluate(()=>window.assetFixture.annual?.[1]?.signature)).toBe('reviewed-snapshot')
   assert.equal(await page.evaluate(()=>window.assetFixture.annual[2]),true)
   await page.evaluate(()=>{window.assetFixture.preview={status:'empty',book_value:0};window.renderAssetPanel()})
   await expect(annualButton).toHaveCount(0)
   await expect(page.getByText('Bokfört värde kollektivt').locator('..')).toContainText('0,00 kr')
   await page.evaluate(()=>{window.assetFixture.preview={status:'blocked',reason:'Okänd årslängd kräver kontroll'};window.renderAssetPanel()})
-  await expect(page.getByRole('alert')).toContainText('Okänd årslängd')
+  await expect(page.locator('.asset-alt-warning')).toContainText('Okänd årslängd')
   await setup(35000)
-  await expect(page.getByRole('button',{name:'Bokför',exact:true})).toBeEnabled()
+  await expect(page.getByRole('button',{name:'Granska inventarieköp',exact:true})).toBeEnabled()
   await page.evaluate(()=>{Object.assign(window.assetFixture,{assets:[],runs:[],preview:{status:'empty',book_value:0},deduction:'full'});window.renderAssetPanel()})
   await setup(10000)
   const effects=page.getByRole('list',{name:'Det händer när du bokför'})
@@ -128,7 +133,7 @@ try {
   await expect(effects).toHaveCount(0)
   await expect(page.getByText(/Ingen bokföring kan göras ännu/)).toContainText('Sambandet')
   await page.setViewportSize({width:375,height:900})
-  await expect(page.getByRole('button',{name:'Bokför',exact:true})).toBeDisabled()
+  await expect(page.getByRole('button',{name:'Granska inventarieköp',exact:true})).toBeDisabled()
   const help=page.getByRole('button',{name:'Visa förklaring'}).first()
   await help.click()
   const note=page.getByRole('note');await expect(note).toBeVisible()
@@ -145,7 +150,7 @@ try {
   await retire.click();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(retire).toBeFocused();assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls||0),0)
   await retire.click();await cancel.click();await expect(dialog).not.toBeVisible();assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls||0),0)
   await retire.click();await confirm.evaluate(button=>{button.click();button.click()});await expect(dialog.getByRole('button',{name:'Bekräftar…',exact:true})).toBeDisabled();await expect(cancel).toBeDisabled()
-  await expect(page.getByText('Utrustningen markerades som inte längre i bruk. Bokföringen är oförändrad.')).toBeVisible()
+  await expect(page.getByText('Utrustningen är markerad som inte längre i bruk. Bokföringen är oförändrad.')).toBeVisible()
   assert.equal(await page.evaluate(()=>window.assetFixture.retired[0]),'E')
   assert.equal(await page.evaluate(()=>window.assetFixture.retired[1]),'2026-12-31');assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls),1)
   assert.equal(await page.evaluate(()=>window.assetFixture.sent.length),sentCount)

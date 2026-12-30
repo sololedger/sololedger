@@ -143,6 +143,61 @@ förtroendegrunden. En lokal hashkontroll är ingen extern signaturtjänst eller
 kontinuerlig filövervakning. Kontrollera samma bundna bytes före och efter körning;
 en ny kontroll-/test-/produktändring kräver nytt manifest och nytt godkännande.
 
+## Manifestversion 3 – KAN-153 9B, lokal mekanism
+
+V3 utökar samma kontroll, uttryckliga `--candidate`-ingång och godkännanderegister.
+Ingen verklig kandidat har godkänts i 9B. V1/V2 behåller sina tidigare
+sökvägsgränser; SQL/Edge kan bara anges i V3. Fasta revisioner, träd,
+manifesthash, basfilantal och KAN-122/124/145-lås är oförändrade. Ordinarie
+kontroll ska fortfarande neka den ändrade KAN-153-arbetskopian.
+
+V3 behåller V2:s `files` (operation/path/beforeSha256/afterSha256), hela
+`supportFiles`-inventeringen och samma godkännandefönster på högst 24 timmar.
+Den lägger till följande obligatoriska fält:
+
+- `integrityTree`: den fasta referensens exakta Git-träd.
+- `integrityManifestSha256`: den fasta referensens manifesthash.
+- `baseTree`: exakt träd för `baseRevision`, kontrollerat via Git. Basrevisionen
+  måste fortfarande vara ett fullständigt commit-ID, aldrig HEAD/tagg/träd/blob.
+- `migrationOrder`: **hela aktiva migrationsinventeringen**, inklusive fasta
+  basfiler och obligatorisk KAN-145-fil, i stigande filnamns-/versionsordning.
+  Varje post är exakt `{ "path": "supabase/migrations/<version>_<namn>.sql",
+  "sha256": "rå SHA-256" }`. Även oförändrade migrationers radslut binds här.
+
+SQL stöds endast som nya filer med `operation:add` under `supabase/migrations`,
+14-siffrig unik version och namn med gemener/siffror/understreck. Alla nya
+versioner måste ligga efter sista migrationsversionen i både den fasta basen,
+arbetsbasen och obligatoriska migrationslåset. Befintliga migrationer får inte
+listas som ändringar eller ersättas. Historiska arkiv/baselines, SQL utanför
+den aktiva migrationskatalogen och Supabase-konfiguration får ingen ny rätt.
+
+Edge stöds som uttryckliga `modify`/`add` av `.ts`-filer under en namngiven
+`supabase/functions/<funktion>/` med kanonisk sökväg. Ändringsförehash ska matcha
+båda Git-baserna; tillägg ska saknas i båda. Efterhashar är alltid råbytes.
+Alla listade V3-filer måste finnas i arbetsinventeringen. Borttagning/omdöpning
+stöds inte. Olistade ändringar och tillägg nekas med samma strikta filkontroll.
+Migrations-/Edge-källor inventeras nu även när Git-ignore skulle dölja dem;
+genererat CLI-tillstånd under `supabase/.temp/` omfattas inte av det tillägget.
+
+V3 kräver dessutom bindning till
+`scripts/test-product-server-candidate-integrity.mjs`. Samma regelbundna
+filläsning nekar länkar/junctions, skiftlägesalias och alternativa dataströmmar.
+Kontrollen skriver inget register och skapar inga godkännanden. Manipulation,
+saknade filer, ändrade radslut, fel ordning, utgångna och återkallade
+godkännanden provas med syntetiska manifest:
+
+```text
+node scripts/test-product-candidate-integrity.mjs
+node scripts/test-product-server-candidate-integrity.mjs
+```
+
+Kontrollera bundna bytes före och efter en framtida godkänd körning. Det finns
+ingen kontinuerlig övervakning eller extern signaturtjänst. Hashbindning är
+aldrig granskning av SQL/Edge-beteende, migrationsinstallation, distributions-
+kompatibilitet eller tillstånd att köra stödskript. Dessa kräver separata GO.
+9B ger ingen permanent referensövergång, kandidatfrysning eller slutregression.
+[9B:s bevis och avgränsningar](reviews/KAN-153-9B/README.md).
+
 ## KAN-141:s verifieringsgräns
 
 Etapp B:s godkända regression, TypeScript och build återanvänds i C eftersom

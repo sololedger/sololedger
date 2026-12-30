@@ -1,0 +1,137 @@
+{
+  "status": "PASS within focused local scope; owner visual acceptance approved",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "approvedPrior": "4D technical and visual acceptance approved by user; no prior accepted tests rerun on resume",
+  "changes": {
+    "invoices": "Own new draft only; original initialForm defaults; file/native date remount; pending/unknown/profile-attempt guards; deferred native observation",
+    "assets": "Own purchase fields incl linked IDs, group, useful life and native date; existing default funcs; pending/unknown guards; annual confirmation and saved register preserved; no attachment field exists",
+    "category": "Only new manual draft; EMPTY_ACCOUNT and advanced option reset; sync save/visibility guard; hidden during editing",
+    "presentation": "ClearDraftAction reuses exact 4B.3 link classes/SVG; scoped transparent-button override; ActionReason and actionAvailability reused"
+  },
+  "productFiles": [
+    "src/components/CustomerInvoicesPanel.tsx",
+    "src/components/FixedAssetsPanel.tsx",
+    "src/components/Kontoplan.tsx",
+    "src/components/ClearDraftAction.tsx",
+    "src/app/globals.css"
+  ],
+  "supportFiles": [
+    "scripts/action-remaining-harness.mjs",
+    "scripts/preview-clear-drafts.mjs",
+    "scripts/test-clear-drafts.mjs",
+    "tests/fixtures/clearDrafts.mjs",
+    "package.json"
+  ],
+  "browser": {
+    "status": "PASS",
+    "checks": [
+      "1440:invoice-defaults-invalid-native-date-file-options-tab-enter-saved-row-pending-unknown-storage-guard",
+      "1440:asset-defaults-connected-group-options-annual-preserved-pending-unknown-storage-guard",
+      "1440:manual-category-defaults-pending-guard-existing-and-new-saved-row-preserved",
+      "390:invoice-defaults-invalid-native-date-file-options-tab-enter-saved-row-pending-unknown-storage-guard",
+      "390:asset-defaults-connected-group-options-annual-preserved-pending-unknown-storage-guard",
+      "390:manual-category-defaults-pending-guard-existing-and-new-saved-row-preserved"
+    ],
+    "errors": [],
+    "external": []
+  },
+  "artifactDirectory": "coverage/kan153-4E/browser-2026-12-23T13-49-40.312Z",
+  "checks": {
+    "typecheck": "PASS completed before interruption, no product changes since",
+    "lint": {
+      "status": "PASS",
+      "result": [
+        {
+          "file": "src/components/CustomerInvoicesPanel.tsx",
+          "baseline": {
+            "2:react-hooks/set-state-in-effect": 2
+          },
+          "current": {
+            "2:react-hooks/set-state-in-effect": 2
+          },
+          "serviceCallsPreserved": true
+        },
+        {
+          "file": "src/components/FixedAssetsPanel.tsx",
+          "baseline": {},
+          "current": {},
+          "serviceCallsPreserved": true
+        },
+        {
+          "file": "src/components/Kontoplan.tsx",
+          "baseline": {},
+          "current": {},
+          "serviceCallsPreserved": true
+        },
+        {
+          "file": "src/components/ClearDraftAction.tsx",
+          "baseline": {},
+          "current": {},
+          "serviceCallsPreserved": false
+        }
+      ],
+      "finalInvoiceInputObservation": "deferred until controlled input completes"
+    },
+    "design": "Exact approved 4B.3 link classes matched",
+    "diff": "PASS final git diff --check after documentation",
+    "visual": "Desktop asset and mobile category/invoice screenshots inspected; no overlaps",
+    "preview": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:3171/",
+      "directory": "coverage/kan153-4E/preview-2026-12-23T13-51-20.190Z",
+      "checks": [
+        {
+          "name": "index",
+          "http": 200,
+          "exactSavedSource": true,
+          "externalConnectionsDenied": true
+        },
+        {
+          "name": "invoices",
+          "http": 200,
+          "exactSavedSource": true,
+          "externalConnectionsDenied": true
+        },
+        {
+          "name": "assets",
+          "http": 200,
+          "exactSavedSource": true,
+          "externalConnectionsDenied": true
+        },
+        {
+          "name": "category",
+          "http": 200,
+          "exactSavedSource": true,
+          "externalConnectionsDenied": true
+        }
+      ],
+      "preservedPriorStatusPaths": 365,
+      "missingPriorPaths": []
+    }
+  },
+  "integrationImpact": "Local draft state and presentation only. Existing service call expressions/arguments preserved against 4E-start snapshots. No new journal source, RPC, VAT/NE/report/payment/correction/locking/depreciation calculation or DB behavior. Accounting write E2E checklist is not applicable to these UI-only resets.",
+  "regressionRegistration": "npm run test:clear-drafts added to future regression chain; full chain not executed",
+  "limitations": [
+    "Synthetic isolated browser contexts and mocked services; no real backend effect claimed",
+    "No full regression/build/hosted verification",
+    "Previous baseline invoice lint has two react-hooks/set-state-in-effect findings; no increase",
+    "Earlier failed development attempts and original snapshots retained in coverage/kan153-4E"
+  ],
+  "resume": {
+    "pendingCommands": "79176 exited 0 (lint/design); 45797 remains serving preview",
+    "rerunAcceptedTests": false,
+    "remainingChecksOnly": "Read saved results, verify live exact preview/CSP, preserve path inventory, finish docs"
+  },
+  "safety": {
+    "serverOrDbChanges": false,
+    "realBookkeeping": false,
+    "commitPushDeployJira": false,
+    "adminFlagActivated": false,
+    "KAN127": "paused"
+  },
+  "manualApprovalRequests": 0,
+  "next": "Await separate GO",
+  "finalReport": "FINAL.md",
+  "finalVerification": "final-verification.json"
+}

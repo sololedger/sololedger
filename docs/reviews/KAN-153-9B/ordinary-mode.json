@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "ordinaryMode": "DENIED_AS_EXPECTED",
+  "reason": "Unapproved new protected file: src/components/ActionReason.tsx",
+  "realApprovalCreated": false
+}

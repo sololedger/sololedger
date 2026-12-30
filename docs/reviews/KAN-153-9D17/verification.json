@@ -1,0 +1,168 @@
+{
+  "stage": "KAN-153 9D.17",
+  "status": "PASS_PREPARATION_ONLY",
+  "completedAt": "2026-12-30T14:18:37.203Z",
+  "manifestVersion": 3,
+  "manifestSha256": "bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee",
+  "directUniqueFiles": 713,
+  "chainedUniqueFiles": 2977,
+  "productChanges": 121,
+  "protectedFiles": 445,
+  "supportFiles": 515,
+  "reviewAndEvidenceFiles": 2017,
+  "activeMigrations": 98,
+  "kan153Migrations": 21,
+  "registry": "EMPTY",
+  "actualGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "fixedBasesAndMigrationLocks": "PRESERVED",
+  "remainingProductCommands": 1,
+  "regressionRun": false,
+  "candidateActivated": false,
+  "databaseConnections": 0,
+  "manifestRenewals": 1,
+  "priorConditionWaivedByOwner": true,
+  "approvedLocatorFile": "scripts/test-kan141-client.mjs",
+  "approvedLocatorSha256": "462574f7ebedb30ec1ee9df79a5bcf64a47b8932860d10f481f2f06a9b39f7f7",
+  "reused": {
+    "ordinary": 140,
+    "typeScript": "PASS",
+    "productionBuild": "FULL_PASS",
+    "writeProtection": "PASS",
+    "offlineSmokeCases": 3,
+    "otherAcceptedEvidence": "RETAINED",
+    "details": "docs/reviews/KAN-153-9D17/reuse-results.json"
+  },
+  "lint": {
+    "status": "FAIL_ACCEPTED_WITHIN_KAN153",
+    "errors": 43,
+    "warnings": 118
+  },
+  "remainingVerification": {
+    "productCommands": 1,
+    "command": "node scripts/test-kan141-client.mjs --candidate docs/reviews/KAN-153-9D17/candidate-manifest.json",
+    "wholeKan141": "NOT_YET_PASS; separate exact manifest/UTC GO required"
+  },
+  "bases": {
+    "baseRevision": "e714b5bab647080ae79597deb29ac45347efef02",
+    "baseTree": "63fd07a8d6c111eaa2edcf0968b6bee83ef136a5",
+    "integrityRevision": "74af580db7f8367848c71a8c220d64c52e65fc0c",
+    "integrityTree": "cf36e813d4daf649884e421e1551a21d632f18cb",
+    "integrityManifestSha256": "c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3"
+  },
+  "preservation": {
+    "knownFilesCompared": 2910,
+    "authorizedChanged": [
+      "PROJECT_STATE.md",
+      "scripts/kan153-candidate-context.json"
+    ],
+    "oldIndex": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/before/scripts/kan153-candidate-context.json",
+    "previousStateBytesPreserved": true,
+    "allProductSqlEdgeAndOtherTestBytesUnchanged": true,
+    "additionalFixes": 0
+  },
+  "denial": {
+    "exitCode": 1,
+    "message": "Candidate has no project-owner approval",
+    "registry": {}
+  },
+  "scope": {
+    "testsRun": 0,
+    "newInventory": false,
+    "candidateActivated": false,
+    "databaseConnections": 0,
+    "commitPushDeployJira": false,
+    "admin": "OFF_PRIOR_EVIDENCE_UNCHANGED",
+    "kan127": "PAUSED",
+    "stage9E": "NO_GO",
+    "next": "Separate GO for KAN141"
+  },
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/freeze.stdout.log",
+      "sha256": "0cbb262d07a8d6efd7c95904bd07dd436e5fd416057547f50bb6002c7530fb4c",
+      "bytes": 609
+    },
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/freeze.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/freeze.json",
+      "sha256": "919eeae30442ba165ea0d2a8e120310538fddc732a6b497f8ac88c49a9bdef1e",
+      "bytes": 207
+    },
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/full-verify.stdout.log",
+      "sha256": "0cbb262d07a8d6efd7c95904bd07dd436e5fd416057547f50bb6002c7530fb4c",
+      "bytes": 609
+    },
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/full-verify.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/full-verify.json",
+      "sha256": "dc454cfcfe5a111ea131df387cd77ad621e950a8fb08adf229be8636ff27617c",
+      "bytes": 207
+    },
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/real-denial.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/real-denial.stderr.log",
+      "sha256": "456f56a98d8b4f585218220f560c9a6eeed1dde806c6be6469b4d49c9e967ff5",
+      "bytes": 887
+    },
+    {
+      "path": "coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/real-denial.json",
+      "sha256": "9d154fb5129521986e8bccb5f64810ef2506b9c341867ceb8f86bc5d9d381c12",
+      "bytes": 262
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/reviews/KAN-153-9D17/candidate-manifest.json",
+      "sha256": "bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee",
+      "bytes": 123578
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D17/manifest-sha256.txt",
+      "sha256": "e41e9a72387f7efba33288a83152d60668dcebcf81b710cedca2e74afac7cd66",
+      "bytes": 90
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D17/prepare-candidate.mjs",
+      "sha256": "32a109fd1ab1237bfc81197a4f30f0b5857a770b4e383ce20a437bc78f6e4d2a",
+      "bytes": 8618
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D17/RUNPLAN.md",
+      "sha256": "6fb241476bd99740db3bef9a96f2bcb9a7cf42cca68c721014b896ee9180b02f",
+      "bytes": 5312
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D17/reuse-results.json",
+      "sha256": "81788b2645fa4816d03cd8f84f1bfda5ee77b8af734a31749f5ef10b740c4fb0",
+      "bytes": 59418
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D17/binding-inputs.json",
+      "sha256": "9de0a5ee2db420c8190a66c23dd31c076c1c6aee87cf210d50ef43096233bfea",
+      "bytes": 163630
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D17/README.md",
+      "sha256": "77c54de48fb1bb7ac3e05218e5b6caeeac00b4e90d998bc3d016ea282a33e7e4",
+      "bytes": 3160
+    }
+  ],
+  "contextIndex": {
+    "path": "scripts/kan153-candidate-context.json",
+    "sha256": "4a8f253514a65c88928a0a2f8a2a8aa44f6075578fcdee5aee8c6ea159783dbe",
+    "bytes": 927981
+  }
+}

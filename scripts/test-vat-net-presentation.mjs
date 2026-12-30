@@ -11,7 +11,7 @@ return <><output id="signed">{data.momsNetto}</output><Cards data={data} taxRate
 createRoot(document.getElementById('root')).render(<App/>);`
 const bundle = await build({ stdin: { contents: entry, loader: 'tsx', resolveDir: process.cwd() }, bundle: true,
   write: false, platform: 'browser', format: 'iife', jsx: 'automatic' })
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
   const page = await browser.newPage()
   const errors = []; page.on('pageerror', e => errors.push(e.message))

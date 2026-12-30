@@ -1,0 +1,217 @@
+{
+  "stage": "KAN-153 9D.3",
+  "status": "PARTIAL",
+  "completedAt": "2026-12-29T15:10:56.122Z",
+  "manifestSha256": "8e46d5255e5884e8e7d870d35c764f206a371236632c547df4e246db5d00dfe9",
+  "manifestVersion": 3,
+  "readyForRegression": false,
+  "candidateActivated": false,
+  "approvalRegistry": "EMPTY",
+  "realGate": "DENIED_AS_REQUIRED",
+  "checks": {
+    "status": "PASS_PREPARATION_ONLY",
+    "stageStatus": "PARTIAL",
+    "manifestSha256": "8e46d5255e5884e8e7d870d35c764f206a371236632c547df4e246db5d00dfe9",
+    "productChanges": 121,
+    "protectedFiles": 445,
+    "supportFiles": 509,
+    "activeMigrations": 98,
+    "kan153Migrations": 21,
+    "directUniqueFiles": 707,
+    "chainedUniqueFiles": 1606,
+    "previousBindingsCompared": 1439,
+    "exactAuthorizedDifferences": [
+      "PROJECT_STATE.md",
+      "scripts/kan153-candidate-context.json",
+      "scripts/test-auth-focus.mjs",
+      "scripts/test-help-center-browser.mjs",
+      "scripts/test-year-end-guide.mjs"
+    ],
+    "originalAssertionsAndGuards": "BYTE_PRESERVED",
+    "productSqlEdgeAndMigrationBytes": "UNCHANGED",
+    "fixedBasesAndMigrationLocks": "PRESERVED",
+    "approvalRegistry": "EMPTY",
+    "gate": "DENIED_AS_REQUIRED",
+    "candidateActivated": false,
+    "fullRegressionRun": false
+  },
+  "bases": {
+    "baseRevision": "e714b5bab647080ae79597deb29ac45347efef02",
+    "baseTree": "63fd07a8d6c111eaa2edcf0968b6bee83ef136a5",
+    "integrityRevision": "74af580db7f8367848c71a8c220d64c52e65fc0c",
+    "integrityTree": "cf36e813d4daf649884e421e1551a21d632f18cb",
+    "integrityManifestSha256": "c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3"
+  },
+  "targetedCommands": {
+    "pass": 2,
+    "fail": 1,
+    "details": [
+      {
+        "name": "help-center",
+        "status": "PASS",
+        "startedAt": "2026-12-29T14:59:54.074Z",
+        "endedAt": "2026-12-29T15:00:44.942Z",
+        "result": {
+          "path": "coverage/kan153-9D3/204ac42b-c167-405c-af96-86a9a77de86b/help-center.result.json",
+          "sha256": "3c8d35715f707a5015fcddb9bf4ef5b31e9318387ab93a47eb6c9d72a8124bf1",
+          "bytes": 2028
+        }
+      },
+      {
+        "name": "auth-focus",
+        "status": "PASS",
+        "startedAt": "2026-12-29T15:00:24.702Z",
+        "endedAt": "2026-12-29T15:00:31.361Z",
+        "result": {
+          "path": "coverage/kan153-9D3/204ac42b-c167-405c-af96-86a9a77de86b/auth-focus.result.json",
+          "sha256": "dd187f93e56785ef42cba4fab9333dd8bc2414b228e7d8e9e9a3de1ec6c24588",
+          "bytes": 2007
+        }
+      },
+      {
+        "name": "year-end-guide",
+        "status": "FAIL",
+        "startedAt": "2026-12-29T15:05:04.866Z",
+        "endedAt": "2026-12-29T15:05:33.771Z",
+        "result": {
+          "path": "coverage/kan153-9D3/204ac42b-c167-405c-af96-86a9a77de86b/year-end-guide.result.json",
+          "sha256": "55c5c3caf2f263d4690ebec4a733d4eaa3f891ffc27dfb4740612338523b66b1",
+          "bytes": 2151
+        }
+      }
+    ]
+  },
+  "compileInventory": {
+    "beforeFixes": true,
+    "variants": 14,
+    "missingExportVariants": 9,
+    "compileOnlyPassVariants": 5,
+    "remainingConfirmedInterfaceFailures": 6,
+    "kan141": "STATIC_ONLY_ORIGINAL_GATE_PRESERVED",
+    "accountingLoad": "NOT_COMPILED_NOT_PASS",
+    "productAssertionsRun": false
+  },
+  "stop": {
+    "file": "scripts/test-year-end-guide.mjs",
+    "line": 155,
+    "width": 1024,
+    "assertion": "desktop group selection keeps overview",
+    "expected": 0,
+    "actual": 3,
+    "previousWidth1440": "PASS",
+    "cause": "UNDETERMINED",
+    "noRetryOrAssertionChange": true,
+    "next": "Separate project-owner GO for bounded diagnosis and remaining fixtures; then exact candidate approval before resumed regression"
+  },
+  "isolation": {
+    "profile": "kan153_9d2b_86d05973",
+    "reusedUnchanged": true,
+    "newNetworkProofsRun": false,
+    "permanentChanges": false,
+    "launcherReturned": true,
+    "browsersClosedByFinally": true,
+    "nextServerStarted": false,
+    "acceptedUdpV6LimitationPreserved": true
+  },
+  "reuse": {
+    "previousRegressionPassCommands": 3,
+    "rerun": false,
+    "mechanismMigrationsInteractionIsolationEvidence": "PRESERVED_REUSE_WHEN_RELEVANT_DEPENDENCIES_UNCHANGED"
+  },
+  "databaseConnections": 0,
+  "productSqlEdgeChanges": 0,
+  "commitsPushesDeploymentsJiraChanges": false,
+  "adminFlag": "OFF_FROM_PRIOR_9C2_EVIDENCE_NO_NEW_DB_READ",
+  "kan127": "PAUSED",
+  "artifactRoot": "coverage/kan153-9D3/204ac42b-c167-405c-af96-86a9a77de86b",
+  "changedExistingFiles": [
+    "PROJECT_STATE.md",
+    "scripts/kan153-candidate-context.json",
+    "scripts/test-auth-focus.mjs",
+    "scripts/test-help-center-browser.mjs",
+    "scripts/test-year-end-guide.mjs"
+  ],
+  "intendedFutureCommitFiles": [
+    "PROJECT_STATE.md",
+    "scripts/kan153-candidate-context.json",
+    "scripts/test-auth-focus.mjs",
+    "scripts/test-help-center-browser.mjs",
+    "scripts/test-year-end-guide.mjs",
+    "docs/reviews/KAN-153-9D3/README.md",
+    "docs/reviews/KAN-153-9D3/INVENTERING.md",
+    "docs/reviews/KAN-153-9D3/candidate-manifest.json",
+    "docs/reviews/KAN-153-9D3/manifest-sha256.txt",
+    "docs/reviews/KAN-153-9D3/verification.json"
+  ],
+  "localArtifacts": "coverage/ is local evidence, not automatically a commit set; preserve all older material",
+  "sources": [
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "eb0b84b8083c70bb375f5db33ed9336b853736cf6d2a553658b345fbe716cb82",
+      "bytes": 175305
+    },
+    {
+      "path": "scripts/kan153-candidate-context.json",
+      "sha256": "79ac9553b427ab4b6e1edecc5da0f0d79e0e079a473b3688bf1d7ecf5b86bcbd",
+      "bytes": 482362
+    },
+    {
+      "path": "scripts/test-help-center-browser.mjs",
+      "sha256": "2a8734ef1d89aee6f2c1e48694f988a749cf7aebce527f0775e9ec3c486d1675",
+      "bytes": 25011
+    },
+    {
+      "path": "scripts/test-auth-focus.mjs",
+      "sha256": "d4f15e7a0e06d8d3c831f81126160f9cfa23dcf103513e689632b854d5648a96",
+      "bytes": 10659
+    },
+    {
+      "path": "scripts/test-year-end-guide.mjs",
+      "sha256": "7cd3b93388220fda435848016f97cf7d4377852f38caf4938e590b8f5e2fc958",
+      "bytes": 29398
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D3/README.md",
+      "sha256": "34dd857a278969c56ecd550ede2f0509fe7858fa89f7869c04328168a31ffe7e",
+      "bytes": 5702
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D3/INVENTERING.md",
+      "sha256": "0fd209afd9d5a8192745302d9a8e667cefe1c9477f5c1ab8d0b3711e31de6953",
+      "bytes": 3646
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D3/candidate-manifest.json",
+      "sha256": "8e46d5255e5884e8e7d870d35c764f206a371236632c547df4e246db5d00dfe9",
+      "bytes": 122648
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D3/manifest-sha256.txt",
+      "sha256": "8fdc4d76fe87820731d6a19a7296343164e4191a18b0d42f19d6ca8cefbfe56c",
+      "bytes": 90
+    },
+    {
+      "path": "coverage/kan153-9D3/204ac42b-c167-405c-af96-86a9a77de86b/verify-prepared.mjs",
+      "sha256": "cfe53d898b8be99148f9e4f859628291b4ec30a15563fba66fc3e9690cdb7010",
+      "bytes": 5772
+    }
+  ],
+  "postFreezeReceipts": [
+    {
+      "path": "coverage/kan153-9D3/204ac42b-c167-405c-af96-86a9a77de86b/prepared-verification.stdout.log",
+      "sha256": "4511ceb5319eb06d5dd230662d8dcf0db9775e6e80c3d149437656bc54735e34",
+      "bytes": 766
+    },
+    {
+      "path": "coverage/kan153-9D3/204ac42b-c167-405c-af96-86a9a77de86b/prepared-verification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D3/204ac42b-c167-405c-af96-86a9a77de86b/preparation-launch.json",
+      "sha256": "aafc46385a84e86f90c5e0bbda463dee2bebaf65ce3b5b74a222d62f368d0121",
+      "bytes": 1888
+    }
+  ],
+  "nonCircularReceipt": "This receipt and manifest-sha256.txt are outside their own manifest/index binding chain; the exact candidate SHA authenticates the binding chain, and this receipt records its read-only check."
+}

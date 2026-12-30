@@ -1,0 +1,21 @@
+import assert from'node:assert/strict';import fs from'node:fs';import{spawn}from'node:child_process';import{m,read,query,evidence,fixture,create,preview,reviewed,confirm,census,auth,call,q,j,saveNew,randomUUID,rpc}from'./kan153-5p-db.mjs';import{bin,connection,env,parse,guardFor}from'./kan153-5d-db.mjs';const dir=evidence('concurrency');
+const workers=[],guard=guardFor(m)
+class Worker {
+ async open(){this.child=spawn(bin+'psql.exe',[...connection,'-X','-Atq','-v','ON_ERROR_STOP=1','-d',m.database],{env,windowsHide:true,stdio:['pipe','pipe','pipe']});this.seq=0;this.output='';this.err='';this.dead=false;this.child.stdout.on('data',b=>{this.output+=b;const p=this.pending;if(p&&this.output.split(/\r?\n/).includes(p.end)){this.pending=null;clearTimeout(p.timer);p.resolve(parse(this.output))}});this.child.stderr.on('data',b=>this.err+=b);this.child.stdin.on('error',()=>{});this.child.on('exit',()=>{this.dead=true;if(this.pending){const p=this.pending;this.pending=null;clearTimeout(p.timer);p.reject(Error(this.err))}});this.pid=(await this.run("SELECT jsonb_build_object('pid',pg_backend_pid());"))[0].pid;workers.push(this);return this}
+ run(sql){assert(!this.pending);this.output='';const end='KAN153_5P_END_'+(++this.seq);return new Promise((resolve,reject)=>{this.pending={end,resolve,reject,timer:setTimeout(()=>{this.pending=null;this.child.kill();reject(Error('5P worker timeout'))},25000)};this.child.stdin.write(guard+sql+'\n\\echo '+end+'\n')})}
+ async close(){if(!this.dead){await this.run('ROLLBACK;');const ended=new Promise(resolve=>this.child.once('exit',resolve));this.child.stdin.end('\\q\n');await ended}}
+}
+
+const races=[];try{const one=await new Worker().open(),two=await new Worker().open();
+async function race(name,u,firstSql,secondSql,check){const first=(await one.run('BEGIN;'+auth(u)+firstSql))[0];let done=false;const pending=two.run('BEGIN;'+auth(u)+secondSql).then(r=>{done=true;return r[0]});let waiting=false;for(let i=0;i<60;i++){waiting=read(`SELECT jsonb_build_object('waiting',wait_event_type='Lock') FROM pg_stat_activity WHERE pid=${two.pid} AND datname=${q(m.database)};`)[0]?.waiting===true;if(waiting)break;await new Promise(r=>setTimeout(r,25))};assert(waiting,name);assert.equal(done,false);await one.run('COMMIT;');const second=await pending;await two.run('COMMIT;');check(first,second);races.push({name,waitObserved:true,census:census(u)});console.log('PASS '+name)}
+
+const action='book_customer_invoice_year_end_receivable_atomic';
+for(const kind of['same-key','different-key','invoice','profile','period','year','paid']){const u=fixture(),i=create(u),args={p_invoice_id:i.invoice_id,p_fiscal_year:2026},plan=preview(u,action,args),a=reviewed(action,args,plan);let first;
+if(kind==='same-key'||kind==='different-key')first=call('confirm_customer_invoice_review',{p_action:action,p_args:kind==='same-key'?a:reviewed(action,args,plan)});
+if(kind==='invoice')first=`RESET ROLE;UPDATE customer_invoices SET customer_name='Ändrad under väntan' WHERE id=${q(i.invoice_id)};`;
+if(kind==='profile')first=`RESET ROLE;UPDATE profiles SET vat_period_type='quarter' WHERE id=${q(u)};`;
+if(kind==='period')first=`RESET ROLE;SELECT public.lock_vat_months(${q(u)},ARRAY['2026-12-31'::date]);INSERT INTO vat_periods(user_id,period_start,period_end,period_type,status,source,closing_amount) VALUES(${q(u)},'2026-01-01','2026-12-31','year','closed','sololedger',0);`;
+if(kind==='year')first=`RESET ROLE;SELECT public.lock_accounting_year_boundary(${q(u)},true);INSERT INTO closed_years(user_id,year) VALUES(${q(u)},2026);`;
+if(kind==='paid')first=call('record_customer_invoice_payment_atomic',{p_invoice_id:i.invoice_id,p_payment_date:'2026-03-10',p_idempotency_key:randomUUID()});
+await race(kind,u,first,call('confirm_customer_invoice_review',{p_action:action,p_args:a}),(x,y)=>{if(kind==='same-key'){assert(x.success);assert(y.idempotent_replay);assert.equal(x.transaction_id,y.transaction_id)}else{assert.equal(y.success,false);assert(y.attempt_closed)}assert.equal(census(u).tx,['same-key','different-key','paid'].includes(kind)?1:0)})}
+}finally{for(const w of workers)await w.close()}saveNew(dir+'/result.json',{status:'PASS',races,identity:m});console.log(JSON.stringify({status:'PASS',races:races.length,evidence:dir}));

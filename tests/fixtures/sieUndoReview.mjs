@@ -1,0 +1,5 @@
+// Synthetic presentation boundary only. Real SQL is covered in 5V's isolated suite.
+export function siePlan(owner='synthetic-owner',batch='00000000-0000-4000-8000-000000000075') {
+ const original={id:'00000000-0000-4000-8000-000000000076',date:'2026-02-10',description:'Syntetiskt original',source:'sie_import'},rows=[{original_row_id:'00000000-0000-4000-8000-000000000077',account_number:'1930',debit:100,credit:0,description:'Syntetisk spegelrad'},{original_row_id:'00000000-0000-4000-8000-000000000078',account_number:'5420',debit:0,credit:100,description:'Syntetisk spegelrad'}];
+ return{contract:'sie-undo-review-v1',version:1,user_id:owner,import_batch_id:batch,batch:{id:batch,filename:'syntetisk-bokforing-2026.se',status:'completed',imported_count:1},bookings:[{original,original_ver:1,opening_balance:false,date:'2026-12-28',debit:100,credit:100,rows,original_journal:rows.map(r=>({id:r.original_row_id,date:original.date,account_number:r.account_number,debit:r.credit,credit:r.debit,description:'Originalrad'}))}],context:{ne:[],corrections:[],years:[],periods:[]}}
+}

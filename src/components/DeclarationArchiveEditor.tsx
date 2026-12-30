@@ -1,4 +1,6 @@
 'use client'
+import { useActionForm } from '@/hooks/useActionForms'
+import ActionReason from './ActionReason'
 import { useState } from 'react'
 import { parseDeclarationCommand } from '@/lib/declarationArchive'
 import { declarationFieldLabels, normalizeDeclarationAmount, type DeclarationCommand, type DeclarationSummary } from '@/lib/declarationArchiveView'
@@ -10,22 +12,30 @@ function FieldSelect({value,onChange,label}: {value: string; onChange: (value: s
     {[...Array.from({length:48},(_,i)=>'R'+(i+1)),...Array.from({length:16},(_,i)=>'B'+(i+1))].map(field=><option key={field} value={field}>{field}{declarationFieldLabels[field]?' · '+declarationFieldLabels[field]:''}</option>)}
   </select></label>
 }
-export default function DeclarationArchiveEditor({initial,versions,onReview,onCancel}: {initial: DeclarationCommand; versions: DeclarationSummary[]; onReview: (command: DeclarationCommand)=>void; onCancel: ()=>void}) {
+export default function DeclarationArchiveEditor({initial,versions,onReview,onCancel,busy=false}: {busy?: boolean; initial: DeclarationCommand; versions: DeclarationSummary[]; onReview: (command: DeclarationCommand)=>void; onCancel: ()=>void}) {
   const [command,setCommand]=useState(()=>structuredClone(initial)),[error,setError]=useState('')
   const setManual=(patch: Partial<DeclarationCommand['manual']>)=>setCommand(old=>({...old,manual:{...old.manual,...patch}}))
   const setSubmission=(patch: Partial<DeclarationCommand['submission']>)=>setCommand(old=>({...old,submission:{...old.submission,...patch}}))
   const sourceOptions=[...new Map(versions.filter(v=>v.income_year===command.income_year && v.source_snapshot_id).slice().reverse().map(v=>[v.source_snapshot_id,{id:v.source_snapshot_id!,version:v.revision_no}])).values()]
-  function review(e: React.FormEvent) {
-    e.preventDefault();setError('')
-    try {
+  function prepare() {
       const next=structuredClone(command)
       next.manual.fields=next.manual.fields.map(f=>({...f,amount:f.state==='entered'?normalizeDeclarationAmount(f.amount??''):null}))
       if(next.submission.status==='not_recorded') next.submission={...next.submission,date:null,kind:null,fields:[],receipt_reference:'',source_snapshot_id:null}
       else next.submission.fields=next.submission.fields.map(f=>({...f,amount:normalizeDeclarationAmount(f.amount)}))
-      onReview(parseDeclarationCommand(next))
+      return parseDeclarationCommand(next)
+  }
+  function validationReason() {
+    try { prepare(); return null } catch { return 'Kontrollera NE-rutor, belopp, inlämningsdatum och ändringsorsak. Samma NE-ruta får bara förekomma en gång i varje avsnitt.' }
+  }
+  const reviewAction = useActionForm('declaration-edit', { busy, busyReason: 'Granskar deklarationsuppgifterna…', validationReason: validationReason() })
+  function review(e: React.FormEvent) {
+    e.preventDefault();setError('')
+    try {
+      if (!reviewAction.begin(e.currentTarget as HTMLFormElement)) return
+      try { onReview(prepare()) } finally { reviewAction.end() }
     } catch {setError('Kontrollera NE-rutor, belopp, inlämningsdatum och ändringsorsak. Samma NE-ruta får bara förekomma en gång i varje avsnitt.')}
   }
-  return <form onSubmit={review} aria-label="Egna deklarationsuppgifter" className="space-y-5 rounded-xl border bg-gray-50 p-3 sm:p-5">
+  return <form {...reviewAction.formProps} onSubmit={review} aria-label="Egna deklarationsuppgifter" className="space-y-5 rounded-xl border bg-gray-50 p-3 sm:p-5">
     <h3 className="text-lg font-bold">Dokumentera egna uppgifter · {command.income_year}</h3>
     <p>Egna uppgifter ändrar inte bokföringen eller SoloLedgers NE-beräkning. Tidigare versioner finns kvar. Inget skickas till Skatteverket.</p>
     {command.expected_previous_id&&<label className="block">Vad dokumenterar du?<select className={input} value={command.change_kind} onChange={e=>setCommand(old=>({...old,change_kind:e.target.value as DeclarationCommand['change_kind'],submission:e.target.value==='declaration_amendment'?{...old.submission,status:'submitted_by_user',kind:'amendment'}:old.submission}))}>
@@ -63,6 +73,7 @@ export default function DeclarationArchiveEditor({initial,versions,onReview,onCa
     </fieldset>
     {command.expected_previous_id&&<label className="block">Ändringsorsak<textarea className={input} value={command.reason} onChange={e=>setCommand(old=>({...old,reason:e.target.value}))} maxLength={4000} required placeholder="Beskriv vad du uppdaterar och varför"/></label>}
     {error&&<p role="alert">{error}</p>}
-    <div className="flex flex-wrap gap-3"><button className={button+' bg-emerald-700 text-white'} type="submit">Granska nya versionen</button><button className={button} type="button" onClick={onCancel}>Avbryt</button></div>
+    <div className="flex flex-wrap gap-3"><button className={button+' sl-action bg-emerald-700 text-white'} type="submit" disabled={reviewAction.state.disabled} aria-busy={reviewAction.state.busy} aria-describedby="declaration-edit-reason">Granska nya versionen</button><button className={button} type="button" onClick={onCancel}>Avbryt</button></div>
+    <ActionReason state={reviewAction.state} id="declaration-edit-reason" />
   </form>
 }

@@ -1,0 +1,2974 @@
+[
+  {
+    "path": "Architecture.md",
+    "sha256": "d86b0f707abac7e5fbed206ff04318741f37b7596b64c8fae603f9caca661f6e"
+  },
+  {
+    "path": "docs/PRODUCT-INTEGRITY.md",
+    "sha256": "02729ef980637c81d3f2529464cbce241920a1ed0daca9b57d9d2580dde6e5d0"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/evidence/8B1-results.json",
+    "sha256": "3b73baf8be02c62988c30b97b1214d72fb3cc48d3c4f93c5af6ba4175663881a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/evidence/accessibility-results.json",
+    "sha256": "a96f974d5070d4adb7113a6f8fdd9d8b336b6f6da2cdb682b753899b9f0065aa"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/evidence/final-layout-results.json",
+    "sha256": "bf7568f6642d458719c5fd27bf544e4f355329e45f22186c748172154bdcfa57"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/evidence/interaction-results.json",
+    "sha256": "6463a1648ec50de1ce515cd85e4320f438a94072c965d3082115c6edc21be9ac"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/evidence/layout-results.json",
+    "sha256": "f02513b72a4056cf5b20a63c134f5616bae77646c0ca42729374f71c7954830a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/preview-source/accessibility.mjs",
+    "sha256": "be0ab58e32b6b9fb4c3f53a7acdcb307ab5c4b370bdb5edbdf1b4191aa87de91"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/preview-source/build.mjs",
+    "sha256": "b110e0e7db77dc74e40be81b1d65f6a89ae46090c3ef753a650b08a9689136fb"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/preview-source/hub.tsx.txt",
+    "sha256": "5a7d229f71cbd34ded048b2cd4ec63aa26b24987d74c5a8ccb8f85a038936669"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/preview-source/interactions.mjs",
+    "sha256": "9880e65e1fb143490c0cf9d1173788fbc102be3412dcffa462dcabd2e959cddf"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/preview-source/proposal.css",
+    "sha256": "9ece7087b06b8580ac4c2ff50bb6eaaf367a2433c2555886f2192eeadbc4af46"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/preview-source/server.mjs",
+    "sha256": "be9f5aa11545839c1d3fe381b1f99fbb0c4bd8a595240a5b0aedec8667fa490d"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/preview-source/verify-8B1.mjs",
+    "sha256": "1533ec65329acdbe0903e707a79e51850726989fb38580d749b99741ea6375fa"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8B/preview-source/verify.mjs",
+    "sha256": "2eba64cde25cf2a21f8a2c4f85af9d3fdbb35b776a85f4edcfe5ee943e5d3986"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8C/evidence/accessibility-results.json",
+    "sha256": "a96f974d5070d4adb7113a6f8fdd9d8b336b6f6da2cdb682b753899b9f0065aa"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8C/evidence/brand-categories.json",
+    "sha256": "3b73baf8be02c62988c30b97b1214d72fb3cc48d3c4f93c5af6ba4175663881a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8C/evidence/contracts-lint.json",
+    "sha256": "661bf7da9a657be44a8f20a534aa70e235fa4bcc1c596d177cf702845d195ac8"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8C/evidence/final-layout-results.json",
+    "sha256": "bf7568f6642d458719c5fd27bf544e4f355329e45f22186c748172154bdcfa57"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8C/evidence/interaction-results.json",
+    "sha256": "6463a1648ec50de1ce515cd85e4320f438a94072c965d3082115c6edc21be9ac"
+  },
+  {
+    "path": "docs/reviews/KAN-152-8C/evidence/supplier-panel.json",
+    "sha256": "1b0a13fc7fbc41a0a19cc49add1c58e0d9dd26e814f4d9a0be8dcd4da573f1e9"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A/handler-inventory.json",
+    "sha256": "34d5a278306017bb29766c2f016a6c1ea08050401b5fff23641ca28fe3b92a3b"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A/inventory.json",
+    "sha256": "39feb2eda0cf421011c5449bf97f920ed606c2baaa07aad7202a0ea51790f236"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A/prepare-review.mjs",
+    "sha256": "5409bcace55d5d562873c2c9de240cd747ff82254bbb9c27b01032730b64539d"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A/preserved-protected-files.json",
+    "sha256": "699552621180b84550525521f750cc344c351ea8a4457b048903a36f576ea57a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A/verification-inputs.json",
+    "sha256": "2d3df19fb0e4de772213d90436d1e37a91a4994217e92db07ca51cde5eb13848"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A2/evidence/entrypoints.json",
+    "sha256": "bea3649f5454f443b8fa499584b828ecd69707ba4b783a15a6d61d108e400f0a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A2/evidence/integrity-tests.json",
+    "sha256": "b69bd86da4a76c91e0eaf1f41c66112c72c5cd894e03e6ecaa9341194b77c337"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A2/preparation.json",
+    "sha256": "a0b368675bb54c1a0d4314a231f070a77f29f76a14a9a1e5113a942d93f17083"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9A2/prepare-manifest.mjs",
+    "sha256": "3239261eb41c89ec90f9deb7fae22c5577b4bf7e18f3a5b3b3f9af122338d6ec"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/activation.json",
+    "sha256": "d99a7ed745ee317367806173a877e775ecbffd25a0b802b82e20d46e7ddfab30"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/actual-next-1440.png",
+    "sha256": "5c5078169f8890b4d56e0edd204fc57edc42025ab3d4f5602934af948d8a9bb8"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/actual-next-320.png",
+    "sha256": "b7b69407d77571be26ad64067957f85806898d0a383ffba11c76ed09b0a198a8"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/actual-next-390.png",
+    "sha256": "290c165220d3a679282f5a3d95a8cadb4161a54470917207a4583491ffe53bce"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/actual-next-smoke.json",
+    "sha256": "3022625af8f0722c6cf027fd1422988038ff48c799071318cae1485a7e4e6193"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/build-attempt1.json",
+    "sha256": "70518d58e4d35676079890c9d0c0b583fb4fdc8c3d5c9a334fceace2e2ed2ddf"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/build-attempt1.log",
+    "sha256": "cd853a399523470b02c6e67b73e0a9ba45ae3515944ede23efb46148e3b38df5"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/build-attempt2.json",
+    "sha256": "f5dd9b36513bcfd1448bd85de98190c6619f1b72c33ff1466c0fc1903d4fb69e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/build-attempt2.log",
+    "sha256": "d851eb44e709fdeca30faf736adfdc1664f212c1c0f287171336a79715352690"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/build.json",
+    "sha256": "6470ebbc2362ab634f27400712efb9161fd07486da4eec05b7088b9883d48246"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/build.log",
+    "sha256": "cea917f6e593a961d6cab5bae68c81fbba1bbbfb921f4432767fa8b88ee462c9"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/final-integrity-revocation.json",
+    "sha256": "843fa4a01d5168a05ca485d126ec039e4fd9d00a7da4b30673099a5b8cae7e3a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/final-workspace.json",
+    "sha256": "b8d65f25aeae54d1d7872cb7acf95292902e6d3aeb5245867fa21de175cc5dbd"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/lint-comparison.json",
+    "sha256": "8985d1d2e06b2b619d8d577acbf9d4b48ed1eef628a1b92933b57f8608961be1"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/local-preflight.json",
+    "sha256": "32abf034bb77b60c1a2777b6aba1e178feb5471a750de381bf445dbe5df609d7"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/next-server.log",
+    "sha256": "ac19b1600508a0c06fb4e5b4b49efa7a67f0f96a07d5545f1fd3388140585af1"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/public-smoke.json",
+    "sha256": "cf93062c0442ff883c23537c6ffa200a2d73c958367e599183938033e8d5e4ba"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/public-smoke.log",
+    "sha256": "7145d7e2b4c5f8156aeb98ecb5d23b399e466b486a425a44c12edd9327128811"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/001-scripts_test-help-center_ts.log",
+    "sha256": "9e3ae388bd9cf08d21278c92ebc5b34ff50b95a0872219bd9c79b681ee64065d"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/002-scripts_test-declaration-archive-client_mjs.log",
+    "sha256": "1ab1b9ce4ab6b2106086300e1a03725596b1202df4c85d9b3a7380ac5a94c1d7"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/003-scripts_test-kan122-year-lock-message_mjs.log",
+    "sha256": "b7342d322299276b7a0fc7f847c7660c9c1dc5a9c3bb1d22661d5a80690e84df"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/004-scripts_test-withdrawal_ts.log",
+    "sha256": "ef91fcb1247c42870e25042796603364fa79528895010acf4a4d9675782e1eee"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/005-scripts_test-withdrawal-regressions_ts.log",
+    "sha256": "d20b2cf2abbc740864459a5f4eab42b15a44e288196a8152bd51e6c64737ec2e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/006-scripts_test-withdrawal-transport_mjs.log",
+    "sha256": "3ec3c89c709f3e8a56ddcf67c6b8eaf714ace54778817f3ea4bcd53366b5b652"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/007-scripts_check-withdrawal-migration_mjs.log",
+    "sha256": "3486226cc413e04a563b90f16db59d560238e98070c50a59972503c166d77a65"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/008-scripts_test-withdrawal-presentation_ts.log",
+    "sha256": "35bcf36150713f84f9b3c2cf3d3e77c9268ccdc8fc048b9f2d935f3dff2cbc0c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/009-scripts_test-profile-draft-domain_ts.log",
+    "sha256": "228f6a68c6e0332b208188e174f9af76d08defc3e3a843a894c694d4a74d7931"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/010-scripts_test-accounting-panel-loads_mjs.log",
+    "sha256": "ab4652434cf8812cafea2140bcc8cb39453dd7daf55dbc8b524b59d5274d058c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/011-scripts_test-standard-booking-attempt_ts.log",
+    "sha256": "5d792171376f78bfb0c9eceb18e8888e94bd8c4bde70fe280f357340acaeeb74"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/012-scripts_test-standard-booking-page_mjs.log",
+    "sha256": "5190ddb583cc6ac0bb05ebceb28c35c3ca69ec3a36bcc4600eb6b936e50398eb"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/013-scripts_test-result-engine_ts.log",
+    "sha256": "d1ae535fee49506e0087cdb47922afe05f138042b514b63b5b3874181dd1cec5"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/014-scripts_test-ne-warnings_mjs.log",
+    "sha256": "6b6e6fa61bd0f14e7afc03e650fbe706d669217466dc4b3b555a247f893b500f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/015-scripts_test-ne-sales-classification_ts.log",
+    "sha256": "c54fe7ebefbc0d1a55408b417868642d44fb198a4931d595f5284c4cea03a7ed"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/016-scripts_test-ne-balance_ts.log",
+    "sha256": "c7da691af2214a2fd3b0d21c8448d039181042de36a3de5dc165f41c0a2645cd"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/017-scripts_test-accounting-knowledge_ts.log",
+    "sha256": "6c294fcedf4ac5c83e637714826636c0069bf196a5d7c75c10cd59a418d30c62"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/018-scripts_test-account-category-ui_ts.log",
+    "sha256": "3a8c9b7d80fd7ccc2045e7d30e0ed0d27ad5a48f3c6678eb96794624726850bf"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/019-scripts_test-domestic-sales-vat-policy_ts.log",
+    "sha256": "2404a0434ccf5c49a97b76d6e677dab5944fefcc8e9bbb536d6a1fe026be34be"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/020-scripts_test-vat-domain_ts.log",
+    "sha256": "0be4a9e40ab5ef95b331715bd534abfd4e3acc387241f6fb4c874c630f5c33fe"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/021-scripts_test-company-profile_ts.log",
+    "sha256": "62634e940419c8908b607cf2a7d1094251dca68b4e9286057c7d2305e83ae4ee"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/022-scripts_test-vat-profile-adapter_ts.log",
+    "sha256": "ab8275489df5a90edd18d0371e7c7f31d1cf649d354e5783a91ef9dc87366500"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/023-scripts_test-vat-treatment-decision_ts.log",
+    "sha256": "b855529e76f85fa0011b29461f0bb6277d7449709b0c82f424b6b9c9938c7dcf"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/024-scripts_test-vat-journal-plan_ts.log",
+    "sha256": "1bdfd461e307a77f41ead2c4c06cc88d71df4005603fc52a1b892b05a04949b7"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/025-scripts_test-vat-audit-snapshot_ts.log",
+    "sha256": "d891f43582e7202114f830c84cdc77a42678e3b5158cc1d1e1fa4f4aca15b2ad"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/026-scripts_test-supabase-fetch-all_ts.log",
+    "sha256": "41b979be89588e5bc62d46c1d03f72b3249084cbeda1e88e3af9104562f1943c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/027-scripts_test-transaction-history-loader_ts.log",
+    "sha256": "454b7d000a28666253040447231f1dc3170b24363b168b3d3e965a7c5b03d5f4"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/028-scripts_test-transaction-history-state_ts.log",
+    "sha256": "03f49b179bc3a5a07745b4514302200be251e44f34680053b8067ee73d9a08f1"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/029-scripts_test-transaction-history-filters_ts.log",
+    "sha256": "2e892bd3710fbb19a411d5373f0c7541eea31444dc2e4117e9f746799c9d118c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/030-scripts_test-customer-invoice-filters_ts.log",
+    "sha256": "126bb42fd523ad86b0d9e27dbc8d572c81ba969f6861da9425a09a32e0ca3d51"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/031-scripts_test-customer-invoice-vat-policy_ts.log",
+    "sha256": "e22d0559c8688a2647a79f4857b31624846ac5c031279105fb1fec6da734e7d3"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/032-scripts_test-bank-account-history_ts.log",
+    "sha256": "fdce62b1765d69429694e86e49376207abbc830fb119813b391ce18f59ed1d7f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/033-scripts_test-stripe-server-config_ts.log",
+    "sha256": "86e30ec299afb798c4fdc8ffab63a94174903f20527595e9f75522e873c48928"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/034-scripts_test-sie-export-completeness_ts.log",
+    "sha256": "595291d869fc19e71b92704dfb78bd9adb1d6ba96634e3b2bb5ee3201a47dd47"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/035-scripts_test-sie-export-balances_mjs.log",
+    "sha256": "7ed0e9a344faf22f0a5f990b36be28f8efae9cd8a1b77db567c9a0867c03cc77"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/036-scripts_test-vat-report-aggregation_ts.log",
+    "sha256": "88d58b135b0a06191ed1221b3047ef36f6672ec4a8feabf85350d7d5805b181e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/037-scripts_test-vat-report-service_ts.log",
+    "sha256": "20149bfeacac2b565659ef5bb3f215816a7c0a149a51302c399401343f701c9c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/038-scripts_test-inventory-reports_ts.log",
+    "sha256": "8d2d6a97f64055c5e8c3c70a4bcc592b0edc454408df643175cc54fe680a4edc"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/039-scripts_test-vat-report-presentation_ts.log",
+    "sha256": "f9f9155523752e97e0308c08f57e8b8a24ff0704ab25eb185e6146cc7ba86ea5"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/040-scripts_test-vat-transaction-preflight_ts.log",
+    "sha256": "9ad6375078e56fd43d84f06618370c0b7f9945a4500e5642262f558fdb235087"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/041-scripts_test-payment-account-roles_ts.log",
+    "sha256": "a7ae2ff1909facecd6a88e96eb7d546606b179ba279c66fd667da1c7bfe6b572"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/042-scripts_test-payment-account-role-status_ts.log",
+    "sha256": "f08b72998e35c6ee3cff62695656e06dc8f5c5cdfdf1228130369adcc9bd41e2"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/043-scripts_test-vat-payment-source_ts.log",
+    "sha256": "57b9147165b3aaee9e1a202309df12201d8be9fdbf3d4afa38c5ce3595f8943c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/044-scripts_test-vat-runtime-booking_ts.log",
+    "sha256": "313af638723a40826baca51d04381b42a8f29bbd12a1146467a3452f3ae1d6b7"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/045-scripts_test-fixed-assets_ts.log",
+    "sha256": "597adfa45276bbeedd7c81dd9e0a32cf7b9db29019f4870f90e5cdcd32462c79"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/046-scripts_test-fixed-asset-rule-contract_ts.log",
+    "sha256": "f81f988021e2ce88a8c763f9a3b558b8994a987577336f5e65f47c03b3fe1453"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/047-scripts_test-fixed-asset-service_mjs.log",
+    "sha256": "e2d97c26b890febe1a9143a1c8bee9da865fbb900417c9b8fae509babaeefb5e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/048-scripts_test-transaction-form-ui_ts.log",
+    "sha256": "3caa9e808ab3c0ef446103941bf8c9b61db4def00747cdd16634cb684625192c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/049-scripts_test-transaction-vat-presentation_ts.log",
+    "sha256": "b0e42f5bb20e542a0eea1f6c436830b482eb45b43d553182c537d1f58f668f32"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/050-scripts_test-ordinary-purchase-vat-ui_ts.log",
+    "sha256": "4889547a7d656de577af7d1334214196566f381910cd81ceece25929165df839"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/051-scripts_test-vat-lifecycle-ui_ts.log",
+    "sha256": "386f10b9fcc4287ebc008db5cabef294340db68266123c3a92f0bbbdbeca84d5"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/052-scripts_test-vat-settlement-ui_ts.log",
+    "sha256": "167bbc53fcd1e93fba4e7d38ee192abddd5f1d2a8702a06c893ccab77acab7d2"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/053-scripts_test-tax-account-movement-ui_ts.log",
+    "sha256": "c7a1ecae30c48b2abbb8c89855cc0f42f91400c2a7fb1a93a3345dcadec996ca"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/054-scripts_test-dashboard-calculations_ts.log",
+    "sha256": "505cb66670767fa0db242068f0b98a984999c9c6895c856907ad88abd5fc3332"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/055-scripts_test-safe-withdrawal-presentation_tsx.log",
+    "sha256": "23cffe92af7e461e6494231df265a016728608ac94533f32610ed18c4dbb9560"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/056-scripts_test-dashboard-vat_ts.log",
+    "sha256": "e85a1f5e27e98c0b9d12ad49b89417d609cb3442adab5bec4d92ace876f857e7"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/057-scripts_test-sie-vat-periods_ts.log",
+    "sha256": "e07f3a809ea6ade74ddba74bbabd590e166fea4b1f147bb2c84ea66c040c47ac"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/058-scripts_test-sie-import_mjs.log",
+    "sha256": "77efd7b7607a09dd2cffdf4125eab9331cff8e02525e15ef6630b379eacd3ff4"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/059-scripts_test-booking-category-visibility_ts.log",
+    "sha256": "d571cb5c458fd8b096de7edcfe7d395aa3e35ce8ca3cd7d3c1d41cce61c84cc6"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/060-scripts_test-supplier-year-end-reports_ts.log",
+    "sha256": "cebf76fa5b23d7676440a1de6176f87de1aa80c7907d943c64f6cf7fe8c48f4b"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/061-scripts_test-supplier-year-end-service_mjs.log",
+    "sha256": "cba8e4a0fb8e7845580ff2f888dc0ba9bf891f491032a31f007f9aca5eeac1eb"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/062-scripts_test-withdrawal-suppliers_ts.log",
+    "sha256": "0e910435788980796c0684b7021b0e4a52be026592140cdf0883263d649f4bd7"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/063-scripts_test-withdrawal-supplier-transport_mjs.log",
+    "sha256": "46cfd561d3db1714793fb1c1ba9f316fbb01a4fb324a261dc9e4a62cf64d42e0"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/064-scripts_test-year-close-date_ts.log",
+    "sha256": "648ff41ab795218acf283f046e16e92361ada04917645c0ef94dd8066dd7557a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/065-scripts_test-year-end-checklist_mjs.log",
+    "sha256": "17e11960b1ae405b3fdb6a7e28aedeb2ee65c279a5a07da6eca093705bae847f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/066-scripts_test-year-end-checklist-client_mjs.log",
+    "sha256": "91cf3e9e62658d92384d5bc7afda9e0c19a5fe3d657e61ed2d45f72acce6a4ae"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/067-scripts_test-kontoplan-presentation_ts.log",
+    "sha256": "985264a2819f6f8a324335ddf4db66dbf3c4c9a3be9e0b122e7f2242536d3be1"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/068-scripts_test-transaction-attachment-groups_ts.log",
+    "sha256": "071225fb8e96fe999dcc6b0d04c6230929f49b2a1aee38479ca1f0a2eb4822bd"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/069-scripts_test-transaction-history-presentation_ts.log",
+    "sha256": "4a1a8b0b632a126c79b162da0443b65eff13df1eaa1a6f50d938eefb3b3f4b3e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/070-scripts_test-admin-delete-dry-run_ts.log",
+    "sha256": "719817d7e9477d08cd31eb4da732ac16c59fd365f24c58a85b42fbc49d75b2fb"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/071-scripts_test-e2e-preflight_mjs.log",
+    "sha256": "e61d145854fbefa321083913738435602469274e05f31bce8795478c81d0d784"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/072-scripts_test-ne-navigation_mjs.log",
+    "sha256": "052d74379759bb66d44ef4291696cbf8aafdba0d077b6663ad52c71b6ab94492"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/073-scripts_test-ne-ux_mjs.log",
+    "sha256": "d88fb3fba831efa8c2c25af7bffd44507f19495556ac6b73b7d4b695f45a7531"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/074-scripts_test-help-center-browser_mjs.log",
+    "sha256": "90a5e2185e174793e847cfd0fb12069188fa00f2a4197078e00d26ddb15fa1f9"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/075-scripts_test-vat-period-creation-browser_mjs.log",
+    "sha256": "3327b74efc517ee7687f95e0ab8f569a4073253607ad1c41c884108e35bc4fd8"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/076-scripts_test-vat-presentation_mjs.log",
+    "sha256": "3dde2cb99b8221c1b80fb6056b1e8cd6835144210ce066bb6b74b8afc2092d3d"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/077-scripts_test-kan128-attachment-ui-v2_mjs.log",
+    "sha256": "4ed71bc33280621a4c7fdcd27dc2df399f8315270ad1981fe4ae1b54cd3af65a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/078-scripts_test-kan124-correction-ui_mjs.log",
+    "sha256": "cb6f142272ddf8e05ab2e9be1f60db602d9ba58e9db4a8d88c7561512f33edf3"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/079-scripts_test-annual-tax_mjs.log",
+    "sha256": "8298b9b4f82afc3d48e4d673b740a6ee4a9ecca03c279f7c036737bdc04b7a9e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/080-scripts_test-withdrawal-conflicts_mjs.log",
+    "sha256": "6ee991fb82428bac0f41bbfa397f3c20ea12fef0160b80a98ba24c19b0935412"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/081-scripts_test-withdrawal-browser_mjs.log",
+    "sha256": "d1878cb914fe20e3f171adadc324ebcd55ee298ef97c8f769c446a766ddd023d"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/082-scripts_test-withdrawal-guidance_mjs.log",
+    "sha256": "a3d7d5d34d1f8083a9657996faa33e8cbedb2476dbcec1805998460002f2017f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/083-scripts_test-auth-focus_mjs.log",
+    "sha256": "0ea1c5b388ad293877449fb87df5fe4db21756d694cc6f268e402f4111f5da39"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/084-scripts_test-profile-context_mjs.log",
+    "sha256": "48733db86dc19c19b2dc0aa9468004778a58a6ac481ec936afbef0f0d6f4e243"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/085-scripts_test-profile-drafts_mjs.log",
+    "sha256": "786fb692e4bf7ca5e03e69a8e9982a8f41f69b67c045d01320664a731080916f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/086-scripts_test-profile-sie-presentation_mjs.log",
+    "sha256": "e2228de9da8a9f46100ec083064c86109c981f1976f29db99be5a2a9ed1f4827"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/087-scripts_test-admin-presentation_mjs.log",
+    "sha256": "084964d830fed3136eb03abe7bb0fc9ab4c175588461962df1ecd5f51140f1ce"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/088-scripts_test-accounting-load-ui_mjs.log",
+    "sha256": "16c6a74c4c20700f0c10215220dc1b28ec54bd0574aaae2891a0feb0f4256022"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/089-scripts_test-standard-booking-amount_mjs.log",
+    "sha256": "b7e8c7f483f270db30db0a4fc322ed878e37561e995c6dcb50abc0ff5a8f92d2"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/090-scripts_test-ne-tax-adjustments_mjs.log",
+    "sha256": "ebc344b4e004e1484d7b7ccacdff1b03114a9691ce94b9018c3679b652c8ab0f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/091-scripts_test-ne-account-coverage_mjs.log",
+    "sha256": "f7004c11ede3c63fa1920160f6d44a98ed8632cd861fd93338d86a71784b044f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/092-scripts_test-ne-chart-review_mjs.log",
+    "sha256": "466be91cc63a3e23e98837fd88ced75889c69a709072d0e08b5dced4c9076549"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/093-scripts_test-ne-equity_mjs.log",
+    "sha256": "6395d16f79481334012807dd61758db105fdf5cfb5f7d4e34830433861b368f9"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/094-scripts_test-ne-review_mjs.log",
+    "sha256": "d6d7275d092081443903402503942e513f157c76c8d87508d5181e1250ca196e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/095-scripts_test-kan96-safety_mjs.log",
+    "sha256": "54d7d5a42bf7cc8bfae1e6aacd1e540159c36f93d4e4f63abdda9993b3f18c7a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/096-scripts_test-ne-declaration-guide_mjs.log",
+    "sha256": "63ffe644fd92fa0a49fc5829765ffa07ad042d94c0ec5a1716a1115fd883bebd"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/097-scripts_test-ne-b14-ui_mjs.log",
+    "sha256": "c2f6dd46c3298b87320c16484814b8f551ed5ed443095e6f08e19331c5727e4b"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/098-scripts_test-fixed-asset-panel_mjs.log",
+    "sha256": "e73d67ea3adbb1a3258178233ac81ff744bf00f55f9b437a4a959959b3903afe"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/099-scripts_test-fixed-asset-presentation_mjs.log",
+    "sha256": "c15a4992ad83fc2fff06e56f2e3dc6ef349d99e81ee7e12e8c6435f64a210dce"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/100-scripts_test-inventory-trace-ui_mjs.log",
+    "sha256": "73df8b5cbb68f8f00416f75b29087598dfdefa52bfe15b2e5d5409bfe2000ace"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/101-scripts_test-vat-net-presentation_mjs.log",
+    "sha256": "d2786a6379c7d8ad45381bd9790d1505d62aa7d8e69975b1326333559e89c0f5"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/102-scripts_test-year-end-auth_mjs.log",
+    "sha256": "aa5e43f29c5564ed4baece8205a6dc2ba0eea4b2291faf818f81ac21bc45b879"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/103-scripts_test-year-end-guide_mjs.log",
+    "sha256": "7efbcf8427c3a0a69be9e07817808d614aa0ecb4b54005eedfb35f8c91672cef"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/104-scripts_test-transaction-attachment-ui_mjs.log",
+    "sha256": "954a3d294cfbdca36c8df4de3d81051c5cf2ceb2520dc4398b8a66f0cd2168d3"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/105-scripts_test-kan129-correction-history_mjs.log",
+    "sha256": "dffa19971213a5ee7aead732ba368d58869a1689b4b4d9503bc2802e4435c109"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/106-scripts_test-transaction-presentation-ui_mjs.log",
+    "sha256": "b97dd5070053a6429aed114ff74b289ea4f06325df215215a1362ba1efaf174c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/107-scripts_test-ui-round_mjs.log",
+    "sha256": "b5a3bdee8685fd217adab192a25a4949b34830162321bb6211a707f959df1de8"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/108-scripts_test-category-visibility-ui_mjs.log",
+    "sha256": "76563e8658955ec20238b21a9335d8663f9e1f4f6a97ebdae58e4673027f4b9e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/109-scripts_test-standard-booking-browser_mjs.log",
+    "sha256": "d0d8779b390a57e4a74e875f9df8aee8daaf33022afdadf03ed3e9f317e3eb1e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/110-scripts_test-kontoplan-ux_mjs.log",
+    "sha256": "f9ab7f17732cc13295a9604b5229a71955205f1efdb06de9d95423a52fe08fd3"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/111-scripts_test-kan141-client_mjs.log",
+    "sha256": "17fdf5ad6b2d3b02081a224b37eaa24ab400681078b59a21715fc9e104e552d3"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/plan.json",
+    "sha256": "f59672773b59d7f4eda54694c62c251d572735b8b0ba817e86190a6cfd42d653"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/regression/results.json",
+    "sha256": "f8ba11ca12f6fdeca3e441d47f7505cabd68957efaeb0708b87e5355efb616f1"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/reuse.json",
+    "sha256": "b39fdac40d2c79732819ba177b5f9eedd903a084f52e523e7da19c66660c91c4"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/summary.json",
+    "sha256": "5b791ce08ae99c71c0a86b1e226d05604af8abf4dbad62dd595748e2bc8cb241"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/typecheck-full.json",
+    "sha256": "825a4a5083eda13f960c1f005762736c234d502e3c1ed0bab0188c746b5a2b5a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/typecheck-full.log",
+    "sha256": "ec2b07d4cde8ac5d6ec2689955a8b39ddd5e074e8d081190836e024d2f53a60f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/typecheck-product.json",
+    "sha256": "9b8013336d578c494625d9e943748a403d6f2585880f31be7d01df92a9efae7e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B/evidence/typecheck-product.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/9B-smoke-config.before.mjs.txt",
+    "sha256": "fd42a3b4ecb12a00f6502cc10b300fe1bb1ddd369fe097a319331ece4814b9c2"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/accounting-loads-final.json",
+    "sha256": "61673322a34f6247d66662c63d60346c25fc3cb5683969b5a7f451100c2e1186"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/accounting-loads-final.log",
+    "sha256": "7770d4f9d4f7e0974542c67f9a26e3393141243d3f77fc4338419ae2c7c5be3b"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/accounting-loads.json",
+    "sha256": "2c85f9874da45557fc820e98cf98ee0f6b3a23deed535cb5aa625ec2a3651ba6"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/accounting-loads.log",
+    "sha256": "0d24e39007805df402edb7b8ac8d690d1b58fc5bf24373121eb948ac8a21d201"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/after-targeted-preservation.json",
+    "sha256": "18f578914b2335887f27c77db401a1a6453d021c11a605c14fc86af376311f3e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/approval-denial.json",
+    "sha256": "01b91d89d4474b8efa343cedc59bf3a1119d360a804f714f2899396878f54c91"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/before/test-accounting-panel-loads.mjs.txt",
+    "sha256": "7bc267cbaccdecaa795690662c937d6499af952fd0303d310f59f00b981f07b0"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/before/test-kan141-client.mjs.txt",
+    "sha256": "44d20c54be3e1157203886eecbc3caefcde9bc0baa67deb3c6d939d0af2b8730"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/before/test-ne-chart-review.mjs.txt",
+    "sha256": "67763c44097409bb21b95d78a7b7348680bed9ebd08913a9d6a99ef2533af6b9"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/before/test-vat-presentation.mjs.txt",
+    "sha256": "2659c1a57358a2f630726754455644443a1809b2e015101826cc236c743ab2d5"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/before/test-year-end-guide.mjs.txt",
+    "sha256": "31b2315b0a428afa6ae4e557cb643b2c99814f75ba86054e985e3c64871a875d"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/final-preservation.json",
+    "sha256": "002cb620835812d2ffbd7b11dc2f13a88fa8ce039abddbdefdda474aca648872"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/initial-preservation.json",
+    "sha256": "18f578914b2335887f27c77db401a1a6453d021c11a605c14fc86af376311f3e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/kan141-syntax.json",
+    "sha256": "8360821ea9223c5f0e8ce70d1c0e7cf10309ca1edb3ea0f0deb0108497dd948f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/kan141-unapproved.json",
+    "sha256": "684cdbd5fe13a8fa55b85b1b9e73bd923e0514d9d077a3262abb60a9029db8fb"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/kan141-unapproved.log",
+    "sha256": "89baa619db0b8140b0210156ba8fb73b18cc51cb2e5cd2cd10b1440f2635bb58"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/lint-new-output.json",
+    "sha256": "8a2c5430de5994287ab0229bbb6358b4c2362e4baf44a44908e0cb54482ff3fc"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/lint.json",
+    "sha256": "8278d75e418033fbc89350c36d15dd71cdb236ebef48a3dc557fa95a60d5ce10"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/ne-chart.json",
+    "sha256": "c5397b1c85f98024d49eb36c636258ff0a67ff502c610eff930f3674648f8d6c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/ne-chart.log",
+    "sha256": "8e2f149ac4f3feeb9b4a7a9ab17dd3cd6812c0a5482b97484c90e029da8d9613"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/next-server.log",
+    "sha256": "c2aa52812be40a300ce8adec7ceb5270e4e1a16339be58c602ed10c114b75494"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/playwright-output.json",
+    "sha256": "bd61e54b9a07364f5455bce848991b5901f546d5bfd0862c42e1ab96a66e166a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/playwright-output.log",
+    "sha256": "e2fa90f2c074e02a358fa4b98963b232c33f4001e05062bab71f2b883a3565d8"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/preparation.json",
+    "sha256": "c8ecf70a87caf44278110e223e0a53a9978949d75fecb90c848a554f8ed67cbc"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/prior-vat-presentation-result.json",
+    "sha256": "9c6266f91c1676b6518706daac5e4ea3a28df02804dc75d996ee78bbddf9e03a"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/public-boundary.json",
+    "sha256": "7757c646987d3de9acb3d36ab006089c9545a4951db22f9168e0f8973562688f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/public-smoke.json",
+    "sha256": "c90e5f9d998594a149c7a0e40f4594f08c3271c78a58715dba182f6717938e12"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/public-smoke.log",
+    "sha256": "b7586fbc6295371e5e52b2d187d74cb0d5c3a0d2650dfa4c2dddf99031663112"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/summary.json",
+    "sha256": "8329450bc143e17b6b4fcfbece02eb9da2f21f565969ceb8107af4169ef74415"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/targeted-results.initial.json",
+    "sha256": "0209a9f1819dcfd373259ee3ef36e59bfbc971d8512181a7a86f4ef287feb86d"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/targeted-results.json",
+    "sha256": "3a3127f9cae6cdeb5a77a3310122a03d1f009b17ddb13b49257f3aee3a3273b6"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/typecheck-full.json",
+    "sha256": "1ca6838135621de6d338f53bd55562122b59ceaa927bad26021ffacc763be157"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/typecheck-full.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/vat-dates.json",
+    "sha256": "00764c7a0fbce2222b7eb83aa9549b2583f6b7777b74958a47f744c67e75bdf8"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/vat-dates.log",
+    "sha256": "ad92b0a4e4dcc58aa886ebe01260234c5653359b3da9626693df980b273b89d9"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/workspace.json",
+    "sha256": "e49d635a4aaa312ef9eaa9c82184452a7e55a5e0ee49e62e44192e5f8ca05b0d"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/year-end-guide-final.json",
+    "sha256": "fdbaa20d60a4c598653e4fc8cbe907d4b4d7cd37498b5ca79141093a667621f5"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/year-end-guide-final.log",
+    "sha256": "c5d2f8a022b60178ee0b66147474acd6ebc62b1e63397f4ab96cca9346347061"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/year-end-guide.json",
+    "sha256": "df42c0297e4928bff6dd2a8b899e844d2ef0a6bb0d908889f9639874e4df12fa"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B1/evidence/year-end-guide.log",
+    "sha256": "a981cf34a4e7840058057101af067bfafe33bf1df4db2da6d4485d06df48f806"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/activation.json",
+    "sha256": "408a84bc9a9691f82ed7efe52ab087a21961473c29066c424f8869830927ca62"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/aggregate-regression.json",
+    "sha256": "23af32c4ad8331669db6d51fd0fe311be49cbe503e53692797ebde5334ec4ba8"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/final-integrity-revocation.json",
+    "sha256": "b2c3737fbd8cd68f256d34e4b0c6621d030459f68ea9a1ec156b94b48140f162"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/kan141.json",
+    "sha256": "c0be579aa0a735ff4c2e1311be0198322950b8df30891b15e2cd2fc3309084fc"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/kan141.log",
+    "sha256": "74bdef7a523f87fc3a1e45c78b0b35b35c15abb43ad2d8afc5722c97bf7bc58f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/previously-interrupted-coverage.json",
+    "sha256": "7516c75793749726921ed4d22b9b21dc00b12705f11dbd924b119fc2d820930e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/reuse-validation.json",
+    "sha256": "5ec1d059b7328b4f38304e80a03a3ccd73ee54ecb8cc2ccef031ad01f3ad7403"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/summary.json",
+    "sha256": "2d76a01d85eb5177880a072160e2e87ef6f99f0a90d66475e3325cb92e35363e"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B2/evidence/workspace.json",
+    "sha256": "881188ff56dce648db3a79eb851e16600da11614c60608c755d019f25001aa2c"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B3/evidence/chain-review.json",
+    "sha256": "b5701971b9581167665acc35aead738eedd53a82bb4aee88e71dc23441ab85f4"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B3/evidence/lint.json",
+    "sha256": "4cb04d7d2d1c981713d453d65102f521f90e4f09135032d0c6a2fccb40acab06"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B3/evidence/preparation.json",
+    "sha256": "f7be6a4061cf3db977cda5df35c9d83304818c621f76b93b311f4b2c1b83b500"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B3/evidence/reuse-validation.json",
+    "sha256": "cb6af27e9dc5c8080543e7c3c31cae540ede8fa040946c1ff99e835b1e4802c2"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B3/evidence/summary.json",
+    "sha256": "e1dbddd40123e1d6181b6b2edfa641991e99832495ce1536b794e37a2a261ec0"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B3/evidence/syntax.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B3/evidence/test-kan141-client.before.mjs.txt",
+    "sha256": "7df5c4cca90488d7cfd324e0ea08bc137969cd9404e5abaab0aa1c11da0b43ea"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B3/evidence/unapproved-candidate.log",
+    "sha256": "89baa619db0b8140b0210156ba8fb73b18cc51cb2e5cd2cd10b1440f2635bb58"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/activation.json",
+    "sha256": "64f9d3f07e8f87f4c82371f14df1555bff5da2fd4f519fc584217b275a77b619"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/aggregate-regression.json",
+    "sha256": "c1b1a5b8bae96b0bd711aa2e485d1cc355bb8fe8b65236cf96e8679f3b13b049"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/final-integrity-revocation.json",
+    "sha256": "e76f6c54ed3bccdd33d38e86da5dcda7f541045e1fe3a68326134b4022ca11ab"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/kan141.json",
+    "sha256": "a7cdee95cf640c5cd54a439781ced4e4290ca1a2e824b327d27b713614106e36"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/kan141.log",
+    "sha256": "9c29a9468f170c9f5aeed8cc1384cd191db668692c10d1a0d263da68475a131f"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/previously-interrupted-coverage.json",
+    "sha256": "3beb9119b8ab7b5e5a9716afed70b031f817da92960c3b4e3ea7773ec712c0bc"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/reuse-validation.json",
+    "sha256": "767aa6ef5e8c0e18de396c21c16e0f85f9cb13bbf2a74ac00df85d49fb004943"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/summary.json",
+    "sha256": "25427f7e24156847ab0594a9a7d1d993296c2df70d958652afedda4dcdf434c1"
+  },
+  {
+    "path": "docs/reviews/KAN-152-9B4/evidence/workspace.json",
+    "sha256": "d92d095a7ece5462b5cfe7d5eb48eef812f6bb856678c85a3cc6a1b9ab07823e"
+  },
+  {
+    "path": "docs/reviews/KAN-153-2A/README.md",
+    "sha256": "29e0c7bbb2fd7d6858423d4cc8da5d3321ef1f1696e218dd3f50fe0412045031"
+  },
+  {
+    "path": "docs/reviews/KAN-153-2D/README.md",
+    "sha256": "0cad24a4722e37bc9d704c6273cf0761d1744a864a5ea7c03e12513a793d57b4"
+  },
+  {
+    "path": "docs/reviews/KAN-153-2D1/README.md",
+    "sha256": "a2cca87b200159f2bacfff930cd4f4ede477a01b02348ac9ae35b5cb35ce3d70"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3B/README.md",
+    "sha256": "c156f5913feb36090e81e30d30b96756d6683c2120428230a64b44a69c3ad166"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3B1/README.md",
+    "sha256": "faadd0e187d3da8598e677a8d165cbe3b39dc10a2bc5f716ad6c21e53977220a"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3D/README.md",
+    "sha256": "419864cac6e09da8fe9119220b2e7bec98e5be5524f159f48e44b04f00e6ee65"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3E/live-catalog-before.json",
+    "sha256": "14b38b7d842497fa36422b7de0083d652cc96197387492b61b40de17ce3dc952"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3E/live-rpc-before.json",
+    "sha256": "79dd69e1990df45dd1a3a318794cf8e13cb143f705b4be8e6f77816bc5380a46"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3E/README.md",
+    "sha256": "e6db31fdd19330168ccfc0409e9ebbc5f20435c5d247b582a983b29e9617e014"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3F/live-rpc-before.json",
+    "sha256": "33edd6d00bdb076b9e464dadc819813fd5ffeacee341c0c3eb92a373169e8c64"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3F/README.md",
+    "sha256": "00fcabef17489eb7d3487d85b228cb8cc16bf068aabde483537e1fc99bb70f79"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3F/verification.json",
+    "sha256": "98a9c103ddc6f18c653fc40bcd4d7eec2251f88d07b036e1bee5d9cb3d6a1fe1"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3F1/live-catalog-before.json",
+    "sha256": "5bba1b5d1ce187d3b4e440b8c1755c4f138699a264b828b84638bc7d3396c527"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3F1/live-rpc-before.json",
+    "sha256": "d75bdd3d48b0df5bdd22173f759f2b0acca33a07c86aa8a344262e19d64ef54f"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3F1/README.md",
+    "sha256": "198f9d2f9d6a56c6b0dc6c02adf0cce87881c1072bb36db5057b70757c793118"
+  },
+  {
+    "path": "docs/reviews/KAN-153-3F1/verification.json",
+    "sha256": "ed9a8a39efad6ab7f4a53546aca10fba27136b36f273fbdcb5d83b4eb7645744"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4B/README.md",
+    "sha256": "66313b91684d9177b15de0d3ca05327b0f7a7192f53447bb86ef4a0d4993173a"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4B/verification.json",
+    "sha256": "5632d7573dd0f951f4a300d54aad7f87704922d79b5129887e05ab502ec3aa1b"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4B1/README.md",
+    "sha256": "420cfac993d01fc0eaa902eacf470e6c156bcda255d951224ed5c93694d74162"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4B2/README.md",
+    "sha256": "40e60917c38fd505354f0bf7e8221fd4b20d650fd939ccee2874a9d26bc05f64"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4B3/README.md",
+    "sha256": "2cb98dac978b5d1418341027de97ca7f433aa8f17ae70e0dda315342aef0455c"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4C/README.md",
+    "sha256": "0b7bd06ea82f7a8f3cc993abd693d6bb56024eef25d67df6c279c5e9282df023"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4C/verification.json",
+    "sha256": "38503f899d8122987911e792a5dca5f1b6cf6cbb75f901711c25c51b973c3c7c"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4C1/README.md",
+    "sha256": "7f8bd95663ca22c0c1eb4881ad1aecd630129206263a824efbd8f4f91e9452b1"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4C1/verification.json",
+    "sha256": "afacef6c4a6d158f8fefdf93240145b28bd78d9e6386974943db548d98b425ca"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4D/README.md",
+    "sha256": "7d8ba59be7c5e31cb2e71367fa92848d21e5f6c243bb7a42e0cfeb7b9f473cf5"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4D/verification.json",
+    "sha256": "5e158a85f39321dce6f4c0d150f4a78bbe5651a7d960bc66cc5bbc91ae72a680"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4E/final-verification.json",
+    "sha256": "9d09914aa325b186c2b0d3b291a547ac23c876564c2a8d62126d546e612e41e5"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4E/FINAL.md",
+    "sha256": "d59ab96c7f99ca15bf0d94c19572331eea5a280de59bc662430ea831c4497f5e"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4E/README.md",
+    "sha256": "a9a86cf90e13ea99adc366537f8c885c99ebb073520e974508451a35fc86b745"
+  },
+  {
+    "path": "docs/reviews/KAN-153-4E/verification.json",
+    "sha256": "03b7a48bedd9367515fe5741ff7b81ba98ae7b37c4e1fd1e20acf320359b7fcb"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5D/README.md",
+    "sha256": "95aa3c5d0d068435c1d2ff25ba6f8179a4e01c83d42724570891cd83c0e0df22"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5E/README.md",
+    "sha256": "85fca0cf0530d362cc7d85964f2a3aace31e0ccd41a1a1e78df6878bf4558ed1"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5E/TECHNICAL-CONTRACT.md",
+    "sha256": "797421b0dfcecdee49777b396ba5887f32331ef5f6927c60a5c42bce4b0c9984"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5F/5F1.md",
+    "sha256": "a98d571b9259c549e8352872acc374bde5fd0f3899c631d5f391ae9f2534f1f2"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5F/README.md",
+    "sha256": "2f1ab422890f77da9462e9beca1c5a9d37780a504ddee5d91af93f5e95f4def4"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5F/TECHNICAL-NOTES.md",
+    "sha256": "5800d79728bf7e27ebf002376046454fd2132e3b9f8d6aade97e1e71b0b28bb5"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5H/README.md",
+    "sha256": "390f6e9397da6e4044dc1640282d8fd468d3ef9d5b740fe20e77489eab292387"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5H/TECHNICAL-NOTES.md",
+    "sha256": "1ef84b25df9b9cc4741e8e49c9bdef1c4d4a053492e3278fb01ced4c2822adc3"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5J/README.md",
+    "sha256": "afcd4772ebb72a660b67fd4ee94802171b717a25df223688f103ceb7d4c8a9e8"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5J/TECHNICAL-NOTES.md",
+    "sha256": "c29b328521344b022505db1ed4117f9d7165e284d45e33685e8c0f277a9d543d"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5L/5L1.md",
+    "sha256": "1ca689a6513b1da970541824728cb20a974bf8280c7ff27b07ea39915ed39b72"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5L/README.md",
+    "sha256": "e4578f11954238524049b490721e83a4599621b15eac3d048f8b8aaa2b711843"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5L/TECHNICAL-NOTES.md",
+    "sha256": "3758c6a9d8b38ddf36d41787867c2cebab9d2576e256d478c423b570223e07a6"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5N/5N2.md",
+    "sha256": "88103ef92b62ebec67e7af57694b595d0f6ba414d37b5d1d628ad764145ee37c"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5N/README.md",
+    "sha256": "67cd704c6886e2f7d3de06b7e46badda6811352e2c252b5f0342ff001e0b4160"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5P/README.md",
+    "sha256": "c62f7e6f535465c024d6710b0791c47187f0adeccc8eb3caf203197130ea2824"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5R/5R1.md",
+    "sha256": "161814053c4769a498c8624c44bec70060633f96b614d94f3ecbac4d849db4ee"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5R/README.md",
+    "sha256": "d37796e3a925ff56c51681720d3b3ecf3f60ecbd45921b36c03339fb32b2684d"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5T/5T1-TECHNICAL-CONTRACT.md",
+    "sha256": "dd0058d1734e9ad44639a3352b85f16c2fb196304bbe1169b4b8c0775efb9bdb"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5T/README.md",
+    "sha256": "a6de9a9327db4b07ef806b63b741a1b40dceb42e4c1458fc689c5163b114183f"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5U/5U1-TECHNICAL-CONTRACT.md",
+    "sha256": "eff0d7872c087f3119d4193016b7e95cf89b9b90af22b0c305c0d423a60bf4a7"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5U/5U3-VISUAL-COMPLETION.md",
+    "sha256": "82ae2f2fee2e2ebb719647102ae0e778868a6b0afbfec9ffc2bb87ca33eaf52d"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5U/README.md",
+    "sha256": "017c9372937137fb8a0ab74440ad3e4d5dcb26d58a42cdb80f1af7e26def2525"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5U/verification-5U3.json",
+    "sha256": "f321605b32ff7e13fe9e5a0a542f0196469933160a43642831b5eca0a3461f5a"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5U/verification.json",
+    "sha256": "3d9f313ae936e50d05f0ee6d002b0f6aa2b2bb544384c7e3e4943413a7dde5a5"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5V/5V1-TECHNICAL-CONTRACT.md",
+    "sha256": "8624281f4c39d69b0ba77da75ff7068f905f2ff2a2b6a3b8080c8cddfc7f6d08"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5V/5V3-FINAL-COMPLETION.md",
+    "sha256": "2e01a08d14cc13b546950410f3d9804205620f2367d44de2a5cd595d7f1f2a42"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5V/README.md",
+    "sha256": "5be5fbd1726c514ae1c8382f267efb780561eab8fefa1d2461c5282e34bbec11"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5V/syntetisk-sie-2026.se",
+    "sha256": "0038d7158d5eab67099c9b18b1591f1cbef18e4e012d2f2537c4059f486bf28b"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5V/verification-5V3.json",
+    "sha256": "a1fe67d1408f148de3751c3dcb656817776f1c52b6ae569f1ca686aef59cddbf"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5V/verification.json",
+    "sha256": "55509cea7d98b0add914157f32ff2095db0328e26412eae2c96739c129595ad7"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5W/5W1-TECHNICAL-CONTRACT.md",
+    "sha256": "bb14f8e2bc76c3ef2ac79ff56f2373743e65979bc193d0968b82fe5f3e6bfb2e"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5W/README.md",
+    "sha256": "3c4c28e0fabc25802893a0bfdff6873009c6f293bdc7593943dd87e712cc5055"
+  },
+  {
+    "path": "docs/reviews/KAN-153-5W/verification.json",
+    "sha256": "2e2d87241d1be6be713a39307d3a634bf3cf1b9435a28715d56bdef0e5914c72"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7A/README.md",
+    "sha256": "657c76bbaa964b0c73a3cc8a07e538e95ba1c270ea4887dbf1783d43505824c7"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7B/README.md",
+    "sha256": "6b08c683ec1226aba71b56ca84cdb273937b3cbc25857a3eb73749ee0e469b2e"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7B/TECHNICAL-NOTES.md",
+    "sha256": "3a0122d90d8fe8de8230d7bd30edf79cdae7e32bcb58bb57eedf7d1ba052c5fa"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7B/verification.json",
+    "sha256": "a1eefef8100182baac4e151cb8f241680db0363bd86cceb2d0e82205447f6267"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7C/closeout.json",
+    "sha256": "e8978c2ad4e24d232bf58d2eb94acb1ad4f11cad8f1f38f3696e41e618e1fdac"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7C/README.md",
+    "sha256": "0548936b2ded8e43e688efdb436dfa2b37ec13da807f13ffcbde1561df9e65cb"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7C/TECHNICAL-NOTES.md",
+    "sha256": "285506f0436c00043672aea4f87ab0c1075f4a46b596643df22f9a15210b8bef"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7C/verification.json",
+    "sha256": "b9365a5f4372b88e836401b20275b4ba17ec4902197d9e605f82508fbeff93a8"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7D/README.md",
+    "sha256": "76cf8b5a4d9f4e472ef11ac6909fcff38c01501adf95d00aa3189bccdc28a9fa"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7D/TECHNICAL-NOTES.md",
+    "sha256": "794e73b1415dcde7ae6cb3bf8279ed9715214434db2a3c86df30c0148775e92e"
+  },
+  {
+    "path": "docs/reviews/KAN-153-7D/verification.json",
+    "sha256": "a3199a76a6767bd4ab7fce8abf6ee96912d880b94647cc478ac617fed6a3eb14"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8A/README.md",
+    "sha256": "49ced925e87e25c1856191f9704940f38e205f638e2f779ce862e26591c140ae"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8B/README.md",
+    "sha256": "d3c4be793d573d9dc52b82568d102d2900507d6c87507e6fae782383df101725"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8B/TECHNICAL-CONTRACT.md",
+    "sha256": "0ea9959ff9c8109bee96e7b2fd019354f7920f84ecc5a496cd59bcaf86076df4"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8C/IMPLEMENTATION-NOTES.md",
+    "sha256": "85fbf4ac489ea7e84b7b1e593079df3a6d68548f67f19f32f1ff46f6456d74db"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8C/README.md",
+    "sha256": "2fb714946580d6af4a3e744b35de8330a8592dcce166e193aae8b7783534c2b0"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8C/verification.json",
+    "sha256": "47ecf041e5c287518cb2916f4af016f7508629b6639dae3a44e6da7528c25281"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8C1/README.md",
+    "sha256": "f2ee4591f6dbcb54f5ff2d4910d7c63bad25f3eecde04a17f2d8557857e85acb"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8C1/VERIFICATION-NOTES.md",
+    "sha256": "6b9a896d812527ada82aa53c266c41867d71aa3524d765f48723875efea4dc11"
+  },
+  {
+    "path": "docs/reviews/KAN-153-8C1/verification.json",
+    "sha256": "7dd1056ad0e17527782070a85228d181eaa4e96b4773176f859e73aaa71e2454"
+  },
+  {
+    "path": "docs/reviews/KAN-153-9A/evidence-directories.csv",
+    "sha256": "e576cc0482d63b4235dd2420a6f1792b24239194d49d5bf0f644d85a145c596a"
+  },
+  {
+    "path": "docs/reviews/KAN-153-9A/evidence-references.csv",
+    "sha256": "61878b31a140abaf0bd8a18b756f916bd9f0dc9318c68d341565204ee933805e"
+  },
+  {
+    "path": "docs/reviews/KAN-153-9A/inventory-context.json",
+    "sha256": "32e616471975c69b83ed42c79752de29c46a77b400adaf41f3ddec8f66d13978"
+  },
+  {
+    "path": "docs/reviews/KAN-153-9A/inventory.csv",
+    "sha256": "700449d2955f7bfba0673984cbce0c27b1f37be5dc3885403ab8e73b3fc340c4"
+  },
+  {
+    "path": "docs/reviews/KAN-153-9A/latest-source-bindings.csv",
+    "sha256": "2759d7c021f43646352400ceaa8fe4aac1570aa516eff00341c5e35d536eca3a"
+  },
+  {
+    "path": "docs/reviews/KAN-153-9A/migrations.csv",
+    "sha256": "7dd6238c9ba691ecfabefea229a63ad6be07dc32fad85f27f0c05b78a06b044e"
+  },
+  {
+    "path": "docs/reviews/KAN-153-9A/PREPARATION.md",
+    "sha256": "035196c733942eef0f710a58e95ccb7ed67553e982a4273228a3c4731eccd892"
+  },
+  {
+    "path": "docs/reviews/KAN-153-9A/README.md",
+    "sha256": "5513c1790aad0a65c86b5e5ad419266f62a99829ad32b00a2c4d502c82f7bd37"
+  },
+  {
+    "path": "package.json",
+    "sha256": "b7dfd64f8b15c727e4bbef868f2c5c488b90d476d53ab5a8600305a29242127a"
+  },
+  {
+    "path": "PROJECT_STATE.md",
+    "sha256": "d538db580e27fa3c4460bf973eb3a64833243271e8654da6bc0e9e11a8a9ec3b"
+  },
+  {
+    "path": "scripts/action-availability-harness.mjs",
+    "sha256": "d6c4ed2cb92c3f7631aed51b5dee0e8139104963368f8462a159c418af600973"
+  },
+  {
+    "path": "scripts/action-remaining-harness.mjs",
+    "sha256": "29985bc3a58bdcb876431f58a99592c8aa15b88e9bf53b71c4eb63e849953641"
+  },
+  {
+    "path": "scripts/action-settings-harness.mjs",
+    "sha256": "e499827b37416bf4d7f39b7927419602615762a1a4c357c3e61271db6195e744"
+  },
+  {
+    "path": "scripts/admin-presentation-harness.mjs",
+    "sha256": "96d8f30b7a398f3dc813ce7b22a2050057504ac917efafae49134e60132d82b3"
+  },
+  {
+    "path": "scripts/annual-review-harness.mjs",
+    "sha256": "e6a6e29b420f57e0a12fd64b19c3b9b15c3a1b002d8aaa9bb2e0d069e7f0784d"
+  },
+  {
+    "path": "scripts/apply-kan153-5e-local.mjs",
+    "sha256": "68de3628697d73767fa8a1a7303c533a501afca14f27fdfc05af8959b4e1f578"
+  },
+  {
+    "path": "scripts/apply-kan153-5h-local.mjs",
+    "sha256": "087965f61592d384bf591fce90b0a2e41c3db93d06f4ad2a3423ceba5856022c"
+  },
+  {
+    "path": "scripts/apply-kan153-5j-local.mjs",
+    "sha256": "d36ca896610578346186a47aebdeb404d1b5b76c55d8cf28ff3272e1ef450e53"
+  },
+  {
+    "path": "scripts/apply-kan153-5l-local.mjs",
+    "sha256": "8c27ad0eacf2c247854db3774c7b0416a75600bf62b62dd2fc00862bdac03dd1"
+  },
+  {
+    "path": "scripts/apply-kan153-5n-local.mjs",
+    "sha256": "7d89bebf71109d934c232d9cfd264764e5dc2376322d33ba84fdc7de2dc540ef"
+  },
+  {
+    "path": "scripts/apply-kan153-5p-local.mjs",
+    "sha256": "3418fe340e2bc5ee7a64f1cfa43a3f77d98f5173b16af13013327fcc3e8b96e7"
+  },
+  {
+    "path": "scripts/apply-kan153-5r-event-binding.mjs",
+    "sha256": "38e1d06ab1f80835d8954f352a69eba624fcf3c1c03cd4714c0c94e53509742d"
+  },
+  {
+    "path": "scripts/apply-kan153-5r-local.mjs",
+    "sha256": "708b67a98b8883180aa1b174d424b358b5f11fbd98d0db794231ddcd48349995"
+  },
+  {
+    "path": "scripts/apply-kan153-5t-local.mjs",
+    "sha256": "884ed2be3bd09437b68fecfc7794f79b5caa98b6be7d0fb9706e175c2852f692"
+  },
+  {
+    "path": "scripts/apply-kan153-5t-native-guard.mjs",
+    "sha256": "e4e2dbb597a89a3b54b2bbde835c30cc5a2f203bc0a96eb2b117d8e778105fe6"
+  },
+  {
+    "path": "scripts/apply-kan153-5u-local.mjs",
+    "sha256": "d383e7ddafc824c932dd2846209ce9e3bb0e5fdc44b5049b0b6a4c2f47f44972"
+  },
+  {
+    "path": "scripts/apply-kan153-5v-local.mjs",
+    "sha256": "482aaff08b232269a9c00e4e2bf0467963dac0fadff737610aaacd4171544c6c"
+  },
+  {
+    "path": "scripts/apply-kan153-5w-local.mjs",
+    "sha256": "e9dbce8366e2beda01716a0551d1c5b07b4ac2319158a16aa34884f3a2b25793"
+  },
+  {
+    "path": "scripts/apply-kan153-8c-local.mjs",
+    "sha256": "74221b5e59f521a6e574f62dd21ccef01ecc6f085821a97617c983402bcfd9a9"
+  },
+  {
+    "path": "scripts/asset-review-harness.mjs",
+    "sha256": "77fcba900ee5bd8663cdeb68d415daff343d4ec97eb53bc815182e1a2f17e8ee"
+  },
+  {
+    "path": "scripts/asset-status-harness.mjs",
+    "sha256": "60846f0debef887a8825a611c8f8b508d22110c01ce17551ad9485c10144aa54"
+  },
+  {
+    "path": "scripts/asset-status-presentation-harness.mjs",
+    "sha256": "422841f74dc9cd4fb9ccca402d66cbd3f03d741c1e789d4271886922a2c865cb"
+  },
+  {
+    "path": "scripts/build-kan153-5j-migration.mjs",
+    "sha256": "b007dfc8e3c501dc1a4fad03cdc9af47336c684cc475adce5b610d138fe23e79"
+  },
+  {
+    "path": "scripts/build-kan153-5l-migration.mjs",
+    "sha256": "19364564552f1fa6a165fb16cb32898989c7031706d2506bb3a1bd693d71a504"
+  },
+  {
+    "path": "scripts/build-kan153-5n-migration.mjs",
+    "sha256": "6c1a6937690baa3fe0698d3ad0ad718d1d333ad480efef1e0098706101501991"
+  },
+  {
+    "path": "scripts/build-kan153-5p-migration.mjs",
+    "sha256": "6ae03178c10224950ba09b981ab291b893dbb3dc7e9638282a2a65be6b19dfb2"
+  },
+  {
+    "path": "scripts/build-kan153-5r-migration.mjs",
+    "sha256": "549c44c56eb7e230b7793f2262fd3d6a72634102ef34281ba0748457602830aa"
+  },
+  {
+    "path": "scripts/build-kan153-5t-migration.mjs",
+    "sha256": "65d186610d6b0206a55d7df720171a7537862acbb3851fc048d2fcb9f1db8df2"
+  },
+  {
+    "path": "scripts/build-kan153-5u-migration.mjs",
+    "sha256": "3ca236a867d86cb95f775ac1cf1d29e4f5ef3ab546f965b03d8a9a45c4d1d5d9"
+  },
+  {
+    "path": "scripts/build-kan153-5v-migration.mjs",
+    "sha256": "79d26ec8b2d5855d53b79063ddd10e20a86ae19f3f65c991fad5fe33e0731baa"
+  },
+  {
+    "path": "scripts/build-kan153-5w-migration.mjs",
+    "sha256": "7b184418d00575b133717ff48a436c357109031b6cea86fcfb71c3b93acea692"
+  },
+  {
+    "path": "scripts/check-confirmation-preview.mjs",
+    "sha256": "ec3f81bd36f95a7ffc3a2bb732494843e299e209e484209d2746896e2b943e79"
+  },
+  {
+    "path": "scripts/check-economic-action-lint.mjs",
+    "sha256": "9f73f647345292d6af25f7d06ce3372e73ca349bf44aa985aa0d098c98eb7ece"
+  },
+  {
+    "path": "scripts/check-kan124-product-integrity.mjs",
+    "sha256": "9a60466aa414c93efe2727aa100919667bde69eafd89fc6f597f363f7d747730"
+  },
+  {
+    "path": "scripts/check-kan153-5e-preservation.mjs",
+    "sha256": "42573d1a066dbd6ae59b287a1a026b1ad787abec78686812ad2af90b2217c116"
+  },
+  {
+    "path": "scripts/check-kan153-5f-local.mjs",
+    "sha256": "325b0206bcfe15ab13ff83bc5ffef1547ada4530d3b73c0edb75bc83214ac285"
+  },
+  {
+    "path": "scripts/check-kan153-5h-local.mjs",
+    "sha256": "0b39af151bb00c8a397e2d1efed44d9ef0e790f8a53a481739946d350c3ef2f8"
+  },
+  {
+    "path": "scripts/check-kan153-5h-preservation.mjs",
+    "sha256": "458d6430eeb98aa91ebebb4acaf7c56afe296960c02ef619f3450162d8866613"
+  },
+  {
+    "path": "scripts/check-kan153-5j-local.mjs",
+    "sha256": "d5fd302a011361cc81438231a38079ae09d96e6902f6c9b27d7ae52dd44896c6"
+  },
+  {
+    "path": "scripts/check-kan153-5j-preservation.mjs",
+    "sha256": "578ccc3dd3e5bbe487a747f8076d3a917486475fe7a6d42af078939fae46a579"
+  },
+  {
+    "path": "scripts/check-kan153-5l-local.mjs",
+    "sha256": "476bddc8346bff4b987c4d57995fad0818599f9c103035515e8e5f2838e7e5ee"
+  },
+  {
+    "path": "scripts/check-kan153-5l-preservation.mjs",
+    "sha256": "f8494534091c4a804e2440c5445b2b12b48131cc695ca2d1cce3108c9d439c99"
+  },
+  {
+    "path": "scripts/check-kan153-5l1-visual-preservation.mjs",
+    "sha256": "d24ad3e57ccd93a980e75e30ba7c3268da6a47c692384976f0625cdb311d27c7"
+  },
+  {
+    "path": "scripts/check-kan153-5n-local.mjs",
+    "sha256": "e3e15e96ca0f12d91263937c1f66e54cfb62bdb5e0dcc68374a77d87f010e944"
+  },
+  {
+    "path": "scripts/check-kan153-5n-preservation.mjs",
+    "sha256": "3b663d95d5d6936ff5668e18c3ac0c9487888136e329167ad732ce1d3b19c2e3"
+  },
+  {
+    "path": "scripts/check-kan153-5p-local.mjs",
+    "sha256": "376527fe5447017bdba74dbf4c07a1038117d02af068253524f1f0c4f3d1058c"
+  },
+  {
+    "path": "scripts/check-kan153-5p-preservation.mjs",
+    "sha256": "8f9b60a58fc867197514e0122dac127258beb081c059907ed6dbde01fd2f0d31"
+  },
+  {
+    "path": "scripts/check-kan153-5r-local.mjs",
+    "sha256": "14851b92087ad6705e5d79a3930e6b3c1c382a64c20b3e7b6a43d9c7d95112ef"
+  },
+  {
+    "path": "scripts/check-kan153-5r-preservation.mjs",
+    "sha256": "6a469cbef268082800381704f82be878bd6d4e719762872029178f4f8bd5e934"
+  },
+  {
+    "path": "scripts/check-kan153-5t-local.mjs",
+    "sha256": "bf774efdf7bc1aaf1635e7ad979648af83be23229819beab2e25604fe45eaee4"
+  },
+  {
+    "path": "scripts/check-kan153-5t-preservation.mjs",
+    "sha256": "7a02e3634164f67ca7f4867a87930332b2e6135add85b2cb73bc8a02e9e61eee"
+  },
+  {
+    "path": "scripts/check-kan153-5u-local.mjs",
+    "sha256": "537859d95a395248929a94d03e217e30c84b96181d2a07505258273fdf59e4d4"
+  },
+  {
+    "path": "scripts/check-kan153-5u-preservation.mjs",
+    "sha256": "0bc96e5c3c36d43325881ed2f05c924e82d9f478eda39e238e9a7021c82874db"
+  },
+  {
+    "path": "scripts/check-kan153-5u3-local.mjs",
+    "sha256": "c13b843402e91679bd4fa08819e18c13957c8c9809f4438fef1a185b025f1f67"
+  },
+  {
+    "path": "scripts/check-kan153-5v-local.mjs",
+    "sha256": "f4c62d1a7523c4f1353c11f9098c5e6b7b6fba4ca2d3589d38faa7af96468648"
+  },
+  {
+    "path": "scripts/check-kan153-5v-preservation.mjs",
+    "sha256": "e210fcc3b7a1cb2580f4dc51ceb6d7d4f191c92dc4fd639b1d669bd9ffe8585e"
+  },
+  {
+    "path": "scripts/check-kan153-5v3-local.mjs",
+    "sha256": "1688bd5baef62ae486519938aa2ed34e943db5df21348b5d90967595b8edd1dd"
+  },
+  {
+    "path": "scripts/check-kan153-5w-local.mjs",
+    "sha256": "ed376d3c98fde9ee2625effd93a9a2fbbc15f91071faf7a389e199dead2af87c"
+  },
+  {
+    "path": "scripts/check-kan153-5w-preservation.mjs",
+    "sha256": "7d88c515d656c74bf9cea88d0065d7abb2b7b9675cacd1278fe8615026d95486"
+  },
+  {
+    "path": "scripts/check-kan153-8c-preservation.mjs",
+    "sha256": "e40898613ce3ff5efecc13a6ce85835e8e39a9eca4f428ef682778f28a78f2bf"
+  },
+  {
+    "path": "scripts/check-native-dialogs.mjs",
+    "sha256": "b5e07d645cc196453a964debc5194c314866b91c0a462c332eef421dc4ebd573"
+  },
+  {
+    "path": "scripts/check-overview-detail-preview.mjs",
+    "sha256": "bf50e3ea74a70a1ce7111882e643a6bc6a4f8e4b6d7d2ed85169e5c56b290bf6"
+  },
+  {
+    "path": "scripts/check-purchase-payload-preservation.mjs",
+    "sha256": "2bb0189ca00dbd0df9cb438d776f2e731902575d6942922c2542d758cf12279b"
+  },
+  {
+    "path": "scripts/check-result-notice-preview.mjs",
+    "sha256": "53edb8fe16708326c583d17e7e080212ca535f6be3d3432650139f998488a2ad"
+  },
+  {
+    "path": "scripts/confirmation-harness.mjs",
+    "sha256": "68acc9b90a4f56acedfb6f9dcbc33e135f0fcc7956222b76cd09192c39df6eb9"
+  },
+  {
+    "path": "scripts/confirmation-source-contracts.mjs",
+    "sha256": "eb77eebaf5cbf6f7adabf93d265105ebed2757284757b29c1122b5a7b8ad3df5"
+  },
+  {
+    "path": "scripts/correction-review-harness.mjs",
+    "sha256": "2e3b5766417ea514851c9b046ea0e7b089323121ad497021da4781cabd461dd2"
+  },
+  {
+    "path": "scripts/economic-action-harness.mjs",
+    "sha256": "b6516e254ccd7233000bc27d84e57d899974e9f5ab8f1553147571f8605818da"
+  },
+  {
+    "path": "scripts/foreign-review-harness.mjs",
+    "sha256": "5029eeb472e5084c0764a4762feee221eb4af00849fcb180f44b47d269fcea32"
+  },
+  {
+    "path": "scripts/invoice-review-harness.mjs",
+    "sha256": "80f8910f553a749fcc47206246ac37ed95b7eab403306f334d898b17944fa098"
+  },
+  {
+    "path": "scripts/kan153-5d-db.mjs",
+    "sha256": "eddaa28f67630be2ae969bc0034f141f41907edb06ce83292d9ee13bcb63e490"
+  },
+  {
+    "path": "scripts/kan153-5h-db.mjs",
+    "sha256": "554516608ed9411028c2168716795302f0681d8766b36b729af1f0efbab2e314"
+  },
+  {
+    "path": "scripts/kan153-5j-db.mjs",
+    "sha256": "b09465051bcd490f563bcee611f6324987c59aafce0f9bf7cd8e7e22f910e421"
+  },
+  {
+    "path": "scripts/kan153-5l-db.mjs",
+    "sha256": "5de341dddd9e9c71be2770470ecef25f0d5f24dfbef066d6949d0fed5bfb2aff"
+  },
+  {
+    "path": "scripts/kan153-5n-db.mjs",
+    "sha256": "19e88924a6c04bea938613de80ffc429525e85a1ce5b7da2a738e2ee4e7dd683"
+  },
+  {
+    "path": "scripts/kan153-5p-db.mjs",
+    "sha256": "307916788751ac4d63ee54ada0de447ccb839bc6c6bceb1a16b66e1ef3c10102"
+  },
+  {
+    "path": "scripts/kan153-5r-db.mjs",
+    "sha256": "e74c2c88578ee579008c758f19fc718417c0a73a4f4011ede688a1c95a370e79"
+  },
+  {
+    "path": "scripts/kan153-5t-db.mjs",
+    "sha256": "3f6633a9396c31af72be164f16c81588cdaca878c4ba86cde46ab5bdf6315599"
+  },
+  {
+    "path": "scripts/kan153-5u-db.mjs",
+    "sha256": "5d76841cf784a2588c34a91f838972478135f89e91f2ace1422de1cddecc404d"
+  },
+  {
+    "path": "scripts/kan153-5v-db.mjs",
+    "sha256": "64a0768755669c2607540fead127cbb40939ea61adf10ce4cc9d798d7f61bb8b"
+  },
+  {
+    "path": "scripts/kan153-5w-db.mjs",
+    "sha256": "006e4feb5c90c17382ac45a51daafc312f69b99c7fc6442f97dffce2e42c8d66"
+  },
+  {
+    "path": "scripts/kan153-8c-db.mjs",
+    "sha256": "5b73a8e9e783ec9c36771e9b09e7c7868abd0437da4c61a4315de4966eb0a223"
+  },
+  {
+    "path": "scripts/kan153-8c-status.sql",
+    "sha256": "4a158bb9d4f9243783528abc2220e1770b98ea7a9c7ded295f1128bd68e99f73"
+  },
+  {
+    "path": "scripts/kan153-8c-workers.mjs",
+    "sha256": "3e44cf057066e5024df5dab0a65bd470ca5df153a3fd785deb532aa001f06664"
+  },
+  {
+    "path": "scripts/ordinary-review-harness.mjs",
+    "sha256": "fbebc58e47f089239eef724a07e60de0fecb508772e268efdf51824fa4c5d779"
+  },
+  {
+    "path": "scripts/overview-detail-harness.mjs",
+    "sha256": "32855bad92282de5762870cebf847e43082a1d77dc51510450e1e21ef1ee829e"
+  },
+  {
+    "path": "scripts/periodized-review-harness.mjs",
+    "sha256": "86354e6d9703e6d2cbefb0eafa9dce7dcfeda5457fcd74e3932f95b77d0a9bcc"
+  },
+  {
+    "path": "scripts/prepare-kan153-3e-migration.mjs",
+    "sha256": "af994047f2f87de0f8309672043071d5b2a4345e33b5a8aaceafff7b21f2e7d8"
+  },
+  {
+    "path": "scripts/prepare-kan153-5d.mjs",
+    "sha256": "b10084f156b31f0328828522919485dca2926eb33484ee59d524d7ccaded9fe9"
+  },
+  {
+    "path": "scripts/prepare-kan153-5e.mjs",
+    "sha256": "638d14ed343bc7ec9e8c89c6e490e3ac22acaf52e7819a911a604ce66a4c6a54"
+  },
+  {
+    "path": "scripts/prepare-kan153-5h.mjs",
+    "sha256": "a5e68650a2eacf06c7d59dcfa64a7881e810433203e5825be7436c441ebd109a"
+  },
+  {
+    "path": "scripts/prepare-kan153-5j.mjs",
+    "sha256": "767365833f3f36278e1b55bcac4bac1d30e6cf6ffe0583497f7e09454623bbaa"
+  },
+  {
+    "path": "scripts/prepare-kan153-5l.mjs",
+    "sha256": "a4b76887cdae148b9b6416c8f21b147663f43225234b7d7fbc5203846f78f52d"
+  },
+  {
+    "path": "scripts/prepare-kan153-5n.mjs",
+    "sha256": "cdc1712e9210b065bc413810f9872a0270df6b66799f3c415ad641701e2ee8da"
+  },
+  {
+    "path": "scripts/prepare-kan153-5p.mjs",
+    "sha256": "89501c2d79128facfcafeca39f5bbef257c5b09950c7d2c9bc2ef3ffd9503f67"
+  },
+  {
+    "path": "scripts/prepare-kan153-5r.mjs",
+    "sha256": "81c7394896c691d55ca2f4c5bd6e6b5765ec86f1bbebf3bfbaebc42ea6d404f4"
+  },
+  {
+    "path": "scripts/prepare-kan153-5t.mjs",
+    "sha256": "a668ba34d600eaeb31c31d754340a594f804d41881dab01401bb541a3d15f00f"
+  },
+  {
+    "path": "scripts/prepare-kan153-5u.mjs",
+    "sha256": "f077bee8b07f775237220311307ad662d1942fffe025cc2fe2b10dd9dff1a1a1"
+  },
+  {
+    "path": "scripts/prepare-kan153-5v.mjs",
+    "sha256": "ca2a196ae31ad3135098914aced038456c4c05b5a904a013ed0bbd3948373643"
+  },
+  {
+    "path": "scripts/prepare-kan153-5w.mjs",
+    "sha256": "282e09c891e1a9432ed5bc431dd93536af2caefb6eef895d878a36f2c4339c40"
+  },
+  {
+    "path": "scripts/prepare-kan153-8c.mjs",
+    "sha256": "4ab918fb613dc9d542e50b6c142d9dbcb177b3abafe65452b038a781c5aeae91"
+  },
+  {
+    "path": "scripts/preview-action-availability.mjs",
+    "sha256": "ec830313b4fce87b882cdf77679d6bebb7f128211858915318e8acb1014ced12"
+  },
+  {
+    "path": "scripts/preview-action-remaining.mjs",
+    "sha256": "608092f9116fc7183778b2f3b17bd2faa1685438269d262477221d309a55c80c"
+  },
+  {
+    "path": "scripts/preview-action-settings.mjs",
+    "sha256": "f02a3864ecd414254d45948b04fb297d14778a6314268c2f4a6e6600114b3589"
+  },
+  {
+    "path": "scripts/preview-admin-delete-safety.mjs",
+    "sha256": "33778206c4036db26761c1b6be32681ebdd8f5c933a2739baa75d25d4c1e5714"
+  },
+  {
+    "path": "scripts/preview-annual-review.mjs",
+    "sha256": "3aeea5ac382252b22893dd37e17c554b692f859ce70ed1607e6a5f51d77b1bb8"
+  },
+  {
+    "path": "scripts/preview-asset-review-visual.mjs",
+    "sha256": "a6b1a26b2ddabe075e00f62936bb4e43117fd32ce3385c8203d6c54561f90afb"
+  },
+  {
+    "path": "scripts/preview-asset-review.mjs",
+    "sha256": "6dfa8347dece3823f9a6ceba3270a1161da1252f1d5e18f9cd306ae3cf23dc1d"
+  },
+  {
+    "path": "scripts/preview-asset-status-presentation.mjs",
+    "sha256": "f490296cb8a9c201f9d744c9fb4586328cfcc48fd3259e505e3ee2cde3678067"
+  },
+  {
+    "path": "scripts/preview-asset-status.mjs",
+    "sha256": "54c1450e64dc823b77e48cebf2f210ef4bc41bee19de5381f72a64a152de426b"
+  },
+  {
+    "path": "scripts/preview-clear-drafts.mjs",
+    "sha256": "6e585ccdeaa5e5e27af96c73b247c7cac2f96103b57b06182eb0ce3872ef6bed"
+  },
+  {
+    "path": "scripts/preview-confirmations.mjs",
+    "sha256": "fd7053cd150554dac272c4a5c80da5694c732d5c55c61d2ec8e8150dfa9423be"
+  },
+  {
+    "path": "scripts/preview-correction-review.mjs",
+    "sha256": "bd93532939ebc71d99149ec8a1f5b57bfe60317402c1880b4e8ac9226d1b6431"
+  },
+  {
+    "path": "scripts/preview-economic-action.mjs",
+    "sha256": "f803cadbf49bb58581d14e43c74d2bd7464713c29fcb1df9726d322aa10297da"
+  },
+  {
+    "path": "scripts/preview-foreign-review.mjs",
+    "sha256": "f7bb900f7c29e00a14c3025bc10eb961ea3197d019932b808cf307ebd11d51f9"
+  },
+  {
+    "path": "scripts/preview-invoice-review.mjs",
+    "sha256": "cb09a3bb309aa7dee2c53bcf9f54fe381f5992bfc8bfdd4cd98385d4781ab018"
+  },
+  {
+    "path": "scripts/preview-kan153-protocol.mjs",
+    "sha256": "8741abfc77f0ee0be97ea275b727d7bd2704651451f0d847b336a61c3e95dc7c"
+  },
+  {
+    "path": "scripts/preview-ordinary-review.mjs",
+    "sha256": "112b32c06b69e31daa5c7268661f911a9555a4c926d35246e43ced9f1bb1c70c"
+  },
+  {
+    "path": "scripts/preview-overview-details.mjs",
+    "sha256": "241b340dcbaf79a6a0365ca5fe1c1c2c3eedfa17b9400fc91b9eea457b3a8fc0"
+  },
+  {
+    "path": "scripts/preview-periodized-review.mjs",
+    "sha256": "015901e98634ded1984dd4160646b8668f3d43775e3b6b6ad211e69d7e310943"
+  },
+  {
+    "path": "scripts/preview-receivable-review.mjs",
+    "sha256": "385227711c34d7d45c0d796c08f75b57e9895f6b25fa6ae62d4902c87a5981ad"
+  },
+  {
+    "path": "scripts/preview-result-notices.mjs",
+    "sha256": "9920b2b84c94d61d1601a03f361b1305e3000f28f518cf0a47b444f93a18940a"
+  },
+  {
+    "path": "scripts/preview-sie-review.mjs",
+    "sha256": "833c940af202de5e593cc01a571c6630d3ae505a800ee7de3cf28ffaebd45ea1"
+  },
+  {
+    "path": "scripts/preview-supplier-review.mjs",
+    "sha256": "be24943c47e2ed93677a1eaf9d9faad8b31ca6233c97353c7fadd5fac27d4ec0"
+  },
+  {
+    "path": "scripts/preview-vat-review.mjs",
+    "sha256": "8e343945e1727e900e7c671807e9f6c66083e0e32e710142e48727620911b593"
+  },
+  {
+    "path": "scripts/product-candidate-approvals.json",
+    "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  {
+    "path": "scripts/receivable-review-harness.mjs",
+    "sha256": "637003585839c397959b1f86ce0da5bc3d3b8c306b8032e50bf67762a609a130"
+  },
+  {
+    "path": "scripts/repair-kan153-5n2-attempt.mjs",
+    "sha256": "130384d1a9f03aad87717c7f5c90362cc74b40d23c952d9dadcb0e6f4ab3941d"
+  },
+  {
+    "path": "scripts/result-notice-contracts.mjs",
+    "sha256": "9aaf7a69233a6a10aa3a6e7d25ce888eb1f5d62e064aea4ec84ee44894e9c894"
+  },
+  {
+    "path": "scripts/result-notice-harness.mjs",
+    "sha256": "58ad0f10ea089b9170d77b40d87d200f960b9c09f7d597d82e2800d228217ed8"
+  },
+  {
+    "path": "scripts/seed-kan153-5l-rules.mjs",
+    "sha256": "f7962e3effee63072f729932ad99c147c9f0a3e285ac8fed211d2afdc2b93db3"
+  },
+  {
+    "path": "scripts/sie-review-harness.mjs",
+    "sha256": "7c1e07fc5233654949950a34f26f546b4713148c7912aff1f0125298a8d1c4be"
+  },
+  {
+    "path": "scripts/supplier-review-harness.mjs",
+    "sha256": "bdbbd56909ce4e07bd4e1c19cc7803234a941a10e3327957c2d6f0440070ccd9"
+  },
+  {
+    "path": "scripts/test-action-availability-model.mjs",
+    "sha256": "e50f2695218effe85996c19969dcd6281c9c50d6d54a0483adf0093825ebb218"
+  },
+  {
+    "path": "scripts/test-action-availability.mjs",
+    "sha256": "7fc829aa533905e80ae82717cc1ed58f099f0fc181da1cc694c197f630a83421"
+  },
+  {
+    "path": "scripts/test-action-remaining-guards.mjs",
+    "sha256": "70bd5104c4ca29e675cfa8175823c975b3b60f4671a417274713956856b0b3b4"
+  },
+  {
+    "path": "scripts/test-action-remaining.mjs",
+    "sha256": "40d257f398f658790f42d30eaaea91f793953683ea80510eafd6859c718536d8"
+  },
+  {
+    "path": "scripts/test-action-settings-acceptance.mjs",
+    "sha256": "09d0e1a12a1edcf41e669483278444f9ca4e014daba16cea1a82889886c1e48f"
+  },
+  {
+    "path": "scripts/test-action-settings-guards.mjs",
+    "sha256": "449f594dc915641454f35be549022a3c5290575a89d6e18901d19f68ac75eab8"
+  },
+  {
+    "path": "scripts/test-action-settings.mjs",
+    "sha256": "ae5baf820e08077e3fc599f6e34992d6b1df26f0bab9f7062898285d6c6b8eda"
+  },
+  {
+    "path": "scripts/test-admin-delete-dry-run.ts",
+    "sha256": "a44f1fd2bd52d92dde120e95af25901c7b2b378983275c2bdc36a4c0504451d2"
+  },
+  {
+    "path": "scripts/test-admin-delete-safety.mjs",
+    "sha256": "a4345bb76ec9e78efad6be6d51ba4f2b6e8716d56dfac4d5773321a9d7140b1c"
+  },
+  {
+    "path": "scripts/test-admin-presentation.mjs",
+    "sha256": "a4345bb76ec9e78efad6be6d51ba4f2b6e8716d56dfac4d5773321a9d7140b1c"
+  },
+  {
+    "path": "scripts/test-annual-depreciation-review.mjs",
+    "sha256": "d266fa0be185ad2e2402ba8c4c88f5b8d0af224bced01498e510de63f22775c8"
+  },
+  {
+    "path": "scripts/test-asset-status-presentation.mjs",
+    "sha256": "383406be1f091e9876b19d986866f32043b56330142dc7f3ca28e773a81d690a"
+  },
+  {
+    "path": "scripts/test-clear-booking-form.mjs",
+    "sha256": "eb1f55fae2f8d8d547baa93fcea9cc71ceea4f85eba0b9cadedd7a6628cf4e87"
+  },
+  {
+    "path": "scripts/test-clear-booking-presentation.mjs",
+    "sha256": "73ccefb14459a39b4d76d527bd0be62673b2f9c1b400421995d4fa84ee47a603"
+  },
+  {
+    "path": "scripts/test-clear-drafts.mjs",
+    "sha256": "b6015a296036f4e9c97d9fe87ddd68507c375713d2a5dee995e640bfdb1e348f"
+  },
+  {
+    "path": "scripts/test-confirmations.mjs",
+    "sha256": "f5ead88ee8335283d59a5396f09465883aa5f460fbfec59a8bce810b7deb57b6"
+  },
+  {
+    "path": "scripts/test-correction-review.mjs",
+    "sha256": "17841c29409afa36f8d799fa8cc30c2db988e55b27c7d3722049f557cff66891"
+  },
+  {
+    "path": "scripts/test-correction-year-attempt.mjs",
+    "sha256": "f59c70a574eae3b86ba65baac335febba6fcd7c6dd4240399988e09449ca4ec7"
+  },
+  {
+    "path": "scripts/test-correction-year-browser.mjs",
+    "sha256": "4a0a2f6666ae1b085b7ff1968b5a85900760fa25b7afdbf3de7606fc41d4a373"
+  },
+  {
+    "path": "scripts/test-economic-action-browser.mjs",
+    "sha256": "7134494e5a64f95c4d56b8196579bde89626e4fe62f904621f3165ce83f1eb0f"
+  },
+  {
+    "path": "scripts/test-economic-action-invoice-browser.mjs",
+    "sha256": "0e103a326a81a52070db2f534f709c767be2c8747ff5ad6217157d297fb1b250"
+  },
+  {
+    "path": "scripts/test-economic-action-wording.mjs",
+    "sha256": "2ed3c2cf360383c0058b02a6be563bb5d288e8d3c66665e951178c72defaddb8"
+  },
+  {
+    "path": "scripts/test-economic-action.mjs",
+    "sha256": "97e98de2226c8458de0b0cb645e8fb384a6803c4271e3a0d32203b8938467d4c"
+  },
+  {
+    "path": "scripts/test-invoice-booking-attempt.mjs",
+    "sha256": "4f75435595e08c2c787b1eb3ebf0c16239e3057363f501e38137884c88e35d66"
+  },
+  {
+    "path": "scripts/test-invoice-booking-browser.mjs",
+    "sha256": "f9a5d743a4131fef66cee8e23a7dca790140e9e418cf6f91fbc8b89422736e7c"
+  },
+  {
+    "path": "scripts/test-invoice-result-copy.mjs",
+    "sha256": "c85ddb4236d19eb77c61c88ee04fa4620996c3a59551adbb023dedb159c409dc"
+  },
+  {
+    "path": "scripts/test-kan124-correction-ui.mjs",
+    "sha256": "a4c9ef4d5464d0843df01ffdb4ac10e9df8fef70d8e385d444c100022e88e075"
+  },
+  {
+    "path": "scripts/test-kan129-correction-history.mjs",
+    "sha256": "8cfc638be9ab3ca398ab4c0456dbaffd5a521bd98eae28d8ed3b02b3fb8c3d3d"
+  },
+  {
+    "path": "scripts/test-kan153-3e-accounting.mjs",
+    "sha256": "c2ad1c2c609247b1d0e2b7882dd341320f5b3d149a93f7bf5d33920685dcf650"
+  },
+  {
+    "path": "scripts/test-kan153-3e-db.mjs",
+    "sha256": "c8356a7423d3e8d71c7d634e38d7cda6374fd64cbbc63de41dd12706ad4b2040"
+  },
+  {
+    "path": "scripts/test-kan153-3f1-db.mjs",
+    "sha256": "c945aa5a9349e2e8b1067cded63f5eae86f350f0633fe4bc0df83f8931b03162"
+  },
+  {
+    "path": "scripts/test-kan153-5d-integration.mjs",
+    "sha256": "a562f1c49f78885424031eb5271553e7d04ec2238a86ba7c4248d6b87af539b2"
+  },
+  {
+    "path": "scripts/test-kan153-5d-reference.mjs",
+    "sha256": "a351f389e360e82f042cf96f2f622624dfb2a37d2f43cf4a616f50c328465e34"
+  },
+  {
+    "path": "scripts/test-kan153-5e-review.mjs",
+    "sha256": "1a0985cb7b2a605106bc62a41ddab80180208f2d910c02edbb2543311dad1e4e"
+  },
+  {
+    "path": "scripts/test-kan153-5f-browser.mjs",
+    "sha256": "785ea18634b3703451b36f4e8925e18be8ee113a9be6a1c6ddd979ae8c47b0e9"
+  },
+  {
+    "path": "scripts/test-kan153-5f-contract.mjs",
+    "sha256": "6d590f5bf2942a4a4bff684d90d05f6405537221d13bacb958daf885db69e7f0"
+  },
+  {
+    "path": "scripts/test-kan153-5f1.mjs",
+    "sha256": "e11e98b2273ffc66b76fdeaa8c721a177989b40490a13b3e12371900928ef37c"
+  },
+  {
+    "path": "scripts/test-kan153-5h-browser.mjs",
+    "sha256": "3c11d1274f4c74c2060e35b34a9574b833e72a5ff51857b67073635b6262cca0"
+  },
+  {
+    "path": "scripts/test-kan153-5h-contract.mjs",
+    "sha256": "0add7822b49094075ce67c1a94f5133a2a9eece03f3ec2c56bc3541f0ac9b5b7"
+  },
+  {
+    "path": "scripts/test-kan153-5h-final.mjs",
+    "sha256": "c7825d8352660a86e9e33cc8cfd628f3f02b61e191a6a9dbf776d23a21dad7de"
+  },
+  {
+    "path": "scripts/test-kan153-5h-integration.mjs",
+    "sha256": "f32e58294920719c4ef6fa5762863d64ee02840495687881a1e528983af074a9"
+  },
+  {
+    "path": "scripts/test-kan153-5h-reference.mjs",
+    "sha256": "cf03c7da8e8301f31f19176f45393f672f22d34ecbce4fa524e317fd81c7efff"
+  },
+  {
+    "path": "scripts/test-kan153-5h-review.mjs",
+    "sha256": "0641959b9085527495d9e9ed0ba79ed42668d850f2dee6f3b07415fb5eded784"
+  },
+  {
+    "path": "scripts/test-kan153-5j-browser.mjs",
+    "sha256": "f5c026909993b4db63f8fc9f00dd3ed874e8873b4e287b8c8bd6af3867026bfb"
+  },
+  {
+    "path": "scripts/test-kan153-5j-contract.mjs",
+    "sha256": "ce0700f4d90dcd45682833acdebe0ec0b65bbb75bbad374b0fee9a4f96fbe528"
+  },
+  {
+    "path": "scripts/test-kan153-5j-final.mjs",
+    "sha256": "67ea4e987efa52ae6f1ddcd721102e93c65aff1b6ad67e5838f2aacfb255cdc8"
+  },
+  {
+    "path": "scripts/test-kan153-5j-integration.mjs",
+    "sha256": "1c950b8eb4f3a87645c0150b61a6149b1cb4e018f90dd71951fe229db516098a"
+  },
+  {
+    "path": "scripts/test-kan153-5j-recovery-browser.mjs",
+    "sha256": "1c2576315dadcbdb3936fe24f2e2f298c3c605ebd7b1ba2d40ba691d55c0fae1"
+  },
+  {
+    "path": "scripts/test-kan153-5j-reference.mjs",
+    "sha256": "f274ca898391533e7b264e922e71a7d303e2a788e86367a58a4a8c9bedae8975"
+  },
+  {
+    "path": "scripts/test-kan153-5j-review.mjs",
+    "sha256": "36457af168c6779d1a0f04f5cabda10654044859bf2d4f210c0a32ddf620c740"
+  },
+  {
+    "path": "scripts/test-kan153-5l-browser.mjs",
+    "sha256": "eb12fa78e45ec3c23559dcc5531dc15a470e37f769547d0e8d9082bf8b2bb04c"
+  },
+  {
+    "path": "scripts/test-kan153-5l-contract.mjs",
+    "sha256": "be3ba4f7084b63e178fe5536a9a92f6452ddb1f13d48113dc73a46a6162185a2"
+  },
+  {
+    "path": "scripts/test-kan153-5l-integration.mjs",
+    "sha256": "c18267d889a0abc69f55aac10b9680443f9c89911d324df92690cce884bf96b5"
+  },
+  {
+    "path": "scripts/test-kan153-5l-recovery-browser.mjs",
+    "sha256": "8b7afc31b5b6a66cda0e7cb6733138231b597f3cc535c5e75aa4b6d1369d48c4"
+  },
+  {
+    "path": "scripts/test-kan153-5l-reference.mjs",
+    "sha256": "1921d5366d5d8ced7e9c4283d366ce0f18a9479ab65fb647f2382ae49192e521"
+  },
+  {
+    "path": "scripts/test-kan153-5l-review.mjs",
+    "sha256": "2d57d666700f9ed2d77e0ad7186cdaf60a7f1bcd21f449f42ddb2386833d4bc8"
+  },
+  {
+    "path": "scripts/test-kan153-5l1-visual.mjs",
+    "sha256": "cd4702aae1ce688e2ca84e0c771bfecad5be17859c139224921f524d453d3d18"
+  },
+  {
+    "path": "scripts/test-kan153-5n-browser.mjs",
+    "sha256": "12a3f865d1a763eb804c71c2b3d8688b0f9b83df29f0b2495e68adb867dbb285"
+  },
+  {
+    "path": "scripts/test-kan153-5n-concurrency.mjs",
+    "sha256": "bc2cd8d49f352b111448faa3393a5ac200990c105772ed76ab379b72a38d8b19"
+  },
+  {
+    "path": "scripts/test-kan153-5n-contract.mjs",
+    "sha256": "904d66bde3bd5230f77ca50e94133cee43645c22005a4fea7b2c658182a053b6"
+  },
+  {
+    "path": "scripts/test-kan153-5n-final-browser.mjs",
+    "sha256": "88f59b812d3688e9cac2afda0df15f32f3890e5931e204734850ab9c9a1bbf3c"
+  },
+  {
+    "path": "scripts/test-kan153-5n-integration.mjs",
+    "sha256": "b26c3e04c0814847b46ba31e64674e71f97fca85ebfe8e4b2edc36b9f1443f24"
+  },
+  {
+    "path": "scripts/test-kan153-5n-recovery-browser.mjs",
+    "sha256": "8e794c45289168c18e48fdfc283800b06894ecdb2fa513e2fb73feba92f25f9a"
+  },
+  {
+    "path": "scripts/test-kan153-5n-reference.mjs",
+    "sha256": "88d02aa08c25d06267d6139ed5f61a0a95b4b4ce06a4b706b2c089e7f776bbd1"
+  },
+  {
+    "path": "scripts/test-kan153-5n-review.mjs",
+    "sha256": "ee720f8a8d355c01576423aab1e4f3ed9328544dcca09367095e7ea21dc901ca"
+  },
+  {
+    "path": "scripts/test-kan153-5n2-preview.mjs",
+    "sha256": "e36985074db373521bec29c15f24616a88fb1c1cc6be236a161b076cf2afff15"
+  },
+  {
+    "path": "scripts/test-kan153-5p-browser.mjs",
+    "sha256": "cb3e6b01e2dc1b27f3b8ec34475889efc93e0c022aee500c5c48e90899ea1974"
+  },
+  {
+    "path": "scripts/test-kan153-5p-concurrency.mjs",
+    "sha256": "2d9de167ce757b364357330e29a8bf7817f460ecf86879551c4ec6d2ad2253f3"
+  },
+  {
+    "path": "scripts/test-kan153-5p-contract.mjs",
+    "sha256": "86a5e4c1b70eb1a230eaf19fdeb52feb3b80b8de48449137d95331d0f36da38f"
+  },
+  {
+    "path": "scripts/test-kan153-5p-final-browser.mjs",
+    "sha256": "70dcef3ee1422f364b2d2a1a4bbf7702bc3b549446e5f73da1af2f4c7dcb3f15"
+  },
+  {
+    "path": "scripts/test-kan153-5p-integration.mjs",
+    "sha256": "8c9037a338d43bee7ce6d17aa9ffc17296cbc12a6b888bb4dae1bd22d4771d3d"
+  },
+  {
+    "path": "scripts/test-kan153-5p-reference.mjs",
+    "sha256": "5bae2a2d5c7477057687b1ce77cc5c8f12273986792e04e24788a56c162ce40f"
+  },
+  {
+    "path": "scripts/test-kan153-5p-review.mjs",
+    "sha256": "93e4a688c6cffdafb61e0d037485a828c14ebb6c545b5dae5a57bb75f3690410"
+  },
+  {
+    "path": "scripts/test-kan153-5r-browser.mjs",
+    "sha256": "fa49e552b97282cc0b083e06de231714ffa6151e35eeed72d1b654eae39c1d86"
+  },
+  {
+    "path": "scripts/test-kan153-5r-concurrency.mjs",
+    "sha256": "3cebf8397d25b4182617a9e0d5121111494862e6984e1f0e3c97017784a84dc2"
+  },
+  {
+    "path": "scripts/test-kan153-5r-contract.mjs",
+    "sha256": "e402d7de6cab7e4afd144b0f6901ffdcff69c22a54fbef0c2b4660e49a95cdb7"
+  },
+  {
+    "path": "scripts/test-kan153-5r-final-browser.mjs",
+    "sha256": "b63be7dc01f6b3bcfe22bb88f24e6fca8bd737839bf2b1b0658c77bbd74b3e94"
+  },
+  {
+    "path": "scripts/test-kan153-5r-integration.mjs",
+    "sha256": "1b6f1689e06047b01d6caa45f6dac0a6273041c396784e2c785684af89508464"
+  },
+  {
+    "path": "scripts/test-kan153-5r-lifecycle.mjs",
+    "sha256": "1acd7d5a77d14582d5bdc0432bdd20a3f3282e5021f77c77fb05e7b1ea573714"
+  },
+  {
+    "path": "scripts/test-kan153-5r-reference.mjs",
+    "sha256": "a5f48e18d3f7d7e83d3d47bf4d4afef6af8ab38ea5a9b89d98c999f3cb53dd8a"
+  },
+  {
+    "path": "scripts/test-kan153-5r-review.mjs",
+    "sha256": "1598b24d0aa52456ba8e2533024d23f2e66f44ba3063a7fdec8ae86a390773f6"
+  },
+  {
+    "path": "scripts/test-kan153-5r-size.mjs",
+    "sha256": "90dac7585afeb41342a473ea3957a37bca5baad7cc9127329ae85257a1a29543"
+  },
+  {
+    "path": "scripts/test-kan153-5r1-browser.mjs",
+    "sha256": "84b2eab63a4fc4134ced1ed2f9a1376bdb5e7c908c8abdfdae9aeeb7b0142237"
+  },
+  {
+    "path": "scripts/test-kan153-5r1-visual.mjs",
+    "sha256": "b2ccb62d3d33153a523eec7c9a14611d146f31e7b81d5c9569959ce5c9622ad6"
+  },
+  {
+    "path": "scripts/test-kan153-5t-browser.mjs",
+    "sha256": "827dec8d84cc80822b669512ed95ba7a77b10c18208083b8ea722c3b45b6dc05"
+  },
+  {
+    "path": "scripts/test-kan153-5t-concurrency.mjs",
+    "sha256": "d8468b382864bc102f986d1acc3dd1b7945b4b3d3d869ff4f321fe09e49380e8"
+  },
+  {
+    "path": "scripts/test-kan153-5t-integration.mjs",
+    "sha256": "a43bce2a0871906eba962c00f5f6efd235dc4ef8f44d06a0f73a91568ec10264"
+  },
+  {
+    "path": "scripts/test-kan153-5t-lifecycle.mjs",
+    "sha256": "8e981f58c326b9266941d251c5709a1088b5850af1e42f8d2cebbf37f8d411a0"
+  },
+  {
+    "path": "scripts/test-kan153-5t-recovery-browser.mjs",
+    "sha256": "4e9214c702e008e5ae5572b3f0492461cc9dfd76bbf676be76e45e6f31c34871"
+  },
+  {
+    "path": "scripts/test-kan153-5t-reference.mjs",
+    "sha256": "e25ef226f600ccc99b9f1a68a7d1b64f3957b11f404f4bcce4728e0ea966c902"
+  },
+  {
+    "path": "scripts/test-kan153-5t-review.mjs",
+    "sha256": "0f38af74901fe4e88a3bc8aa9937355624f6987f4949f389fa5fcac0fde2b418"
+  },
+  {
+    "path": "scripts/test-kan153-5u-browser.mjs",
+    "sha256": "9014dbd4377ed583e18868ef94612c4f337f8187124248e9a1be9a0f75a1fa3e"
+  },
+  {
+    "path": "scripts/test-kan153-5u-concurrency.mjs",
+    "sha256": "724a9d8330cf566a763a28214d724fc95af2e21aed39459b7f4d9def7976dc2a"
+  },
+  {
+    "path": "scripts/test-kan153-5u-final-browser.mjs",
+    "sha256": "f457e63aedeefba7df33083cfad508acc325cf9d66fd861a9b2878b2b75f50ea"
+  },
+  {
+    "path": "scripts/test-kan153-5u-integration.mjs",
+    "sha256": "2903fe0dd41c322e0a0f60c1e144eab736132bcc70bdc50bef498eecf1ea0cd0"
+  },
+  {
+    "path": "scripts/test-kan153-5u-reference.mjs",
+    "sha256": "0df6f336721dbfde27bd0f26022e229b5b47d298e7df8330d797740ce34efd1c"
+  },
+  {
+    "path": "scripts/test-kan153-5u-review.mjs",
+    "sha256": "eca0826f8d8885ab0a748eeb56c8d3bcc9e5ae3005eb583d6161517917a685aa"
+  },
+  {
+    "path": "scripts/test-kan153-5u3-preview.mjs",
+    "sha256": "cdf2895ea4f18fffbd5acb33aac544983bc53ae81ce24bfc1c15d91faaa2582f"
+  },
+  {
+    "path": "scripts/test-kan153-5u3-visual.mjs",
+    "sha256": "0e8c6ba7d659425aa63099c5fb76026680548096992edf38ed9a879f2599ccda"
+  },
+  {
+    "path": "scripts/test-kan153-5v-browser.mjs",
+    "sha256": "781362f86fbc70aec549445bf8a4b035d7021aff827105e5329fd41686dc01f3"
+  },
+  {
+    "path": "scripts/test-kan153-5v-concurrency.mjs",
+    "sha256": "d3bb3f7765ab8f71c2f8b9bcde67525d091ef4999eaabdd0d42a230bbeb16b29"
+  },
+  {
+    "path": "scripts/test-kan153-5v-integration.mjs",
+    "sha256": "403bd4d907586ffb483dc8941217fa50f829102c3926be4355905e08af448c2c"
+  },
+  {
+    "path": "scripts/test-kan153-5v-opening.mjs",
+    "sha256": "ebf4b02bce6ab352e7dcb8d732ed62fcd90af304bc8c55b0a78b579d7c31213a"
+  },
+  {
+    "path": "scripts/test-kan153-5v-recovery-browser.mjs",
+    "sha256": "a49500c1dc3ee867ac6c564c30d6daef61345787cad287ecbf6c4210a4e7ad9b"
+  },
+  {
+    "path": "scripts/test-kan153-5v-reference.mjs",
+    "sha256": "2194681868ceebcab2d2770a5f8ea9398e31f30b36a23d19063bc9e7fb66cec8"
+  },
+  {
+    "path": "scripts/test-kan153-5v-review.mjs",
+    "sha256": "d04ba794a37b57492b8048649be375e3b3dbdd3ba2d40941efaa206758f33d99"
+  },
+  {
+    "path": "scripts/test-kan153-5v3-final-preview.mjs",
+    "sha256": "87f59995ea221df6c960299a7be4cb3557b41984d4b20ee089d96f5b600abee0"
+  },
+  {
+    "path": "scripts/test-kan153-5v3-presentation.mjs",
+    "sha256": "99e00bcbb8c4e549ed03f02f241ea61609ac04e41a7ceb89bf50e29db0602c7a"
+  },
+  {
+    "path": "scripts/test-kan153-5v3-preview.mjs",
+    "sha256": "031d8c18fa0d09ce71701ba1f17986f0c5ee00a770ba5175c76fa23c96eea391"
+  },
+  {
+    "path": "scripts/test-kan153-5w-browser.mjs",
+    "sha256": "76b04ba1019142928c68cc8d032608ccfd7275086755866bbdc6e9ae42250190"
+  },
+  {
+    "path": "scripts/test-kan153-5w-concurrency.mjs",
+    "sha256": "a8cb1546d51e8255f684a8e1dea80f8eb1e781851ae7bcb1325b4c3cafeca4ee"
+  },
+  {
+    "path": "scripts/test-kan153-5w-integration.mjs",
+    "sha256": "a654ff230bec3fa592aba2a88bdc5bdae5f989226042ee9cc76791bdf4d0988c"
+  },
+  {
+    "path": "scripts/test-kan153-5w-lifecycle.mjs",
+    "sha256": "bcbcb598b4fd5f0ae72978dd3b6cec115a93b98d45109d2d5438796110377dff"
+  },
+  {
+    "path": "scripts/test-kan153-5w-recovery-browser.mjs",
+    "sha256": "b956cf9888707f5a6ef07f33e420795d1862a176d34d8c9a76cb8642d6428b2f"
+  },
+  {
+    "path": "scripts/test-kan153-5w-reference.mjs",
+    "sha256": "4a8f05f41ece493b126e4f1391f850e8d9b156b480ee2f1ee27a6cc59a7ecac3"
+  },
+  {
+    "path": "scripts/test-kan153-5w-review.mjs",
+    "sha256": "7428adf1845ff5015e037694c0f4f9472914632a78ab898211838b26d44ac1a0"
+  },
+  {
+    "path": "scripts/test-kan153-8c-browser.mjs",
+    "sha256": "0930f10a08c3b0769fa7a0907a94039e793b1cd179febee9bc09c87cff54382c"
+  },
+  {
+    "path": "scripts/test-kan153-8c-concurrency.mjs",
+    "sha256": "cb3c227662551a7ee3c771e596876ac7517d0314c00b233c4dce77a3ccc78963"
+  },
+  {
+    "path": "scripts/test-kan153-8c-integration.mjs",
+    "sha256": "8561f5bf48dd4d5b81553c18624e4922563765cc19d677a522c2e9ff3a030073"
+  },
+  {
+    "path": "scripts/test-kan153-8c-model.mjs",
+    "sha256": "da09463c86c14b5019ca0a38a86b32bd94acb77570e25efa5245754d43ff38c6"
+  },
+  {
+    "path": "scripts/test-kan153-8c-recovery-browser.mjs",
+    "sha256": "631df1c5896dbaf950a6167a8d51930c16a7e333191d0f2acf9e0b10e8be3636"
+  },
+  {
+    "path": "scripts/test-kan153-8c-server.mjs",
+    "sha256": "7d1cbc96d988234445fff21cdc4fe57a9515bf5b03dcaeebd809b9f49a38b427"
+  },
+  {
+    "path": "scripts/test-kan153-browser.mjs",
+    "sha256": "70558457fb9bb244501c129089c3e42c4b2240c7261ef13fa6569179624e8411"
+  },
+  {
+    "path": "scripts/test-kan153-committed.mjs",
+    "sha256": "d4d945f0c7e4a13a24d6c015045895cc30913f21885bd85992811a899760f390"
+  },
+  {
+    "path": "scripts/test-kan153-edge.mjs",
+    "sha256": "f442b5f36775587424ad487ed0746846f3ead76ec86150d7b2ada4b0a73cfe77"
+  },
+  {
+    "path": "scripts/test-kan153-local.mjs",
+    "sha256": "609bf52a14f366ebfcac7d44588880eea33486a54784b269f9359ec0faec0789"
+  },
+  {
+    "path": "scripts/test-overview-details.mjs",
+    "sha256": "c2540d1d4ce3004255467679743c88239d368b30f8354661cf47f5375bc43ccf"
+  },
+  {
+    "path": "scripts/test-product-candidate-integrity.mjs",
+    "sha256": "444f0ef0c2ddfd0206d5b14663a1de590593f764ebde7164bfcfdfd625ec1980"
+  },
+  {
+    "path": "scripts/test-profile-sie-presentation.mjs",
+    "sha256": "dfba1862c227a61329b78dc9510ad2da62cd47299b0916dd58a8096df9ae97df"
+  },
+  {
+    "path": "scripts/test-purchase-booking-attempt.mjs",
+    "sha256": "2ee454cec4874f15e507c2538f40fa47629f8b0d0af3adf32d38a81ac2aab3a1"
+  },
+  {
+    "path": "scripts/test-purchase-booking-browser.mjs",
+    "sha256": "b817b219d8bd8fb5c2b03389917064277c11e6d3174149dd230912eaf6334b79"
+  },
+  {
+    "path": "scripts/test-result-notice-handlers.mjs",
+    "sha256": "df5c0a83b00d6af95ea37a015cff840c3d708c7ccf331475ab8d54cabe9865fe"
+  },
+  {
+    "path": "scripts/test-result-notices.mjs",
+    "sha256": "69ab7f416c2372e4270503f5bbe2eb2cdaaf9f849548ee3f1ef686f5a426a8cc"
+  },
+  {
+    "path": "scripts/test-sie-review.mjs",
+    "sha256": "4416edda320c20c46ca3624d83e43ca559c8b2bcd5d96cb28b39ec7127e123d4"
+  },
+  {
+    "path": "scripts/test-supplier-year-end-panel.mjs",
+    "sha256": "4d0abc2bc52ebd75ee5e307d3b561ea280f85a04338b5b86573ffe6987d7829b"
+  },
+  {
+    "path": "scripts/test-supplier-year-end-service.mjs",
+    "sha256": "287a97656881088948169cb9b5bbafa934114510700ac727cea36aa312c73ca0"
+  },
+  {
+    "path": "scripts/test-vat-action-review.mjs",
+    "sha256": "21bcc45ecdae7d585ee9d47d61d85daba1ff71f50c6bbd44c41043a48931951c"
+  },
+  {
+    "path": "scripts/test-vat-net-presentation.mjs",
+    "sha256": "957eb898c66199cc5193beadb0566acb07d8afdc7f2b12c85f855839a6935eb3"
+  },
+  {
+    "path": "scripts/vat-review-harness.mjs",
+    "sha256": "57bf75784cc237bc1145809cd932b0c8c8636042135058db1b8299d304269d8d"
+  },
+  {
+    "path": "src/app/globals.css",
+    "sha256": "4d88b91ae81cd6e943de2fec693cf70d63dd1ad24dd1c1528a033e334c4662b6"
+  },
+  {
+    "path": "src/app/page.tsx",
+    "sha256": "a177d00429c7ef4b102f1d1cc8aa3ae13adaf2fade362ff405fb3870f94fe840"
+  },
+  {
+    "path": "src/components/AccountingAttachmentHistory.tsx",
+    "sha256": "04428f6012bdbaf33db28f8dd8222c81c07e5620f330a512e8b72a990229d318"
+  },
+  {
+    "path": "src/components/ActionReason.tsx",
+    "sha256": "d59abbf56eebed249869df47e19459235a556171931a4187c94793576de20465"
+  },
+  {
+    "path": "src/components/AdminPanel.tsx",
+    "sha256": "3559e11fa7f9c5fef9f956cda8248538f9ce7688e17fbe392784e2d593e6184e"
+  },
+  {
+    "path": "src/components/AnnualDepreciationFeedback.tsx",
+    "sha256": "8bad9f7a698d93e84a11b8688d89a68f254309668fdcd469bca34f296d7bcab2"
+  },
+  {
+    "path": "src/components/AnnualDepreciationReview.tsx",
+    "sha256": "d68bbd83cfd363bbf0202f1c42499014505c474dd26c370ec05169d22f9b6349"
+  },
+  {
+    "path": "src/components/AttachmentTransactionGroup.tsx",
+    "sha256": "50918c971a310d5210422cbb8e70760a633ac9dbac246726420d74310f211972"
+  },
+  {
+    "path": "src/components/CategoryVisibilityControl.tsx",
+    "sha256": "feadfe0f353da400b4a59bca147318f6770377d453637b6e30649e64ebf121a6"
+  },
+  {
+    "path": "src/components/ClearDraftAction.tsx",
+    "sha256": "8147273ccfaf17b64be2a54e302cd540443d67f34cc37c1f05352c491cfb1a1e"
+  },
+  {
+    "path": "src/components/ConfirmationDialog.tsx",
+    "sha256": "037baf5a66ccc0ee61581e3fdb4d78f3e9b8cfe294dea1a46de0fae24ee864c3"
+  },
+  {
+    "path": "src/components/CorrectionReviewDialog.tsx",
+    "sha256": "12f54d27bccf63a1cc5fa6f47bed9c19604d4b7b6a79f66ac13e3a0ccaa6c3ef"
+  },
+  {
+    "path": "src/components/CorrectionYearRecovery.tsx",
+    "sha256": "e5c710c50b4ac77a853a57b5840974cb0db7716830c9526685d0fc4e8bcfbfdb"
+  },
+  {
+    "path": "src/components/CustomerInvoiceBatchReview.tsx",
+    "sha256": "6a6e7fb99df00ab620baa0387b5a87f0c3803030d2fd9c7e351c6c3b042bdbc0"
+  },
+  {
+    "path": "src/components/CustomerInvoiceReview.tsx",
+    "sha256": "8314a7a6134ec103b31256058eb8355fdcd0c99e87fc2e0da1c77ec5601cb00a"
+  },
+  {
+    "path": "src/components/CustomerInvoicesPanel.tsx",
+    "sha256": "bbaeb1214697204a4f3af23a06f6b96bf1f090a8e221c908518da3bd70dd37ad"
+  },
+  {
+    "path": "src/components/DeclarationArchiveEditor.tsx",
+    "sha256": "82be462ae74ab5ade5fbc4ca8294f281fedd611deec88f27a412a44529162b4d"
+  },
+  {
+    "path": "src/components/EconomicActionNotice.tsx",
+    "sha256": "fcd69230d98c58502635bf87093e411ef3e2f697af4cfff675f064047124c77a"
+  },
+  {
+    "path": "src/components/FavoriteChips.tsx",
+    "sha256": "bf960f10af05d496fe20dd41eb6b5c8e9b1281216e19c0fb389cab51121c9ac0"
+  },
+  {
+    "path": "src/components/FixedAssetBookingReview.tsx",
+    "sha256": "ae3e1e775f198632182c99bbb48d62a420b71f0efd792733be6e6ebb161abd71"
+  },
+  {
+    "path": "src/components/FixedAssetRetirementAction.tsx",
+    "sha256": "48ccae090905bd6d486fa42d61ba424819c74f59da6db70e4ab16707733b5522"
+  },
+  {
+    "path": "src/components/FixedAssetsPanel.tsx",
+    "sha256": "49bb961d97508e42d7cc41f3e3198b2e69e92defb4ca8f7bbcb99c851bf838d1"
+  },
+  {
+    "path": "src/components/FixedAssetStatusPanel.tsx",
+    "sha256": "aa806a2b7bcb0f5496234aaa566074dd828976eb8475b94839f743d7c26f3ec0"
+  },
+  {
+    "path": "src/components/FixedAssetStatusPresentation.tsx",
+    "sha256": "0d0cec2d8304735a72ec229b17a53d2871afc765f13aa5dda1f3059759145fe7"
+  },
+  {
+    "path": "src/components/ForeignBookingReview.tsx",
+    "sha256": "c5fc6b43ccb8c1bb0af44c188cd37e57461b979e5cc9c95abb5ba23b1bbbcd5f"
+  },
+  {
+    "path": "src/components/HistoryActions.tsx",
+    "sha256": "b8a3b0f5dddb9e9c9b3dae95d9570f55dfa8bcb3826f95cb92ecc6f4a277396a"
+  },
+  {
+    "path": "src/components/Kontoplan.tsx",
+    "sha256": "8981adcb326eec4b63ce29083d1a3af06bb1d260e075b63113d4465f7a60ab21"
+  },
+  {
+    "path": "src/components/Momsrapport.tsx",
+    "sha256": "888dc7e1bfca1eb71624a841e9b2ad3b43d24b3a25bec70c54d6c9978617f82e"
+  },
+  {
+    "path": "src/components/NEBilaga.tsx",
+    "sha256": "3c090832b6ba3f26b4fcfeb4bdf92414bd0eb7582837a9632be397646facbeac"
+  },
+  {
+    "path": "src/components/NEDeclarationArchive.tsx",
+    "sha256": "0b193adf1febd0d19b275e2033345d4e054ad739ba80297152dd434b3827d728"
+  },
+  {
+    "path": "src/components/OrdinaryBookingReview.tsx",
+    "sha256": "13a0c559cb9bc8f217fbe7b95b8953bb609c841b9d55eed27eda542191653d3f"
+  },
+  {
+    "path": "src/components/OverviewCards.tsx",
+    "sha256": "530660dff89fe8163641f954a8a40ba288f237c904c544de4509beb97e8eb6b2"
+  },
+  {
+    "path": "src/components/OverviewDetailDialog.tsx",
+    "sha256": "de2e2bbec16c20b4dbf164f0818c05f06b85122906e38021ba6788d0d73a8ed5"
+  },
+  {
+    "path": "src/components/PeriodizedBookingReview.tsx",
+    "sha256": "01f23da1e7f0201cc0e4835b543acbcd33e76b023eddaf2e98291d4d55367996"
+  },
+  {
+    "path": "src/components/ProfileSettings.tsx",
+    "sha256": "e70bcaa1fb1fdd58e80f61536990c92fcc80b182502bea07aec51b4145b3c7ad"
+  },
+  {
+    "path": "src/components/PurchaseBookingRecovery.tsx",
+    "sha256": "40e840b17fd90c044f32e4ab74af5ee34778f63d660306bd0a958fef43a76450"
+  },
+  {
+    "path": "src/components/PurchaseCategoryGuide.tsx",
+    "sha256": "d3c53bb36e722b9dfd88fdc879fc641b1cc5f9cc28d797400bc01bcb1bfbd980"
+  },
+  {
+    "path": "src/components/ResultNotice.tsx",
+    "sha256": "661b1345caaf2b25325640b74e4ef422cbc0b07ada80fd261e797f9a35f5bcb5"
+  },
+  {
+    "path": "src/components/SieImportDialogFrame.tsx",
+    "sha256": "04d8827412b2ce37f8d3ff5530a7eb74efd59d8919835aca72cde3d2736ef757"
+  },
+  {
+    "path": "src/components/SieImportModal.tsx",
+    "sha256": "2491a389ff61c1e431cfd318a5c9f48dfdc966eed01fbc0381cabad143bb9f0e"
+  },
+  {
+    "path": "src/components/SieImportUndoAction.tsx",
+    "sha256": "8c6ec81c29568f29b8b568ba7a67c81856847abbcb9b9225533ae54952c6ad14"
+  },
+  {
+    "path": "src/components/SieOpeningBalanceReview.tsx",
+    "sha256": "66aac0de132388802febf7085f2e6367c5efbbfbe074a278fba3c449b2a170de"
+  },
+  {
+    "path": "src/components/SieUndoReviewDialog.tsx",
+    "sha256": "397ee1507defd253f4699f5db5451157b4db8e04ffffd5e058bc94500105d18c"
+  },
+  {
+    "path": "src/components/SieUndoReviewFeedback.tsx",
+    "sha256": "534decff54e69f922d79dc515b18a10f080c1521aaa89abebc63a3d7d29dda57"
+  },
+  {
+    "path": "src/components/SieVerificationReview.tsx",
+    "sha256": "d955ce94419887a5ee46c0bdbbe897f3caa5cf3483b0024aaa256cd689187864"
+  },
+  {
+    "path": "src/components/SubscribeButton.tsx",
+    "sha256": "9c335320e568f83d31576368e272d96fccb61e903ed906ec883d62ee884e022f"
+  },
+  {
+    "path": "src/components/SupplierYearEndPanel.tsx",
+    "sha256": "be30b3bc88ba6a9ada1499cc71b5e6bb2faee37269fcd23c0f507694492dd84c"
+  },
+  {
+    "path": "src/components/SupplierYearEndReview.tsx",
+    "sha256": "5683fb32eaf7cba2538b63981171f6ca984f49024e6985c23b713f8b89f6ac4c"
+  },
+  {
+    "path": "src/components/TransactionForm.tsx",
+    "sha256": "44650dbb472180aa2efde02e8396cfc246bd877c08b1244e0da67fb599aae1ad"
+  },
+  {
+    "path": "src/components/TransactionTable.tsx",
+    "sha256": "13ad4af20c5a3ba5e3d2131b29c0a41540c93304bf7e8c2c78c8e08d8e02dd92"
+  },
+  {
+    "path": "src/components/VatActionReviewDialog.tsx",
+    "sha256": "dc61ec125cc5d002b2d9a48ff33ac5db96c7f3f8965233692897d2ac64c58910"
+  },
+  {
+    "path": "src/components/VatPeriodCreationPanel.tsx",
+    "sha256": "0fba21cd280512b9c0ffc4f68173fcde383af36cbcb494f048b01518ab9b738e"
+  },
+  {
+    "path": "src/components/WithdrawalControlForm.tsx",
+    "sha256": "14d471145555efe79463f4a0b489ca830aec45bc8ece17b014db4afc0412b661"
+  },
+  {
+    "path": "src/hooks/useActionForms.ts",
+    "sha256": "54787353f2218b2086ab5738f409f2be953ea2f2a14d2cff91b894d98c391857"
+  },
+  {
+    "path": "src/hooks/useAnnualDepreciationReview.ts",
+    "sha256": "b5c32051688e0efe21fc6594c1cd2b2ca61d32b5ae7580fcda5128ae0ac0b056"
+  },
+  {
+    "path": "src/hooks/useConfirmation.ts",
+    "sha256": "d9e347328da48693972169ab357159d7a43ac4a6f38d9dcf02091b4386a5b548"
+  },
+  {
+    "path": "src/hooks/useCorrectionReview.ts",
+    "sha256": "020886f093ccc5d55f2938b6bf4917ae21962df4f460df3a333740ec8f751299"
+  },
+  {
+    "path": "src/hooks/useCorrectionYearAttempt.ts",
+    "sha256": "4252f7422f00f84825a37e9bb41ff6bba09253a0432f9c8de89fac3f1ba90891"
+  },
+  {
+    "path": "src/hooks/useCustomerInvoiceReview.ts",
+    "sha256": "03eb2350e82d4cf28386856ba255aa997512a507531febb05a9462c1d8fe60cf"
+  },
+  {
+    "path": "src/hooks/useEconomicAction.ts",
+    "sha256": "a22dae065db289140ae474be4eee9aa4a06a412cf1d16eaa198b4dae44f05678"
+  },
+  {
+    "path": "src/hooks/useFixedAssetBookingReview.ts",
+    "sha256": "7c692675ec9afb29b5246142833ebaa3e0f1d2c7af6aa72c3f87c6192d8e814e"
+  },
+  {
+    "path": "src/hooks/useFixedAssetStatus.ts",
+    "sha256": "aaa6ab59907785dc6902d2de0818d617c5407b2513cc8e6c195d431f285dc147"
+  },
+  {
+    "path": "src/hooks/useForeignBookingReview.ts",
+    "sha256": "90f2c1b0ba38eaacf93a9a3b9617e07190c7469764b36ba8dcbf57e5b3d89d08"
+  },
+  {
+    "path": "src/hooks/useInvoiceBookingAttempt.ts",
+    "sha256": "f151c3927990e688db5f46016991bcba428953449ec0fef8014d5d9e8f8f7976"
+  },
+  {
+    "path": "src/hooks/useOrdinaryBookingReview.ts",
+    "sha256": "f3eba6c099090def76f70797deed46d0989fbbe81c256f20f7140eaf3521c415"
+  },
+  {
+    "path": "src/hooks/usePeriodizedBookingReview.ts",
+    "sha256": "12f6f4664388a2b4fc934777fff690c0b008b97e8dc43e170fc1e9655cbb29af"
+  },
+  {
+    "path": "src/hooks/usePurchaseBookingAttempt.ts",
+    "sha256": "89220fec7905808937645632c7b607d7f8c320abeaa5a5ce71bb94950107f5f2"
+  },
+  {
+    "path": "src/hooks/useSieUndoReview.ts",
+    "sha256": "e63e7f45877968a213f38145906fffa009b125f3641d69da6e9b50749265ab5a"
+  },
+  {
+    "path": "src/hooks/useSupplierYearEndReview.ts",
+    "sha256": "6b8daa9b794233a5e6fb36293d33cb9f3000df609010970ea54d0ac3e7f6f716"
+  },
+  {
+    "path": "src/hooks/useVatActionReview.ts",
+    "sha256": "07831fa81cf33904ce70c58d1cbecd00acc1630594abd8dcbb80b69f2259f528"
+  },
+  {
+    "path": "src/lib/accountingService.ts",
+    "sha256": "b36ecfb2d625a81cb96db5158e168da13c2d17231f804e248fe933ccb8edb167"
+  },
+  {
+    "path": "src/lib/actionAvailability.ts",
+    "sha256": "0914004139ee081fa09f4039b8c6bf98267bb4350a29f900368fd777e9d34667"
+  },
+  {
+    "path": "src/lib/adminDeleteDryRun.ts",
+    "sha256": "36148a22f5424debe4bee2bf230f4192de4825b6184f323f3c64629937260dbb"
+  },
+  {
+    "path": "src/lib/adminDeleteProtocol.ts",
+    "sha256": "46de8dc5d44c6ed596f3581dbca2b3a09b2718b0b79763a55d4bc0db7e2f78b9"
+  },
+  {
+    "path": "src/lib/annualDepreciationReview.ts",
+    "sha256": "e000f5a5845d1e6d62eb9cd19423dbdd9138cc8b22fa87f13955d078f73059bd"
+  },
+  {
+    "path": "src/lib/correctionActionAvailability.ts",
+    "sha256": "74e5aa963486fceff547084cd2205c34ea2b69e560566c8ec4861b1c5d11d950"
+  },
+  {
+    "path": "src/lib/correctionReview.ts",
+    "sha256": "037011bd89866f64ddd3f0e99fc6cfeb0cc6bc6e56adad880db643f78e6295c2"
+  },
+  {
+    "path": "src/lib/correctionYearAttempt.ts",
+    "sha256": "3c04b1578b2e18e15945cbb383f75cc440bc91af2c53ab17d45daaff8718cae4"
+  },
+  {
+    "path": "src/lib/correctionYearService.ts",
+    "sha256": "d93d13bd6b73acc0c5def5c1a1a6c81119b84756ad1791bb9c6bdcf0dea3345b"
+  },
+  {
+    "path": "src/lib/customerInvoiceReview.ts",
+    "sha256": "006f54efc44627286190ab2829bed9d27a60b68f1e1a4e98df5f81ca1e8d1229"
+  },
+  {
+    "path": "src/lib/economicAction.ts",
+    "sha256": "b615ccd5980e0d113cab143b17e744450d75b4117214d15dda33d70b58c70d1a"
+  },
+  {
+    "path": "src/lib/fixedAssetBookingReview.ts",
+    "sha256": "33bfbb3ee3196b4f31710a6c4a84af40785152545f89fae39fbf6e84dd5071d0"
+  },
+  {
+    "path": "src/lib/fixedAssetStatus.ts",
+    "sha256": "f0616f7137253cdf539417caeee88c61d87f89d87ec42190fafc19e306ddc0ff"
+  },
+  {
+    "path": "src/lib/fixedAssetStatusService.ts",
+    "sha256": "076e9bd10e1ebdbc017e5ea8c839a9a694d3a9ddc64bec02342a139c9c080b59"
+  },
+  {
+    "path": "src/lib/foreignBookingReview.ts",
+    "sha256": "be1deb1f597ee5fdae5d861e1355a64874a4eee804bf04ab6dfbde3a8d2cc733"
+  },
+  {
+    "path": "src/lib/invoiceBookingAttempt.ts",
+    "sha256": "9c37a20f74b5e49fa477b9aa5585488c396a82486ed0f9b4f7eb8ce2d537eae9"
+  },
+  {
+    "path": "src/lib/ordinaryBookingReview.ts",
+    "sha256": "423f305cfd3c16bd9215a665858b22888a6bbbc4a03010e52f43546c613bc839"
+  },
+  {
+    "path": "src/lib/periodizedBookingReview.ts",
+    "sha256": "7ef2e8fc2a6fa44b90661b63648495c7f1a5cd52ce9d5b4e491123d78e10ec2e"
+  },
+  {
+    "path": "src/lib/purchaseBookingAttempt.ts",
+    "sha256": "02a56e42cc1b152f83aee86e3312858b393db1f1d02629d907a4064c2e6f406b"
+  },
+  {
+    "path": "src/lib/receivableBatchAttempt.ts",
+    "sha256": "c1c521b2a35afb0675bbbfadbc20eb77c7d382a8b1872592289d113075b0a35c"
+  },
+  {
+    "path": "src/lib/sieImport.ts",
+    "sha256": "275eb64fc60096ccf6f840f4242be0e016f1af3acd06c57f1aca0026476f9a77"
+  },
+  {
+    "path": "src/lib/sieOpeningReview.ts",
+    "sha256": "e5da8bd034032d89322e4eaec7fd4d30d7e292dcc08281aa5540f14b7ff1be50"
+  },
+  {
+    "path": "src/lib/sieUndoReview.ts",
+    "sha256": "989c824585fb83cbe211a0c00b92957630f3bf7da892319da1bd8c856347eb1f"
+  },
+  {
+    "path": "src/lib/standardBookingAttempt.ts",
+    "sha256": "a125e87b84d6c6b8dcb3eb69b126005ce3cef4312b60dcf27011deb035cabb70"
+  },
+  {
+    "path": "src/lib/supplierYearEnd.ts",
+    "sha256": "9d9a90c04f0f1f97c222418e93b6fe4366008d6c2f3bbc0405119edcc0a6635e"
+  },
+  {
+    "path": "src/lib/supplierYearEndReview.ts",
+    "sha256": "e888897b6e5fa2996ee8ecf1a823c2aea10616de9d54aa0ee068deff679801a4"
+  },
+  {
+    "path": "src/lib/vatActionReview.ts",
+    "sha256": "f5270d26826fd975e88234245c965af91a7c9307de9c4886e296a8ddc0872c92"
+  },
+  {
+    "path": "supabase/functions/delete-user/index.ts",
+    "sha256": "eb2a2034aded4bdfb902481a4aa833ab23b577730260777fa42c8bdb1ef37e71"
+  },
+  {
+    "path": "supabase/functions/delete-user/protocol.ts",
+    "sha256": "e4d0416f4678cfc891a3fd6b1ab4ed6ef84868c7469cc961eb7c52cbccc2bbec"
+  },
+  {
+    "path": "supabase/migrations/20261222144535_kan153_admin_delete_protocol.sql",
+    "sha256": "9bac74959432778173ec7933ba9d8b3b1e0d4469fa60677861b7316734e1d7fb"
+  },
+  {
+    "path": "supabase/migrations/20261222194017_kan153_invoice_receipts_and_purchase_close.sql",
+    "sha256": "6b0465c7a20254882329403c2414cafe4ec2d9fe19a8239287cbce569c1ab762"
+  },
+  {
+    "path": "supabase/migrations/20261223072138_kan153_correction_year_receipts.sql",
+    "sha256": "bf240975b9d6918eb3630a17320b56c201332f83dc5b1b6bbdfdcef854055d09"
+  },
+  {
+    "path": "supabase/migrations/20261223185830_kan153_ordinary_booking_review.sql",
+    "sha256": "008584dc364b71f61d442124183a76484352d461c3a4a6670f9e955ead002272"
+  },
+  {
+    "path": "supabase/migrations/20261224103112_kan153_periodized_booking_review.sql",
+    "sha256": "7707f8af2435b66294cbfd013c15f3571f244669aa6fbf6a4556ddeb96769ce4"
+  },
+  {
+    "path": "supabase/migrations/20261224110914_kan153_foreign_booking_review.sql",
+    "sha256": "ec5d104a292bea790ed831d61b900275bb62c468debaa2bd71b98fd89805df94"
+  },
+  {
+    "path": "supabase/migrations/20261224120220_kan153_fixed_asset_review.sql",
+    "sha256": "be32e9ced95f9490e53764bc4c5c13e64060a930bf8a2e20300eeb0d53ecd285"
+  },
+  {
+    "path": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+    "sha256": "49510f6b96bfaac5ba8ca8426e00ee48745d664bd16748f8e378db6096559129"
+  },
+  {
+    "path": "supabase/migrations/20261227075807_kan153_receivable_review.sql",
+    "sha256": "1523492f2afe0879e70e742083576e48a03cf45874b3e0c1570fd7df1fe9e738"
+  },
+  {
+    "path": "supabase/migrations/20261227173022_kan153_supplier_review.sql",
+    "sha256": "cec5aed24114e322b4991e102078547dafc62f0dbb8244b0c21dd0d1edb69b78"
+  },
+  {
+    "path": "supabase/migrations/20261227175040_kan153_supplier_review_event_binding.sql",
+    "sha256": "986964d5c44e253be2f573791eb4fe6c0cebb0c2a93a3ec641272a5810dc121a"
+  },
+  {
+    "path": "supabase/migrations/20261227204232_kan153_vat_action_review.sql",
+    "sha256": "cbcaa22f3bc17f088d03e0bd12fef884a9232030d8afab08154882b4ac1ec713"
+  },
+  {
+    "path": "supabase/migrations/20261227204921_kan153_vat_review_native_receipt_guard.sql",
+    "sha256": "a647088c71964f6a8dd033c30938f2d601f8b83a2b32194256a846fe18a6b0b7"
+  },
+  {
+    "path": "supabase/migrations/20261227223312_kan153_correction_review.sql",
+    "sha256": "f6e8e67e1e29b445a8d4923b18dfa50ce9d55b00163d68e735e196a1eb634fa6"
+  },
+  {
+    "path": "supabase/migrations/20261227224243_kan153_correction_preview_source_guard.sql",
+    "sha256": "856180996c852b0e74e38372bf61016242655ef3db65db868e6bab122edb15d9"
+  },
+  {
+    "path": "supabase/migrations/20261228082131_kan153_sie_undo_review.sql",
+    "sha256": "8c49733c1dd1d1c0779864ce880b5ea18b64a95b9db23640a55e8be6f59e7d0a"
+  },
+  {
+    "path": "supabase/migrations/20261228082406_kan153_sie_undo_plan_aliases.sql",
+    "sha256": "d0015382b3da428aae878ad1200857c4fc18b4fc8a53e2c4e7efbf6a67c98374"
+  },
+  {
+    "path": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+    "sha256": "a6ba6256e28fbd6649fb895a5074c83b25b6e71d1d44b1f92645b85a43653a0e"
+  },
+  {
+    "path": "supabase/migrations/20261228230316_kan153_fixed_asset_status.sql",
+    "sha256": "f0d269db76827b740143a11e0811dcf559990102eb32b8008a0cf29cb6d79a2d"
+  },
+  {
+    "path": "supabase/migrations/20261228231525_kan153_asset_status_profile_context.sql",
+    "sha256": "f80961394433c5ad078e6597b47b2d708fb46c0d850f0f527256660e38e0ddcb"
+  },
+  {
+    "path": "tests/fixtures/actionAvailability.mjs",
+    "sha256": "77db337089a5ed6a2bb239f0d6201cebf9d657d59eb559dca63be1f4dd07fccc"
+  },
+  {
+    "path": "tests/fixtures/actionRemaining.mjs",
+    "sha256": "0852cca29e6afe34d7ecdeecb1f45896aff942d4756669af5deff0cd0c4b0588"
+  },
+  {
+    "path": "tests/fixtures/actionSettings.mjs",
+    "sha256": "8d25b09dca2ac69b9e6df5f43f1cbafb2ba006b0f936b9816c7a80cbdbc39af6"
+  },
+  {
+    "path": "tests/fixtures/adminDeleteProtocol.mjs",
+    "sha256": "50a25bec3edc5fe3248185a5fab644c53f1e559ae34a7904cf6cba665febf035"
+  },
+  {
+    "path": "tests/fixtures/adminDeleteSafety.mjs",
+    "sha256": "a49e507b645fe4fa53478160b71b9074d29d81b9c151edb6ea8edcc514821d0e"
+  },
+  {
+    "path": "tests/fixtures/adminPresentation.mjs",
+    "sha256": "bc04c6c70b895b61f4d09c36058a0c4906923344c33b2a3cbcb8a6d61853fb45"
+  },
+  {
+    "path": "tests/fixtures/annualDepreciationReview.json",
+    "sha256": "bd677df0abab76b1563ca7c770cf2031b11c68b6aa8630070e6046feaf994bea"
+  },
+  {
+    "path": "tests/fixtures/clearDrafts.mjs",
+    "sha256": "36127666f495c073cdd2f705bb773a6b8f3c4fccf41f78256b8caf076b3ce27d"
+  },
+  {
+    "path": "tests/fixtures/confirmations.mjs",
+    "sha256": "5b3d658fad9c0599f7b79e4253a57c7bd62cd45db2ac4e6d2519dff0bd9eaeca"
+  },
+  {
+    "path": "tests/fixtures/confirmationWrites.json",
+    "sha256": "e75e0afa3931dced910b98352a99efe1debd9a1f90478534fd1ced77e9a365f0"
+  },
+  {
+    "path": "tests/fixtures/correctionReview.mjs",
+    "sha256": "7bd4980a6fdfdb1c8eb832b0ce3de29c1d72ee91359c94684af34bb14fb607b4"
+  },
+  {
+    "path": "tests/fixtures/correctionYear.mjs",
+    "sha256": "7d8cf78fffd74f20a9d8bba71fde84b977e9fdd76945c8485ee596ff6b982d49"
+  },
+  {
+    "path": "tests/fixtures/economicAction.mjs",
+    "sha256": "b9cf5eb087d650496172c142c955673a46aff1e40b87e9c12a18c7218db031ac"
+  },
+  {
+    "path": "tests/fixtures/kan153-5d-hosted-contract.json",
+    "sha256": "fbefd4b555c89af2e33d56cf215955412f0268e34214dd0fe5c645e6abe29cf1"
+  },
+  {
+    "path": "tests/fixtures/overviewDetails.mjs",
+    "sha256": "d1dca7a94b093253a788b8b9a6b1a3000495e1aa2e5402d871a42b1262f60214"
+  },
+  {
+    "path": "tests/fixtures/overviewDetailsBefore.tsx.txt",
+    "sha256": "c26d1743c2303ebc36f72887def357c0bb5575c6a35e7fabe21ee61b2e56aefa"
+  },
+  {
+    "path": "tests/fixtures/profileSiePresentation.mjs",
+    "sha256": "9fbc41d1bc89c64c38771298d77495ca672abdadc9906f63a71171c03d8da833"
+  },
+  {
+    "path": "tests/fixtures/purchaseBooking.mjs",
+    "sha256": "86620d0168c1798b43567809e5b879c252c2b039f62639ec1c69fc2b29afc798"
+  },
+  {
+    "path": "tests/fixtures/resultNoticeContracts.json",
+    "sha256": "31e11ad9a4de2d889842de43859b8b1d47db052a1242a3d021d3daae19d77f4d"
+  },
+  {
+    "path": "tests/fixtures/resultNotices.mjs",
+    "sha256": "b854121729809712b1735358446ef26c9facf58a48d53397f580c144be8c1582"
+  },
+  {
+    "path": "tests/fixtures/sieUndoReview.mjs",
+    "sha256": "ef4f8bc2f39dd428db090b91e13bc356ad2d1b778561bc75b6009fa074730fda"
+  },
+  {
+    "path": "tests/fixtures/supplierYearEndReview.json",
+    "sha256": "705454e4f85b9d9c927748efc1b20a7da92b56bd0a80356a2761d45156264783"
+  },
+  {
+    "path": "tests/fixtures/vatActionReview.json",
+    "sha256": "a0388b97d8cb36d04940ca332dbe9d799c2e93085b6e88b09620d409c747f096"
+  }
+]

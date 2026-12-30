@@ -1,0 +1,145 @@
+{
+  "task": "KAN-153 3F.1",
+  "status": "PASS within authorized local implementation and isolated synthetic database scope",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "committed": false,
+  "productGoal": "AGENTS.md: reliable, understandable bookkeeping, VAT, annual closing and tax figures for Jessika, year after year. Uncertain means no guessing.",
+  "authorizedScope": "User GO: new local migration, client implementation and isolated synthetic DB tests. No hosted writes, real bookkeeping, full regression, commits or publication.",
+  "changedFiles": [
+    "supabase/migrations/20261223072138_kan153_correction_year_receipts.sql",
+    "src/lib/correctionYearAttempt.ts",
+    "src/lib/correctionYearService.ts",
+    "src/components/CorrectionYearRecovery.tsx",
+    "src/app/page.tsx",
+    "scripts/test-correction-year-attempt.mjs",
+    "scripts/test-correction-year-browser.mjs",
+    "tests/fixtures/correctionYear.mjs",
+    "scripts/test-kan153-3f1-db.mjs",
+    "PROJECT_STATE.md",
+    "Architecture.md",
+    "docs/reviews/KAN-153-3F1/README.md",
+    "docs/reviews/KAN-153-3F1/verification.json",
+    "docs/reviews/KAN-153-3F1/live-rpc-before.json",
+    "docs/reviews/KAN-153-3F1/live-catalog-before.json"
+  ],
+  "migration": {
+    "filename": "20261223072138_kan153_correction_year_receipts.sql",
+    "createdWith": "npx --yes supabase@latest migration new kan153_correction_year_receipts, after help discovery. SUPABASE_TELEMETRY_DISABLED=1. No escalation or approval.",
+    "prerequisite": "3E migration 20261222194017 installed first. Hosted Production still has pre-3E receipt constraints, as expected for unpublished local work.",
+    "tables": "Existing private standard_booking_idempotency reused. No new table, accounting source or generic booking architecture.",
+    "protocol": "kan153-correction-year-v2",
+    "api": [
+      "perform_correction_year_attempt_kan153(uuid,text,jsonb)",
+      "resolve_correction_year_attempt_kan153(uuid,text,jsonb,boolean)",
+      "get_correction_year_protocol_kan153()"
+    ],
+    "atomicity": "Accounting gate -> shared established standard-booking key lock -> exact receipt lookup. Perform creates private uncommitted reservation, calls unchanged economic RPC in a rollback subtransaction, then updates terminal receipt in the same commit. Deferred trigger forbids committing reserved results.",
+    "resolution": "New key: existing exact terminal receipt wins. Otherwise exclusive accounting gate/key lock stores durable rejection/closure; a delayed perform with that key only replays the closure.",
+    "legacy": "Version 1 is never economically resent. Exclusive gate waits for earlier writers. A durable per-target legacy fence protects late inserts even from older RPC code. Existing/missing/unknown original state is a separate legacy_closed outcome, never attributed success or rejection of the historical attempt. A fresh explicitly confirmed v2 request can proceed through a private, transaction-local reservation and all unchanged economic validations.",
+    "fenceScope": "Generic correction RPC emits source=manual. Invoice/SIE/asset/supplier reversals retain their dedicated existing paths; invoice payment undo verified explicitly. Year fence applies to closed_years INSERT.",
+    "security": "Explicit PUBLIC/anon revocation on public RPCs, authenticated/service_role grants only; helpers/trigger functions private. Existing receipt table remains private with RLS and no ordinary direct writes. Reservations cannot be committed, so a visible reservation is transaction-local even inside subtransactions.",
+    "lifecycle": "Existing Auth FK, application deletion RPC, receipt count and residual checks reused. Rollback deletion verified new receipts/fences removed and restored. No new cleanup table/order or Admin activation."
+  },
+  "sourceInspection": {
+    "hosted": "Only read-only pg_get_functiondef and catalog queries against established Production project wbaxmuvudpnkvuliicuy. No business rows, writes or hosted migration.",
+    "definitions": "live-rpc-before.json",
+    "catalog": "live-catalog-before.json",
+    "otherTriggers": "Read-only definitions inspected for transactions, closed_years and standard_booking_idempotency. No existing immutable receipt UPDATE trigger.",
+    "economicBodies": "create_correction_transaction_atomic, close_year_atomic and close_year_unchecked_inventory unchanged byte-for-byte in pg_get_functiondef comparisons before/after candidate.",
+    "docs": [
+      "https://supabase.com/changelog.md",
+      "https://supabase.com/docs/guides/database/functions",
+      "node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md"
+    ],
+    "jira": "KAN-153 read-only; Task/To Do. User GO is current assignment. No mutations."
+  },
+  "tests": {
+    "database": {
+      "status": "PASS",
+      "groups": 15,
+      "evidence": "coverage/kan153-3F1/db-4b2b6bfe-ded0-4591-918c-3a4b01413a1b/result.json",
+      "identity": "coverage/kan153-3F1/db-4b2b6bfe-ded0-4591-918c-3a4b01413a1b/identity.json",
+      "database": "sololedger_kan153_3f1_20261223_4b2b6bfe",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "oid": "110054",
+      "marker": "KAN153 3F1 disposable synthetic only 4b2b6bfe-ded0-4591-918c-3a4b01413a1b",
+      "scope": [
+        "Exact user/key/action/target replay and collision denial; lost committed response recovery.",
+        "Same owner/key races and perform/resolve in both orders for both actions; actual lock wait observed.",
+        "Legacy correction/year RPCs before closure and after closure with real wait; old late writes denied, new bound attempts usable.",
+        "Normal/periodized/VAT corrections and year close economic before/after comparison over same rollback fixtures.",
+        "Late periodized duplicate causes complete economic rollback before durable rejection.",
+        "VAT/result/bank zero net after reversing representative VAT correction. Declared VAT KAN124 message/detail retained.",
+        "Calendar/current/future, open VAT and locked correction-year guards.",
+        "Legacy state present/absent/review_required, same key idempotent closure, no historical success attribution.",
+        "Foreign-owner receipt isolation, private grants and no committed reservation.",
+        "Dedicated invoice payment undo remains usable after a generic correction fence.",
+        "Existing atomic application-data deletion removes new receipts/fences in rollback-safe test."
+      ]
+    },
+    "model": {
+      "status": "PASS",
+      "groups": 54,
+      "evidence": "coverage/kan153-3F1/model-2026-12-23T07-30-38.795Z/result.json"
+    },
+    "browser": {
+      "status": "PASS",
+      "chains": 19,
+      "evidence": "coverage/kan153-3F1/browser-2026-12-23T07-32-54.415Z/result.json",
+      "errors": 0,
+      "externalRequests": 0,
+      "scope": "Actual handlers/hook/service/profile guard/recovery component; only SDK boundary synthetic. Includes saved exact key, lost answer, close without effect, fresh attempt, browser restart, concurrent tabs, user changes/late results, legacy present/absent/review, receipt persistence failure."
+    },
+    "typecheck": {
+      "status": "PASS",
+      "command": "node node_modules/typescript/bin/tsc --noEmit"
+    },
+    "lint": {
+      "status": "PASS no increase, not full product lint clean",
+      "evidence": "coverage/kan153-3B/lint-2026-12-23T07-37-02.709Z/result.json",
+      "newFiles": "Four final client helper files ESLint clean."
+    },
+    "earlierMigration": {
+      "status": "PASS",
+      "command": "node scripts/prepare-kan153-3e-migration.mjs --check",
+      "meaning": "Read-only exact generation comparison; prior migration unchanged."
+    },
+    "preservation": {
+      "status": "PASS",
+      "evidence": "coverage/kan153-3F1/preservation.json",
+      "priorPaths": 312,
+      "missing": 0,
+      "existingAccountingServiceUnchanged": true,
+      "existingPackageUnchanged": true
+    },
+    "reused": "3A-3E approved evidence and 3F unaffected handler/dialog verification reused, not counted as new 3F.1 tests. Existing test:correction-year already connects updated model/browser tests to future regression. DB test is opt-in only.",
+    "diagnostics": "Fixture preparation initially lacked the required VAT closing_amount and verified Auth claim for the existing verification-number helper. Corrected synthetic fixtures; all attempted databases and outputs retained. No production defect inferred from fixture failures."
+  },
+  "integrationImpact": {
+    "journal": "Same original UUID and exact server journal logic; correction and linked reversal remain atomic. No source classification/metadata changes.",
+    "vat": "Same VAT guards, closing/declaring, journal classification and aggregation. Representative VAT correction gives identical journal and VAT net; KAN124 declared guard preserved.",
+    "reports": "No NE/result/balance/dashboard/safe-withdrawal calculation changes. Equal normalized journals and year state preserve their economic inputs.",
+    "payments": "No receivable/payment rules changed; invoice undo specifically tested because transaction INSERT trigger is shared.",
+    "correctionsSieLocks": "No SIE import/export/undo logic changes. Generic legacy fence scoped to manual correction output; dedicated source paths keep their guards. Existing calendar/year/VAT/package validation remains authoritative.",
+    "beforeStagingProduction": [
+      "Authorize exact candidate, migrations/order and verification scope separately.",
+      "Run final regression/build and hosted Auth/PostgREST/grants compatibility against exact deployed candidate.",
+      "Representative correction journal/VAT/NE/dashboard plus linked reversal and locked-period behavior; representative year close with VAT/inventory/receivable/balance prerequisites.",
+      "Confirm recovery and legacy closure in the actual target and obtain product-owner acceptance before publication."
+    ]
+  },
+  "limitations": [
+    "No full regression/build, hosted Auth/PostgREST/Storage parity, fresh installation chain or PostgreSQL/OS/power crash verified in this step.",
+    "Missing/corrupt browser storage, lost attempt key, or an incompatible owner/key conflict cannot be guessed away.",
+    "Legacy closure safely fences old generic writes but cannot attribute an existing historical effect to the old attempt. Missing historical accounting underlay still needs review.",
+    "Earlier ownerless purchase/incompletely bound legacy receipt limitations from 3D/3E remain; this step only resolves preserved correction/year attempts.",
+    "Client requires new protocol. Hosted installation and candidate activation remain separately authorized actions."
+  ],
+  "manualApprovalRequests": 0,
+  "serverChangesHosted": false,
+  "realBookkeeping": false,
+  "preserved": "All existing work, old migrations and test artifacts preserved. No worktree creation/deletion, resets, shared role/password/server changes, Git commit/push, deployment, Jira mutation or candidate/integrity activation. Admin flag not activated; KAN-127 paused.",
+  "next": "Stop. Await separate GO."
+}

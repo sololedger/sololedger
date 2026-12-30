@@ -1,0 +1,229 @@
+{
+  "status": "PASS_LOCAL_9C_AWAITING_FINAL_ACCEPTANCE",
+  "capturedAt": "2026-12-29T09:24:24.973Z",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "migration": {
+    "file": "supabase/migrations/20261225000000_kan153_invoice_registration_lf_preimage.sql",
+    "version": "20261225000000",
+    "sha256": "2deab3c7e2dd2ccc6aaac6ca68c61e6c69e93bd6331237d82622ec1557ce0f40",
+    "cliCreated": "20261229090637_kan153_invoice_registration_lf_preimage.sql",
+    "assignedToApprovedPre8Gap": true,
+    "originalTwentyPreserved": true,
+    "allTwentyOneRegistered": true,
+    "rollbackAndNegativePreimageTests": "PASS",
+    "ownerOidCatalogSecurityAndEffectiveRightsPreserved": "PASS"
+  },
+  "verification": {
+    "combinedIntegrationGroups": 8,
+    "handlerGroups": 75,
+    "wordingGroups": 25,
+    "originalHandlerAssertions": 18,
+    "removedAssertions": 0,
+    "adminFlag": false,
+    "adminFunctionsUnchangedAcrossLaterMigrations": 13,
+    "syntax": "PASS",
+    "targetedWhitespace": "PASS",
+    "oldFilesChecked": 812,
+    "unchangedOldFiles": 810,
+    "expectedChangedOldFiles": [
+      "PROJECT_STATE.md",
+      "scripts/test-economic-action.mjs"
+    ]
+  },
+  "boundaries": {
+    "database": "127.0.0.1:5432 / sololedger_kan153_9c_20261229_0c4b6c76",
+    "oid": "116922",
+    "otherDatabasesWritten": false,
+    "sharedRolesOrSettingsChanged": false,
+    "adminEnabledAtAnyTime": false,
+    "productSourceChanged": false,
+    "existingSqlFilesChanged": false,
+    "edgeChanged": false,
+    "fullRegression": false,
+    "build": false,
+    "realCandidate": false,
+    "permanentReferenceTransition": false,
+    "commit": false,
+    "push": false,
+    "publication": false,
+    "jiraMutation": false,
+    "stagingProductionConnection": false,
+    "kan127": "paused"
+  },
+  "reusedEvidence": [
+    "9B mechanism checks",
+    "9C invoice browser 4, invoice copy 5, result notices 46",
+    "Approved stages 1-8 within their documented scope"
+  ],
+  "limitations": [
+    "Synthetic Auth and Storage metadata only; no hosted HTTP/Edge/file bytes",
+    "No full project regression or full economic/tax/SIE/year-closing end-to-end rerun",
+    "No Admin execution enabled; disabled-gate behavior and preserved protocol definitions verified"
+  ],
+  "next": "Await final approval of 9C; no automatic 9D.1",
+  "sources": [
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "5ffc9dc5ab8a8136d8ed2686901dcf7f4c5b33abbfaaf806944349848abc7ec1"
+    },
+    {
+      "path": "scripts/test-economic-action.mjs",
+      "sha256": "2ac8e4a38fb97c04deceed5bbfa3788eb0dea701389c4ab60f99391c210f4e9d"
+    },
+    {
+      "path": "scripts/economic-action-compatibility-fixture.mjs",
+      "sha256": "b7f773a011e00a39fac83bb8d997719f02606eb12724da06092e0f27060d20b2"
+    },
+    {
+      "path": "scripts/kan153-9c2-db.mjs",
+      "sha256": "c1a31d78344014768a39b02fb5c114cd7f6e522e0145eff800d8535a1f78da92"
+    },
+    {
+      "path": "scripts/prepare-kan153-9c2.mjs",
+      "sha256": "bd8fb3326612633959476812c14654cbdc7bb27c900e4c3bbd1708374bf14290"
+    },
+    {
+      "path": "scripts/apply-kan153-9c2.mjs",
+      "sha256": "9562fdbd45b82a8411cbd47429a570a91d12fd70be89a3bf2be921f53f6c1264"
+    },
+    {
+      "path": "scripts/test-kan153-9c2-integration.mjs",
+      "sha256": "80441633d1c56601ee313dc2467024ab1c0c16f29e0e1a80f781caed6b8f73f2"
+    },
+    {
+      "path": "supabase/migrations/20261225000000_kan153_invoice_registration_lf_preimage.sql",
+      "sha256": "2deab3c7e2dd2ccc6aaac6ca68c61e6c69e93bd6331237d82622ec1557ce0f40"
+    },
+    {
+      "path": "tests/fixtures/annualDepreciationReview.json",
+      "sha256": "bd677df0abab76b1563ca7c770cf2031b11c68b6aa8630070e6046feaf994bea"
+    },
+    {
+      "path": "tests/fixtures/sieUndoReview.mjs",
+      "sha256": "ef4f8bc2f39dd428db090b91e13bc356ad2d1b778561bc75b6009fa074730fda"
+    },
+    {
+      "path": "tests/fixtures/supplierYearEndReview.json",
+      "sha256": "705454e4f85b9d9c927748efc1b20a7da92b56bd0a80356a2761d45156264783"
+    },
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "sha256": "9bac8e0d1c25bc2518dddab19ee371a22d3316d80244b925d46f1df19a3b8e0a"
+    },
+    {
+      "path": "scripts/product-candidate-approvals.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/reviews/KAN-153-9C2/README.md",
+      "sha256": "b36d88070d94eff28f6d603c6dffb61ef1803f4c0e3a3dad363c024919ceda47"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C2/closeout.json",
+      "sha256": "032b5a54e83ba1bca1075d8bfd124428d22c0f9072ffc5b481c3782307627d1c"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C2/handler-assertions.json",
+      "sha256": "94bb70593246b6bb6e28573035eac41225042ddf4210c5d3d1cd686e0fcb1290"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C2/reference-cr-review.json",
+      "sha256": "47ac3728e119bb86f4aa2e07b74a20ffdf2a7c664017fee4fb58996e7fc28617"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C2/preservation-before.json",
+      "sha256": "6bb3f76376cb1b0e33d6cea5622ab2c30be4cb493dc19c8a67f52fae8500f2c9"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C2/preservation-after.json",
+      "sha256": "fbcf265620aa0402bc4182d4e07cda38900ed8870b86d0fecd86f6a36c68bd22"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C2/preparation.json",
+      "sha256": "3785e704bb8369323c93d3f199cea2df1577a422c0e3d60d6e62d3999f59d490"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C2/test-economic-action.before.mjs",
+      "sha256": "3f8ed1e93ab8fe74d46d0d0909963eef9f4108c9c849bd071320e251c7924313"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C2/verify-closeout.mjs",
+      "sha256": "dd83ce1e8fe6e2c0af0c8b9344973ff1561a9e3a02caddb273f953fd7e40ce36"
+    },
+    {
+      "path": "coverage/kan153-3B/handlers-2026-12-29T09-20-00.528Z/result.json",
+      "sha256": "86310f45ebe5bc0c49982fa0111f7f1ee61e2bd831536a61c9caf95143247e9e"
+    },
+    {
+      "path": "coverage/kan153-3B1/wording-2026-12-29T09-19-57.714Z/result.json",
+      "sha256": "71d27590d19a6e0b54aaecff8d07f9a046771f24b860fa3ac7d9e864308212ad"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/preparation.json",
+      "sha256": "3785e704bb8369323c93d3f199cea2df1577a422c0e3d60d6e62d3999f59d490"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/repair-preservation.json",
+      "sha256": "aec944022a658cf3749fedffb06db0ec11c6516722ae2594bcdd9fb728e8f20b"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/functions-before.json",
+      "sha256": "c0dcc88dc3c8cfacefbe06e88d4e3c85a2ba28b791db46f4ad19d43f6e439da2"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/functions-after-repair.json",
+      "sha256": "5916d7a37cf4eeb79ff2fde9faeea81cde3f62cc97774fa1bc03f4db208dd652"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/functions-after-chain.json",
+      "sha256": "3200d401fc4fd72398b986b2d874c2e6bc566df848498f4210db3ca0cee1e0e1"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/schema-before.json",
+      "sha256": "1f3f11ee614afcc1ce529ad9ab89c311ebff2f26c38e5248e7c96aa4fd0d579d"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/schema-after-chain.json",
+      "sha256": "339b05ff127966548304ed44b7e6114de65517d576ffd3332fcca80ee1c9e2ea"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/repair-only-ledger.json",
+      "sha256": "a8908dc0d2e4aefa8664cd841f9727b9bdb8d284309c9fffd30255348e203384"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/complete-chain-ledger.json",
+      "sha256": "f5f7e11b4022282cfa2c8fb4c32ed47aa590e2fa6df535b8823ad843b7ce870c"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/migration-order.json",
+      "sha256": "b379e613587384eb1c86da86b3aeb38b9ac7525bcfaeb154b81204ac0ca6f667"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/installation.json",
+      "sha256": "9cffa310839f67cf851c11c078a36cd9ba69bd4bd0bda29004915c7848267906"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/cli-create.log",
+      "sha256": "874c62fa50d1c164ed2834bf13e6423cb0f697cfd64253150ddef6c26227a6b6"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/repair-only.log",
+      "sha256": "6eb1e0cfbc8e69ca646c0298bb280834fde2c45af617378ece3bf0df718eeca2"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/complete-chain.log",
+      "sha256": "ef4461fa0b3b887e7b43d964368effb356004b230f08a486365af96b662ac60c"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/integration-65b241b0-19c3-49d3-a59c-aa4d6ea65401/result.json",
+      "sha256": "ff0d46b89c5e9076677cd4aedfd708be0362169e17f662ddc9420e0297a628b0"
+    },
+    {
+      "path": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2/integration-65b241b0-19c3-49d3-a59c-aa4d6ea65401/approved-definition-comparison.json",
+      "sha256": "e7dbf0acd7a709741bbda240bd018f5dc719d8898ac0afb7df172a4e1c6d752d"
+    }
+  ]
+}

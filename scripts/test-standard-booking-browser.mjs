@@ -1,3 +1,5 @@
+import {standardReviewExports} from '../tests/fixtures/legacyStandardReviewAdapter.mjs'
+import {currentServiceExports,actualServiceAlias,profileRpcFixture} from '../tests/fixtures/currentServiceInterface.mjs'
 // Real Home + TransactionForm, local-origin browser persistence/Web Locks.
 // Every request intercepted; synthetic RPC/storage boundaries only.
 import assert from 'node:assert/strict'
@@ -22,13 +24,20 @@ export const bookStandardBookingAttempt=async attempt=>submitStandardBookingAtte
  const calls=JSON.parse(localStorage.getItem('testCalls')||'[]');calls.push(args.p_payload);localStorage.setItem('testCalls',JSON.stringify(calls));
  const key='testReceipt.'+args.p_payload.idempotency_key;const saved=localStorage.getItem(key);
  if(saved)return {data:{...JSON.parse(saved),idempotent_replay:true},error:null};
- const result={success:true,transaction_id:crypto.randomUUID(),ver_nr:1,idempotent_replay:false,...(attempt.kind==='periodized'?{reversal_transaction_id:crypto.randomUUID(),reversal_ver_nr:2,periodization_group_id:crypto.randomUUID()}: {})};
+ const result={review_contract:attempt.kind==='periodized'?'periodized-review-v1':'ordinary-review-v1',success:true,transaction_id:crypto.randomUUID(),ver_nr:1,idempotent_replay:false,...(attempt.kind==='periodized'?{reversal_transaction_id:crypto.randomUUID(),reversal_ver_nr:2,periodization_group_id:crypto.randomUUID()}: {})};
  localStorage.setItem(key,JSON.stringify(result));throw Error('synthetic response lost after DB commit');
 });
 export const bookVatV2EuServiceReverseChargeTransaction=async()=>{};export const createCorrectionTransaction=async()=>{};
 export const closeYear=async year=>{const calls=JSON.parse(localStorage.getItem('yearCloseCalls')||'[]');calls.push(year);localStorage.setItem('yearCloseCalls',JSON.stringify(calls));if(localStorage.getItem('yearCloseReject'))throw Error(localStorage.getItem('yearCloseReject'))};export const updateTransaction=async()=>{};`,
  supabaseClient:`export const supabase={from:()=>({select:()=>({eq:()=>({order:()=>Promise.resolve({data:[],error:null})})})}),storage:{from:()=>({upload:async(path,file)=>{localStorage.setItem('testUploads',String(Number(localStorage.getItem('testUploads')||0)+1));return {error:null}}})}};`,
 }
+mock.accountingService+=currentServiceExports(["previewForeignBooking","bookPurchaseBookingAttempt","closePurchaseBookingAttempt","buildForeignPurchasePayload"])+standardReviewExports;
+mock.supplierYearEnd+=`export async function previewSupplierYearEndReview(){throw Error('Synthetic supplier review plan is not configured')};`;
+mock.supabaseClient+=profileRpcFixture;
+mock.useAuth=`import{requireProfileContext,beginProfileContext,acceptProfileContext}from'./src/lib/profileContext';`+mock.useAuth.replace("export const useAuth=()=>({","export const useAuth=()=>{const owner=localStorage.getItem('testAuthOwner')||'00000000-0080-4000-8000-000000000001';window.fixtureServiceOwner=owner;try{if(requireProfileContext().userId!==owner)acceptProfileContext(beginProfileContext(owner),owner)}catch{acceptProfileContext(beginProfileContext(owner),owner)}return({profileContextReady:true,profileContextKey:1,").replace("verifyProfile:async()=> 'synthetic-token'","verifyProfile:async()=>owner").replace(/\);$/,");};");
+// Synthetic 3F.1 year-lock protocol: exact bound terminal receipts, no real RPC or financial computation.
+mock.useAuth+=`window.fixtureServiceRpc=async(name,args)=>{if(name==='get_correction_year_protocol_kan153')return{data:'kan153-correction-year-v2',error:null};if(name!=='perform_correction_year_attempt_kan153'||args.p_action!=='yearLock'||args.p_target.kind!=='yearLock')throw Error('Unexpected RPC in year-lock fixture');const year=args.p_target.year,calls=JSON.parse(localStorage.getItem('yearCloseCalls')||'[]');calls.push(year);localStorage.setItem('yearCloseCalls',JSON.stringify(calls));const rejection=localStorage.getItem('yearCloseReject');if(!rejection)localStorage.setItem('yearServerLocked.'+year,'true');return{data:{attempt_protocol:'kan153-correction-year-v2',attempt_user:window.fixtureServiceOwner,attempt_key:args.p_key,attempt_action:'yearLock',attempt_target:args.p_target,attempt_closed:true,attempt_legacy:false,success:!rejection,outcome:rejection?'rejected':'succeeded',...(rejection?{message:rejection}:{year,closed_at:'2027-01-01T00:00:00.000Z'})},error:null}};`;
+mock.useAccountingData=mock.useAccountingData.replace('useAccountingData=()=>','useAccountingData=(_owner,year)=>').replace("isYearLocked:localStorage.getItem('testGate')==='closed'","isYearLocked:localStorage.getItem('testGate')==='closed'||localStorage.getItem('yearServerLocked.'+year)==='true'").replace("refreshDataWithStatus:async()=>({ok:localStorage.getItem('testRefresh')!=='fail'})","refreshDataWithStatus:async()=>{if(localStorage.getItem('yearServerLocked.'+year)==='true')localStorage.setItem('yearCloseUiLocked','true');return{ok:localStorage.getItem('testRefresh')!=='fail'}}");
 // Preserve the existing accounting fixture; add the state setter exercised by year closure.
 mock.useAccountingData=mock.useAccountingData.replace('refreshData:async()=>{},',"setIsYearLocked:locked=>localStorage.setItem('yearCloseUiLocked',String(locked)),refreshData:async()=>{},")
 // Optional fixture for KAN-9. Other booking tests keep their existing data.
@@ -43,17 +52,18 @@ mock.useAuth = mock.useAuth.replace(
 )
 const bundle=await build({stdin:{contents:"import React from 'react';import{createRoot}from'react-dom/client';import Home from './src/app/page';createRoot(document.getElementById('root')).render(<Home/>);",resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',tsconfig:'tsconfig.json',plugins:[{name:'synthetic-boundaries',setup(b){
  b.onResolve({filter:/.*/},args=>{
+  if(args.path===actualServiceAlias)return {path:process.cwd()+'/src/lib/accountingService.ts'}
   if(args.path==='next/image')return {path:'image',namespace:'kan80'}
   const leaf=args.path.split('/').at(-1)
   if(mock[leaf])return {path:leaf,namespace:'kan80'}
-  if(args.importer.replaceAll('\\','/').endsWith('/src/app/page.tsx')&&args.path.startsWith('@/components/')&&!['TransactionForm','AccountingDataBoundary','DashboardOverview','NEBilaga','NESectionNavigation','SubscriptionGuard','SupplierYearEndPanel','FAQ'].includes(leaf))return {path:'component-'+leaf,namespace:'kan80'}
+  if(args.importer.replaceAll('\\','/').endsWith('/src/app/page.tsx')&&args.path.startsWith('@/components/')&&!['TransactionForm','AccountingDataBoundary','DashboardOverview','NEBilaga','NESectionNavigation','SubscriptionGuard','SupplierYearEndPanel','FAQ','OrdinaryBookingReview','PeriodizedBookingReview','ForeignBookingReview','PurchaseBookingRecovery','ResultNotice','EconomicActionNotice','ActionReason','ConfirmationDialog','CorrectionYearRecovery'].includes(leaf))return {path:'component-'+leaf,namespace:'kan80'}
  })
  b.onLoad({filter:/.*/,namespace:'kan80'},args=>({contents:mock[args.path]||(args.path==='component-Layout'?"import React from 'react';export default function Layout(p){return <main data-active-tab={p.activeTab}><nav><button onClick={()=>p.setActiveTab('dashboard')}>Test Dashboard</button><button onClick={()=>p.setActiveTab('ne')}>Test NE</button><button onClick={()=>p.setActiveTab('leverantorsskulder')}>Test Bokslutsskulder</button></nav>{p.children}</main>}":"export default function Placeholder(){return null}"),resolveDir:process.cwd(),loader:'tsx'}))
 }}]})
 const css=(await postcss([tailwind({base:process.cwd()})]).process(await readFile('src/app/globals.css','utf8'),{from:'src/app/globals.css'})).css
 const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH})
-await mkdir('test-results/kan80',{recursive:true})
-await mkdir('coverage/kan113-local/ui',{recursive:true})
+const output=process.env.KAN80_OUTPUT||'test-results/kan80',closeOutput=process.env.KAN113_OUTPUT||'coverage/kan113-local/ui';await mkdir(output,{recursive:true})
+await mkdir(closeOutput,{recursive:true})
 try {
  for(const [label,width,periodized,accountingError] of [['desktop',1280,false,false],['mobile',390,true,false],['desktop-accounting-error',1280,false,true],['mobile-accounting-error',390,true,true]]) {
   const context=await browser.newContext({viewport:{width,height:1000}})
@@ -74,10 +84,10 @@ try {
   await page.locator('input[type="number"][step="0.01"]').first().fill('1250')
   if(periodized)await page.getByText('Periodisera till nästa räkenskapsår',{exact:true}).click()
   await page.locator('input[type="file"]').setInputFiles({name:'synthetic.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF synthetic offline fixture')})
-  await page.getByRole('button',{name:'Bokför',exact:true}).filter({visible:true}).click()
+  await page.getByRole('button',{name:'Granska bokföring',exact:true}).filter({visible:true}).click();await page.getByRole('button',{name:'Bekräfta och bokför',exact:true}).click()
   const resume=page.getByRole('button',{name:'Återuppta bokningsförsöket',exact:true})
   await expect(resume).toBeEnabled()
-  assert.match(notices.at(-1),/kunde inte bekräfta/)
+  await expect(page.locator('[data-economic-state="unknown"]')).toBeVisible();await expect(page.locator('[data-economic-state="unknown"]')).toContainText(/kunde inte bekräfta/)
   const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('testCalls')))
   assert.equal(before.length,1)
   await page.evaluate(()=>{localStorage.setItem('testGate','closed');localStorage.setItem('testRefresh','fail')})
@@ -113,7 +123,7 @@ try {
   }else{
    await expect(category).toBeDisabled()
   }
-  await page.screenshot({path:'test-results/kan80/'+label+'-pending.png',fullPage:true})
+  await page.screenshot({path:output+'/'+label+'-pending.png',fullPage:true})
   // Use the browser's real Web Locks across two pages, not a test mutex.
   await page.evaluate(owner=>new Promise(resolve=>{
     navigator.locks.request('sololedger.standardBooking.'+owner,async()=>{
@@ -123,18 +133,16 @@ try {
   }),owner)
   const second=await context.newPage()
   await second.goto('http://127.0.0.1:47880/kan80')
-  const blockedDialog=second.waitForEvent('dialog')
+  const blocked=second.locator('[data-result-kind]').filter({hasText:'annan flik'})
   const secondClick=second.getByRole('button',{name:'Återuppta bokningsförsöket',exact:true}).click()
-  const blocked=await blockedDialog
-  assert.match(blocked.message(),/annan flik/)
-  await blocked.accept();await secondClick
+  await secondClick;await expect(blocked).toBeVisible();await expect(blocked).toContainText(/annan flik/)
   assert.equal(await second.evaluate(()=>JSON.parse(localStorage.getItem('testCalls')).length),1)
   await page.evaluate(()=>window.releaseBookingLock())
   await second.close()
   await resume.click()
   await expect(resume).toHaveCount(0)
-  assert.match(notices.at(-1),/var redan genomförd/)
-  assert.match(notices.at(-1),/Uppdatera sidan/)
+  await expect(page.locator('[data-economic-state="refresh_failed"]')).toContainText('Bokföringen var redan klar.')
+  await expect(page.locator('[data-economic-state="refresh_failed"]')).toContainText('Sidan kunde inte uppdateras.');await expect(page.locator('[data-economic-state="refresh_failed"]')).toContainText('Du behöver inte bokföra igen.');assert.deepEqual(notices,[],'No obsolete browser alert')
   const after=await page.evaluate(()=>({calls:JSON.parse(localStorage.getItem('testCalls')),uploads:Number(localStorage.getItem('testUploads'))}))
   assert.equal(after.calls.length,2);assert.deepEqual(after.calls[0],after.calls[1]);assert.equal(after.uploads,1)
   assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(key=>key.startsWith('testReceipt.')).length),1,'one synthetic booking receipt, never a second booking')
@@ -149,7 +157,7 @@ try {
   }
   assert.equal(external,0,'no external browser requests')
   assert.deepEqual(errors,[])
-  await page.screenshot({path:'test-results/kan80/'+label+'.png',fullPage:true})
+  await page.screenshot({path:output+'/'+label+'.png',fullPage:true})
   await context.close()
   console.log('PASS actual Home/TransactionForm '+label+': upload once, lost response, real reload, frozen attempt, recovery through changed gates, confirmed result despite refresh failure'+(accountingError?'; KAN-78 load error, owner isolation, hidden dashboard/NE amounts and retry':''))
  }
@@ -161,7 +169,7 @@ try {
   await page.getByRole('button',{name:'Test Bokslutsskulder'}).click()
   const resume=page.getByRole('button',{name:'Återuppta samma försök',exact:true})
   await expect(resume).toBeEnabled()
-  await expect(page.getByRole('button',{name:'Registrera och bokför bokslutsskulden',exact:true})).toBeDisabled()
+  await expect(page.getByRole('button',{name:'Granska bokslutsskuld',exact:true})).toBeDisabled()
   await resume.click();await expect(page.getByRole('status').filter({ hasText: 'VER-10' })).toBeVisible()
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('supplierReplay')).request_key),'frozen')
   await expect(page.locator('main')).not.toContainText(/987\s654\s321|123\s456\s789/)
@@ -178,25 +186,26 @@ try {
   const select=page.getByRole('group',{name:'Ekonomikontroller'}).locator('select'),midnight=time.includes('23:00:00')
   await select.selectOption('2026')
   const button=()=>page.getByRole('button',{name:/Lås räkenskapsår/})
+  const confirmLock=async()=>{const dialog=page.getByRole('dialog',{name:/Lås bokföringsår/});await expect(dialog).toBeVisible();await dialog.getByRole('button',{name:/Lås bokföringsår/}).click()}
   if(!midnight){
-   await expect(button()).toBeDisabled();await expect(page.getByText('År 2026 är inte avslutat. Du kan låsa året tidigast den 1 januari 2027 (svensk tid).',{exact:true})).toBeVisible()
-   await page.screenshot({path:'coverage/kan113-local/ui/'+width+'-blocked.png',fullPage:true})
-   await select.selectOption('2027');await expect(button()).toBeDisabled();await expect(page.getByText(/År 2027 är inte avslutat/)).toBeVisible()
+   await expect(button()).toBeDisabled();await expect(page.locator('#ne-lock-reason').filter({hasText:'År 2026 är inte avslutat. Du kan låsa året tidigast den 1 januari 2027 (svensk tid).'})).toBeVisible()
+   await page.screenshot({path:closeOutput+'/'+width+'-blocked.png',fullPage:true})
+   await select.selectOption('2027');await expect(button()).toBeDisabled();await expect(page.locator('#ne-lock-reason').filter({hasText:/År 2027 är inte avslutat/})).toBeVisible()
    assert.equal(await page.evaluate(()=>localStorage.getItem('yearCloseCalls')),null)
-   await select.selectOption('2026');await select.selectOption('2025');await expect(button()).toBeEnabled();await button().click()
+   await select.selectOption('2026');await select.selectOption('2025');await expect(button()).toBeEnabled();await button().click();await confirmLock()
    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('yearCloseCalls'))),[2025])
    assert.equal(await page.evaluate(()=>localStorage.getItem('yearCloseUiLocked')),'true');assert(!notices.some(msg=>msg.includes('Fel vid låsning')))
   }else{
    await expect(button()).toBeEnabled()
    // Client clock can be ahead: the real service forwards the server's readable rejection.
    const rejection='År 2026 är inte avslutat. Du kan låsa året tidigast den 1 januari 2027 (svensk tid).'
-   await page.evaluate(msg=>localStorage.setItem('yearCloseReject',msg),rejection);await button().click()
-   assert(notices.at(-1).includes(rejection));await expect(button()).toBeEnabled()
-   await page.evaluate(()=>localStorage.removeItem('yearCloseReject'));await button().click()
+   await page.evaluate(msg=>localStorage.setItem('yearCloseReject',msg),rejection);await button().click();await confirmLock()
+   await expect(page.getByRole('alert').filter({hasText:rejection})).toContainText(rejection);await expect(button()).toBeEnabled()
+   await page.evaluate(()=>localStorage.removeItem('yearCloseReject'));await button().click();await confirmLock()
    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('yearCloseCalls'))),[2026,2026])
    assert.equal(await page.evaluate(()=>localStorage.getItem('yearCloseUiLocked')),'true')
   }
-  await page.screenshot({path:'coverage/kan113-local/ui/'+width+'-'+(midnight?'after':'before')+'.png',fullPage:true})
+  await page.screenshot({path:closeOutput+'/'+width+'-'+(midnight?'after':'before')+'.png',fullPage:true})
   assert.deepEqual(errors,[]);await context.close()
   console.log('PASS KAN113 actual Home/NE '+width+' Stockholm midnight '+(midnight?'after: previous year enabled, readable server rejection':'before: current/future disabled, previous year locks')+'; browser timezone Honolulu')
  }
@@ -383,12 +392,14 @@ try {
   await lookUp('Kontorsmaterial')
   await expect(heading).toHaveText('Kontorsmaterial')
   await expect(guide.getByRole('status')).toContainText('saknas i din kontoplan')
+  await expect(summary).toHaveAttribute('aria-expanded','true')
   await answer('Gå till Kontoplan').click()
   await expect(page.locator('main')).toHaveAttribute('data-active-tab', 'kontoplan')
   await page.getByRole('button', { name: 'Test Dashboard' }).click()
   assert.deepEqual(await readFormFields(), beforeGuide)
+  await expect(summary).toHaveAttribute('aria-expanded','false')
   await summary.press('Enter')
-  await expect(query).toBeFocused()
+  await expect(query).toBeFocused();await expect(query).toHaveValue('')
   await domestic('kurs')
   await expect(guide.getByLabel('Dina svar')).toHaveText('kurs · Verksamheten · Svensk säljare')
   await answerPurpose('Ja')
@@ -765,4 +776,4 @@ try {
   console.log('PASS KAN-9 actual booking form ' + width + ': categories, uncertainty, visibility, foreign purchase and equipment handoff')
  }
 }finally{await browser.close()}
-await writeFile('test-results/kan80/browser-result.json',JSON.stringify({result:'PASS',viewports:[1280,390],accountingLoadError:true,ownerIsolation:true,surface:'actual Home and TransactionForm',transport:'synthetic offline only'},null,2))
+await writeFile(output+'/browser-result.json',JSON.stringify({result:'PASS',viewports:[1280,390],accountingLoadError:true,ownerIsolation:true,surface:'actual Home and TransactionForm',transport:'synthetic offline only'},null,2))

@@ -1,5 +1,7 @@
 'use client'
-import { useState } from 'react'
+import { actionAvailability } from '@/lib/actionAvailability'
+import ActionReason from './ActionReason'
+import { useState, useRef } from 'react'
 import type { NeSalesClassificationSummary } from '@/lib/neSalesClassification'
 import type { ResultWarning } from '@/lib/resultEngine'
 import type { NeAccountCoverage } from '@/lib/neAccountCoverage'
@@ -119,6 +121,8 @@ export default function NEBilaga({
   externalYearCloseBlockReason,
   onLockYear,
 }: NEBilagaProps) {
+  const lockPending = useRef(false)
+  const [locking, setLocking] = useState(false)
   const [showAllNERows, setShowAllNERows] = useState(false)
   if (!neData) return <div className="p-12 text-gray-400 italic">Hämtar data från huvudboken...</div>
 
@@ -160,6 +164,12 @@ export default function NEBilaga({
     : hasBalanceDifference
       ? 'Balansdifferensen överstiger 0,01 kr. Stäm av NE-underlaget innan räkenskapsåret låses.'
       : externalYearCloseBlockReason ?? null
+  const lockState = actionAvailability({ busy: locking, busyReason: 'Årslåsningen pågår…', blockedReason: yearCloseBlocked ? yearCloseBlockReason || 'Granska årsunderlaget innan året låses.' : null })
+  async function lockYear() {
+    if (lockPending.current || lockState.disabled || isYearLocked) return
+    lockPending.current = true; setLocking(true)
+    try { await onLockYear() } finally { lockPending.current = false; setLocking(false) }
+  }
   // Presentation only: negative bank accounts are already listed in the combined control.
   // Keep full coverage/status and all blocking conditions unchanged.
   const separateAccountWarnings = accountsToReview.filter(row => !(hasUnclassifiedNegativeBank &&
@@ -550,11 +560,11 @@ export default function NEBilaga({
                 </div>
               )}
               <button
-                onClick={onLockYear}
-                disabled={yearCloseBlocked}
-                aria-disabled={yearCloseBlocked}
+                onClick={lockYear}
+                disabled={lockState.disabled}
+                aria-disabled={lockState.disabled} aria-busy={lockState.busy} aria-describedby="ne-lock-reason"
                 title={yearCloseBlockReason ?? undefined}
-                className={`w-full sm:w-auto group flex items-center justify-center gap-2 rounded-2xl px-6 py-3 transition-all duration-200 shadow-md ${
+                className={`sl-action w-full sm:w-auto group flex items-center justify-center gap-2 rounded-2xl px-6 py-3 transition-all duration-200 shadow-md ${
                   yearCloseBlocked
                     ? 'cursor-not-allowed bg-gray-300 text-gray-500 shadow-none'
                     : 'bg-gray-800 hover:bg-red-700 text-white hover:shadow-lg'
@@ -565,6 +575,7 @@ export default function NEBilaga({
                   Lås räkenskapsår {selectedYear}
                 </span>
               </button>
+              <ActionReason state={lockState} id="ne-lock-reason" />
             </div>
           )}
         </div>

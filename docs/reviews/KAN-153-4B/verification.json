@@ -1,0 +1,90 @@
+{
+  "task": "KAN-153 4B",
+  "status": "PASS within local implementation and focused synthetic verification",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "productFiles": [
+    "src/lib/actionAvailability.ts",
+    "src/hooks/useActionForms.ts",
+    "src/components/ActionReason.tsx",
+    "src/components/HistoryActions.tsx",
+    "src/components/TransactionForm.tsx",
+    "src/components/SupplierYearEndPanel.tsx",
+    "src/components/TransactionTable.tsx",
+    "src/components/AttachmentTransactionGroup.tsx",
+    "src/app/page.tsx",
+    "src/app/globals.css"
+  ],
+  "verificationFiles": [
+    "tests/fixtures/actionAvailability.mjs",
+    "scripts/action-availability-harness.mjs",
+    "scripts/preview-action-availability.mjs",
+    "scripts/test-action-availability.mjs",
+    "scripts/test-action-availability-model.mjs",
+    "scripts/test-economic-action.mjs",
+    "scripts/test-correction-year-browser.mjs",
+    "tests/fixtures/correctionYear.mjs",
+    "scripts/test-kan124-correction-ui.mjs",
+    "package.json"
+  ],
+  "documentation": ["PROJECT_STATE.md", "Architecture.md", "docs/reviews/KAN-153-4B/README.md"],
+  "evidence": {
+    "ui12Chains": "coverage/kan153-4B/browser-2026-12-23T08-18-09.311Z/result.json",
+    "model3Groups": "coverage/kan153-4B/model-2026-12-23T08-15-43.504Z/result.json",
+    "handler6Checks": "coverage/kan153-3B/handlers-2026-12-23T08-15-44.270Z/result.json",
+    "correctionYear1GuardChain": "coverage/kan153-3F1/browser-2026-12-23T08-09-40.943Z/result.json",
+    "lintNoIncrease": "coverage/kan153-4B/lint-2026-12-23T08-15-19.877Z/result.json",
+    "preservation": "coverage/kan153-4B/preservation.json",
+    "preview": "coverage/kan153-4B/preview-verification.json",
+    "beforeSnapshots": "coverage/kan153-4B/before/"
+  },
+  "checks": {
+    "typecheck": "PASS: tsc --noEmit",
+    "newHelperAndChangedFormLint": "PASS",
+    "existingFileLintComparison": "PASS: no increased findings against preserved pre-4B files; pre-existing lint findings remain",
+    "diffWhitespace": "PASS",
+    "widths": [1440, 390, 320],
+    "uiErrors": 0,
+    "externalRequests": 0,
+    "disabledTextContrast": "at least 4.5:1",
+    "previousStatusPathsPreserved": 318
+  },
+  "accountingIntegration": {
+    "changes": "Client action availability only; existing native/custom validity and existing domain preflight reused. No new accounting rules or transaction sources.",
+    "unchanged": [
+      "runStandardBooking, runForeignPurchase, runCorrectionYear, handleLockYear and supplier perform byte-identical to pre-4B snapshots",
+      "Supplier command payloads, upload ordering, identity, confirmation and replay preserved",
+      "accountingService and supplierYearEnd service unchanged in 4B",
+      "Journal, VAT, NE, result, dashboard, receivables, SIE, atomic receipts and server year-lock validation"
+    ],
+    "targetedRisk": "Known supplier year lock is applied to actual pay/reversal/cancel date; later open-year payment remains available. Server remains final authority.",
+    "economicE2E": "Not applicable to UI-only change; targeted guards and unchanged write-path comparisons used. No database or live accounting execution."
+  },
+  "preview": {
+    "url": "http://127.0.0.1:3168/",
+    "savedHtml": "coverage/kan153-4B/preview-2026-12-23T08-19-04.428Z/index.html",
+    "usesProductComponents": true,
+    "syntheticServiceBoundaries": true,
+    "connectSrc": "none",
+    "httpStatus": 200,
+    "matchesSavedFinalHtml": true
+  },
+  "limitations": [
+    "Product owner visual acceptance pending; preview requires local process to remain running",
+    "No full regression/build, hosted Auth/PostgREST or database verification in 4B",
+    "Server-only rules remain authoritative and are not duplicated in the client",
+    "Other modules inventoried in 4A remain outside 4B",
+    "Legacy dialog fixture adapted for shared guard signature; previously valid dialog coverage reused, not counted as new execution"
+  ],
+  "boundaries": {
+    "serverOrDatabaseChanges": false,
+    "stagingOrProductionChanges": false,
+    "realBookkeeping": false,
+    "commitPushDeployJiraOrCandidateActivation": false,
+    "adminTrialFlagActivated": false,
+    "adminFlagLastVerified": "false in 2D.1; not reread in 4B",
+    "KAN127": "paused",
+    "manualApprovalRequests": 0,
+    "next": "Await separate GO"
+  }
+}

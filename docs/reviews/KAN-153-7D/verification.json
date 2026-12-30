@@ -1,0 +1,85 @@
+{
+  "status": "PASS within documented local scope; visual acceptance pending",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "staged": [],
+  "sourceBindings": {
+    "src/components/OverviewCards.tsx": "530660dff89fe8163641f954a8a40ba288f237c904c544de4509beb97e8eb6b2",
+    "src/components/OverviewDetailDialog.tsx": "de2e2bbec16c20b4dbf164f0818c05f06b85122906e38021ba6788d0d73a8ed5",
+    "src/components/SieImportDialogFrame.tsx": "04d8827412b2ce37f8d3ff5530a7eb74efd59d8919835aca72cde3d2736ef757",
+    "src/components/CustomerInvoicesPanel.tsx": "bbaeb1214697204a4f3af23a06f6b96bf1f090a8e221c908518da3bd70dd37ad",
+    "src/app/globals.css": "4d88b91ae81cd6e943de2fec693cf70d63dd1ad24dd1c1528a033e334c4662b6",
+    "package.json": "1fcd49ca7c26c82afceff4e6b3e3cffbb74cd5925323661e3068cd4f97d10cda",
+    "scripts/test-vat-net-presentation.mjs": "957eb898c66199cc5193beadb0566acb07d8afdc7f2b12c85f855839a6935eb3",
+    "scripts/check-native-dialogs.mjs": "b5e07d645cc196453a964debc5194c314866b91c0a462c332eef421dc4ebd573",
+    "scripts/overview-detail-harness.mjs": "32855bad92282de5762870cebf847e43082a1d77dc51510450e1e21ef1ee829e",
+    "scripts/preview-overview-details.mjs": "241b340dcbaf79a6a0365ca5fe1c1c2c3eedfa17b9400fc91b9eea457b3a8fc0",
+    "scripts/test-overview-details.mjs": "c2540d1d4ce3004255467679743c88239d368b30f8354661cf47f5375bc43ccf",
+    "scripts/check-overview-detail-preview.mjs": "bf50e3ea74a70a1ce7111882e643a6bc6a4f8e4b6d7d2ed85169e5c56b290bf6",
+    "tests/fixtures/overviewDetails.mjs": "d1dca7a94b093253a788b8b9a6b1a3000495e1aa2e5402d871a42b1262f60214",
+    "tests/fixtures/overviewDetailsBefore.tsx.txt": "c26d1743c2303ebc36f72887def357c0bb5575c6a35e7fabe21ee61b2e56aefa",
+    "docs/reviews/KAN-153-7D/README.md": "dc5d6682c94d62e4fef36cda0809d648e17b00036b71d325e6a84c81843aceb3",
+    "docs/reviews/KAN-153-7D/TECHNICAL-NOTES.md": "794e73b1415dcde7ae6cb3bf8279ed9715214434db2a3c86df30c0148775e92e",
+    "PROJECT_STATE.md": "a6f6ebeae9d48b4b6a30b199bfea6c9c990a34d41004af57877921863bc366e9",
+    "Architecture.md": "c79d21ad446ffa16b8fbc2ce7e3f5646a7c75b3f4244e649b62f4b91f3d723c0"
+  },
+  "preservation": {
+    "protectedExistingTypeScriptFiles": 238,
+    "mismatches": [],
+    "priorGitStatusPathsStillPresent": 429,
+    "missingPaths": [],
+    "vatTestOnlyInstalledChromeLaunchChanged": true,
+    "frameDefaultAndLogicProof": "coverage/kan153-7D/frame-preservation.json",
+    "details": "coverage/kan153-7D/preservation.json"
+  },
+  "verification": {
+    "focusedGroups": 49,
+    "browserGroups": 48,
+    "livePreviewReadOnlyGroups": 11,
+    "nativeProductFiles": 242,
+    "nativeCalls": 0,
+    "detectorPositiveCases": 11,
+    "typecheckReused": {
+      "status": "PASS",
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "completedExecutionSession": 27505,
+      "exitCode": 0,
+      "reusedCompletedVerification": true,
+      "reason": "No TypeScript implementation changes since completed check; subsequent changes were CSS and preview/test tooling",
+      "sourceBindings": {
+        "src/components/OverviewCards.tsx": "530660dff89fe8163641f954a8a40ba288f237c904c544de4509beb97e8eb6b2",
+        "src/components/OverviewDetailDialog.tsx": "de2e2bbec16c20b4dbf164f0818c05f06b85122906e38021ba6788d0d73a8ed5",
+        "src/components/SieImportDialogFrame.tsx": "04d8827412b2ce37f8d3ff5530a7eb74efd59d8919835aca72cde3d2736ef757",
+        "src/components/CustomerInvoicesPanel.tsx": "bbaeb1214697204a4f3af23a06f6b96bf1f090a8e221c908518da3bd70dd37ad"
+      }
+    },
+    "sourceBindingMismatches": [],
+    "evidence": [
+      "coverage/kan153-7D/check-d5af1852-dca4-49c0-ae50-ec681ae378e0/result.json",
+      "coverage/kan153-7D/live-preview-2bbd9ef1-8016-4466-b489-3843f25b9fb5/result.json",
+      "coverage/kan153-7D/native-344b2fb9-ea4b-4b5f-ab41-bc2e43c7c555/result.json",
+      "coverage/kan153-7D/vat-net-presentation.txt"
+    ]
+  },
+  "preview": {
+    "url": "http://127.0.0.1:3198/",
+    "directory": "coverage/kan153-7D/preview-b5ebb390-18db-46df-ae43-d40417f881e0",
+    "http": 200,
+    "exactServedHtml": true,
+    "htmlSha256": "33e3270982f8e20f2907917034c18c345603a041d9714c42f7f526615b3178a7"
+  },
+  "limits": {
+    "fullRegression": false,
+    "build": false,
+    "databaseConnectionOrChanges": false,
+    "hostedVerification": false,
+    "commit": false,
+    "push": false,
+    "publication": false,
+    "jiraMutation": false,
+    "adminFlag": "untouched; remains off per prior evidence, not reverified",
+    "KAN127": "paused",
+    "priorTestLimitations": "Follow up in etapp 9; existing evidence and fixtures preserved"
+  },
+  "next": "Product-owner visual acceptance and separate GO"
+}

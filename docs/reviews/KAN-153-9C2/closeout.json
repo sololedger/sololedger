@@ -1,0 +1,27 @@
+{
+  "status": "PASS_LOCAL_9C_AWAITING_FINAL_ACCEPTANCE",
+  "database": "sololedger_kan153_9c_20261229_0c4b6c76",
+  "oid": "116922",
+  "registeredMigrations": 21,
+  "adminFunctionsPreserved": 13,
+  "adminAndKan145PublicRightsPreserved": true,
+  "ledgerAndSchemaUnchangedByIntegrationTests": true,
+  "census": {
+    "users": 3,
+    "journal": 6,
+    "invoices": 1,
+    "profiles": 3,
+    "receipts": 3,
+    "adminEnabled": false,
+    "transactions": 2,
+    "reservedOrExecuting": 0
+  },
+  "integrationGroups": 8,
+  "handlerGroups": 75,
+  "wordingGroups": 25,
+  "handlers": "coverage/kan153-3B/handlers-2026-12-29T09-20-00.528Z/result.json",
+  "wording": "coverage/kan153-3B1/wording-2026-12-29T09-19-57.714Z/result.json",
+  "realCandidate": false,
+  "fullRegression": false,
+  "next": "Await final project-owner approval of 9C; no automatic 9D.1"
+}

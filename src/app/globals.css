@@ -1,5 +1,51 @@
 @import "tailwindcss";
 
+/* Readable detail text; accounting values and approved card styles are untouched. */
+.sl-overview-detail [class*="text-[10px]"],
+.sl-overview-detail [class*="text-[11px]"],
+.sl-overview-detail .text-xs { font-size:.875rem; line-height:1.55; }
+.sl-overview-detail .text-gray-300,
+.sl-overview-detail .text-gray-400,
+.sl-overview-detail .text-gray-500 { color:#475569; }
+.sl-overview-detail .text-emerald-600 { color:#047857; }
+.sl-overview-detail .text-red-500,
+.sl-overview-detail .text-red-600 { color:#b91c1c; }
+.sl-overview-detail .text-amber-600,
+.sl-overview-detail .text-orange-600 { color:#92400e; }
+
+/* Result presentation only. Timers never control a booking or its receipt. */
+.sl-result-notice { display:flex; align-items:flex-start; gap:.75rem; margin-block:1rem; border:1px solid; border-radius:.75rem; padding:1rem; font-size:.875rem; line-height:1.55; overflow-wrap:anywhere; }
+.sl-result-icon { display:inline-flex; flex:none; align-items:center; justify-content:center; width:1.5rem; height:1.5rem; border:1px solid currentColor; border-radius:50%; font-weight:700; line-height:1; }
+.sl-result-success { color:#064e3b; background:#ecfdf5; border-color:#a7f3d0; }
+.sl-result-error { color:#991b1b; background:#fef2f2; border-color:#fecaca; }
+.sl-result-warning { color:#78350f; background:#fffbeb; border-color:#fcd34d; }
+.sl-result-pending, .sl-result-info { color:#334155; background:#f8fafc; border-color:#cbd5e1; }
+#invoice-action-status { display:block; }
+.sl-result-toast { position:fixed; z-index:100; top:max(1rem,env(safe-area-inset-top)); right:max(1rem,env(safe-area-inset-right)); display:flex; align-items:center; gap:.75rem; width:max-content; max-width:min(23rem,calc(100vw - 2rem)); max-height:30dvh; overflow:auto; padding:.75rem 1rem; border:1px solid #a7f3d0; border-radius:.75rem; background:#ecfdf5; color:#064e3b; box-shadow:0 4px 16px #00000014; font-size:.875rem; line-height:1.5; overflow-wrap:anywhere; pointer-events:none; }
+@media (max-width:480px) { .sl-result-toast { top:auto; bottom:max(1rem,env(safe-area-inset-bottom)); } }
+@media print { .sl-result-toast { display:none; } }
+
+/* Preserve the approved text-link design inside panels with generic button rules. */
+button.sl-clear-draft.sl-clear-draft,
+button.sl-clear-draft.sl-clear-draft:disabled {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+button.sl-clear-draft.sl-clear-draft:disabled { color: #475569 !important; }
+
+/* Scoped to approved KAN-153 action buttons; enabled colours remain unchanged. */
+button.sl-action.sl-action:disabled {
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+  border: 1px solid #cbd5e1 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+.sl-action-reason { margin-top: 0.5rem; color: #475569; font-size: 0.875rem; line-height: 1.5; font-weight: 400; overflow-wrap: anywhere; }
+
 
 .sl-help { overflow-wrap: anywhere; }
 .sl-help :is(button, a, input, select, summary):focus-visible {
@@ -1681,12 +1727,12 @@ html {
   font-weight: 400;
   max-width: 55ch
 }
-.sl-assets form>.mt-5:last-child {
+.sl-assets form>.asset-purchase-actions {
   align-items: flex-start;
   border-top: 1px solid #e2e8f0;
   padding-top: 14px
 }
-.sl-assets form>.mt-5:last-child>div:last-child {
+.sl-assets form>.asset-purchase-actions>div:last-child {
   flex-wrap: wrap;
   justify-content: flex-end;
   align-items: flex-start
@@ -1898,14 +1944,14 @@ html {
   .sl-assets .asset-acquisition>form {
     padding: 16px
   }
-  .sl-assets form>.mt-5:last-child>div:last-child {
+  .sl-assets form>.asset-purchase-actions>div:last-child {
     width: 100%;
     justify-content: flex-start
   }
-  .sl-assets form>.mt-5:last-child .asset-action {
+  .sl-assets form>.asset-purchase-actions .asset-action {
     width: 100%
   }
-  .sl-assets form>.mt-5:last-child .asset-action>button {
+  .sl-assets form>.asset-purchase-actions .asset-action>button {
     width: 100%
   }
   .sl-assets form>.sm\:flex-row>div:last-child {
@@ -2094,13 +2140,13 @@ html {
   color: #92400e;
   border-top-color: #fcd34d
 }
-.sl-assets form>.mt-5:last-child {
+.sl-assets form>.asset-purchase-actions {
   display: block
 }
-.sl-assets form>.mt-5:last-child>div:first-child {
+.sl-assets form>.asset-purchase-actions>div:first-child {
   margin-bottom: 10px
 }
-.sl-assets form>.mt-5:last-child>div:last-child {
+.sl-assets form>.asset-purchase-actions>div:last-child {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -2108,19 +2154,19 @@ html {
   gap: 12px;
   width: 100%
 }
-.sl-assets form>.mt-5:last-child .asset-action {
+.sl-assets form>.asset-purchase-actions .asset-action {
   flex: 1 1 160px;
   align-items: flex-end;
   margin-left: auto;
   min-width: 0;
   width: auto
 }
-.sl-assets form>.mt-5:last-child .asset-action>button[type=submit] {
+.sl-assets form>.asset-purchase-actions .asset-action>button[type=submit] {
   width: 160px;
   min-height: 44px;
   padding: 10px 16px
 }
-.sl-assets form>.mt-5:last-child .asset-disabled-reason {
+.sl-assets form>.asset-purchase-actions .asset-disabled-reason {
   align-self: stretch;
   text-align: left
 }
@@ -2131,13 +2177,13 @@ html {
   }
 }
 @media(max-width:767px) {
-  .sl-assets form>.mt-5:last-child .asset-action {
+  .sl-assets form>.asset-purchase-actions .asset-action {
     flex-basis: 100%;
     align-items: stretch;
     margin-left: 0;
     width: 100%
   }
-  .sl-assets form>.mt-5:last-child .asset-action>button[type=submit] {
+  .sl-assets form>.asset-purchase-actions .asset-action>button[type=submit] {
     width: 100%
   }
   .sl-assets .asset-alt-top>section>.asset-alt-closed-note {

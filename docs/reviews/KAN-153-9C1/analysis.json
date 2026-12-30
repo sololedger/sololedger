@@ -1,0 +1,84 @@
+{
+  "status": "ANALYZED",
+  "databaseUnchanged": true,
+  "identity": {
+    "oid": "116922",
+    "port": 5432,
+    "user": "postgres",
+    "major": 17,
+    "marker": "KAN153 9C disposable synthetic only 0c4b6c76-9953-4c27-9ca8-383453fa177f",
+    "address": "127.0.0.1",
+    "database": "sololedger_kan153_9c_20261229_0c4b6c76",
+    "subscriptions": 0,
+    "foreignServers": 0
+  },
+  "adminEnabled": false,
+  "ledgerCount": 7,
+  "migrations": 20,
+  "functionPreconditions": 47,
+  "followingPreconditions": 23,
+  "root": [
+    {
+      "signature": "create_customer_invoice_atomic_core_kan153_3e(jsonb)",
+      "actualEqualsOriginal": true,
+      "equalAfterRemovingOnlyCr": true,
+      "aclEqual": true,
+      "writerBodyEqualsActual": true,
+      "actualMd5": "f23573e704d2a16f5218585954b54397",
+      "expectedMd5": "8603e15dc0ecc7e0b3fe41fb58285191",
+      "actualCR": 131,
+      "expectedCR": 0
+    },
+    {
+      "signature": "record_customer_invoice_payment_atomic_core_kan153_3e(uuid,date,uuid)",
+      "actualEqualsOriginal": false,
+      "equalAfterRemovingOnlyCr": true,
+      "aclEqual": true,
+      "writerBodyEqualsActual": true,
+      "actualMd5": "6ad0cab5b9195c9544747e5ece92fba9",
+      "expectedMd5": "6ad0cab5b9195c9544747e5ece92fba9",
+      "actualCR": 0,
+      "expectedCR": 0
+    },
+    {
+      "signature": "settle_customer_invoice_receivable_atomic_core_kan153_3e(uuid,date,uuid)",
+      "actualEqualsOriginal": false,
+      "equalAfterRemovingOnlyCr": true,
+      "aclEqual": true,
+      "writerBodyEqualsActual": true,
+      "actualMd5": "d761e36f3c958de5f9a4253faf439c18",
+      "expectedMd5": "d761e36f3c958de5f9a4253faf439c18",
+      "actualCR": 0,
+      "expectedCR": 0
+    },
+    {
+      "signature": "undo_customer_invoice_payment_atomic_core_kan153_3e(uuid,uuid)",
+      "actualEqualsOriginal": false,
+      "equalAfterRemovingOnlyCr": true,
+      "aclEqual": true,
+      "writerBodyEqualsActual": true,
+      "actualMd5": "317393386fe0be979bcc9d1bf6d9545f",
+      "expectedMd5": "317393386fe0be979bcc9d1bf6d9545f",
+      "actualCR": 0,
+      "expectedCR": 0
+    },
+    {
+      "signature": "book_customer_invoice_year_end_receivable_atomic_core_kan153_3e(uuid,integer,uuid)",
+      "actualEqualsOriginal": false,
+      "equalAfterRemovingOnlyCr": true,
+      "aclEqual": true,
+      "writerBodyEqualsActual": true,
+      "actualMd5": "dca53be149d9835dc870ea6ab1b05a04",
+      "expectedMd5": "dca53be149d9835dc870ea6ab1b05a04",
+      "actualCR": 0,
+      "expectedCR": 0
+    }
+  ],
+  "laterBaselineMismatches": [],
+  "laterWriterBodyMismatches": [],
+  "notes": [
+    "All SQL connections use explicit BEGIN READ ONLY and exact identity guard",
+    "Future-writer comparisons are static; no SQL was installed or evaluated",
+    "Expected early baseline differences may also include intermediate ALTER FUNCTION renames; inspect provenance before classification"
+  ]
+}

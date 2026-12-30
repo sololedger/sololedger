@@ -1,0 +1,15 @@
+# KAN-153 9D.17 – manifestförnyelse efter godkända lokatorrättningar
+
+Manifest V3 förnyas en gång samlat med de godkända 9D.16-rättningarna. **Projektledaren har upphävt villkoret om godkänt KAN-141 före förnyelse.** Exakt ny SHA256 och bindningsantal finns i [manifest-sha256.txt](manifest-sha256.txt) och [verification.json](verification.json); slutkvittona ligger utanför sin egen kedja för att undvika cirkulär hashning. Ingen aktivering eller testkörning.
+
+Produktmålet och prioriteringarna i [AGENTS.md](../../../AGENTS.md) gäller: tillförlitliga årsvisa arbetsflöden för Jessika och ”Osäker → SoloLedger gissar inte”. Produktens 121 poster, 445 skyddade filer och 98 migrationer inklusive alla 21 KAN-153 är exakt bevarade. Samma fasta baser och migrationslås kontrolleras med befintliga listor och sparade installationsbevis, utan DB. Ingen ny generell inventering.
+
+Endast den redan godkända KAN-141-lokatorfilens råhash ersätter dess tidigare godkända version i supportkedjan. Alla andra test-/produktbytes, integritetskontrollkod och säkerhetsspärrar bevaras. Befintlig V3-förberedelsekontroll återanvänds i ny katalog, med exakt tidigare manifest och explicit godkänd 9D.16-hash som referenser. Ingen generell fil-/hashdispens införs. Alla tidigare manifest, indexbytes, status och bevis sparas.
+
+**140/140 ordinarie PASS, TypeScript PASS, full build PASS, skrivskyddsprov PASS, offline-smoke 3/3 och övrigt giltigt underlag återanvänds.** Endast det extra KAN-141-provets lokatorer har ändrats; deras runtime är inte verifierad. [Återanvändningsbeslut](reuse-results.json). Lint förblir accepterad **FAIL: 43 historiska fel/118 varningar**, utan nya åtgärder eller omkörningar.
+
+**Ett fullständigt kandidatspärrat KAN-141 återstår efter separat exakt manifest-/UTC-GO**, under tidigare verifierad MXC-profil. [Körplan](RUNPLAN.md). Det verkliga äldre försöket i 9D.15 är fortsatt FAIL; 9D.16:s statiska kontroller/grindavslag ersätter inte hela flödet. Inget godkännande återanvänds automatiskt och inget aktivt läge körs här.
+
+Den fulla bindningskedjan verifieras före och efter den enda frysningen med bevarade baser, exakta kanoniska filnamn, fullständighet, råhashar/radslut och migrationsordning. Tomt register och verkligt kandidatavslag kontrolleras. Nya slutkvitton redovisar faktisk förberedelsestatus; inga syntetiska godkännanden används. Befintligt index kompletteras från redan kända rapport-/bevislistor för 9D.15 och 9D.16. Det är ingen automatisk commitlista och inga lokala env/auth/credentialinnehåll inventeras eller läses.
+
+Bevisrot: **coverage/kan153-9D17/25e620a8-27ac-43e3-b6ae-3d2b0e6b4088/**. PROJECT_STATE.md uppdateras före frysningen med tidigare bytes exakt bevarade. Endast index/status och nya 9D.17-manifest-/kontroll-/plan-/bevisfiler ändras. Ingen produkt-, SQL-, Edge-, test- eller ytterligare lokatorrättning. Ingen testkörning, kandidataktivering, DB-anslutning, commit, push, deployment, Jira-ändring eller permanent referensövergång. Admin fortsatt av; KAN-127 pausat. **Inväntar separat GO för KAN-141; 9E NO-GO.**

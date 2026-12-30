@@ -1,0 +1,20 @@
+[
+  {
+    "signature": "book_vat_v2_eu_service_reverse_charge_atomic_unchecked_kan55(jsonb)",
+    "currentCr": 1,
+    "priorCr": 0,
+    "allDifferencesNonLiteralCr": true
+  },
+  {
+    "signature": "foreign_booking_plan_v1(jsonb,jsonb)",
+    "currentCr": 1,
+    "priorCr": 0,
+    "allDifferencesNonLiteralCr": true
+  },
+  {
+    "signature": "update_customer_invoice_unbooked_atomic_core_kan153_3e(uuid,jsonb)",
+    "currentCr": 178,
+    "priorCr": 0,
+    "allDifferencesNonLiteralCr": true
+  }
+]

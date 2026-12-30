@@ -6,13 +6,13 @@ import postcss from 'postcss'
 import tailwind from '@tailwindcss/postcss'
 import {adminApp,adminMocks,adminShellCss} from '../tests/fixtures/adminPresentation.mjs'
 
-export async function buildAdminPresentation({previousAdmin}={}) {
+export async function buildAdminPresentation({previousAdmin,app=adminApp,mocks=adminMocks}={}) {
   const root=process.cwd()
-  const bundle=await build({stdin:{contents:adminApp,loader:'tsx',resolveDir:root},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"','process.env.NEXT_PUBLIC_SUPABASE_URL':'"SYNTHETIC_TRANSPORT_ONLY"'},plugins:[{name:'synthetic-admin',setup(b){
+  const bundle=await build({stdin:{contents:app,loader:'tsx',resolveDir:root},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"','process.env.NEXT_PUBLIC_SUPABASE_URL':'"SYNTHETIC_TRANSPORT_ONLY"'},plugins:[{name:'synthetic-admin',setup(b){
     b.onResolve({filter:/^admin-(before|proposal)$/},args=>args.path==='admin-before'&&previousAdmin?{path:'previous',namespace:'previous'}:{path:path.resolve('src/components/AdminPanel.tsx')})
     b.onLoad({filter:/.*/,namespace:'previous'},()=>({contents:previousAdmin,loader:'tsx',resolveDir:path.resolve('src/components')}))
     b.onResolve({filter:/(?:^|\/)supabaseClient$|^\.\/mocks$/},()=>({path:'mocks',namespace:'synthetic'}))
-    b.onLoad({filter:/.*/,namespace:'synthetic'},()=>({contents:adminMocks,loader:'ts',resolveDir:root}))
+    b.onLoad({filter:/.*/,namespace:'synthetic'},()=>({contents:mocks,loader:'ts',resolveDir:root}))
   }}]})
   assert(!bundle.outputFiles[0].text.includes('supabase.co'),'No external database client bundled')
   const css=await postcss([tailwind()]).process(await readFile('src/app/globals.css','utf8'),{from:path.resolve('src/app/globals.css')})

@@ -107,8 +107,10 @@ try {
     await expect(row('Original utan bilaga').getByRole('button', { name: /Visa.*bilaga/ })).toHaveCount(0)
     // A denied signed-URL response must never open a file.
     await page.evaluate(() => { window.denyAttachment = true })
-    const denied = page.waitForEvent('dialog').then(async alert => { assert.match(alert.message(), /behörighet/); await alert.dismiss() })
-    await row('Rättat unikt underlag').getByRole('button', { name: '📎 Visa originalbilaga' }).click(); await denied
+    const openedBeforeDenial = (await page.evaluate(() => window.fixtureCalls)).filter(c => c[0] === 'open').length
+    await row('Rättat unikt underlag').getByRole('button', { name: '📎 Visa originalbilaga' }).click()
+    await expect(page.getByRole('alert').filter({ hasText: 'Kunde inte hämta bilagan. Kontrollera att du har behörighet.' })).toBeVisible()
+    assert.equal((await page.evaluate(() => window.fixtureCalls)).filter(c => c[0] === 'open').length, openedBeforeDenial, 'Denied attachment must not open a file')
     assert.equal((await page.evaluate(() => window.fixtureCalls.at(-1)))[0], 'signed')
     await page.evaluate(() => { window.denyAttachment = false })
     // Original history is readable, including preserved references, but offers no writes.

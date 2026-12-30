@@ -1,0 +1,9 @@
+# KAN-153 9D.9 – slutlig kandidatförberedelse
+
+Manifest V3 och nödvändig bindningskedja förnyas en gång samlat efter godkänt 9D.8. Exakt hash och filantal i manifest-sha256.txt samt verification.json. Dessa slutkvitton ligger utanför sin egen bindning för att undvika cirkulär hashning. Ingen aktivering.
+
+[Återstående körplan](RUNPLAN.md), [återanvändningsbeslut och beroenden](reuse-results.json), [läsande förberedelsekontroll](prepare-candidate.mjs). 30 återstående regressionsplatser redovisas, 112/120 återanvänds: 28 ordinarie + KAN-141, säkerhetsprov, TypeScript, build, lint och lintjämförelse = **34 kommandon**. Inga ytterligare påverkade tidigare PASS. Offline-smokes 3/3 beteendeprov återanvänds; gammalt integritetsavslag ersätts inte av beteende-PASS. Samma profil/runtime och oförändrade källor krävs vid återupptagning.
+
+Alla 121 produktposter, 445 skyddade filer och 98 migrationer inklusive 21 KAN-153 ska vara exakt identiska med 9D.6. Fasta basreferenser och migrationslås består. Nya råhashar/radslut för AGENTS, godkända test-/fixturrättningar och status-/beviskedjan binds. Den nya nästlade scripts/fixtures/standardBookingDomain.mjs binds uttryckligen genom kontextindexets verifierade kedja; ingen utvidgning av kontrollkodens generella supportundantag eller tillåtna sökvägar. Full indexkontroll före/efter framtida körning är obligatorisk.
+
+Gamla manifest, indexbytes, status och verifieringsbevis bevaras i coverage/kan153-9D9/f83e4478-0d4e-46a0-b332-f1677f4774af/. Enbart manifest, index, kontroll-/plan-/bevisdokument och PROJECT_STATE uppdateras. Produkt-, test-, SQL-, Edge-, konfigurations- och integritetskontrollbytes lämnas oförändrade i 9D.9. Ingen regression, DB-anslutning, kandidataktivering, commit, push eller deployment. Registret ska förbli tomt och riktig kontroll neka kandidaten. Admin fortsatt av enligt 9C.2; KAN-127 pausat. Produktmålet och prioriteringarna i AGENTS.md gäller. Invänta separat GO.

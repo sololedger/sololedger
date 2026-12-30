@@ -1,0 +1,44 @@
+{
+  "writes": {
+    "src/app/page.tsx": [
+      "{ date: formData.date, description: formData.description, amount: parseStandardBookingAmount(formData.amount), type: formData.type, vat_rate: formData.vatRate, input_vat_deduction_entitlement: formData.inputVatDeduction, file_url: fileUrl, ne_sales_basis: smallBusinessSale ? 'small_business_exempt' : null, ne_sales_basis_confirmed: smallBusinessSale }",
+      "clearStandardBookingAttempt(window.localStorage, attempt)",
+      "saveStandardBookingAttempt(window.localStorage, attempt)",
+      "bookStandardBookingAttempt(attempt)",
+      "clearStandardBookingAttempt(window.localStorage, attempt)",
+      "runCorrectionYear(draft.input, draft.server.bookings[0].original.description, draft.server)",
+      "runCorrectionYear({ kind: 'yearLock', year: selectedYear })"
+    ],
+    "src/components/Kontoplan.tsx": [
+      "supabase .from('accounts') .delete()"
+    ],
+    "src/components/ProfileSettings.tsx": [
+      "onClearPaymentAccountRole(role)"
+    ],
+    "src/components/Momsrapport.tsx": [
+      "declareVatPeriod(periodId, declarationSubmittedOnValue)"
+    ],
+    "src/components/CustomerInvoicesPanel.tsx": [
+      "buildCustomerInvoicePayload({invoiceNumber:form.invoiceNumber,customerName:form.customerName,invoiceDate:form.invoiceDate,serviceDate:form.serviceDate,dueDate:form.dueDate,grossAmount:Number(form.grossAmount),vatTreatment:form.vatTreatment,vatRate:form.vatTreatment==='taxable'?Number(form.vatRate):null,attachmentUrl:path})",
+      "runInvoiceWrite(r.input.action,reviewedCustomerInvoiceArgs(r.input,r.server,crypto.randomUUID()))",
+      "runInvoiceWrite('book_customer_invoice_year_end_receivable_atomic',receivableItemArgs(item),()=>{ invoiceReview.assertCurrentBatch(draft) progress={...progress!,items:progress!.items.map((i,n)=>n===index?{...i,status:'pending'}:i)};persistBatch(progress) },receipt=>{progress=applyReceivableReceipt(progress!,item.key,receipt);persistBatch(progress)})",
+      "runInvoiceWrite('update_customer_invoice_unbooked_atomic', { p_invoice_id: invoice.id, p_payload: { ...buildCustomerInvoicePayload({ invoiceNumber: editForm.invoiceNumber, customerName: editForm.customerName, invoiceDate: editForm.invoiceDate, serviceDate: editForm.serviceDate, dueDate: editForm.dueDate, grossAmount, vatTreatment: editForm.vatTreatment, vatRate: editVatRate, attachmentUrl, }), idempotency_key: crypto.randomUUID() } })",
+      "buildCustomerInvoicePayload({ invoiceNumber: editForm.invoiceNumber, customerName: editForm.customerName, invoiceDate: editForm.invoiceDate, serviceDate: editForm.serviceDate, dueDate: editForm.dueDate, grossAmount, vatTreatment: editForm.vatTreatment, vatRate: editVatRate, attachmentUrl, })"
+    ],
+    "src/components/SieImportDialogFrame.tsx": []
+  },
+  "protected": {
+    "src/components/ResultNotice.tsx": "661b1345caaf2b25325640b74e4ef422cbc0b07ada80fd261e797f9a35f5bcb5",
+    "src/components/EconomicActionNotice.tsx": "fcd69230d98c58502635bf87093e411ef3e2f697af4cfff675f064047124c77a",
+    "src/lib/economicAction.ts": "b615ccd5980e0d113cab143b17e744450d75b4117214d15dda33d70b58c70d1a",
+    "src/hooks/useEconomicAction.ts": "a22dae065db289140ae474be4eee9aa4a06a412cf1d16eaa198b4dae44f05678",
+    "src/components/OrdinaryBookingReview.tsx": "13a0c559cb9bc8f217fbe7b95b8953bb609c841b9d55eed27eda542191653d3f",
+    "src/components/CustomerInvoiceReview.tsx": "8314a7a6134ec103b31256058eb8355fdcd0c99e87fc2e0da1c77ec5601cb00a",
+    "src/components/CustomerInvoiceBatchReview.tsx": "6a6e7fb99df00ab620baa0387b5a87f0c3803030d2fd9c7e351c6c3b042bdbc0",
+    "src/components/CorrectionReviewDialog.tsx": "12f54d27bccf63a1cc5fa6f47bed9c19604d4b7b6a79f66ac13e3a0ccaa6c3ef",
+    "src/components/VatActionReviewDialog.tsx": "dc61ec125cc5d002b2d9a48ff33ac5db96c7f3f8965233692897d2ac64c58910",
+    "src/components/SieUndoReviewDialog.tsx": "397ee1507defd253f4699f5db5451157b4db8e04ffffd5e058bc94500105d18c",
+    "src/components/AnnualDepreciationReview.tsx": "d68bbd83cfd363bbf0202f1c42499014505c474dd26c370ec05169d22f9b6349",
+    "src/components/SieImportModal.tsx": "2491a389ff61c1e431cfd318a5c9f48dfdc966eed01fbc0381cabad143bb9f0e"
+  }
+}

@@ -1,0 +1,1428 @@
+{
+  "stage": "KAN-153 9D.8",
+  "status": "PASS_LOCAL_TARGETED",
+  "capturedAt": "2026-12-29T23:58:29.784Z",
+  "artifactRoot": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45",
+  "completedCommands": 18,
+  "fullCommandPass": 17,
+  "combinedCoveragePass": 1,
+  "remaining": 0,
+  "rawTargetedAttempts": {
+    "total": 37,
+    "pass": 19,
+    "fail": 18,
+    "note": "Intermediate FAIL retained. Not residual final failures, not a full regression."
+  },
+  "commands": [
+    {
+      "order": 5,
+      "command": "node scripts/test-vat-period-creation-browser.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "3e4f9c6134b4dcfb100e19c6488a33a4f7c59731f6dab82d804539936c12b70c"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v2.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "938d381a141857a38ee50e78efb2238948fa6a9eb59c9de76a5e182a0b3ba93b"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v3.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "84f10d818c9e74d98d7b6585e002990e475ac732deaaebeeeece5ef22fdc9e7b"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v4.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "6dd0ec4701e6998b587c5ec4744b814f29fba922a8eeefc663c185fd4d930c4e"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v4.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T23:52:31.130Z",
+        "endedAt": "2026-12-29T23:52:50.032Z",
+        "file": "scripts/test-vat-period-creation-browser.mjs",
+        "sourceSha256": "6dd0ec4701e6998b587c5ec4744b814f29fba922a8eeefc663c185fd4d930c4e",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-005-v4.stdout.log",
+        "stderr": "d8-005-v4.stderr.log"
+      }
+    },
+    {
+      "order": 6,
+      "command": "node scripts/test-vat-presentation.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "61850975e1ddb86e36651ac01d972af166f25bf9e4ed850846b0348e6d42f3d3"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-v2.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "8b84ee9ee9dcf11ea25daa78d834d3b1d48669ad8dc929161b72cc38fb6c9305"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-v3.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "8b9510708d8425672f7e67d28aa54dae4b9dc0728dca94faaa232f7564fbf9a7"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-dates.json",
+          "status": "PASS",
+          "selectedScope": "dates",
+          "sourceSha256": "2cdb0eae3d94810b58b5e71126751f133df13b475ddcf835f968fdcfc8f5eef2"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-dates.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_COMBINED_LAYOUT_REUSE_AND_CURRENT_DATES",
+      "finalResult": {
+        "startedAt": "2026-12-29T23:55:22.320Z",
+        "endedAt": "2026-12-29T23:55:57.398Z",
+        "file": "scripts/test-vat-presentation.mjs",
+        "sourceSha256": "2cdb0eae3d94810b58b5e71126751f133df13b475ddcf835f968fdcfc8f5eef2",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "selectedScope": "dates",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-006-dates.stdout.log",
+        "stderr": "d8-006-dates.stderr.log"
+      }
+    },
+    {
+      "order": 9,
+      "command": "node scripts/test-kan124-correction-ui.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-009.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "98c50279b83040db00847b4e1b72d7dfe76814317bea5374dbaf881f83d25d37"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-009.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:43:40.482Z",
+        "endedAt": "2026-12-29T20:43:53.942Z",
+        "file": "scripts/test-kan124-correction-ui.mjs",
+        "sourceSha256": "98c50279b83040db00847b4e1b72d7dfe76814317bea5374dbaf881f83d25d37",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-009.stdout.log",
+        "stderr": "d8-009.stderr.log"
+      }
+    },
+    {
+      "order": 10,
+      "command": "node scripts/test-kan122-year-lock-message.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-010.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "da08c925079d05dd31b055e74c25fc04f533d8789ee41da998f5a158d7829532"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-010.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:48:19.839Z",
+        "endedAt": "2026-12-29T20:48:22.732Z",
+        "file": "scripts/test-kan122-year-lock-message.mjs",
+        "sourceSha256": "da08c925079d05dd31b055e74c25fc04f533d8789ee41da998f5a158d7829532",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-010.stdout.log",
+        "stderr": "d8-010.stderr.log"
+      }
+    },
+    {
+      "order": 16,
+      "command": "node scripts/check-withdrawal-migration.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-016.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "416874e3ea1d8ed3529c7c4e7d083abdd88ad648e8745736b0e0145176730333"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-016.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:43:54.183Z",
+        "endedAt": "2026-12-29T20:43:54.861Z",
+        "file": "scripts/check-withdrawal-migration.mjs",
+        "sourceSha256": "416874e3ea1d8ed3529c7c4e7d083abdd88ad648e8745736b0e0145176730333",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-016.stdout.log",
+        "stderr": "d8-016.stderr.log"
+      }
+    },
+    {
+      "order": 24,
+      "command": "node scripts/test-profile-sie-presentation.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "643ea4fa20c244f70907c414e0f5bc85435d5e9bf7c063f78c62e76587c29a67"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v2.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "9ce219426631afdd05cefc4e052526ec0ccce2472836bd54012f5dce7bd2d3f5"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v3.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "6c74d20e9bdec75567b3cc3ca47c484273cf3d43aa45c29c8a3bff14871c462b"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v4.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "7a3fc3272f7e234c94cbf83d9998ac1dd73a1f0ce61b8eaf9c7caaaae6b8afe0"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v4.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T23:53:57.453Z",
+        "endedAt": "2026-12-29T23:54:50.741Z",
+        "file": "scripts/test-profile-sie-presentation.mjs",
+        "sourceSha256": "7a3fc3272f7e234c94cbf83d9998ac1dd73a1f0ce61b8eaf9c7caaaae6b8afe0",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-024-v4.stdout.log",
+        "stderr": "d8-024-v4.stderr.log"
+      }
+    },
+    {
+      "order": 25,
+      "command": "node scripts/test-admin-presentation.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-025.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "a4345bb76ec9e78efad6be6d51ba4f2b6e8716d56dfac4d5773321a9d7140b1c"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-025.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:44:23.533Z",
+        "endedAt": "2026-12-29T20:44:41.518Z",
+        "file": "scripts/test-admin-presentation.mjs",
+        "sourceSha256": "a4345bb76ec9e78efad6be6d51ba4f2b6e8716d56dfac4d5773321a9d7140b1c",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-025.stdout.log",
+        "stderr": "d8-025.stderr.log"
+      }
+    },
+    {
+      "order": 26,
+      "command": "node scripts/test-accounting-load-ui.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-026.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "53c56769b2da7d34c23785c1657f17ca154f4d4008504055024c247e0813c9be"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-026.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:44:41.770Z",
+        "endedAt": "2026-12-29T20:44:46.216Z",
+        "file": "scripts/test-accounting-load-ui.mjs",
+        "sourceSha256": "53c56769b2da7d34c23785c1657f17ca154f4d4008504055024c247e0813c9be",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-026.stdout.log",
+        "stderr": "d8-026.stderr.log"
+      }
+    },
+    {
+      "order": 27,
+      "command": "node scripts/test-accounting-panel-loads.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-027.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "a692b8f22770a1224d3ab82c40c94250a771459598dff725022718a81bb579dd"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-027.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:44:46.482Z",
+        "endedAt": "2026-12-29T20:44:48.151Z",
+        "file": "scripts/test-accounting-panel-loads.mjs",
+        "sourceSha256": "a692b8f22770a1224d3ab82c40c94250a771459598dff725022718a81bb579dd",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-027.stdout.log",
+        "stderr": "d8-027.stderr.log"
+      }
+    },
+    {
+      "order": 28,
+      "command": "node scripts/test-standard-booking-attempt.ts",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "e78b50a11ffa6b1bfa3ffa34fda1bac2752e86918ab48688e2cb88dd453de3a7"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-v2.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "e78b50a11ffa6b1bfa3ffa34fda1bac2752e86918ab48688e2cb88dd453de3a7"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-final.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "adf6d9a0a059677656fc10b0d8b6a2413da6e34d9576e7750cea573dd83ceaac"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-final.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T23:55:21.474Z",
+        "endedAt": "2026-12-29T23:55:22.148Z",
+        "file": "scripts/test-standard-booking-attempt.ts",
+        "sourceSha256": "adf6d9a0a059677656fc10b0d8b6a2413da6e34d9576e7750cea573dd83ceaac",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "selectedScope": "FULL",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-028-final.stdout.log",
+        "stderr": "d8-028-final.stderr.log"
+      }
+    },
+    {
+      "order": 29,
+      "command": "node scripts/test-standard-booking-page.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "c45e52d0f342354123823bd4cff4cc1099f818f8c353e7cc6a61d1f866ef841d"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v2.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "c45e52d0f342354123823bd4cff4cc1099f818f8c353e7cc6a61d1f866ef841d"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v3.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "a069708bfb5ed58e10f765d5f9ac5a3c529b777e99b4795a329e009ae8c45223"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v3.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T23:51:28.891Z",
+        "endedAt": "2026-12-29T23:51:30.053Z",
+        "file": "scripts/test-standard-booking-page.mjs",
+        "sourceSha256": "a069708bfb5ed58e10f765d5f9ac5a3c529b777e99b4795a329e009ae8c45223",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-029-v3.stdout.log",
+        "stderr": "d8-029-v3.stderr.log"
+      }
+    },
+    {
+      "order": 30,
+      "command": "node scripts/test-standard-booking-amount.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "ec2185d6787ae109b2be89d6c85804d15d76f69c5fe308093dd4fe2843a3f932"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v2.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "ec2185d6787ae109b2be89d6c85804d15d76f69c5fe308093dd4fe2843a3f932"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v3.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "ec2185d6787ae109b2be89d6c85804d15d76f69c5fe308093dd4fe2843a3f932"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v4.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "d118f7cf932677c0caa001e78c0dcba4407f6adef9fb4c10f908a1842e8de869"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v4.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T23:52:27.345Z",
+        "endedAt": "2026-12-29T23:52:30.865Z",
+        "file": "scripts/test-standard-booking-amount.mjs",
+        "sourceSha256": "d118f7cf932677c0caa001e78c0dcba4407f6adef9fb4c10f908a1842e8de869",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-030-v4.stdout.log",
+        "stderr": "d8-030-v4.stderr.log"
+      }
+    },
+    {
+      "order": 42,
+      "command": "node scripts/test-ne-b14-ui.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "81d26e0ee0438606efee5c8db92e2680bb18339b40607cefcbcc46945793ba32"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042-v2.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "ea0f802691a41568c51dd746b97a97f77f2510e895e2eed89f6727e3238d7c52"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042-v2.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:50:01.265Z",
+        "endedAt": "2026-12-29T20:50:24.679Z",
+        "file": "scripts/test-ne-b14-ui.mjs",
+        "sourceSha256": "ea0f802691a41568c51dd746b97a97f77f2510e895e2eed89f6727e3238d7c52",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-042-v2.stdout.log",
+        "stderr": "d8-042-v2.stderr.log"
+      }
+    },
+    {
+      "order": 57,
+      "command": "node scripts/test-customer-invoice-vat-policy.ts",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-057.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "ada391eb1adeaa159c1a12540ddc5375ed088a58158182f557e27eab65af3ee3"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-057.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:45:12.039Z",
+        "endedAt": "2026-12-29T20:45:12.692Z",
+        "file": "scripts/test-customer-invoice-vat-policy.ts",
+        "sourceSha256": "ada391eb1adeaa159c1a12540ddc5375ed088a58158182f557e27eab65af3ee3",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-057.stdout.log",
+        "stderr": "d8-057.stderr.log"
+      }
+    },
+    {
+      "order": 77,
+      "command": "node scripts/test-transaction-form-ui.ts",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "8a7397e742577d79b11ef71c492ee0205f8bb0c55166cc430e393b2399dbff50"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077-v2.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "44fb4a4bf06ef161c50a2c971d4e795ce6d5d510381bbd81100c88ce0fb3f4cd"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077-v2.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:50:24.872Z",
+        "endedAt": "2026-12-29T20:50:27.107Z",
+        "file": "scripts/test-transaction-form-ui.ts",
+        "sourceSha256": "44fb4a4bf06ef161c50a2c971d4e795ce6d5d510381bbd81100c88ce0fb3f4cd",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-077-v2.stdout.log",
+        "stderr": "d8-077-v2.stderr.log"
+      }
+    },
+    {
+      "order": 91,
+      "command": "node scripts/test-kan153-5v3-presentation.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091.json",
+          "status": "FAIL",
+          "selectedScope": "FULL",
+          "sourceSha256": "5c0d1d041cd107cf23178499e7410265c1065caf16c25fb5a1459a54aaabac4c"
+        },
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091-v2.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "532c62c4703acd968466a5c4900ce1acec9b510f843b705da86daf39e2350772"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091-v2.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:50:27.512Z",
+        "endedAt": "2026-12-29T20:50:49.699Z",
+        "file": "scripts/test-kan153-5v3-presentation.mjs",
+        "sourceSha256": "532c62c4703acd968466a5c4900ce1acec9b510f843b705da86daf39e2350772",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-091-v2.stdout.log",
+        "stderr": "d8-091-v2.stderr.log"
+      }
+    },
+    {
+      "order": 106,
+      "command": "node scripts/test-transaction-attachment-ui.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-106.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "ddedc6d3ea57abec53daf92ef7c7b93174e9f3f94504440076dea184b702280e"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-106.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:45:37.053Z",
+        "endedAt": "2026-12-29T20:46:08.075Z",
+        "file": "scripts/test-transaction-attachment-ui.mjs",
+        "sourceSha256": "ddedc6d3ea57abec53daf92ef7c7b93174e9f3f94504440076dea184b702280e",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-106.stdout.log",
+        "stderr": "d8-106.stderr.log"
+      }
+    },
+    {
+      "order": 108,
+      "command": "node scripts/test-transaction-presentation-ui.mjs",
+      "status": "PASS",
+      "attempts": [
+        {
+          "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-108.json",
+          "status": "PASS",
+          "selectedScope": "FULL",
+          "sourceSha256": "99845a3124fa7b6afe56f6d2d804e2e79c23ea9f0f967f1bdb13356dbd5789dd"
+        }
+      ],
+      "latestReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-108.json",
+      "currentSourceMatchesLatest": true,
+      "coverage": "PASS_FULL_COMMAND",
+      "finalResult": {
+        "startedAt": "2026-12-29T20:46:08.350Z",
+        "endedAt": "2026-12-29T20:46:22.009Z",
+        "file": "scripts/test-transaction-presentation-ui.mjs",
+        "sourceSha256": "99845a3124fa7b6afe56f6d2d804e2e79c23ea9f0f967f1bdb13356dbd5789dd",
+        "exitCode": 0,
+        "error": null,
+        "status": "PASS",
+        "registry": "EMPTY",
+        "productSqlEdgeAndGuardPins": "UNCHANGED",
+        "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+        "stdout": "d8-108.stdout.log",
+        "stderr": "d8-108.stderr.log"
+      }
+    }
+  ],
+  "unclearCases": {
+    "24": "Outdated profile success/error transport, clearing review and SIE receipt/status selectors; corrected test only",
+    "57": "VAT edit policy moved to helper and invoiceFailure; exact policy-before-write/error propagation assertions retained",
+    "77": "Approved review-first labels replace direct-booking labels; other assertions unchanged",
+    "106": "ResultNotice replaces native attachment alert; explicit unchanged open-call count added"
+  },
+  "adminWaiting": "Fixture attempted B while A preview intentionally pending; global busy guard must deny B. Final test verifies disabled and forced callback no-dispatch, then remount B and late disposed A response cannot replace B. No product defect demonstrated; full Admin wrapper PASS.",
+  "nextAgentBlock": {
+    "capturedAt": "2026-12-29T23:46:34.134Z",
+    "status": "PASS",
+    "beforeSha256": "7cd4f58610cba239e3cbf51750222097ac1a4920283fcd887ab6d17e675df852",
+    "afterSha256": "7cd4f58610cba239e3cbf51750222097ac1a4920283fcd887ab6d17e675df852",
+    "bytes": 42067,
+    "projectRulesByteIdenticalToFrozenOriginal": true,
+    "managedBlockReview": "Bundled Next docs/version guidance; commit sentence is descriptive framework advice, does not authorize or override owner commit prohibition",
+    "ownNextPid": 56132,
+    "target": "127.0.0.1:3169",
+    "proxyInherited": true,
+    "candidateActivated": false,
+    "registry": {}
+  },
+  "preservation": {
+    "changedTestAndFixtureFiles": [
+      {
+        "path": "scripts/check-withdrawal-migration.mjs",
+        "beforeSha256": "3f4ec0b89afdd5c83f434b59068d44caa6878f07e3c9399701abbffa7d0c7f00",
+        "afterSha256": "416874e3ea1d8ed3529c7c4e7d083abdd88ad648e8745736b0e0145176730333"
+      },
+      {
+        "path": "scripts/standard-booking-page-harness.mjs",
+        "beforeSha256": "68cf8b32a7a5cdccdd7a8f200fbd31bbf33e98963e482f3b9951e470934d9b52",
+        "afterSha256": "d1c17b4e54f78151532fd6dda2fa68657f7167dbc55d05e382861a22ee92f785"
+      },
+      {
+        "path": "scripts/test-accounting-load-ui.mjs",
+        "beforeSha256": "5a5caf50577182c7d3a811878cb4e6e3d1780eca4b8eb170292e339871cc1883",
+        "afterSha256": "53c56769b2da7d34c23785c1657f17ca154f4d4008504055024c247e0813c9be"
+      },
+      {
+        "path": "scripts/test-accounting-panel-loads.mjs",
+        "beforeSha256": "5ecdc6a05692690d4565d3c302f03ce7d6a69fa1739ff8f4089cae7b7ed898a9",
+        "afterSha256": "a692b8f22770a1224d3ab82c40c94250a771459598dff725022718a81bb579dd"
+      },
+      {
+        "path": "scripts/test-customer-invoice-vat-policy.ts",
+        "beforeSha256": "dddfaf87acf28b8128d9ac67df110ebcc3f66b92d2d986c8c579bc33ed28ecd0",
+        "afterSha256": "ada391eb1adeaa159c1a12540ddc5375ed088a58158182f557e27eab65af3ee3"
+      },
+      {
+        "path": "scripts/test-kan122-year-lock-message.mjs",
+        "beforeSha256": "948e2b91192536ac4bb00462ceee76602996cbe98b3343155484048772eb2db5",
+        "afterSha256": "da08c925079d05dd31b055e74c25fc04f533d8789ee41da998f5a158d7829532"
+      },
+      {
+        "path": "scripts/test-kan124-correction-ui.mjs",
+        "beforeSha256": "a4c9ef4d5464d0843df01ffdb4ac10e9df8fef70d8e385d444c100022e88e075",
+        "afterSha256": "98c50279b83040db00847b4e1b72d7dfe76814317bea5374dbaf881f83d25d37"
+      },
+      {
+        "path": "scripts/test-kan153-5v3-presentation.mjs",
+        "beforeSha256": "99e00bcbb8c4e549ed03f02f241ea61609ac04e41a7ceb89bf50e29db0602c7a",
+        "afterSha256": "532c62c4703acd968466a5c4900ce1acec9b510f843b705da86daf39e2350772"
+      },
+      {
+        "path": "scripts/test-kan153-browser.mjs",
+        "beforeSha256": "70558457fb9bb244501c129089c3e42c4b2240c7261ef13fa6569179624e8411",
+        "afterSha256": "226b0295dcb84d0c777be40e63021fe53030ac6a86102c1793171743db0e129d"
+      },
+      {
+        "path": "scripts/test-ne-b14-ui.mjs",
+        "beforeSha256": "ad00f5aec2f3c22995eaca640de1a91f2c5ab98ffa725c7af6b5c3b953263bfd",
+        "afterSha256": "ea0f802691a41568c51dd746b97a97f77f2510e895e2eed89f6727e3238d7c52"
+      },
+      {
+        "path": "scripts/test-profile-sie-presentation.mjs",
+        "beforeSha256": "dfba1862c227a61329b78dc9510ad2da62cd47299b0916dd58a8096df9ae97df",
+        "afterSha256": "7a3fc3272f7e234c94cbf83d9998ac1dd73a1f0ce61b8eaf9c7caaaae6b8afe0"
+      },
+      {
+        "path": "scripts/test-standard-booking-amount.mjs",
+        "beforeSha256": "ec2185d6787ae109b2be89d6c85804d15d76f69c5fe308093dd4fe2843a3f932",
+        "afterSha256": "d118f7cf932677c0caa001e78c0dcba4407f6adef9fb4c10f908a1842e8de869"
+      },
+      {
+        "path": "scripts/test-standard-booking-attempt.ts",
+        "beforeSha256": "4dc46275ddfc3562627ff93080a135b3a154ee5dd61261d137df2e51faad019a",
+        "afterSha256": "adf6d9a0a059677656fc10b0d8b6a2413da6e34d9576e7750cea573dd83ceaac"
+      },
+      {
+        "path": "scripts/test-standard-booking-page.mjs",
+        "beforeSha256": "7e603bce6d6d6277fa8c933a7b57c87c56c0149875122698ae92dbdadbbeb554",
+        "afterSha256": "a069708bfb5ed58e10f765d5f9ac5a3c529b777e99b4795a329e009ae8c45223"
+      },
+      {
+        "path": "scripts/test-transaction-attachment-ui.mjs",
+        "beforeSha256": "1a0c2e1b95ffd3cecc622bd0d95bd8247176cf90082622cbb1e8ddf539a64e85",
+        "afterSha256": "ddedc6d3ea57abec53daf92ef7c7b93174e9f3f94504440076dea184b702280e"
+      },
+      {
+        "path": "scripts/test-transaction-form-ui.ts",
+        "beforeSha256": "f4610f15f5fd778fda67a5b48aef9e71b4b05435cecc5cf5cf953d380dd46e69",
+        "afterSha256": "44fb4a4bf06ef161c50a2c971d4e795ce6d5d510381bbd81100c88ce0fb3f4cd"
+      },
+      {
+        "path": "scripts/test-transaction-presentation-ui.mjs",
+        "beforeSha256": "254632930249582397cf1aa5e21968359477c1fe7624a0f6d94671edcd144292",
+        "afterSha256": "99845a3124fa7b6afe56f6d2d804e2e79c23ea9f0f967f1bdb13356dbd5789dd"
+      },
+      {
+        "path": "scripts/test-vat-period-creation-browser.mjs",
+        "beforeSha256": "5378357934fdebfe65b9c0533c1bbcaa8332264294656905afddf0aec44a77b9",
+        "afterSha256": "6dd0ec4701e6998b587c5ec4744b814f29fba922a8eeefc663c185fd4d930c4e"
+      },
+      {
+        "path": "scripts/test-vat-presentation.mjs",
+        "beforeSha256": "5f3e3c39401b8c36202ab6b0b5e498c96bcb26fb77e0fd69264c3a0e5f90ce34",
+        "afterSha256": "2cdb0eae3d94810b58b5e71126751f133df13b475ddcf835f968fdcfc8f5eef2"
+      },
+      {
+        "path": "tests/fixtures/vatPresentation.mjs",
+        "beforeSha256": "29186a6a883feea8803da59a87e49861fb3bef20caf5f2e211898dfcc9842ef6",
+        "afterSha256": "b0ca56ad378f59577f9034b60bff64362568f906f26b781de278debb0e14eb55"
+      }
+    ],
+    "newTestOnlyFiles": [
+      "scripts/fixtures/standardBookingDomain.mjs"
+    ],
+    "allOtherInitialBindingsUnchanged": 1967,
+    "originalAssertionCalls": 802,
+    "currentAssertionCalls": 829,
+    "semanticPreservation": "See README mapping; counts alone are not proof. Original scenario/width matrices and security checks retained; exact type/owner/date/payload/call-count guarantees covered.",
+    "forbiddenProductSqlEdgeConfigurationGuardManifestChanges": false
+  },
+  "approvalRegistry": "EMPTY",
+  "candidateActivated": false,
+  "manifestRenewed": false,
+  "oldManifestSha256": "ded1d964a2c802ca55546f49094aa3aee85a987c0eec380208e0d657b2bf50f6",
+  "oldManifestNowCoversWorkingTree": false,
+  "processClosure": {
+    "matchingOwnedProcesses": [],
+    "loopback3169Listeners": [],
+    "cliSessions": "All targeted command jobs and Next stability job returned; MXC closes their child trees; no permanent profile or firewall modification",
+    "capturedAt": "2026-12-29T23:58:02.5998380Z",
+    "terminationPerformed": false
+  },
+  "limits": [
+    "No full regression/typecheck/production build/lint comparison",
+    "Synthetic transport only; earlier valid migration/mechanism/network evidence reused, no DB connection",
+    "Accepted separate UDPv6 packet-trace limitation remains",
+    "Admin remains off per previous 9C.2 evidence; no new DB read",
+    "Wait separate GO; no candidate activation or manifest refresh"
+  ],
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v2.json",
+      "sha256": "7134796682a16c65f51285d10a8eb8b928829fbb8295693d9dc047d85733b0e0",
+      "bytes": 512
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v2.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v2.stderr.log",
+      "sha256": "41098f359e2ccfe142e9ef36bb311aaef5357d34177dc6007db3343367cd49bb",
+      "bytes": 2907
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v3.json",
+      "sha256": "4f15eac8541c6555c1e6fb6b5dc1ea51161b3115dda0639d2d9dbe7277a3b73b",
+      "bytes": 512
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v3.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v3.stderr.log",
+      "sha256": "576644b66293a8017e60bff5088cfce6ec66be80ac8051c5a828ec7c1d0bde78",
+      "bytes": 2977
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v4.json",
+      "sha256": "76bf297d900504b740d5a5d839db6da9a5fb9c0d6efa58648c6e79c969a0a961",
+      "bytes": 512
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v4.stdout.log",
+      "sha256": "3327b74efc517ee7687f95e0ab8f569a4073253607ad1c41c884108e35bc4fd8",
+      "bytes": 1722
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v4.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005.json",
+      "sha256": "1f87902da844b248169a19843f679aa18d65a210c9eed5e7469e0f649d54b951",
+      "bytes": 506
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005.stderr.log",
+      "sha256": "e19d0e5c051c5c65b9d8b030d35f101940977be79cfb2e8de1626e1b9d98152b",
+      "bytes": 2946
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-dates.json",
+      "sha256": "d7dbc63b8d57a660d03d49379524340cfffe821dff66ad46432dbc09fb79e433",
+      "bytes": 535
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-dates.stdout.log",
+      "sha256": "ad92b0a4e4dcc58aa886ebe01260234c5653359b3da9626693df980b273b89d9",
+      "bytes": 103
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-dates.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-v2.json",
+      "sha256": "22be81328268d672ddd1e04c72a2e3c278b6b55ff2d3ef6f03ffbf450da2138a",
+      "bytes": 501
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-v2.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-v2.stderr.log",
+      "sha256": "ed65159f36946bdf994504cfc803114b32dcf677d7d35aa4251c36f9f5ebdde4",
+      "bytes": 532
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-v3.json",
+      "sha256": "8952e1b0922dc509e044453448fb3a8884103406b27f4ebd79e8976e71aea536",
+      "bytes": 501
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-v3.stdout.log",
+      "sha256": "12e7bfff0b157e9acc8194bbbf08a25660f1f76368a100ee4bb9195ed43e19c3",
+      "bytes": 65
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-v3.stderr.log",
+      "sha256": "d71e091e8f5758f067b777e3d243201162a24e44ceea1bb1f1764d70ee7d9294",
+      "bytes": 1448
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006.json",
+      "sha256": "84405281e427e7ea2d70d39316e394c34df5951da4a9fa238e8dfad68953e04a",
+      "bytes": 495
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006.stderr.log",
+      "sha256": "ba25b55b678c8260fdddd717cc6fe619d893db550beca905b743131f97ece8e4",
+      "bytes": 11597
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-009.json",
+      "sha256": "4df31967f1fe87d0f97474670503bd027f2630af8894ea501e62ef779f316ad9",
+      "bytes": 499
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-009.stdout.log",
+      "sha256": "a7912a2f8fade838cc46aeda37f273a84b3fc15272b67dbd249f980988939233",
+      "bytes": 232
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-009.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-010.json",
+      "sha256": "d11dad6a6e14c5c3b81b90a543ad020db2e7b440702d71bf3b27188d6e5ff352",
+      "bytes": 503
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-010.stdout.log",
+      "sha256": "96c3d344399dc2f7fa798eb896cbbc8121b9d58835fd571f40404408338d93ed",
+      "bytes": 171
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-010.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-016.json",
+      "sha256": "14085b5a3684b07467bd2ca39c2e8da3caadc7ab39c542151c970dca5e6e62c9",
+      "bytes": 500
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-016.stdout.log",
+      "sha256": "3486226cc413e04a563b90f16db59d560238e98070c50a59972503c166d77a65",
+      "bytes": 103
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-016.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v2.json",
+      "sha256": "a2c45e340a94e8d040c5c9562c2f2eef1b8d2e4dbafb15aebc4dd44d8905347f",
+      "bytes": 509
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v2.stdout.log",
+      "sha256": "45a4bb0c61630ce33796440d9c0deb7788f8f45053695be767cab40e38593416",
+      "bytes": 158
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v2.stderr.log",
+      "sha256": "7c50d00711a621451b70d7f05dcc6ed9bb45c2e69d206188bc8c9013832c03bf",
+      "bytes": 4954
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v3.json",
+      "sha256": "5a8bfd89ff0e9f48d403793ed0b29ae8a7de2d6074fa6d7615922e5125c2da48",
+      "bytes": 509
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v3.stdout.log",
+      "sha256": "45a4bb0c61630ce33796440d9c0deb7788f8f45053695be767cab40e38593416",
+      "bytes": 158
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v3.stderr.log",
+      "sha256": "465882e101d8d6d448a5836bb324ab367e0f599c2b5cd0f9d37e1575eaffd812",
+      "bytes": 3506
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v4.json",
+      "sha256": "2d48d837bf75f2b2a0f1dbefcad9b484928d2a222984c150acac38eaf20a2853",
+      "bytes": 509
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v4.stdout.log",
+      "sha256": "e2228de9da8a9f46100ec083064c86109c981f1976f29db99be5a2a9ed1f4827",
+      "bytes": 239
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v4.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024.json",
+      "sha256": "9a82ec1d13b24edb4bc005ae2af40ef5006a4ac34dfe323974f130a0bb032d9a",
+      "bytes": 503
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024.stdout.log",
+      "sha256": "0eb6b679973ff27c2c539ccee70dec27b03542dfcc056cadcb707da4a62991f5",
+      "bytes": 36
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024.stderr.log",
+      "sha256": "5282d018abfbc2842344f6d2747a1da3b7703b72a744c45eda76678061c5128d",
+      "bytes": 3247
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-025.json",
+      "sha256": "ae925eb6ce521c8dec422f86df86980ec5c3f5774799df15a896451f237db973",
+      "bytes": 497
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-025.stdout.log",
+      "sha256": "faf1364364acddc89103796f04e5b9cdce3e568200bd597f1d566079837aa6ca",
+      "bytes": 694
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-025.stderr.log",
+      "sha256": "58d367e843bcfda0221efd98db52e6c30c559c3efdf80ae77731e20249c5b939",
+      "bytes": 476
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-026.json",
+      "sha256": "b9e763e723920cca64e37b759cfd6684fd763e57b2fb20333a1cb54c88a092bd",
+      "bytes": 497
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-026.stdout.log",
+      "sha256": "16c6a74c4c20700f0c10215220dc1b28ec54bd0574aaae2891a0feb0f4256022",
+      "bytes": 917
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-026.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-027.json",
+      "sha256": "a5ee7ea25b6479f01719c11c91c1b883036e6f788473cb5d460173084da0fbcd",
+      "bytes": 501
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-027.stdout.log",
+      "sha256": "511978edbb5e4da83ed69bc063c19c05f4d31bb157c0937e8915381ed754c93d",
+      "bytes": 655
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-027.stderr.log",
+      "sha256": "16e9015cb637277f66a022912b283e539a0a0bb9afe73c716be9f4c97516e824",
+      "bytes": 480
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-final.json",
+      "sha256": "f1a9035713c4af746b82c6db64c56448e37a3b783eb124798556f9c362f13271",
+      "bytes": 541
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-final.stdout.log",
+      "sha256": "788bf78f380dcf2ea76cc0ae6497b2707aa792ea4c1c2f01318c0c8195b13795",
+      "bytes": 151
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-final.stderr.log",
+      "sha256": "9d577ed6cd5dacb0d5b155a8c98650fd9d1763d00f9e4c8de69d5913bccda10a",
+      "bytes": 488
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-v2.json",
+      "sha256": "05433535d88740cda9d7d59de5207bb4ce9db97e6a3bb1fdc224184bb39760ed",
+      "bytes": 508
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-v2.stdout.log",
+      "sha256": "788bf78f380dcf2ea76cc0ae6497b2707aa792ea4c1c2f01318c0c8195b13795",
+      "bytes": 151
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-v2.stderr.log",
+      "sha256": "ac970c65f8352b82b7387083e64237d143098a0f517fcb3ec9822e30258adfd3",
+      "bytes": 488
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028.json",
+      "sha256": "5ab58e967a8f6c0d8bd055d831224a56ea5ec5f2b8cf023ad997f42251091c40",
+      "bytes": 502
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028.stderr.log",
+      "sha256": "77b79f7482363101add956d3e6098677a2be50aaf4639cacb451ebd8b1bc42d3",
+      "bytes": 2195
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v2.json",
+      "sha256": "cd838f54eaf8ff39f0aff2335c5ba286e0af2a87b16f7abd7778cb4038b011fd",
+      "bytes": 506
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v2.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v2.stderr.log",
+      "sha256": "d785b265d9b6e377fada1d7f7b81650d4f2ce7a8734ce4844118db69c3d04e74",
+      "bytes": 1019
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v3.json",
+      "sha256": "5ffb1c7c9094089bebff99541dd3abc9b532469f4159f0c31a68b852650309d4",
+      "bytes": 506
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v3.stdout.log",
+      "sha256": "f6c544604b3db4f62f2573dba544f50d04b91ee1b59193531e32a307eaac92a1",
+      "bytes": 470
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v3.stderr.log",
+      "sha256": "bdb6434b0aa8279b8c6ebb0ff51140df58f92bde46179d7cc3cdbe428169c5ea",
+      "bytes": 480
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029.json",
+      "sha256": "4ee25647c021bb165a52428c968d2a9cf49a8ed0e9943b9821dff6fc9282b320",
+      "bytes": 500
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029.stderr.log",
+      "sha256": "fc8f0103d230ae68ca69be26c48387e2c353c21165a2f0198775aa9d9643a7da",
+      "bytes": 2187
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v2.json",
+      "sha256": "485796a89199218bb0310e6a013307f6fb32ca8bfcf5ef83a84592fea7283e5f",
+      "bytes": 508
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v2.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v2.stderr.log",
+      "sha256": "96dd777892389c91263abc038e9e0b25e2ab69eb3ba3d1d64cc9a8cdfae04082",
+      "bytes": 938
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v3.json",
+      "sha256": "0b65e250ec19901dcdf541939c787e54be513f1c7e56b36f5adcab9a04832df2",
+      "bytes": 508
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v3.stdout.log",
+      "sha256": "64cbffbca0d5eed8d11849b0661f854dfed012e970120bde184458a9da662f85",
+      "bytes": 77
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v3.stderr.log",
+      "sha256": "cf24bfe5023bd2009b284b63264e460ac418b99d44c63570502b3b329b075473",
+      "bytes": 901
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v4.json",
+      "sha256": "7772ff803616521d0fbd931bf013b0167e42b779bea0f3ebfbf8fc498bec0b88",
+      "bytes": 508
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v4.stdout.log",
+      "sha256": "53b89ff10692bc2fd056ab89ec4bdaa0188a0464781bdff746b94d355cfce43b",
+      "bytes": 289
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v4.stderr.log",
+      "sha256": "a7e7cb34c8f4284d2a3e1d1193ea892be121cf17d807b073a27ab983e2e94430",
+      "bytes": 480
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030.json",
+      "sha256": "50a694ad5702816a3597389987ecfa939072450821641629f2ec9b3ab7e822bd",
+      "bytes": 502
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030.stderr.log",
+      "sha256": "8a9f8a86ffab532666a467dafb407fde7887c8e357a96d8b8d9acb3b9840645b",
+      "bytes": 2187
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042-v2.json",
+      "sha256": "be7a769c6f9e55905de2c6d368001ef90ce25db31ff0319f8dfabee1f5f510fe",
+      "bytes": 494
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042-v2.stdout.log",
+      "sha256": "c2f6dd46c3298b87320c16484814b8f551ed5ed443095e6f08e19331c5727e4b",
+      "bytes": 484
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042-v2.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042.json",
+      "sha256": "a54966179fd348d1e7372885a9560ff31da151e3e5b3362a87bc7a4cf543e7ec",
+      "bytes": 488
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042.stderr.log",
+      "sha256": "4b2b8e59174c7f294d1bac282334e53789e79a1aad6f3ab3c9d4341ab382c4dd",
+      "bytes": 6164
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-057.json",
+      "sha256": "8eab1784b90e190c5b781c77840a7b980122ba3e2d964ef175e5eec5d7e6dd44",
+      "bytes": 505
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-057.stdout.log",
+      "sha256": "d21a9a6aa14c9f9f8a28c3cabd9d0140e68a0c4c95d23bf5ae67a75dd8fabd12",
+      "bytes": 1617
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-057.stderr.log",
+      "sha256": "3152ef3cf3e7b20f11504116f88a3311bd9c294f4855e2a92a97c4bed999f4e3",
+      "bytes": 491
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077-v2.json",
+      "sha256": "a118b843bb3113bbf5ba4ce1a900bc431f56310f790a2cba8c5998f54c1a8460",
+      "bytes": 503
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077-v2.stdout.log",
+      "sha256": "784a0b68796f2e3a609bc26a4944f1be5f7b4c7eebdc5a7d4177ba2b8b2995aa",
+      "bytes": 177
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077-v2.stderr.log",
+      "sha256": "267611b1d06882fe1fc958560a0f1d3fec01d0404d82ca679c70bfd79505cdf0",
+      "bytes": 483
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077.json",
+      "sha256": "775c2ceb1510338bde70a4eb3a436d1faaf80c11b43c6a909ef56b40f54e4cd9",
+      "bytes": 497
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077.stderr.log",
+      "sha256": "a9b4459c1b5e1727caa287f3245c04db2e861a1d39756879eaa9566801bae970",
+      "bytes": 1226
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091-v2.json",
+      "sha256": "4ac17ced7ca43ce268f91baf43dd3fbfa67e0e7fe44e75ad0c49432d2dce4df9",
+      "bytes": 508
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091-v2.stdout.log",
+      "sha256": "184052e0fbd7998090a81e2b7c7b65dcfcf83e876a73f6ca6bddb77da0b70fb9",
+      "bytes": 1225
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091-v2.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091.json",
+      "sha256": "a9dec5ff3703e4da69718c4576310da7291ddeab6918d0b5e6749fef0a3aa031",
+      "bytes": 502
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091.stdout.log",
+      "sha256": "ecd6336121922436a5d6a7ccb41d10f6ee12103f1254143569871539b037d770",
+      "bytes": 441
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091.stderr.log",
+      "sha256": "a3f2902fcb67768ebec8129343ce1d7cd005a0746edd3ab7328187edac4c6b2f",
+      "bytes": 421
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-106.json",
+      "sha256": "d0d8c9301e7c0db4374ff50a15ff94a7700cd29036f052ceab5753fcd59afa52",
+      "bytes": 504
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-106.stdout.log",
+      "sha256": "954a3d294cfbdca36c8df4de3d81051c5cf2ceb2520dc4398b8a66f0cd2168d3",
+      "bytes": 1330
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-106.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-108.json",
+      "sha256": "02de2a7ccfb58e01ab350d725cbcc5f9ac4ea2e24714d740141badf158fd94cc",
+      "bytes": 506
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-108.stdout.log",
+      "sha256": "99fda4d2f737398a66335bb04ed074b3a867d333ad1b6211f837ccf20d36239d",
+      "bytes": 265
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-108.stderr.log",
+      "sha256": "3c1d63353c33ca380e3013828bfdd74b00cab1e86ef43a7020d2e2a7db559b94",
+      "bytes": 486
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/initial-inputs.json",
+      "sha256": "18f8c71aaaea2bab2cc5400207c504cb6d1d68236bd4dbd1ba5ec795641c5655",
+      "bytes": 329627
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/preservation-review.json",
+      "sha256": "48ea73a40417e1977bfe8707b66d2d51487fdf1897b14dce3551b03ef3fa6c77",
+      "bytes": 262186
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/next-stability.json",
+      "sha256": "a80aaa56d3520e7b836788f2c564e9b5d67e949fde6efce3f501a8484a575099",
+      "bytes": 604
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/next-stability.stdout.log",
+      "sha256": "fc39196c0cbcf84f3cfcaaa04048712f069739cb6bbf77d669a7a0e8d5cc62c2",
+      "bytes": 194
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/next-stability.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/process-closure.json",
+      "sha256": "a2f39b8ca2842d742218378862f706ac5c614425024b989b8ac422d104b1adaf",
+      "bytes": 309
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/reuse-vat-layout.json",
+      "sha256": "7596ca3ee62d4c37b3cd2c8c7d11cf912b9e4088ea6fd3d9a4955b4ebbd0d8ed",
+      "bytes": 652
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/vat-before-final-date-confirm.mjs",
+      "sha256": "8b9510708d8425672f7e67d28aa54dae4b9dc0728dca94faaa232f7564fbf9a7",
+      "bytes": 17289
+    },
+    {
+      "path": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/session.json",
+      "sha256": "f088b607dd5919ad28e69f104bdffe0d042b7629c1fe08672f72c855dbc695de",
+      "bytes": 15764
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { parsePeriodizedBookingReview, type PeriodizedBookingReview, type PeriodizedReviewInput } from './periodizedBookingReview'
+import { ordinaryReviewKey, parseOrdinaryBookingReview, type OrdinaryReviewInput } from './ordinaryBookingReview'
 /** Durable ordinary/periodized submission. Never replace an unresolved attempt. */
 export interface StandardBookingPayload {
   idempotency_key: string
@@ -11,6 +13,8 @@ export interface StandardBookingPayload {
   future_date?: string
   ne_sales_basis?: 'small_business_exempt' | null
   ne_sales_basis_confirmed?: boolean
+  review_version?: 1
+  expected_review?: import('./ordinaryBookingReview').OrdinaryBookingReview | PeriodizedBookingReview
 }
 
 export interface StandardBookingAttempt {
@@ -47,6 +51,12 @@ export function readStandardBookingAttempt(storage: BookingStorage, userId: stri
       (a.kind === 'periodized' && typeof p.future_date !== 'string')) {
     throw new Error('Det sparade bokningsförsöket kunde inte läsas säkert. Kontakta support innan du bokför igen.')
   }
+  if ('review_version' in p || 'expected_review' in p) {
+    if (p.review_version !== 1) throw new Error('Det sparade granskningskontraktet stöds inte. Behåll försöket och kontakta support.')
+    const input = Object.fromEntries(Object.entries(p).filter(([key]) => !['idempotency_key', 'review_version', 'expected_review'].includes(key))) as unknown as OrdinaryReviewInput
+    if (a.kind === 'periodized') parsePeriodizedBookingReview(p.expected_review, userId, input as PeriodizedReviewInput)
+    else parseOrdinaryBookingReview(p.expected_review, userId, input)
+  }
   return a
 }
 
@@ -68,8 +78,8 @@ export class StandardBookingSubmissionError extends Error {
   readonly confirmedRejection: boolean
   constructor(confirmedRejection: boolean, message?: string) {
     super(confirmedRejection
-      ? `Bokningen avvisades och inget bokfördes i försöket. ${message ?? 'Kontrollera uppgifterna och försök igen.'}`
-      : 'SoloLedger kunde inte bekräfta bokningsresultatet. Återuppta det sparade försöket; samma bokning skapas bara en gång.')
+      ? `Bokföringen genomfördes inte. ${message ?? 'Kontrollera uppgifterna och försök igen.'}`
+      : 'Vi kunde inte bekräfta om bokföringen genomfördes. Återuppta samma sparade försök; en redan genomförd bokning skapas inte igen.')
     this.name = 'StandardBookingSubmissionError'
     this.confirmedRejection = confirmedRejection
   }
@@ -113,5 +123,14 @@ export async function submitStandardBookingAttempt(
     throw new StandardBookingSubmissionError(false)
   }
   if (response.error) throw new StandardBookingSubmissionError(false)
+  if (attempt.payload.review_version === 1) {
+    const r = response.data as Record<string, unknown> | null
+    if (r?.review_contract !== (attempt.kind === 'periodized' ? 'periodized-review-v1' : 'ordinary-review-v1')) throw new StandardBookingSubmissionError(false)
+    if (r.success === false) {
+      const { idempotency_key, ...request } = attempt.payload
+      if (r.attempt_user !== attempt.userId || typeof r.attempt_key !== 'string' || r.attempt_key.toLowerCase() !== idempotency_key.toLowerCase() ||
+          r.attempt_closed !== true || ordinaryReviewKey(r.attempt_request) !== ordinaryReviewKey(request)) throw new StandardBookingSubmissionError(false)
+    }
+  }
   return parseStandardBookingReceipt(response.data, attempt.kind)
 }

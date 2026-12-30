@@ -1,0 +1,322 @@
+{
+  "stage": "KAN-153 9D.6",
+  "status": "PASS_LOCAL_TARGETED",
+  "completedAt": "2026-12-29T19:30:37.832Z",
+  "manifestVersion": 3,
+  "manifestSha256": "ded1d964a2c802ca55546f49094aa3aee85a987c0eec380208e0d657b2bf50f6",
+  "manifestRenewals": 1,
+  "candidateApproved": false,
+  "candidateActivated": false,
+  "approvalRegistry": "EMPTY",
+  "realGate": "DENIED_AS_REQUIRED",
+  "checks": {
+    "status": "PASS_PREPARATION_ONLY",
+    "stageStatus": "PASS_LOCAL_TARGETED",
+    "manifestSha256": "ded1d964a2c802ca55546f49094aa3aee85a987c0eec380208e0d657b2bf50f6",
+    "productChanges": 121,
+    "protectedFiles": 445,
+    "supportFiles": 513,
+    "activeMigrations": 98,
+    "kan153Migrations": 21,
+    "directUniqueFiles": 711,
+    "chainedUniqueFiles": 1987,
+    "previousBindingsCompared": 1895,
+    "exactAuthorizedDifferences": [
+      "PROJECT_STATE.md",
+      "scripts/kan153-candidate-context.json",
+      "scripts/test-fixed-asset-presentation.mjs",
+      "scripts/test-standard-booking-browser.mjs",
+      "src/app/globals.css",
+      "src/components/FixedAssetsPanel.tsx",
+      "src/components/PurchaseCategoryGuide.tsx"
+    ],
+    "exactReversibleUiPatches": 3,
+    "originalAssertionMethodsAndArgumentsPreservedWithDocumentedCopyMapping": 326,
+    "financialSqlEdgeRecoveryGuardBytes": "UNCHANGED",
+    "fixedBasesAndMigrationLocks": "PRESERVED",
+    "approvalRegistry": "EMPTY",
+    "gate": "DENIED_AS_REQUIRED",
+    "candidateActivated": false,
+    "fullRegressionRun": false
+  },
+  "bases": {
+    "baseRevision": "e714b5bab647080ae79597deb29ac45347efef02",
+    "baseTree": "63fd07a8d6c111eaa2edcf0968b6bee83ef136a5",
+    "integrityRevision": "74af580db7f8367848c71a8c220d64c52e65fc0c",
+    "integrityTree": "cf36e813d4daf649884e421e1551a21d632f18cb",
+    "integrityManifestSha256": "c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3"
+  },
+  "counts": {
+    "latestWholePass": 2,
+    "latestWholeFail": 0,
+    "allWholeAttempts": 3,
+    "previousFailedAttempts": 1,
+    "assetLayoutWidths": 6,
+    "assetRetirementWidths": 4,
+    "categoryGuideWidths": 2
+  },
+  "results": [
+    {
+      "name": "asset-presentation-v2",
+      "file": "scripts/test-fixed-asset-presentation.mjs",
+      "result": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/asset-presentation-v2.result.json",
+        "sha256": "8fdbf391d8743b7968cd3f395274ed9f39fa0af12caa4f7a5e35eab8a17b411e",
+        "bytes": 2120
+      },
+      "status": "PASS",
+      "startedAt": "2026-12-29T19:22:50.703Z",
+      "endedAt": "2026-12-29T19:23:27.936Z",
+      "stdout": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/asset-presentation-v2.stdout.log",
+        "sha256": "c15a4992ad83fc2fff06e56f2e3dc6ef349d99e81ee7e12e8c6435f64a210dce",
+        "bytes": 268
+      },
+      "stderr": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/asset-presentation-v2.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "name": "standard-booking",
+      "file": "scripts/test-standard-booking-browser.mjs",
+      "result": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/standard-booking.result.json",
+        "sha256": "6f27a45879ccc692d93ade85949205a578a8898ddcedb4b36eb6b3a6d4c8b1b3",
+        "bytes": 2204
+      },
+      "status": "PASS",
+      "startedAt": "2026-12-29T19:20:29.423Z",
+      "endedAt": "2026-12-29T19:22:34.946Z",
+      "stdout": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/standard-booking.stdout.log",
+        "sha256": "d0d8779b390a57e4a74e875f9df8aee8daaf33022afdadf03ed3e9f317e3eb1e",
+        "bytes": 1884
+      },
+      "stderr": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/standard-booking.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "productPatches": [
+    {
+      "path": "src/app/globals.css",
+      "before": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/before/src/app/globals.css",
+        "sha256": "4d88b91ae81cd6e943de2fec693cf70d63dd1ad24dd1c1528a033e334c4662b6",
+        "bytes": 78300
+      },
+      "after": {
+        "path": "src/app/globals.css",
+        "sha256": "853131db3ef6e7c0552988bfe7af98b112122ed98c365b0d9fa814d7f4223060",
+        "bytes": 78391
+      },
+      "count": 13,
+      "sha256": "853131db3ef6e7c0552988bfe7af98b112122ed98c365b0d9fa814d7f4223060"
+    },
+    {
+      "path": "src/components/FixedAssetsPanel.tsx",
+      "before": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/before/src/components/FixedAssetsPanel.tsx",
+        "sha256": "49bb961d97508e42d7cc41f3e3198b2e69e92defb4ca8f7bbcb99c851bf838d1",
+        "bytes": 66630
+      },
+      "after": {
+        "path": "src/components/FixedAssetsPanel.tsx",
+        "sha256": "01c617b0e8c2d9e8313e23ba0ec0c5c10fd92b096e67cdae9e805c6a35db4b13",
+        "bytes": 66653
+      },
+      "count": 1,
+      "sha256": "01c617b0e8c2d9e8313e23ba0ec0c5c10fd92b096e67cdae9e805c6a35db4b13"
+    },
+    {
+      "path": "src/components/PurchaseCategoryGuide.tsx",
+      "before": {
+        "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/before/src/components/PurchaseCategoryGuide.tsx",
+        "sha256": "d3c53bb36e722b9dfd88fdc879fc641b1cc5f9cc28d797400bc01bcb1bfbd980",
+        "bytes": 20171
+      },
+      "after": {
+        "path": "src/components/PurchaseCategoryGuide.tsx",
+        "sha256": "53cbb05a2adfe5098db98fef67ad30844eeae98885c52c708390a850c6890abe",
+        "bytes": 20197
+      },
+      "count": 1,
+      "sha256": "53cbb05a2adfe5098db98fef67ad30844eeae98885c52c708390a850c6890abe"
+    }
+  ],
+  "copiedUiInputsMatchPreviousExactManifest": true,
+  "patchProof": "Entire product bytes invert exactly: only 13 CSS selector replacements, one JSX class, one close(false) UI navigation callback. No financial, SQL, Edge, guard or recovery implementation changes.",
+  "tests": {
+    "originalAssertionsPreservedWithDocumented9D5CopyMapping": 326,
+    "addedAssertions": 11,
+    "removedTestMatrices": 0,
+    "assetLayoutWidths": [
+      1440,
+      1280,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "assetRetirementWidths": [
+      1440,
+      768,
+      390,
+      320
+    ],
+    "categoryGuideWidths": [
+      1280,
+      390
+    ],
+    "clearDraft": "PASS_VALUES_RESET_ANNUAL_CONFIRMATION_RETAINED_NO_CALLS",
+    "labelFits": "PASS_NO_CLIPPING",
+    "completeCommandsPass": 2
+  },
+  "remainingUiIssues": [],
+  "reuse": "Prior valid mechanism/migration/interaction/isolation and relevant unchanged financial behavior proofs retained; not relabeled as fresh executions or general visual acceptance of the new candidate.",
+  "isolation": {
+    "profile": "kan153_9d2b_86d05973",
+    "reusedUnchanged": true,
+    "newNetworkProofsRun": false,
+    "permanentWindowsFirewallChanges": false,
+    "acceptedUdpV6LimitationPreserved": true,
+    "allLaunchersReturned": true,
+    "browsersClosedByFinally": true,
+    "ownServerStarted": false
+  },
+  "databaseConnections": 0,
+  "sqlEdgeChanges": 0,
+  "financialGuardRecoveryChanges": false,
+  "commitsPushesDeploymentsJiraChanges": false,
+  "adminFlag": "OFF_FROM_PRIOR_9C2_EVIDENCE_NO_NEW_DB_READ",
+  "kan127": "PAUSED",
+  "artifactRoot": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9",
+  "changedExistingFiles": [
+    "PROJECT_STATE.md",
+    "scripts/kan153-candidate-context.json",
+    "scripts/test-fixed-asset-presentation.mjs",
+    "scripts/test-standard-booking-browser.mjs",
+    "src/app/globals.css",
+    "src/components/FixedAssetsPanel.tsx",
+    "src/components/PurchaseCategoryGuide.tsx"
+  ],
+  "intendedFutureCommitFiles": [
+    "PROJECT_STATE.md",
+    "scripts/kan153-candidate-context.json",
+    "scripts/test-fixed-asset-presentation.mjs",
+    "scripts/test-standard-booking-browser.mjs",
+    "src/app/globals.css",
+    "src/components/FixedAssetsPanel.tsx",
+    "src/components/PurchaseCategoryGuide.tsx",
+    "docs/reviews/KAN-153-9D6/README.md",
+    "docs/reviews/KAN-153-9D6/candidate-manifest.json",
+    "docs/reviews/KAN-153-9D6/manifest-sha256.txt",
+    "docs/reviews/KAN-153-9D6/verification.json"
+  ],
+  "localArtifacts": "coverage/ and generated test output stay local; no automatic commit selection or removal of older material",
+  "sources": [
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "24dfe237a7b608940dd6fcb273f2faeaacd1af39730d4eda41868bf04f5c4711",
+      "bytes": 189581
+    },
+    {
+      "path": "scripts/kan153-candidate-context.json",
+      "sha256": "df944f9d07415406e9183ebc0d84e31737a402dd0f98f3c024c6e525e7cb02a6",
+      "bytes": 612456
+    },
+    {
+      "path": "scripts/test-fixed-asset-presentation.mjs",
+      "sha256": "9bb2c17eb2a196e455d45a0c9c8c72e969b9490c1e723dd0228cc2717b53ce84",
+      "bytes": 13478
+    },
+    {
+      "path": "scripts/test-standard-booking-browser.mjs",
+      "sha256": "2eb32784b9685e9eb721e805a4d7565e3fa484aa7319f7d7e9cd4294e9e4880e",
+      "bytes": 56017
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "853131db3ef6e7c0552988bfe7af98b112122ed98c365b0d9fa814d7f4223060",
+      "bytes": 78391
+    },
+    {
+      "path": "src/components/FixedAssetsPanel.tsx",
+      "sha256": "01c617b0e8c2d9e8313e23ba0ec0c5c10fd92b096e67cdae9e805c6a35db4b13",
+      "bytes": 66653
+    },
+    {
+      "path": "src/components/PurchaseCategoryGuide.tsx",
+      "sha256": "53cbb05a2adfe5098db98fef67ad30844eeae98885c52c708390a850c6890abe",
+      "bytes": 20197
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D6/README.md",
+      "sha256": "bdf613e4b48f1db8e999ea5267945250c34e6214bc8cd7fbe44bcf1e01e54cd0",
+      "bytes": 8225
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D6/candidate-manifest.json",
+      "sha256": "ded1d964a2c802ca55546f49094aa3aee85a987c0eec380208e0d657b2bf50f6",
+      "bytes": 123280
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D6/manifest-sha256.txt",
+      "sha256": "2110c136425097bd134069fd3c8cd070a8124bb5f177132abbc4d402dec467a9",
+      "bytes": 90
+    },
+    {
+      "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/verify-prepared.mjs",
+      "sha256": "dc42e8c3d72e75433474bc1fed395a8fc38d644a4835247f1ee5a557438cefe6",
+      "bytes": 6959
+    },
+    {
+      "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/authorized-product-patches.json",
+      "sha256": "015795ef74879703fdcc1b66ab83e37f73aad8887e308e8fe468dce8c186b45a",
+      "bytes": 939
+    },
+    {
+      "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/assertion-preservation.json",
+      "sha256": "ae639e4494ffaad155e56e9b1df6b5e26a0e6809829df503a32241c7cd9080fe",
+      "bytes": 571
+    },
+    {
+      "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/closure.json",
+      "sha256": "0cb2404a7b77404ba23c370347bcb81c411a45b614617533b05c57684924e712",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/reviews/KAN-114-106-1E6/README.md",
+      "sha256": "8a6ac336200aef4abc9767edf6847bfe620f70e5b4172a89f34583d5e9c08744",
+      "bytes": 4836
+    }
+  ],
+  "postFreezeReceipts": [
+    {
+      "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/prepared-verification.stdout.log",
+      "sha256": "0c0f8c9380b9efa74e9696cbeb69cc29aa6b25f89a60a51ca33591c3bb59360b",
+      "bytes": 928
+    },
+    {
+      "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/prepared-verification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/preparation-launch.json",
+      "sha256": "a0a194d6bf9eddd2ed34dca207c78db7184d7f60f58685a06097c63eb47bd1bc",
+      "bytes": 1888
+    }
+  ],
+  "nonCircularReceipt": "This receipt/hash file are outside their own manifest/index chain. Exact manifest SHA authenticates the binding chain; this receipt records read-only verification.",
+  "limitations": [
+    "No full regression/build/broad TypeScript or lint rerun",
+    "No new DB/hosted/concurrency verification",
+    "Accepted UDPv6 verification limitation unchanged"
+  ],
+  "next": "Await separate GO. No automatic candidate approval/activation or final regression; 9E not started."
+}

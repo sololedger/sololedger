@@ -1,0 +1,6 @@
+// Rollback-only deletion lifecycle check on a new synthetic owner. No hosted/admin UI.
+import assert from'node:assert/strict';import{fixture,payload,preview,reviewed,confirm,census,query,q,evidence,saveNew,m}from'./kan153-5r-db.mjs';
+const dir=evidence('lifecycle'),u=fixture(),p=payload(u),r=confirm(u,reviewed(p,preview(u,p)));assert(r.success);const before=census(u);
+const [receipt,residual]=query(`BEGIN;SELECT public.delete_user_data_atomic(${q(u)});SELECT jsonb_build_object('supplierInvoices',(SELECT count(*) FROM supplier_year_end_invoices WHERE user_id=${q(u)}),'supplierEvents',(SELECT count(*) FROM supplier_year_end_events WHERE user_id=${q(u)}),'attemptReceipts',(SELECT count(*) FROM standard_booking_idempotency WHERE user_id=${q(u)}),'transactions',(SELECT count(*) FROM transactions WHERE user_id=${q(u)}),'journal',(SELECT count(*) FROM journal_entries WHERE user_id=${q(u)}));ROLLBACK;`);
+assert.deepEqual(residual,{supplierInvoices:0,supplierEvents:0,attemptReceipts:0,transactions:0,journal:0});assert.deepEqual(census(u),before);
+saveNew(dir+'/result.json',{status:'PASS',identity:m,owner:u,receipt,residual,rolledBack:true,originalSyntheticRowsPreserved:true,scope:'Application database deletion lifecycle only; no Auth/Storage deletion, no Edge/admin flow and no KAN-127 resumption'});console.log(JSON.stringify({status:'PASS',evidence:dir}));

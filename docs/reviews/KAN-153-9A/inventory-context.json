@@ -1,0 +1,47 @@
+{
+  "capturedAtUtc": "2026-12-28T23:46:20.2504265Z",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "staged": [],
+  "baselineChangedFiles": 731,
+  "groups": [
+    {
+      "Name": "documentation-evidence",
+      "Count": 319
+    },
+    {
+      "Name": "migration",
+      "Count": 20
+    },
+    {
+      "Name": "product",
+      "Count": 100
+    },
+    {
+      "Name": "test-support",
+      "Count": 292
+    }
+  ],
+  "evidenceDirectories": 657,
+  "literalEvidenceReferences": 99,
+  "missingLiteralReferences": [],
+  "reportNotACandidateApproval": true,
+  "testsRun": false,
+  "databaseConnected": false,
+  "adminFlagTouched": false,
+  "kan127": "paused",
+  "closingReadOnlyInspection": {
+    "hashedExistingProductMigrationSupportFiles": 412,
+    "changedHashes": 0,
+    "missingExistingInventoriedFiles": 0,
+    "newFilesOnlyUnder": "docs/reviews/KAN-153-9A/",
+    "existingDocumentationEdited": [
+      "PROJECT_STATE.md",
+      "Architecture.md"
+    ],
+    "stagedFiles": 0,
+    "headUnchanged": true,
+    "candidateRegister": "{}",
+    "note": "Metadata/hash inspection only; no test execution or database connection"
+  }
+}

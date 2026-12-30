@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
-import {
+import type { StandardBookingAttempt } from '../src/lib/standardBookingAttempt.ts'
+import { standardBookingDomain } from './fixtures/standardBookingDomain.mjs'
+const {
   bookingStorageKey, readStandardBookingAttempt, saveStandardBookingAttempt,
   clearStandardBookingAttempt, parseStandardBookingReceipt, submitStandardBookingAttempt,
-  StandardBookingSubmissionError, type StandardBookingAttempt,
-} from '../src/lib/standardBookingAttempt.ts'
+  StandardBookingSubmissionError,
+} = standardBookingDomain as typeof import('../src/lib/standardBookingAttempt.ts')
 const owner='00000000-0080-4000-8000-000000000001'
 const attempt: StandardBookingAttempt={version:1,userId:owner,kind:'ordinary',payload:{idempotency_key:'00000000-0080-4000-8000-000000000003',date:'2026-10-01',description:'Synthetic',amount:1250,type:'expense',vat_rate:25,input_vat_deduction_entitlement:'full',file_url:owner+'/synthetic.pdf'}}
 const data=new Map<string,string>()

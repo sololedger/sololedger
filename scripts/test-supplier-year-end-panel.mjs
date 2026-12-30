@@ -7,12 +7,13 @@ import tailwindcss from '@tailwindcss/postcss'
 import path from 'node:path'
 
 const owner='11111111-1111-4111-8111-111111111111',other='22222222-2222-4222-8222-222222222222'
-const entry=`import React from 'react';import{createRoot}from'react-dom/client';import Panel from './src/components/SupplierYearEndPanel';
+const entry=`import React from 'react';import{createRoot}from'react-dom/client';import Panel from './src/components/SupplierYearEndPanel';import{beginProfileContext,acceptProfileContext}from'./src/lib/profileContext';
 const root=createRoot(document.getElementById('root'));let seq=0;
-window.mount=(owner,year=2026,locked=false)=>root.render(<main className="mx-auto w-full max-w-7xl p-4 md:p-8"><Panel key={++seq} owner={owner} selectedYear={year} isYearLocked={locked}
-onUploadAttachment={async()=>owner+'/bill.pdf'} onBookkeepingChanged={async()=>{}}/></main>);`
+window.mount=(owner,year=2026,locked=false)=>{const ticket=beginProfileContext(owner);acceptProfileContext(ticket,owner);root.render(<main className="mx-auto w-full max-w-7xl p-4 md:p-8"><Panel key={++seq} owner={owner} selectedYear={year} isYearLocked={locked}
+onUploadAttachment={async(file,path)=>path??owner+'/bill.pdf'} onBookkeepingChanged={async()=>{}}/></main>)};`
 const mock=`export const supplierExpenseChoices=[['6110','Kontorsmaterial']];export class SupplierRejectedError extends Error{};export async function openSupplierAttachment(){}
 export async function getSupplierYearEndInvoices(year,owner){if(window.fx.readError)throw Error('read');return window.fx.rows.filter(r=>r.user_id===owner&&r.fiscal_year<=year)}
+export async function previewSupplierYearEndReview(owner,p){return{contract:'supplier-year-end-review-v1',version:1,action:p.action,input:p,context:{user_id:owner},invoice:{...p,deductible_vat:p.deduction==='full'?250:0},date:'2026-12-31',original_ver_nr:null,journal_rows:[{account_number:'6110',account_name:'Kontorsmaterial',debit:p.deduction==='full'?1000:1250,credit:0},{account_number:'2440',account_name:'Leverantörsskulder',debit:0,credit:1250},...(p.deduction==='full'?[{account_number:'2641',account_name:'Debiterad ingående moms',debit:250,credit:0}]:[])],total_debit:1250,total_credit:1250}}
 export async function submitSupplierCommand(owner,command){window.fx.calls.push({owner,command});
 if(window.fx.reject)throw new SupplierRejectedError('Underlaget är ofullständigt. Ingen journal skapades.');
 if(command.action==='book'&&!window.fx.rows.length)window.fx.rows.push({id:'invoice',user_id:owner,supplier_name:command.supplier_name,invoice_number:command.invoice_number,fiscal_year:2026,gross_amount:1250,invoice_vat:250,deductible_vat:0,status:'booked'});
@@ -26,7 +27,7 @@ const bundle=await build({stdin:{contents:entry,loader:'tsx',resolveDir:process.
 const css=await postcss([tailwindcss()]).process(readFileSync('src/app/globals.css','utf8').replace('@import "tailwindcss";',
   '@import "tailwindcss" source(none);\n@source "./src/components/SupplierYearEndPanel.tsx";\n@source "./src/components/SwedishDateInput.tsx";\n@source "./src/components/Layout.tsx";'),{from:path.resolve('supplier-test.css')})
 const dir='test-results/kan116-'+Date.now();mkdirSync(dir,{recursive:true})
-const browser=await chromium.launch({headless:true})
+const browser=await chromium.launch({channel:'chrome',headless:true})
 let checks=0
 const layouts=[]
 try{
@@ -50,10 +51,13 @@ try{
     await page.getByLabel('Rätt att dra av denna moms').selectOption('none')
     const filePicker=page.getByRole('button',{name:'Välj fil',exact:true})
     await expect(filePicker).toHaveAccessibleDescription('Ingen fil vald')
-    await expect(page.getByRole('status')).toHaveText('Ingen fil vald')
-    await expect(page.getByRole('group',{name:'Fakturabilaga',exact:true}).locator('input[type="file"]')).toHaveAttribute('required','')
+    const attachmentGroup=page.getByRole('group',{name:'Fakturabilaga',exact:true})
+    await expect(attachmentGroup.getByRole('status')).toHaveText('Ingen fil vald')
+    await expect(attachmentGroup.locator('input[type="file"]')).toHaveAttribute('required','')
     await page.getByRole('checkbox').check()
-    await page.getByRole('button',{name:'Registrera och bokför bokslutsskulden',exact:true}).click()
+    await expect(page.getByRole('button',{name:'Granska bokslutsskuld',exact:true})).toBeDisabled()
+    // Keep the native required-file guard assertion, even though the availability button now blocks the click.
+    await page.locator('form[data-action-id="book"]').evaluate(form=>form.requestSubmit())
     await expect(page.getByRole('alert')).toHaveText('Välj en fakturabilaga innan du registrerar.')
     await expect(filePicker).toBeFocused()
     assert.equal(await page.evaluate(()=>window.fx.calls.length),0,'Required file must still block submission')
@@ -62,7 +66,7 @@ try{
     await filePicker.press('Enter')
     await (await chooserPromise).setFiles({name:longFileName,mimeType:'application/pdf',buffer:Buffer.from('synthetic')})
     await expect(filePicker).toHaveAccessibleDescription(longFileName)
-    await expect(page.getByRole('status')).toHaveText(longFileName)
+    await expect(attachmentGroup.getByRole('status')).toHaveText(longFileName)
     await expect(page.getByRole('alert')).toHaveCount(0)
     assert.equal(await page.evaluate(()=>window.fx.calls.length),0,'Selecting a file must not book or upload')
     const confirmation=page.getByRole('checkbox').locator('..')
@@ -70,7 +74,32 @@ try{
     await expect(confirmation).toHaveCSS('line-height','28px')
     await expect(confirmation).toContainText('Jag har kontrollerat att detta är en svensk vanlig kostnad i SEK för leverans under 2026, helt obetald 31 december, inte tidigare bokförd och utan kredit eller delbetalning. Moms och avdragsrätt är klara.')
     await page.getByRole('checkbox').check()
-    await page.getByRole('button',{name:'Registrera och bokför bokslutsskulden',exact:true}).click()
+    const identity=page.getByLabel(/organisations- eller personnummer/),reviewButton=page.getByRole('button',{name:'Granska bokslutsskuld',exact:true})
+    await expect(reviewButton).toBeEnabled()
+    const activeColor=await reviewButton.evaluate(el=>getComputedStyle(el).backgroundColor)
+    for(const invalid of ['TestX','556000000','5560000000000']){
+      await identity.fill(invalid)
+      await expect(reviewButton).toBeDisabled()
+      assert.equal(await identity.evaluate(el=>el.validity.patternMismatch),true)
+      const reasonId=await reviewButton.getAttribute('aria-describedby')
+      assert(reasonId)
+      await expect(page.locator('[id="'+reasonId+'"]')).toBeVisible()
+      await expect(page.locator('[id="'+reasonId+'"]')).toContainText('organisations- eller personnummer')
+      assert.notEqual(await reviewButton.evaluate(el=>getComputedStyle(el).backgroundColor),activeColor)
+      await identity.press('Enter')
+      await page.locator('form[data-action-id="book"]').evaluate(form=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})))
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      assert.equal(await page.evaluate(()=>window.fx.calls.length),0)
+    }
+    for(const valid of ['556000-0000','556 0000000','5560000000']){
+      await identity.fill(valid)
+      await expect(reviewButton).toBeEnabled()
+      assert.equal(await identity.evaluate(el=>el.validity.valid),true)
+    }
+    await page.getByRole('button',{name:'Granska bokslutsskuld',exact:true}).click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    assert.equal(await page.evaluate(()=>window.fx.calls.length),0,'Review must not send a command')
+    await page.getByRole('dialog').getByRole('button',{name:'Bekräfta och bokför bokslutsskuld',exact:true}).click()
     await expect(page.getByRole('button',{name:'Återuppta samma försök'})).toBeVisible()
     assert.equal(await page.evaluate(()=>window.fx.calls.length),1)
     const sent=await page.evaluate(()=>window.fx.calls[0].command)
@@ -142,9 +171,10 @@ try{
     await expect(page.getByRole('alert')).toContainText('Inga tidigare belopp visas')
     await expect(page.getByText(/Svensk testleverantör ·/)).toHaveCount(0)
     await page.evaluate(o=>{window.fx.readError=false;window.mount(o,2026,true)},owner)
-    await expect(page.getByRole('button',{name:'Registrera och bokför bokslutsskulden',exact:true})).toBeDisabled()
+    await expect(page.getByRole('button',{name:'Granska bokslutsskuld',exact:true})).toBeDisabled()
     await expect(page.getByRole('button',{name:'Välj fil',exact:true})).toBeDisabled()
-    await expect(page.getByRole('button',{name:'Bokför betalning av denna skuld'})).toBeEnabled()
+    await page.getByRole('textbox',{name:'Betalningsdatum',exact:true}).fill('15/01/2027')
+    await expect(page.getByRole('button',{name:'Granska betalning'})).toBeEnabled()
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);checks+=8;layouts.push({width,status:'PASS',fullWidth:true,responsiveFields:true,noClippedControls:true,noHorizontalOverflow:true,keyboard:true,bookedPaidCorrected:true,noExtraCommands:true});await page.close()
   }
   writeFileSync(dir+'/result.json',JSON.stringify({status:'PASS',checks,layouts,syntheticOnly:true},null,2))

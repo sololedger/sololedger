@@ -1,5 +1,13 @@
 'use client'
 
+import ConfirmationDialog from './ConfirmationDialog'
+import { useConfirmation } from '@/hooks/useConfirmation'
+import { requireProfileContext } from '@/lib/profileContext'
+import ResultNotice from './ResultNotice'
+import { useActionForm } from '@/hooks/useActionForms'
+import ActionReason from './ActionReason'
+import ClearDraftAction from './ClearDraftAction'
+import { actionAvailability } from '@/lib/actionAvailability'
 import { useState, useEffect, useRef } from 'react'
 import { filterKontoplan, groupKontoplan, findKontoplanAccountMatches, type KontoplanVisibility } from '@/lib/kontoplanPresentation'
 import CategoryVisibilityControl from './CategoryVisibilityControl'
@@ -60,12 +68,20 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
   const [formOpen, setFormOpen] = useState(false)
   const formHeading = useRef<HTMLHeadingElement>(null)
   const addButton = useRef<HTMLButtonElement>(null)
+  const accountSavePending = useRef(false)
+  const [manualResetGeneration, setManualResetGeneration] = useState(0)
   const [saving, setSaving] = useState(false)
+  const visibilityPending = useRef(false)
   const [visibilitySaving, setVisibilitySaving] = useState(false)
+  const [resultError, setResultError] = useState<string | null>(null)
   const [visibilityError, setVisibilityError] = useState<string | null>(null)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [showManualForm, setShowManualForm] = useState(false)
   const [showAdvancedSettings, setShowAdvancedSettings] = useState(false)
+
+  const categoryDeletePending = useRef(false)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
+  const confirmation = useConfirmation(JSON.stringify([kontoplan, newAccount, editingId, saving, visibilitySaving]))
 
   const kontoforslag = getQuickAccountPresetsV1()
   const befintligaIds = new Set(kontoplan.map(acc => acc.id))
@@ -170,24 +186,30 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
     }
   }
 
+  function accountReason() {
+    if (!newAccount.id.trim() || !newAccount.name.trim() || !newAccount.debit_account || !newAccount.credit_account) return 'Fyll i ID, namn, debetkonto och kreditkonto.'
+    try { validateAccountNumber(newAccount.debit_account, 'Debetkonto'); validateAccountNumber(newAccount.credit_account, 'Kreditkonto') }
+    catch (error) { return (error as Error).message }
+    return null
+  }
+  const saveAction = useActionForm('account', { busy: saving, busyReason: 'Sparar kategorin…', validationReason: accountReason() })
+
+  const hasManualDraft = showAdvancedSettings || (Object.keys(EMPTY_ACCOUNT) as (keyof AccountForm)[]).some(key => newAccount[key] !== EMPTY_ACCOUNT[key])
+  const clearManualState = actionAvailability({ busy: saving || saveAction.state.busy || visibilitySaving, busyReason: 'En kategoriåtgärd pågår. Vänta tills den är klar.', validationReason: hasManualDraft ? null : 'Formuläret är redan rensat.' })
+  function clearManualDraft(event: React.MouseEvent<HTMLButtonElement>) {
+    if (editingId || !showManualForm || clearManualState.disabled || accountSavePending.current || visibilityPending.current || event.currentTarget.matches(':disabled')) return
+    setNewAccount(EMPTY_ACCOUNT); setShowAdvancedSettings(false); setManualResetGeneration(value => value + 1)
+  }
   async function handleSaveAccount(e: React.FormEvent) {
     e.preventDefault()
 
-    if (
-      !newAccount.id ||
-      !newAccount.name ||
-      !newAccount.debit_account ||
-      !newAccount.credit_account
-    ) {
-      alert('Fyll i ID, namn, debitkonto och kreditkonto.')
-      return
-    }
+    if (!saveAction.begin(e.currentTarget as HTMLFormElement)) return
+    setResultError(null)
+    accountSavePending.current = true
 
     setSaving(true)
 
     try {
-      validateAccountNumber(newAccount.debit_account, 'Debetkonto')
-      validateAccountNumber(newAccount.credit_account, 'Kreditkonto')
 
       const {
         data: { user },
@@ -234,16 +256,19 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
       }
     } catch (err: unknown) {
       console.error(err)
-      alert(
+      setResultError(
         `Kunde inte ${editingId ? 'uppdatera' : 'spara'} konto: ${err && typeof err === 'object' && 'message' in err ? String(err.message) : String(err)}`
       )
     } finally {
+      accountSavePending.current = false
       setSaving(false)
+      saveAction.end()
     }
   }
 
   async function toggleVisibility(acc: AccountRow) {
-    if (visibilitySaving || typeof acc.hidden_from_new_booking !== 'boolean') return
+    if (visibilityPending.current || visibilitySaving || typeof acc.hidden_from_new_booking !== 'boolean') return
+    visibilityPending.current = true
     setVisibilitySaving(true)
     setVisibilityError(null)
     try {
@@ -262,11 +287,17 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
     } catch (error: unknown) {
       setVisibilityError(error instanceof Error ? error.message : 'Synligheten kunde inte sparas.')
     } finally {
+      visibilityPending.current = false
       setVisibilitySaving(false)
     }
   }
 
   async function handleDelete(id: string) {
+    if (categoryDeletePending.current || saving || visibilityPending.current) return
+    const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    categoryDeletePending.current = true
+    setDeletingId(id)
+    setResultError(null)
     try {
       const {
         data: { user },
@@ -276,6 +307,9 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
       if (authError || !user) {
         throw new Error('Hittade ingen inloggad användare.')
       }
+
+      const ticket = requireProfileContext()
+      if (ticket.userId !== user.id) throw new Error('Inloggningen har ändrats. Ingen radering skickades.')
 
       // H6: ett konto/kategori-ID som redan används av en bokförd transaktion
       // får inte tas bort. Backend-triggern är det slutliga skyddet; kontrollen här
@@ -294,7 +328,7 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
       }
 
       if ((usageCount ?? 0) > 0) {
-        alert(
+        setResultError(
           `Kontot "${id}" används i ${usageCount} bokförd${usageCount === 1 ? '' : 'a'
           } transaktion${usageCount === 1 ? '' : 'er'} och kan därför inte raderas. ` +
           `Historiken måste bevaras.`
@@ -302,7 +336,16 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
         return
       }
 
-      if (!confirm(`Radera det oanvända kontot "${id}"?`)) return
+      const confirmed = await confirmation.ask({ title: 'Radera oanvänt konto', returnFocus,
+        description: `Radera det oanvända kontot "${id}"? Befintlig bokföringshistorik ska bevaras.`, confirmLabel: 'Radera kontot', danger: true })
+      if (!confirmed || !confirmation.isCurrent()) return
+      requireProfileContext(ticket)
+      const { data: { user: confirmedUser }, error: identityError } = await supabase.auth.getUser()
+      requireProfileContext(ticket)
+      if (identityError || confirmedUser?.id !== user.id || !confirmation.isCurrent()) throw new Error('Inloggningen eller kontot ändrades. Ingen radering skickades.')
+      const { count: currentUsage, error: currentUsageError } = await supabase.from('transactions').select('id', { count: 'exact', head: true }).eq('user_id', user.id).eq('type', id).eq('booked', true)
+      requireProfileContext(ticket)
+      if (!confirmation.isCurrent() || currentUsageError || currentUsage === null || (currentUsage ?? 0) > 0) throw new Error('Kontot används eller kunde inte kontrolleras på nytt. Ingen radering skickades.')
 
       const { error } = await supabase
         .from('accounts')
@@ -311,7 +354,7 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
         .eq('user_id', user.id)
 
       if (error) {
-        alert('Kunde inte radera: ' + error.message)
+        setResultError('Kunde inte radera: ' + error.message)
         return
       }
 
@@ -324,7 +367,10 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
       }
     } catch (err: unknown) {
       console.error(err)
-      alert(err && typeof err === 'object' && 'message' in err ? String(err.message) : 'Kunde inte radera kontot.')
+      setResultError(err && typeof err === 'object' && 'message' in err ? String(err.message) : 'Kunde inte radera kontot.')
+    } finally {
+      categoryDeletePending.current = false
+      setDeletingId(null)
     }
   }
 
@@ -341,7 +387,8 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
   const groups = groupKontoplan(filtered)
 
   return (
-    <div className="kontoplan-ux min-w-0 space-y-5 pb-6">
+    <><ConfirmationDialog controller={confirmation} /><div className="kontoplan-ux min-w-0 space-y-5 pb-6">
+      {resultError && <ResultNotice kind="error" message={resultError} />}
 
       <header className="space-y-3 rounded-[2rem] border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
         <h2 className="text-xl font-bold text-gray-900">Bokföringskategorier</h2>
@@ -375,7 +422,7 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
           {([['all', 'Alla'], ['visible', 'Visade'], ['hidden', 'Dolda']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={visibility === value} onClick={() => setVisibility(value)} className={'min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold ' + (visibility === value ? 'border-emerald-700 bg-emerald-50 text-emerald-900' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50')}>{label}</button>)}
         </div>
         <p role="status" className="text-sm text-gray-600">Visar {filtered.length} av {kontoplan.length} kategorier.</p>
-        {visibilityError && <p role="alert" className="text-sm text-red-700">{visibilityError}</p>}
+        {visibilityError && <ResultNotice kind="error" message={visibilityError} />}
         {groups.map(group => <section key={group.label} aria-label={group.label} className="space-y-3">
           <h3 className="text-base font-semibold text-gray-900">{group.label} <span className="font-normal text-gray-600">({group.rows.length})</span></h3>
           {group.rows.map(acc => <article key={acc.id} aria-label={acc.name} className="min-w-0 rounded-2xl border border-gray-200 p-3 sm:p-4">
@@ -383,7 +430,7 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
               <div className="min-w-0"><h4 className="break-words text-base font-semibold text-gray-900">{acc.name}</h4>{acc.comment && <p className="mt-1 break-words text-sm leading-relaxed text-gray-700">{acc.comment}</p>}</div>
               <div className="flex shrink-0 flex-wrap gap-2">
                 <button type="button" aria-label={'Redigera kategori: ' + acc.name} onClick={() => startEdit(acc)} className="min-h-11 rounded-xl border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Redigera</button>
-                <button type="button" aria-label={'Radera kategori: ' + acc.name} onClick={() => void handleDelete(acc.id)} className="min-h-11 rounded-xl border border-gray-300 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">Radera</button>
+                <button type="button" aria-label={'Radera kategori: ' + acc.name} onClick={() => void handleDelete(acc.id)} disabled={deletingId !== null} aria-busy={deletingId === acc.id} className="min-h-11 rounded-xl border border-gray-300 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">{deletingId === acc.id ? 'Hanterar…' : 'Radera'}</button>
               </div>
             </div>
             <dl aria-label="Kontoinställningar" className="mt-2 flex flex-wrap gap-2 text-sm text-gray-800">
@@ -432,7 +479,7 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
         </div>
 
         {(newAccount.id || showManualForm || editingId) && (
-          <form ref={selectedForm} tabIndex={-1} aria-label="Vald kategori och inställningar" onSubmit={handleSaveAccount}>
+          <form key={manualResetGeneration} {...saveAction.formProps} ref={element => { selectedForm.current = element; saveAction.formProps.ref(element) }} tabIndex={-1} aria-label="Vald kategori och inställningar" onSubmit={handleSaveAccount}>
             <p className="mb-4 text-sm leading-relaxed text-gray-700">Förvald moms är en inställning för kategorin. 0 % innebär inte automatiskt att momsbehandlingen är korrekt.</p>
             {(showManualForm || editingId) && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -759,8 +806,8 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
 
                   <button
                     type="submit"
-                    disabled={saving}
-                    className="sm:min-w-[220px] bg-emerald-600 text-white h-[52px] px-6 rounded-2xl font-semibold text-sm shadow-lg shadow-emerald-100 hover:bg-emerald-700 transition-all disabled:bg-gray-300"
+                    disabled={saveAction.state.disabled} aria-busy={saveAction.state.busy} aria-describedby="account-reason"
+                    className="sl-action sm:min-w-[220px] bg-emerald-600 text-white h-[52px] px-6 rounded-2xl font-semibold text-sm shadow-lg shadow-emerald-100 hover:bg-emerald-700 transition-all disabled:bg-gray-300"
                   >
                     {saving ? '...' : 'Lägg till kategori'}
                   </button>
@@ -863,8 +910,8 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
 
                 <button
                   type="submit"
-                  disabled={saving}
-                  className="bg-emerald-600 text-white h-[58px] rounded-2xl font-semibold text-sm shadow-lg shadow-emerald-100 hover:bg-emerald-700 transition-all disabled:bg-gray-300"
+                  disabled={saveAction.state.disabled} aria-busy={saveAction.state.busy} aria-describedby="account-reason"
+                  className="sl-action bg-emerald-600 text-white h-[58px] rounded-2xl font-semibold text-sm shadow-lg shadow-emerald-100 hover:bg-emerald-700 transition-all disabled:bg-gray-300"
                 >
                   {saving
                     ? '...'
@@ -874,6 +921,8 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
                 </button>
               </div>
             )}
+            {showManualForm && !editingId && <ClearDraftAction state={clearManualState} showReason={clearManualState.busy} onClear={clearManualDraft} />}
+            <ActionReason state={saveAction.state} id="account-reason" />
           </form>
         )}
 
@@ -952,6 +1001,6 @@ export default function Kontoplan({ onAccountCreated }: KontoplanProps) {
 
       </div>
       </section>}
-    </div>
+    </div></>
   )
 }

@@ -1,0 +1,97 @@
+{
+  "stage": "KAN-153 9D.9",
+  "status": "PASS_PREPARATION_ONLY",
+  "completedAt": "2026-12-30T00:12:40.372Z",
+  "manifestVersion": 3,
+  "manifestSha256": "cef0835b4929a54d4dad762d1371ee09dddcc9b2e5822b343376e6b6c1a6fd94",
+  "directUniqueFiles": 711,
+  "chainedUniqueFiles": 2489,
+  "productChanges": 121,
+  "protectedFiles": 445,
+  "supportFiles": 513,
+  "reviewAndEvidenceFiles": 1531,
+  "activeMigrations": 98,
+  "kan153Migrations": 21,
+  "registry": "EMPTY",
+  "actualGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "fixedBasesAndMigrationLocks": "PRESERVED",
+  "remainingCommands": 34,
+  "regressionRun": false,
+  "candidateActivated": false,
+  "databaseConnections": 0,
+  "remainingExecution": {
+    "ordinaryNotRunIn9D7": 30,
+    "reused": [
+      112,
+      120
+    ],
+    "ordinaryToRun": 28,
+    "extra": 6,
+    "total": 34
+  },
+  "verification": "Actual full metadata/inventory/base/lock checks completed after the single freeze, no synthetic approval; expected git cat-file absence diagnostics for additions are preserved and are not failed checks.",
+  "denial": {
+    "exitCode": 1,
+    "message": "Candidate has no project-owner approval",
+    "registry": {}
+  },
+  "activationPlanClarification": "Do not edit any frozen verifier/control file during future approval. An unbound per-run orchestrator may verify the exact current index/manifest/raw-chain snapshot and call the real checker in active mode; --verify itself is the empty-registry preparation mode. Both full-chain and real-gate checks are required at start/end.",
+  "previousEvidenceReused": true,
+  "sourceProductSqlEdgeConfigurationGuardBytesUnchanged": true,
+  "priorStateBytesPreserved": true,
+  "manifestRenewals": 1,
+  "limitations": [
+    "Separate exact manifest/UTC GO required",
+    "Same verified MXC runtime/profile required, accepted UDPv6 packet-trace limit",
+    "No full new regression/typecheck/build/lint executed in preparation",
+    "Admin off per previous 9C.2; KAN-127 paused"
+  ],
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D9/f83e4478-0d4e-46a0-b332-f1677f4774af/freeze.stdout.log",
+      "sha256": "9aefe594cd4653ffa02f7e739c1a4494b8ba77b96e9f2263874bcb4eac0aacd7"
+    },
+    {
+      "path": "coverage/kan153-9D9/f83e4478-0d4e-46a0-b332-f1677f4774af/freeze.stderr.log",
+      "sha256": "fb92a4812751f6846eee66dece3a34cc37d9bb9b1980ca1bd425bae908333a41"
+    },
+    {
+      "path": "coverage/kan153-9D9/f83e4478-0d4e-46a0-b332-f1677f4774af/denial.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D9/f83e4478-0d4e-46a0-b332-f1677f4774af/denial.stderr.log",
+      "sha256": "456f56a98d8b4f585218220f560c9a6eeed1dde806c6be6469b4d49c9e967ff5"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/reviews/KAN-153-9D9/candidate-manifest.json",
+      "sha256": "cef0835b4929a54d4dad762d1371ee09dddcc9b2e5822b343376e6b6c1a6fd94"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D9/manifest-sha256.txt",
+      "sha256": "a7d320353aa9790ac2a48924729352e7360f9ab23b98f19bc18dcf54d2ccd805"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D9/prepare-candidate.mjs",
+      "sha256": "caa014eb4b630829bc4a9271c1d76e307ba0ee78b3c8363a643fc75be57b05d4"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D9/RUNPLAN.md",
+      "sha256": "8e9f832ef12619d0fa5f3a1ec32c0a91b177b2587ca10761d7e21c9d91b5ea6c"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D9/reuse-results.json",
+      "sha256": "ae030bf8238c8fe38ef035b668484c5eeb43aa141a395bf6afd49bca69d48116"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D9/binding-inputs.json",
+      "sha256": "10e5dbc7fbe8154eb1cb969fae1228af1ffa77972b7e285d52b006787efeda5e"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D9/README.md",
+      "sha256": "79c279bccf7ca74d9a0a0841716931c96008239efbae96d25cc7bf8cd7423596"
+    }
+  ]
+}

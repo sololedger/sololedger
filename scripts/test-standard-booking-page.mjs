@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { bindPageHandlers, createBookingStorage, createBookingLocks } from './standard-booking-page-harness.mjs'
-import { readStandardBookingAttempt, bookingStorageKey, StandardBookingSubmissionError } from '../src/lib/standardBookingAttempt.ts'
+import { standardBookingDomain } from './fixtures/standardBookingDomain.mjs'
+const { readStandardBookingAttempt, bookingStorageKey, StandardBookingSubmissionError } = standardBookingDomain
 const owner='00000000-0080-4000-8000-000000000001'
 const receipt={success:true,ver_nr:1,transaction_id:randomUUID(),idempotent_replay:false}
 function page(storage=createBookingStorage(),locks=createBookingLocks()) {
@@ -41,9 +42,9 @@ for(const kind of ['ordinary','periodized']) {
  b.c.bookStandardBookingAttempt=async attempt=>{assert.deepEqual(attempt,committed);b.calls.push(['rpc']);return {...receipt,idempotent_replay:true,...(kind==='periodized'?{reversal_ver_nr:2}:{})}}
  await b.c.runStandardBooking(true)
  assert.equal(b.calls.filter(x=>x[0]==='upload').length,0,'recovery never uploads')
- assert.match(b.notices.at(-1),/var redan genomförd/)
- assert.match(b.notices.at(-1),/Uppdatera sidan/,'post-booking refresh failure is not a booking failure')
- assert.doesNotMatch(b.notices.at(-1),/misslyckades|avvisades|kunde inte bekräfta/)
+ assert.match(b.c.economicAction.current.message,/var redan klar/)
+ assert.match(b.c.economicAction.current.message,/Sidan kunde inte uppdateras/,'post-booking refresh failure is not a booking failure')
+ assert.doesNotMatch(b.c.economicAction.current.message,/misslyckades|avvisades|kunde inte bekräfta/)
  assert.equal(readStandardBookingAttempt(a.storage,owner),null)
 }
 console.log('PASS actual page ordinary/periodized: lost response, full reload, immutable payload/attachment, bypass changed client gates, post-confirmation refresh failure')
@@ -54,7 +55,7 @@ console.log('PASS actual page ordinary/periodized: lost response, full reload, i
  a.c.formData={...a.c.formData,amount:'1300',file:null};a.c.bookStandardBookingAttempt=async attempt=>{a.calls.push(['retry',attempt]);return receipt}
  await a.submit();assert.equal(a.calls.filter(x=>x[0]==='upload').length,1)
  assert.equal(a.calls.find(x=>x[0]==='retry')[1].payload.file_url,owner+'/synthetic.pdf')
- assert.match(a.notices.at(-1),/bekräftad/)
+ assert.match(a.c.economicAction.current.message,/Bokföringen är klar/)
 }
 {
  const a=page();a.storage.setItem=()=>{throw Error('storage full')}
@@ -62,7 +63,7 @@ console.log('PASS actual page ordinary/periodized: lost response, full reload, i
 }
 {
  const a=page();a.c.bookStandardBookingAttempt=async()=>{a.storage.removeItem=()=>{throw Error('storage locked')};return receipt}
- await a.submit();assert.match(a.notices.at(-1),/Bokningen är bekräftad/)
+ await a.submit();assert.match(a.c.economicAction.current.message,/Bokföringen är klar/)
  assert.ok(readStandardBookingAttempt(a.storage,owner),'failed clear retains safe replay')
 }
 {
