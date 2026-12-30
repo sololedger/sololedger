@@ -1,5 +1,18 @@
 # SoloLedger Project State
 
+## Aktuellt – KAN-153 9F.6 PASS tekniskt publicerad till Staging, inväntar Pontus acceptans
+
+Produktmålet/prioriteringarna i AGENTS.md gäller. [Slutrapport](docs/reviews/KAN-153-9F6/README.md), [verifiering](docs/reviews/KAN-153-9F6/verification.json), [praktiskt acceptanstest](docs/reviews/KAN-153-9F6/ACCEPTANCE.md). **Ingen Production-publicering är godkänd.**
+
+- Staging Git-SHA **168f0f52da0a0c3a8e9c42fa04db8011fe76e9fb**, Vercel **dpl_9cqbkXuTkct9EzdoTygZ22pqHro5 READY**, fast alias https://sololedger-git-staging-sololedger1.vercel.app/. Projekt/team/Preview/Supabase och faktiskt levererad klient verifierade, alla övriga alias oförändrade.
+- Supabase fzxqiqenqjzhlyxxpvhg: **22/22 KAN-153 installerade, ledger 100 poster** (99 repoversioner + accepterad KAN-146-historik). 17 nya installerade nu; tidigare 83 poster/checksummor bevarade. **130 funktionsdefinitioner/ACL/säkerhet matchar lokalt godkänt underlag. Admin false verifierat.**
+- delete-user **version 30**, verify_jwt=true, båda godkända källfiler byteverifierade. Äldre raderingsprotokoll nekas av ny kod; verkställighet fortsatt spärrad av Admin false. Ingen verklig radering testad. Samma verifierat obrutna underhållsspärr 29 gällde tills nya protokollet publicerades efter DB-installation; ingen upprepad säkerhetsväntan enligt GO.
+- Ny permanent referens **66e0434b2dd85959aafdb8e81ef739f6161da630**, träd **5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc**, manifest **eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f**, **446 skyddade filer**. Kontrollcommit **f4eecf2a415cd9ca519d54c74bde05d7b3f510f2**. Tidigare referenser/lås bevarade; V3:s append-regel och övrig kontrollogik oförändrade. Registret exakt tomt, ingen kandidat aktiverad.
+- Riktad referensmekanism PASS (119/119 + 118/118, självtest 446). **Staging smoke 3/3 PASS**, originalassertions och strikt GET/HEAD-läsning; lokalt ESM-förstopp löst utan produktändring. Tidigare 140/140, KAN-141, TypeScript, full lokal build och skrivskyddsprov återanvända. Ingen full regression/lokal build/lint. Lint accepterad FAIL 43/118.
+- Main fortsatt **68989a7b24f1281918f6da3e6101b1f6824292c4**, Production-alias fortsatt **dpl_GTnZB3XCvXfbtun1ZENeCjji13iS**, ingen Production-DB/Edge/klientändring. GitHub meddelade en moderate-advisory på defaultbranchen; inte inventerad/åtgärdad här. Hosted autentiserade ekonomiska skrivflöden återstår inom separat kontrollerad acceptansomfattning.
+- Arbetsbranch codex/KAN-153-admin-delete-safety. Produkt-/referenscommits och Staging-integrationscommit är bevarade; slutlig dokumentationscommit är aktuell lokal HEAD efter closeout och pushas inte automatiskt. Äldre ospårade/ignorerade material bevarade. Egna jobb avslutade, ingen Jira-ändring. Bevis: coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/.
+- **Nästa: Pontus praktiska Staging-acceptans. Adminaktivering NO-GO; KAN-127 pausat.** Tidigare 9F.3-stopp är löst av godkänd 9F.5-komplettering och faktisk installation; tidigare underlag nedan är historik och bevaras.
+
 ## Aktuellt – KAN-153 9F.5, lokal kompatibilitetsrättning klar; integritets-GO återstår
 
 Produktmålet/prioriteringarna i AGENTS.md gäller. [Komplettering, samlad förbildsanalys och integritetsförslag](docs/reviews/KAN-153-9F5/README.md). Ny exakt migration **20261224110000_kan153_foreign_core_exact_preimage.sql** före gamla migration 6: bara den verifierade en-CR-avvikelsen rättas, redan korrekt definition accepteras utan omskrivning. Båda förbilderna binds med MD5/SHA256; OID/ägare/ACL/säkerhet/katalog bevaras. Alla 21 gamla migrationsfiler/krav oförändrade.
