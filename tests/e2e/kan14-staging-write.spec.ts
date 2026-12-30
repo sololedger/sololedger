@@ -560,5 +560,5 @@ async function readVatSnapshot(client: SupabaseClient, transactionId: string) {
   if (error) {
     throw new Error(`VAT audit snapshot lookup failed: ${error.message}`)
   }
-  return data.snapshot as any
+  return data.snapshot as {vat:{taxableBase:number;acquisitionBaseField:string|null;outputVat:{amount:number;reportField:string|null};deductibleInputVat:{amount:number;reportField:string|null}}}
 }

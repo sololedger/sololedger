@@ -1,0 +1,92 @@
+{
+  "stage": "KAN-153 9F.6",
+  "status": "REFERENCE_PASS_STAGING_PUBLICATION_PENDING",
+  "productCommit": "66e0434b2dd85959aafdb8e81ef739f6161da630",
+  "productTree": "5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc",
+  "manifestSha256": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f",
+  "protectedFiles": 446,
+  "mechanism": {
+    "results": [
+      {
+        "name": "permanent",
+        "args": [
+          "scripts/check-kan124-product-integrity.mjs"
+        ],
+        "startedAt": "2026-12-30T18:59:01.639Z",
+        "endedAt": "2026-12-30T18:59:04.423Z",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "signal": null,
+        "status": "PASS"
+      },
+      {
+        "name": "self-test",
+        "args": [
+          "scripts/check-kan124-product-integrity.mjs",
+          "--self-test"
+        ],
+        "startedAt": "2026-12-30T18:59:04.424Z",
+        "endedAt": "2026-12-30T18:59:39.393Z",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "signal": null,
+        "status": "PASS"
+      },
+      {
+        "name": "candidate-v1-v2",
+        "args": [
+          "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/candidate-v1-v2-reused-fixture.mjs"
+        ],
+        "startedAt": "2026-12-30T18:59:39.393Z",
+        "endedAt": "2026-12-30T19:01:07.048Z",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "signal": null,
+        "status": "PASS"
+      },
+      {
+        "name": "candidate-v3",
+        "args": [
+          "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/candidate-v3-reused-fixture.mjs"
+        ],
+        "startedAt": "2026-12-30T19:01:07.050Z",
+        "endedAt": "2026-12-30T19:02:04.301Z",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "signal": null,
+        "status": "PASS"
+      },
+      {
+        "name": "old-approvals",
+        "args": [
+          "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/old-approval-probe.mjs"
+        ],
+        "startedAt": "2026-12-30T19:02:04.301Z",
+        "endedAt": "2026-12-30T19:02:07.376Z",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "signal": null,
+        "status": "PASS"
+      },
+      {
+        "name": "actual-denial",
+        "args": [
+          "scripts/check-kan124-product-integrity.mjs",
+          "--candidate",
+          "docs/reviews/KAN-153-9D17/candidate-manifest.json"
+        ],
+        "startedAt": "2026-12-30T19:02:07.376Z",
+        "endedAt": "2026-12-30T19:02:09.126Z",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "signal": null,
+        "actualDenial": true,
+        "status": "PASS"
+      }
+    ],
+    "registry": "EXACT_EMPTY",
+    "managedProxyPresent": true
+  },
+  "register": "EXACT_EMPTY",
+  "appendRulePreserved": true
+}

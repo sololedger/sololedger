@@ -1,0 +1,68 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "manifestSha256": "41303ac8f8f56bef03b7d1074c7177ec2c54255c952f097f06e6b2f04ac24cf2",
+  "productChanges": 121,
+  "protectedFiles": 445,
+  "supportFiles": 509,
+  "activeMigrations": 98,
+  "kan153Migrations": 21,
+  "reviewAndEvidenceFiles": 432,
+  "priorFiles": 1379,
+  "priorFilesChanged": [
+    "PROJECT_STATE.md"
+  ],
+  "actualApprovalGate": "DENIED_AS_REQUIRED",
+  "registry": "EMPTY",
+  "databaseConnections": 0,
+  "capturedAt": "2026-12-29T09:38:36.940Z",
+  "scope": "9D.1 manifest preparation only; full active approved candidate verification deferred to separate 9D.2 GO",
+  "directUniqueFiles": 707,
+  "totalChainedUniqueFiles": 1386,
+  "lineEndingCounts": {
+    "protected": {
+      "CRLF": 319,
+      "LF": 116,
+      "mixed": 10
+    },
+    "support": {
+      "LF": 291,
+      "mixed": 16,
+      "CRLF": 200,
+      "none": 1
+    },
+    "reviewAndEvidence": {
+      "CRLF": 37,
+      "mixed": 10,
+      "LF": 378,
+      "lone-CR": 4,
+      "none": 3
+    }
+  },
+  "syntax": {
+    "preparation": "PASS",
+    "offlineSmokeFixtureTypeScript": "PASS_SYNTAX_ONLY_NOT_BROWSER_VERIFIED"
+  },
+  "regressionCommandMapping": {
+    "leaves": 140,
+    "changedTransportCommands": 2,
+    "assertionsRemoved": 0
+  },
+  "migrationChecks": {
+    "oldTwentyRawBytes": "PASS_VS_9A",
+    "allTwentyOneOrdered": "PASS_VS_SAVED_9C2_INSTALLATION",
+    "locks": "UNCHANGED",
+    "kan145ExactLF": true
+  },
+  "notRun": [
+    "full project regression",
+    "TypeScript project check",
+    "production build",
+    "project lint",
+    "database queries/writes",
+    "hosted connections",
+    "candidate approval activation"
+  ],
+  "adminFlag": "Unchanged; false in reused 9C.2 evidence; no new DB read",
+  "kan127": "PAUSED",
+  "next": "Separate GO for exact manifest SHA256 and at most 24-hour 9D.2 approval window"
+}

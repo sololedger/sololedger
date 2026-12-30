@@ -1,0 +1,150 @@
+{
+  "stage": "9D.2A",
+  "status": "PASS_READ_ONLY_ANALYSIS; ISOLATION_NOT_IMPLEMENTED_OR_VALIDATED",
+  "capturedAt": "2026-12-29T13:54:08.646Z",
+  "regressionStatus": "PARTIAL_UNCHANGED",
+  "cause": "Existing legacy firewall user filter ends 1003; actual execution SID ends 1001. Mode-selection/change history not established. Same SID alone cannot exclude MXC/unelevated isolation.",
+  "recommendation": "Installed Codex managed command proxy + temporary permission profile + verified OS sandbox for entire server/browser/child tree; required host loopback and exact two Google font hosts only; no full escalation",
+  "conditions": "Verify actual backend, effective proxy policy and direct-traffic block with harmless synthetic targets before any activation. A timeout is not proof. Fonts real fetch only under later separate GO.",
+  "manualActionsNow": "NONE",
+  "futurePermissions": "Separate GO for exact temporary profile/synthetic plan/manifest renewal; profile selection or session restart only if required. Administrator action only if managed policy or legacy setup requires a separate decision.",
+  "operationalProofsRun": 0,
+  "testsRun": 0,
+  "windowsOrFirewallSettingsChanged": 0,
+  "productTestControlSqlEdgeManifestChanges": 0,
+  "existingBindingDifferences": [
+    "PROJECT_STATE.md"
+  ],
+  "boundFilesCompared": 1386,
+  "fullInventoriesUnchanged": true,
+  "oldManifestSha256": "41303ac8f8f56bef03b7d1074c7177ec2c54255c952f097f06e6b2f04ac24cf2",
+  "registry": "EMPTY",
+  "candidateGate": "DENIED_WITHOUT_APPROVAL",
+  "oldStatusBytesPreserved": true,
+  "manifestRenewalPerformed": false,
+  "databaseConnections": 0,
+  "hostedServiceProbesFromExecutionHost": 0,
+  "documentationConsultedViaWebTool": true,
+  "commitsPushesPublicationsJiraChanges": 0,
+  "adminFlag": "Unchanged; false per reused 9C.2, no fresh DB access",
+  "kan127": "PAUSED",
+  "next": "Await separate GO",
+  "sources": [
+    {
+      "path": "docs/reviews/KAN-153-9D2A/README.md",
+      "sha256": "3f647d118ffde2098be117dcf026d200b0721f6f024e8f3cab0f896bb914af93"
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "1d03676b09d1009638d5af21bb2719caed88f1afef2faa119652b619b596a78c"
+    },
+    {
+      "path": "PROJECT_ARCHIVE.md",
+      "sha256": "5f762f75d07ac77f6f0a89f98e448beea41fc04c04ec8766c4c7f986a024506c"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "dfd073cba1a9bf5ce3254647ad5c438f11e8ac12d1a5f8b306f6eee089aa6532"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D1/candidate-manifest.json",
+      "sha256": "41303ac8f8f56bef03b7d1074c7177ec2c54255c952f097f06e6b2f04ac24cf2"
+    },
+    {
+      "path": "scripts/kan153-candidate-context.json",
+      "sha256": "2322380f3e362a03627781e262502528098cb90267883c6eade63628eb9aee0b"
+    },
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "sha256": "9bac8e0d1c25bc2518dddab19ee371a22d3316d80244b925d46f1df19a3b8e0a"
+    },
+    {
+      "path": "scripts/product-candidate-approvals.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D1/RUNPLAN-9D2.md",
+      "sha256": "09bcfb035e31b80a45900be022cace987a23197f8fbb2d8a71536a26f227e2a0"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D1/offline-smoke-fixture.ts",
+      "sha256": "1e2e100920420edff76363c0cb49964a799b8b638f90bcfd1c22d53e11f90762"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D2/README.md",
+      "sha256": "b2ea326a493203b8d92db231ec9cc83510d2d66336f387b3a11dbea2a77a67cb"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D2/verification.json",
+      "sha256": "838d76ee6fb9177ecf95e7f86758cc3fa7c5c429f9607d6a8008b5580e58be37"
+    },
+    {
+      "path": "docs/reviews/KAN-152-9B/README.md",
+      "sha256": "47742ded54ccf6ebe54274c28c3cf6eefd1eba95f5584582cd13c4b9715ae355"
+    },
+    {
+      "path": "docs/reviews/KAN-152-9B/OBSERVATIONS.md",
+      "sha256": "204d9cf871a1a8e5df8b04e7052f8b3c2c3f45b5471fee06b90abb2e4408ca01"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "94383053141d33c69cdb9fb64cf93bb8354d432262609c936f7aa448030e29d9"
+    },
+    {
+      "path": "node_modules/next/dist/compiled/@next/font/dist/google/get-proxy-agent.js",
+      "sha256": "bcda6974f34469ed2614afc68a455b70e5ebe707ac5c9b65e9ae60b5e1ea3e38"
+    },
+    {
+      "path": "node_modules/next/dist/compiled/@next/font/dist/google/fetch-resource.js",
+      "sha256": "2aa946c7d175d3cffd5acb1beec308efdfc1cdf701605a4e782d88dcc7dabddf"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D2A/9d40e186-cf52-4f5d-9043-1892b7fa6043/PROJECT_STATE.before-analysis-status.md",
+      "sha256": "603ed34027a19e870d54acd67adb4cb5510b0260a0a4f7dbbf477003b27f0ec4"
+    },
+    {
+      "path": "coverage/kan153-9D2A/9d40e186-cf52-4f5d-9043-1892b7fa6043/binding-renewal-analysis.json",
+      "sha256": "aa11d91bb26394f4c28f0472d875a6abbbef1d39c159a630ee5b12423939618f"
+    },
+    {
+      "path": "coverage/kan153-9D2A/9d40e186-cf52-4f5d-9043-1892b7fa6043/runtime-readonly.json",
+      "sha256": "53bef5894d889213c4a3d30efeb7db22fb7ef9454d21dab4d98c482418433afd"
+    },
+    {
+      "path": "coverage/kan153-9D2A/9d40e186-cf52-4f5d-9043-1892b7fa6043/status-transition.json",
+      "sha256": "342dda95fad6dfe0a2a5e5bbb1e50f621bba57019a9a09916b2e3f186b68741b"
+    },
+    {
+      "path": "coverage/kan153-9D2/60262c36-cad1-4df2-a6a5-958d2ae2811f/firewall-readonly.json",
+      "sha256": "c68770db55aec52ab592807197252b4960f809cbe676d2318982d4be653f32f4"
+    },
+    {
+      "path": "coverage/kan153-9D2/60262c36-cad1-4df2-a6a5-958d2ae2811f/firewall-principal-scope.json",
+      "sha256": "f9295b4c167f7053132b21da68fbbb763b0d2a149e09919d50dce7f42d5aec6c"
+    }
+  ],
+  "officialReferences": [
+    {
+      "url": "https://learn.chatgpt.com/docs/windows/windows-sandbox",
+      "use": "MXC vs legacy implementations; current-account identity not decisive; loopback and lifecycle limits"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "use": "Managed command network proxy covers command process tree; allowlist/default deny; escalation limitations"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "use": "Proxy toggle/domain rules/profile support and environment compatibility limits"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule",
+      "use": "LocalUser SID filtering"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules",
+      "use": "Firewall scope/explicit block precedence"
+    }
+  ]
+}

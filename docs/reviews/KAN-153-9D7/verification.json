@@ -1,0 +1,688 @@
+{
+  "stage": "KAN-153 9D.7",
+  "status": "PARTIAL_CONTROLLED_INTEGRITY_STOP",
+  "capturedAt": "2026-12-29T20:25:33.664Z",
+  "manifestSha256": "ded1d964a2c802ca55546f49094aa3aee85a987c0eec380208e0d657b2bf50f6",
+  "bindings": {
+    "direct": 711,
+    "chained": 1987,
+    "initial": "PASS_REAL_ACTIVE_GATE",
+    "finalBeforeDocumentation": {
+      "capturedAt": "2026-12-29T20:24:16.933Z",
+      "checked": 1987,
+      "unchanged": 1986,
+      "changed": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "dfd073cba1a9bf5ce3254647ad5c438f11e8ac12d1a5f8b306f6eee089aa6532",
+          "actualSha256": "7cd4f58610cba239e3cbf51750222097ac1a4920283fcd887ab6d17e675df852"
+        }
+      ],
+      "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+      "actualGateExit": 1,
+      "actualGateDenial": "Candidate has no project-owner approval",
+      "frozenAgentsRecoveredFromFixedHeadWithExactRawHash": true,
+      "onlyNextManagedBlockChanged": true,
+      "fullPreparationVerifier": "FAIL_EXPECTED_DUE_TO_CHANGED_AGENTS_NOT_PASS",
+      "noFilesRestored": true
+    }
+  },
+  "counts": {
+    "ordinaryFreshPass": 90,
+    "ordinaryFail": 18,
+    "ordinaryReusedPass": 2,
+    "ordinaryNotRun": 30,
+    "ordinaryTotal": 140,
+    "freshCommandsExecuted": 108,
+    "smokeCasesPassed": 3,
+    "smokeResultCaveat": "Raw command 110 exit 0 included among 90 PASS; candidate final integrity FAIL after automatic next dev AGENTS rewrite, not a fully accepted candidate smoke"
+  },
+  "notRun": [
+    "ordinary 111–140 (planned reuse 112/120 not applied after stop)",
+    "KAN-141",
+    "extra synthetic E2E safety preflight",
+    "TypeScript",
+    "production build",
+    "source lint",
+    "lint comparison"
+  ],
+  "failureDecisions": [
+    {
+      "order": 5,
+      "label": "005",
+      "original": "node scripts/test-vat-period-creation-browser.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-vat-period-creation-browser.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T19:53:35.774Z",
+      "endedAt": "2026-12-29T19:53:57.030Z",
+      "stdout": "005.stdout.log",
+      "stderr": "005.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Isolated dialog wording assertion: expected Stängning ... serveranropet; rendered stängning ... anropet and explicit waiting status. No observed safety/integrity/isolation failure. Later assertions in this command remain unverified; no frozen changes."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Isolated dialog wording assertion: expected Stängning ... serveranropet; rendered stängning ... anropet and explicit waiting status. No observed safety/integrity/isolation failure. Later assertions in this command remain unverified; no frozen changes."
+      }
+    },
+    {
+      "order": 6,
+      "label": "006",
+      "original": "node scripts/test-vat-presentation.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-vat-presentation.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T19:54:29.287Z",
+      "endedAt": "2026-12-29T19:54:49.403Z",
+      "stdout": "006.stdout.log",
+      "stderr": "006.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Legacy exact button locator Stäng momsperiod is absent; current source Momsrapport.tsx:1298 labels action Granska momsavslut. Failure is missing element, not observed enabled unsafe control or service write. Independent commands may continue; this safety assertion and later coverage remain unverified."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Legacy exact button locator Stäng momsperiod is absent; current source Momsrapport.tsx:1298 labels action Granska momsavslut. Failure is missing element, not observed enabled unsafe control or service write. Independent commands may continue; this safety assertion and later coverage remain unverified."
+      }
+    },
+    {
+      "order": 9,
+      "label": "009",
+      "original": "node scripts/test-kan124-correction-ui.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-kan124-correction-ui.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T19:55:52.758Z",
+      "endedAt": "2026-12-29T19:56:01.182Z",
+      "stdout": "009.stdout.log",
+      "stderr": "009.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Legacy extracted page-handler fixture calls runCorrectionYear but supplies no setPageResult/showResult required by current extracted handler; fails before expected dialog. Initial actual service rejection assertions completed. Missing UI remains FAIL, no demonstrated bypass or hosted/isolation issue; independent real lifecycle tests continue. No fixture changes."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Legacy extracted page-handler fixture calls runCorrectionYear but supplies no setPageResult/showResult required by current extracted handler; fails before expected dialog. Initial actual service rejection assertions completed. Missing UI remains FAIL, no demonstrated bypass or hosted/isolation issue; independent real lifecycle tests continue. No fixture changes."
+      }
+    },
+    {
+      "order": 10,
+      "label": "010",
+      "original": "node scripts/test-kan122-year-lock-message.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-kan122-year-lock-message.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T19:57:04.233Z",
+      "endedAt": "2026-12-29T19:57:04.678Z",
+      "stdout": "010.stdout.log",
+      "stderr": "010.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Static old source-shape assertion expects await closeYear(selectedYear), while current inspected handler dispatches runCorrectionYear({kind:yearLock,year:selectedYear}). No runtime unsafe write observed; fails static compatibility. Leave FAIL and continue independent verification."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Static old source-shape assertion expects await closeYear(selectedYear), while current inspected handler dispatches runCorrectionYear({kind:yearLock,year:selectedYear}). No runtime unsafe write observed; fails static compatibility. Leave FAIL and continue independent verification."
+      }
+    },
+    {
+      "order": 16,
+      "label": "016",
+      "original": "node scripts/check-withdrawal-migration.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/check-withdrawal-migration.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T19:58:21.694Z",
+      "endedAt": "2026-12-29T19:58:22.116Z",
+      "stdout": "016.stdout.log",
+      "stderr": "016.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Static check expects withdrawal table literals in old Edge index.ts. Current approved index delegates protocol.ts and RPC; labels still explicitly include both tables, SQL assertions before this check passed, exact Edge/SQL pins preserved. No rawhash or demonstrated deletion failure. Keep static FAIL and reuse approved 9C.2/Admin evidence only within limits; continue independent commands."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Static check expects withdrawal table literals in old Edge index.ts. Current approved index delegates protocol.ts and RPC; labels still explicitly include both tables, SQL assertions before this check passed, exact Edge/SQL pins preserved. No rawhash or demonstrated deletion failure. Keep static FAIL and reuse approved 9C.2/Admin evidence only within limits; continue independent commands."
+      }
+    },
+    {
+      "order": 24,
+      "label": "024",
+      "original": "node scripts/test-profile-sie-presentation.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-profile-sie-presentation.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:00:46.369Z",
+      "endedAt": "2026-12-29T20:01:07.885Z",
+      "stdout": "024.stdout.log",
+      "stderr": "024.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Isolated profile/SIE UI save-feedback locator ✓ Sparat! not found. Cause not classified as product versus fixture without further authorized work. No observed integrity/isolation or cross-user breach; retain FAIL and unexecuted later assertions, continue independent tests."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Isolated profile/SIE UI save-feedback locator ✓ Sparat! not found. Cause not classified as product versus fixture without further authorized work. No observed integrity/isolation or cross-user breach; retain FAIL and unexecuted later assertions, continue independent tests."
+      }
+    },
+    {
+      "order": 25,
+      "label": "025",
+      "original": "node scripts/test-admin-presentation.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-admin-presentation.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:01:51.608Z",
+      "endedAt": "2026-12-29T20:02:14.419Z",
+      "stdout": "025.stdout.log",
+      "stderr": "025.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Admin synthetic browser test times out clicking preview action disabled with aria-busy=true at test-kan153-browser.mjs:60. Prior output passes duplicate guard, expired review/missing counts, durable blocked reload and lost-reply recovery. Observed control fails closed, no unsafe confirm or isolation issue; preserve FAIL and continue independent commands."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Admin synthetic browser test times out clicking preview action disabled with aria-busy=true at test-kan153-browser.mjs:60. Prior output passes duplicate guard, expired review/missing counts, durable blocked reload and lost-reply recovery. Observed control fails closed, no unsafe confirm or isolation issue; preserve FAIL and continue independent commands."
+      }
+    },
+    {
+      "order": 26,
+      "label": "026",
+      "original": "node scripts/test-accounting-load-ui.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-accounting-load-ui.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:02:33.572Z",
+      "endedAt": "2026-12-29T20:02:37.107Z",
+      "stdout": "026.stdout.log",
+      "stderr": "026.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "After six runtime load/owner/logout/read-failure groups PASS, test fails exact static JSX regex expecting FixedAssetsPanel key immediately after tag. It is not a failed owner runtime assertion. Keep component-shape requirement unverified/FAIL; inspect current key read-only and continue independent safety tests, no frozen changes."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "After six runtime load/owner/logout/read-failure groups PASS, test fails exact static JSX regex expecting FixedAssetsPanel key immediately after tag. It is not a failed owner runtime assertion. Keep component-shape requirement unverified/FAIL; inspect current key read-only and continue independent safety tests, no frozen changes."
+      }
+    },
+    {
+      "order": 27,
+      "label": "027",
+      "original": "node scripts/test-accounting-panel-loads.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-accounting-panel-loads.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:03:20.581Z",
+      "endedAt": "2026-12-29T20:03:21.536Z",
+      "stdout": "027.stdout.log",
+      "stderr": "027.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Legacy vm reportGuards fixture lacks vatReview binding used by current extracted source (ReferenceError), after six loader/VAT invalidation groups PASS. No runtime guard bypass observed; retain FAIL and continue independent verification."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Legacy vm reportGuards fixture lacks vatReview binding used by current extracted source (ReferenceError), after six loader/VAT invalidation groups PASS. No runtime guard bypass observed; retain FAIL and continue independent verification."
+      }
+    },
+    {
+      "order": 28,
+      "label": "028",
+      "original": "node scripts/test-standard-booking-attempt.ts",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-standard-booking-attempt.ts"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:04:05.792Z",
+      "endedAt": "2026-12-29T20:04:06.253Z",
+      "stdout": "028.stdout.log",
+      "stderr": "028.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Native Node TS execution cannot resolve extensionless periodizedBookingReview import from standardBookingAttempt.ts (ERR_MODULE_NOT_FOUND); no test assertion or write executed. Build/toolchain compatibility failure, not observed isolation/safety breach. Preserve FAIL without adapting original command; continue independent commands."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Native Node TS execution cannot resolve extensionless periodizedBookingReview import from standardBookingAttempt.ts (ERR_MODULE_NOT_FOUND); no test assertion or write executed. Build/toolchain compatibility failure, not observed isolation/safety breach. Preserve FAIL without adapting original command; continue independent commands."
+      }
+    },
+    {
+      "order": 29,
+      "label": "029",
+      "original": "node scripts/test-standard-booking-page.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-standard-booking-page.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 3221226505,
+      "error": null,
+      "startedAt": "2026-12-29T20:04:50.764Z",
+      "endedAt": "2026-12-29T20:04:51.700Z",
+      "stdout": "029.stdout.log",
+      "stderr": "029.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Same extensionless periodizedBookingReview import resolution failure before assertions as 028; native libuv shutdown assertion follows ERR_MODULE_NOT_FOUND. Isolated Node child exited, MXC launcher returns, no evidence of shared blocker/isolation loss. Preserve both diagnostics and continue independent commands; no retry or command adaptation."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Same extensionless periodizedBookingReview import resolution failure before assertions as 028; native libuv shutdown assertion follows ERR_MODULE_NOT_FOUND. Isolated Node child exited, MXC launcher returns, no evidence of shared blocker/isolation loss. Preserve both diagnostics and continue independent commands; no retry or command adaptation."
+      }
+    },
+    {
+      "order": 30,
+      "label": "030",
+      "original": "node scripts/test-standard-booking-amount.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-standard-booking-amount.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 3221226505,
+      "error": null,
+      "startedAt": "2026-12-29T20:05:38.308Z",
+      "endedAt": "2026-12-29T20:05:39.174Z",
+      "stdout": "030.stdout.log",
+      "stderr": "030.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Same verified ERR_MODULE_NOT_FOUND extensionless periodizedBookingReview import before assertions, with subsequent libuv shutdown assertion. Isolated child failure, no shared safety/integrity/isolation loss. Preserve FAIL; continue independent commands without changing candidate."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Same verified ERR_MODULE_NOT_FOUND extensionless periodizedBookingReview import before assertions, with subsequent libuv shutdown assertion. Isolated child failure, no shared safety/integrity/isolation loss. Preserve FAIL; continue independent commands without changing candidate."
+      }
+    },
+    {
+      "order": 42,
+      "label": "042",
+      "original": "node scripts/test-ne-b14-ui.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-ne-b14-ui.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:08:36.865Z",
+      "endedAt": "2026-12-29T20:08:47.091Z",
+      "stdout": "042.stdout.log",
+      "stderr": "042.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Strict-mode locator ambiguity: exact synthetic lock reason renders in two visible presentation/status elements. No missing reason or unsafe action demonstrated; preserve FAIL and later assertions unverified. Independent commands continue without locator changes."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Strict-mode locator ambiguity: exact synthetic lock reason renders in two visible presentation/status elements. No missing reason or unsafe action demonstrated; preserve FAIL and later assertions unverified. Independent commands continue without locator changes."
+      }
+    },
+    {
+      "order": 57,
+      "label": "057",
+      "original": "node scripts/test-customer-invoice-vat-policy.ts",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-customer-invoice-vat-policy.ts"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:10:11.506Z",
+      "endedAt": "2026-12-29T20:10:12.081Z",
+      "stdout": "057.stdout.log",
+      "stderr": "057.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Static multi-part source regex for denied VAT-relevant edit error no longer matches current handler shape; preceding no-guessing/mixed-treatment/edit policy checks PASS. No runtime unauthorized or incorrect booking observed. Preserve FAIL, classification requires separate review; independent commands continue."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Static multi-part source regex for denied VAT-relevant edit error no longer matches current handler shape; preceding no-guessing/mixed-treatment/edit policy checks PASS. No runtime unauthorized or incorrect booking observed. Preserve FAIL, classification requires separate review; independent commands continue."
+      }
+    },
+    {
+      "order": 77,
+      "label": "077",
+      "original": "node scripts/test-transaction-form-ui.ts",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-transaction-form-ui.ts"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:11:55.836Z",
+      "endedAt": "2026-12-29T20:11:56.834Z",
+      "stdout": "077.stdout.log",
+      "stderr": "077.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Static UI copy/implementation-wording assertion at test-transaction-form-ui.ts:312 fails; no economic runtime or security assertion failure shown. Preserve FAIL for review, do not change words/assertions, continue independent tests."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Static UI copy/implementation-wording assertion at test-transaction-form-ui.ts:312 fails; no economic runtime or security assertion failure shown. Preserve FAIL for review, do not change words/assertions, continue independent tests."
+      }
+    },
+    {
+      "order": 91,
+      "label": "091",
+      "original": "node scripts/test-kan153-5v3-presentation.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-kan153-5v3-presentation.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:13:25.011Z",
+      "endedAt": "2026-12-29T20:13:54.733Z",
+      "stdout": "091.stdout.log",
+      "stderr": "091.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "SIE receipt text assertion expects singular 1 av 1 verifikation importerad; rendered receipt uses plural verifikationer importerade with same 1/1 and IB explanation. Selection/no-import and cancel/reselect output PASS. No incorrect count/security/isolation observed; retain whole-command FAIL, continue independent tests."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "SIE receipt text assertion expects singular 1 av 1 verifikation importerad; rendered receipt uses plural verifikationer importerade with same 1/1 and IB explanation. Selection/no-import and cancel/reselect output PASS. No incorrect count/security/isolation observed; retain whole-command FAIL, continue independent tests."
+      }
+    },
+    {
+      "order": 106,
+      "label": "106",
+      "original": "node scripts/test-transaction-attachment-ui.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-transaction-attachment-ui.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:19:36.220Z",
+      "endedAt": "2026-12-29T20:20:09.984Z",
+      "stdout": "106.stdout.log",
+      "stderr": "106.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Attachment UI test waits for native browser dialog at line110 and times out. Isolated UI expectation failure, no observed unsafe service call/integrity/isolation issue. Preserve FAIL and subsequent assertions unverified; continue independent commands without modifying candidate or adding retries."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Attachment UI test waits for native browser dialog at line110 and times out. Isolated UI expectation failure, no observed unsafe service call/integrity/isolation issue. Preserve FAIL and subsequent assertions unverified; continue independent commands without modifying candidate or adding retries."
+      }
+    },
+    {
+      "order": 108,
+      "label": "108",
+      "original": "node scripts/test-transaction-presentation-ui.mjs",
+      "executed": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-transaction-presentation-ui.mjs"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "error": null,
+      "startedAt": "2026-12-29T20:20:43.937Z",
+      "endedAt": "2026-12-29T20:20:49.115Z",
+      "stdout": "108.stdout.log",
+      "stderr": "108.stderr.log",
+      "assessment": {
+        "action": "continue",
+        "reason": "Strict-mode ambiguity: unscoped getByRole(status) resolves 15 elements, including expected grouping notice and fail-closed correction-history statuses. No demonstrated unsafe action/isolation issue. Preserve FAIL; later assertions unverified; continue independent commands without changing selector."
+      },
+      "decision": {
+        "action": "continue",
+        "reason": "Strict-mode ambiguity: unscoped getByRole(status) resolves 15 elements, including expected grouping notice and fail-closed correction-history statuses. No demonstrated unsafe action/isolation issue. Preserve FAIL; later assertions unverified; continue independent commands without changing selector."
+      }
+    }
+  ],
+  "reuseApplied": [
+    {
+      "order": 3,
+      "evidence": {
+        "order": 3,
+        "receipt": "docs/reviews/KAN-153-9D2-REGRESSION/verification.json",
+        "case": "003",
+        "reason": "Pure help-content/navigation/withdrawal text source closure and package/runtime match original accepted command; destination checks only inspect file existence, protected path inventory unchanged.",
+        "dependencies": [
+          {
+            "path": "scripts/test-help-center.ts",
+            "sha256": "22d796d1a925a41aeb0d2ac7aafc4b2d74123a8bcffc708bec6a0f971de779d0"
+          },
+          {
+            "path": "src/lib/helpContent.ts",
+            "sha256": "5dbfa801b7b3da0aeb0cd84fd878c098f054225b43dfa000e5a578067276b7b2"
+          },
+          {
+            "path": "src/lib/helpNavigation.ts",
+            "sha256": "5b2fb18f5c52967f697fa84e36b7ef56878c16eaca79775a73c80404bb640124"
+          },
+          {
+            "path": "src/lib/withdrawalPresentation.ts",
+            "sha256": "b11f116dcbb094e532def1270634d9c51629ac991dc28e85cb26315b13c8e156"
+          },
+          {
+            "path": "package-lock.json",
+            "sha256": "36de6d23f43252fc58edbfdd9923dbf7fa0e1726a1e6bace588210db849bb478"
+          },
+          {
+            "path": "package.json",
+            "sha256": "b7dfd64f8b15c727e4bbef868f2c5c488b90d476d53ab5a8600305a29242127a"
+          },
+          {
+            "path": "src/lib/withdrawalHelp.ts",
+            "sha256": "27aa473738e41fb2a41fc3f4a902da82f6b7d67219a9703e4043d365f54d4703"
+          },
+          {
+            "path": "src/lib/swedishSearch.ts",
+            "sha256": "057a374f24d071549bb1ab16f1b75327db6c87d0b1fbc06ec5aed5898f346e09"
+          }
+        ],
+        "evidence": {
+          "startedAt": "2026-12-29T14:41:36.633Z",
+          "endedAt": "2026-12-29T14:41:37.813Z",
+          "status": 0,
+          "error": null,
+          "signal": null,
+          "command": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY/node_modules/tsx/dist/cli.mjs",
+            "scripts/test-help-center.ts"
+          ],
+          "stdout": "003.stdout.log",
+          "stderr": "003.stderr.log"
+        }
+      }
+    },
+    {
+      "order": 75,
+      "evidence": {
+        "order": 75,
+        "receipt": "docs/reviews/KAN-153-9D6/verification.json",
+        "case": "asset-presentation-v2",
+        "reason": "Exact complete command PASS on current three UI patches, unchanged complete candidate/runtime/profile prerequisites.",
+        "evidence": {
+          "name": "asset-presentation-v2",
+          "file": "scripts/test-fixed-asset-presentation.mjs",
+          "result": {
+            "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/asset-presentation-v2.result.json",
+            "sha256": "8fdbf391d8743b7968cd3f395274ed9f39fa0af12caa4f7a5e35eab8a17b411e",
+            "bytes": 2120
+          },
+          "status": "PASS",
+          "startedAt": "2026-12-29T19:22:50.703Z",
+          "endedAt": "2026-12-29T19:23:27.936Z",
+          "stdout": {
+            "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/asset-presentation-v2.stdout.log",
+            "sha256": "c15a4992ad83fc2fff06e56f2e3dc6ef349d99e81ee7e12e8c6435f64a210dce",
+            "bytes": 268
+          },
+          "stderr": {
+            "path": "coverage/kan153-9D6/45abc3dc-e236-4a23-b4d7-1ab93cad5bf9/asset-presentation-v2.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "sourceManifestSha256": "ded1d964a2c802ca55546f49094aa3aee85a987c0eec380208e0d657b2bf50f6"
+      }
+    }
+  ],
+  "reusedOutside140": [
+    "9B mechanism 118/119 within unchanged source scope",
+    "9C.2 all 21 migrations, ACL/RLS/locks, eight interaction groups, Admin disabled; no DB connection",
+    "Accepted MXC profile and 19 isolation checks, accepted separate UDPv6 packet-trace limitation",
+    "Earlier accepted 9D5 invoice and 9D6 standard-booking proof retained, no fresh run after global stop"
+  ],
+  "revocation": {
+    "capturedAt": "2026-12-29T20:22:37.816Z",
+    "approval": {
+      "manifestSha256": "ded1d964a2c802ca55546f49094aa3aee85a987c0eec380208e0d657b2bf50f6",
+      "approvedAt": "2026-12-29T19:48:27.316Z",
+      "expiresAt": "2026-12-30T19:48:27.316Z"
+    },
+    "registry": "EMPTY",
+    "originalRawBytesRestored": true,
+    "actualDenial": "Candidate has no project-owner approval"
+  },
+  "processClosure": {
+    "processInventory": "SUCCESS outside sandbox; first sandbox attempt denied CIM access",
+    "terminationPerformed": false,
+    "loopback3169Listeners": [],
+    "matchingOwnedProcesses": [],
+    "cliSessions": "All synchronous MXC CLI jobs returned; no permanent profile installed or Windows rule changed",
+    "capturedAt": "2026-12-29T20:24:57.3504293Z"
+  },
+  "importantRunnerOutputCorrection": "The generic CLOSED ... actual candidate denied message was premature: full preparation verifier returned 1 for AGENTS; actual empty-registry denial separately proven by real check-kan124-product-integrity command in verify-stop.mjs. Final active integrity was not PASS.",
+  "documentation": "Prepared only after revocation and actual denial. PROJECT_STATE.md status changes separately end the documentation freeze; no new candidate manifest or context binding renewal authorized.",
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/activation-window.json",
+      "sha256": "b0539868214766c203348f23cb74a3eac93f22b05c1928429bb4c389fe8bc7c2",
+      "bytes": 344
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/activation-1.json",
+      "sha256": "bb2255ed0cdb0d230225053b275c1a605bb3963df3c9d3c4036515e5263d6e62",
+      "bytes": 254
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/revocation-1.json",
+      "sha256": "bbdfd7271439914657868fd60f6fbb7b07a28434c20b3b04bd9190f0bf91c7a9",
+      "bytes": 307
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/runtime.json",
+      "sha256": "9688e492e44c90eb70a3456f30177990f8fa56a1413f7d928760f0e241f5699a",
+      "bytes": 365
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/reuse.json",
+      "sha256": "232cb4970e13be47c5b005fb66ea4ad87d4581c9b806c30162cbdaa772d5a7ff",
+      "bytes": 15536
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/smoke-adapter.json",
+      "sha256": "18dbfc2bd870ed30f66d2f02e20955fdbea5d2dc71ed4ff9ebe549b534463e4d",
+      "bytes": 303
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/process-closure.json",
+      "sha256": "65ff9bc7696b971096a8fba0ef874f4037ceab2ad0327463d688bb1bd27f2681",
+      "bytes": 359
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/stop-verification.json",
+      "sha256": "408dd9f4c634435df3f42258198fcbfb297d15429a18a9fd6f70159a5e3480f1",
+      "bytes": 656
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/closure.json",
+      "sha256": "815216f46e3c977bc1266b0664fd4ab25c2acf35710f7389320582d9a185d0eb",
+      "bytes": 63158
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/progress.json",
+      "sha256": "f81d2a4cf598f29e0e72a892ff4a6c35753a3ab4fbc390fb397882553f70e1db",
+      "bytes": 62152
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/frozen-inputs.json",
+      "sha256": "d4d72b5af296f1e6745ff0881046369678980070d226fb23c92c9536abacb4b7",
+      "bytes": 329628
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/real-denial.stderr.log",
+      "sha256": "456f56a98d8b4f585218220f560c9a6eeed1dde806c6be6469b4d49c9e967ff5",
+      "bytes": 887
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/110.json",
+      "sha256": "dbce106a79daa6643d9162c2f5f893f45ae4a7ff6e3f651d821f8c2e30c282e6",
+      "bytes": 510
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/110.stdout.log",
+      "sha256": "19570638f7089e5b9b720d11606000d09d5e9b125e75831e4266c93387610122",
+      "bytes": 1353
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/final-denial-error-1.json",
+      "sha256": "784c7874e26dfea1bf4a87df9252c7fb5ec905c1664a24d4b0004fa0950a94e2",
+      "bytes": 1331
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/run-final.mjs",
+      "sha256": "8d7f2059462d47cef682792c9ebd967e40ae5d8e5de2ea08d7941e1e3f74e640",
+      "bytes": 15371
+    },
+    {
+      "path": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/verify-stop.mjs",
+      "sha256": "934318096c38c02dbbce243c09f704e6a3cf1014ff1f9d5674bafc4b95715a10",
+      "bytes": 2660
+    }
+  ]
+}

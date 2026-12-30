@@ -108,7 +108,7 @@ export default function FixedAssetRetirementAction({
           <li>Markeringen kan inte ångras i appen idag.</li>
         </ul>
       </div>
-      {submitting && <p role="status">Markeringen behandlas. Vänta på resultatet.</p>}
+      {submitting && <p role="status">Utrustningens status sparas. Vänta tills det är klart. Stängning avbryter inte en redan skickad åtgärd.</p>}
       {disabled && !submitting && <p role="status">Åtgärden är spärrad. Avbryt och kontrollera årslås och pågående åtgärder.</p>}
       <div className="asset-retirement-buttons">
         <button ref={cancelRef} type="button" disabled={submitting} onClick={cancel} className="asset-retirement-cancel">Avbryt</button>

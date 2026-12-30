@@ -1,0 +1,194 @@
+{
+  "stage": "KAN-153 9D.14",
+  "status": "PASS_PREPARATION_ONLY",
+  "completedAt": "2026-12-30T13:57:28.040Z",
+  "manifestVersion": 3,
+  "manifestSha256": "a807df38a4e99dec32247e72b454d475555357125c64b4f7b4a7597b37ce7ab5",
+  "directUniqueFiles": 713,
+  "chainedUniqueFiles": 2905,
+  "productChanges": 121,
+  "protectedFiles": 445,
+  "supportFiles": 515,
+  "reviewAndEvidenceFiles": 1945,
+  "activeMigrations": 98,
+  "kan153Migrations": 21,
+  "registry": "EMPTY",
+  "actualGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "fixedBasesAndMigrationLocks": "PRESERVED",
+  "remainingProductCommands": 1,
+  "regressionRun": false,
+  "candidateActivated": false,
+  "databaseConnections": 0,
+  "manifestRenewals": 1,
+  "remainingVerification": {
+    "productCommands": 1,
+    "command": "node scripts/test-kan141-client.mjs --candidate docs/reviews/KAN-153-9D14/candidate-manifest.json",
+    "wholeGatedKan141": "NOT_RUN_SEPARATE_GO_REQUIRED",
+    "fullChainAndRealGate": "REQUIRED_BEFORE_AFTER_WHILE_ACTIVE_THEN_REVOCATION_AND_DENIAL",
+    "otherRegressionBuildTypecheckSafetyLintReruns": 0
+  },
+  "reused": {
+    "ordinary": 140,
+    "typeScript": "PASS",
+    "productionBuild": "FULL_PASS",
+    "writeProtection": "PASS",
+    "offlineSmokeCases": 3,
+    "mechanismMigrationIntegrationIsolation": "PRIOR_ACCEPTED_EVIDENCE",
+    "details": "docs/reviews/KAN-153-9D14/reuse-results.json"
+  },
+  "lint": {
+    "status": "FAIL",
+    "errors": 43,
+    "warnings": 118,
+    "acceptedWithinKAN153ByProjectOwner": true,
+    "furtherLintActionsRequired": false,
+    "ruleChanges": false
+  },
+  "bases": {
+    "baseRevision": "e714b5bab647080ae79597deb29ac45347efef02",
+    "baseTree": "63fd07a8d6c111eaa2edcf0968b6bee83ef136a5",
+    "integrityRevision": "74af580db7f8367848c71a8c220d64c52e65fc0c",
+    "integrityTree": "cf36e813d4daf649884e421e1551a21d632f18cb",
+    "integrityManifestSha256": "c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3"
+  },
+  "preservation": {
+    "knownBindingsCompared": 2496,
+    "unchanged": 2494,
+    "authorizedChanged": [
+      "PROJECT_STATE.md",
+      "scripts/kan153-candidate-context.json"
+    ],
+    "priorStateBytesPreserved": true,
+    "allProductTestSqlEdgeConfigPackageCheckerBytesUnchanged": true,
+    "oldIndexPreserved": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/before/scripts/kan153-candidate-context.json",
+    "oldCandidate": "docs/reviews/KAN-153-9D9/candidate-manifest.json",
+    "oldManifestSha256": "cef0835b4929a54d4dad762d1371ee09dddcc9b2e5822b343376e6b6c1a6fd94"
+  },
+  "runtime": {
+    "node": "v24.15.0",
+    "next": "16.4.6",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3",
+    "npm": "11.12.1",
+    "cliPath": "C:/Program Files/WindowsApps/OpenAI.Codex_26.1218.14179.0_x64__2p2nqsd0c76g0/app/resources/codex.exe",
+    "cli": "codex-cli 0.180.0-alpha.5.1",
+    "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925"
+  },
+  "isolation": {
+    "sameVerifiedProfile": true,
+    "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+    "startedInThisStage": false,
+    "acceptedUdpV6PacketTraceLimitRetained": true,
+    "cliVersionProbeWarnings": "Nonfatal denied temp cleanup/PATH alias creation in standard sandbox; exact version returned, no Windows repair attempted."
+  },
+  "denial": {
+    "exitCode": 1,
+    "message": "Candidate has no project-owner approval",
+    "registry": {}
+  },
+  "preparationVerifier": {
+    "emptyMode": "VERIFIED_FULL_CHAIN_AND_REAL_DENIAL",
+    "activeMode": "READ_ONLY_REAL_GATE_REQUIRED; NOT_RUN_WITHOUT_GO",
+    "noApprovalWrite": true
+  },
+  "scope": {
+    "testsRun": 0,
+    "regressionRun": false,
+    "databaseConnections": 0,
+    "commitPushDeployJira": false,
+    "admin": "OFF_PRIOR_EVIDENCE_NO_DB_RECHECK",
+    "kan127": "PAUSED",
+    "stage9E": "NO_GO",
+    "next": "Separate exact manifest/UTC GO required"
+  },
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/freeze.stdout.log",
+      "sha256": "407182dc9aa040c47d440f79712c3c0154ae86d787e2f44cd7ea93eadb78d9fa",
+      "bytes": 609
+    },
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/freeze.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/freeze.json",
+      "sha256": "463bb0c1613edd7c9cf517f79831d758efbd63623863b9310c3cdf99f4815643",
+      "bytes": 207
+    },
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/full-verify.stdout.log",
+      "sha256": "407182dc9aa040c47d440f79712c3c0154ae86d787e2f44cd7ea93eadb78d9fa",
+      "bytes": 609
+    },
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/full-verify.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/full-verify.json",
+      "sha256": "4c2b9e649d28034c4c40923e5713d885b67c7958c30c2a5017062a3ffa7686a6",
+      "bytes": 207
+    },
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/real-denial.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/real-denial.stderr.log",
+      "sha256": "456f56a98d8b4f585218220f560c9a6eeed1dde806c6be6469b4d49c9e967ff5",
+      "bytes": 887
+    },
+    {
+      "path": "coverage/kan153-9D14/0f1e6106-3fc6-4b4d-bfa1-20e360dd23ba/real-denial.json",
+      "sha256": "a88dc454d3b4ae8b6bfc34b4fad40df276a2d1ffc16cc4991c275429391e839f",
+      "bytes": 262
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/reviews/KAN-153-9D14/candidate-manifest.json",
+      "sha256": "a807df38a4e99dec32247e72b454d475555357125c64b4f7b4a7597b37ce7ab5",
+      "bytes": 123578
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D14/manifest-sha256.txt",
+      "sha256": "e4eca7e364d526b3909e2ec4ab81066ec53dfa31aa3c0bfc90e2ff88e7b7c1a6",
+      "bytes": 90
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D14/prepare-candidate.mjs",
+      "sha256": "ef76a3b1f32eab103bf2f5017d65ade4cf2fa4270de660e7dd73c16bd519da84",
+      "bytes": 8413
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D14/RUNPLAN.md",
+      "sha256": "60b66796026b25a90ca1d9289ed9486dae9fdfd6427dff59b533d97d089bbc15",
+      "bytes": 4887
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D14/reuse-results.json",
+      "sha256": "9693355d0fac554946d1d78c5f267da6878a8f313eb7b021b0b3db1af16e8dc1",
+      "bytes": 58795
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D14/binding-inputs.json",
+      "sha256": "2fd9628164c14643028ea12817459eaeb82af59755c3099d6251241a69f7841c",
+      "bytes": 158629
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D14/README.md",
+      "sha256": "94113faba2aa61e075cde29785016e8b0094e698c36b5c9fad06694efad1d8d7",
+      "bytes": 4714
+    }
+  ],
+  "contextIndex": {
+    "path": "scripts/kan153-candidate-context.json",
+    "sha256": "58c18a324e39716b75b22b528ea1d86eaf96956234c573c9d5bfe1bad4eb15c2",
+    "bytes": 904887
+  },
+  "commitScopeNote": "Manifest/chain are integrity and evidence inventory, not an automatic commit list. Local coverage/test/build/auth/env artifacts are not authorized for commit."
+}

@@ -1,0 +1,3 @@
+// Synthetic shape for lifecycle-only tests. Economic plans/rows are separately
+// verified against actual isolated SQL by the 5U database and browser suites.
+export function planFor(owner,target){return{contract:'correction-review-v1',version:1,user_id:owner,target,bookings:[{original:{id:target.transactionId,date:'2025-12-31',description:'Syntetisk bokning',source:'manual'},original_ver:target.verNr,date:'2026-12-27',rows:[{original_row_id:'00000000-0153-4000-8000-000000000099',account_number:'1930',debit:100,credit:0,description:'Syntetisk rättelse'}],debit:100,credit:100}],context:{chain:[],journal:[],ne:[],corrections:[],years:[],periods:[]}}}

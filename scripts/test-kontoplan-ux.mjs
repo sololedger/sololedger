@@ -5,7 +5,7 @@ import { chromium, expect } from '@playwright/test'
 import { readFile, mkdir } from 'node:fs/promises'
 import postcss from 'postcss'
 import tailwind from '@tailwindcss/postcss'
-const fixture = `import React from 'react';import {createRoot} from 'react-dom/client';import Kontoplan from './src/components/Kontoplan';import Layout from './src/components/Layout';
+const fixture = `import{beginProfileContext,acceptProfileContext}from'./src/lib/profileContext';acceptProfileContext(beginProfileContext('synthetic-owner'),'synthetic-owner');import React from 'react';import {createRoot} from 'react-dom/client';import Kontoplan from './src/components/Kontoplan';import Layout from './src/components/Layout';
 createRoot(document.getElementById('root')).render(<Layout activeTab="kontoplan" setActiveTab={tab=>{window.selectedTab=tab}}><Kontoplan onAccountCreated={()=>{window.refreshes++}}/></Layout>);`
 const bundle=await build({stdin:{contents:fixture,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',tsconfig:'tsconfig.json',plugins:[{name:'offline',setup(b){b.onResolve({filter:/supabaseClient$/},()=>({path:'offline',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:'export const supabase={auth:{getUser:async()=>({data:{user:{id:"synthetic-owner"}}})},from:(...a)=>window.db.from(...a)}'}))}}]})
 const css=(await postcss([tailwind({base:process.cwd()})]).process(await readFile('src/app/globals.css','utf8'),{from:'src/app/globals.css'})).css
@@ -73,7 +73,7 @@ try {for (const width of [1440,768,767,390,320]) {
  await expect(form.locator('input').nth(3)).toHaveValue('5420')
  await page.evaluate(()=>window.fail=true)
  await form.getByRole('button',{name:'Spara ändringar',exact:true}).click()
- assert.match((await page.evaluate(()=>window.alerts)).at(-1),/synthetic failure/)
+ await expect(page.getByRole('alert').filter({hasText:'synthetic failure'})).toBeVisible()
  await expect(form).toBeVisible()
  await page.evaluate(()=>window.fail=false)
  await form.getByRole('button',{name:'Spara ändringar',exact:true}).click()
@@ -98,8 +98,9 @@ try {for (const width of [1440,768,767,390,320]) {
  for(const [index,value] of [[0,'egen_ny'],[1,'Ny kategori'],[2,'Testkommentar'],[3,'6110'],[4,'1930']])await form.locator('input').nth(index).fill(value)
  await form.getByLabel('Debetkonto',{exact:true}).fill('69')
  const writesBeforeInvalid=await page.evaluate(()=>window.writes.length)
- await form.getByRole('button',{name:'Spara konto',exact:true}).click()
- assert.match((await page.evaluate(()=>window.alerts)).at(-1),/exakt fyra siffror/)
+ await expect(form.getByRole('button',{name:'Spara konto',exact:true})).toBeDisabled()
+ await form.locator('form').evaluate(f=>f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})))
+ await expect(form.locator('.sl-action-reason').filter({hasText:'exakt fyra siffror'})).toBeVisible()
  assert.equal(await page.evaluate(()=>window.writes.length),writesBeforeInvalid)
  await form.getByLabel('Debetkonto',{exact:true}).fill('6110')
  await expect(form.getByRole('note')).toHaveCount(0)
@@ -108,7 +109,7 @@ try {for (const width of [1440,768,767,390,320]) {
  const added=await page.evaluate(()=>window.rows.find(r=>r.id==='egen_ny'));assert.equal(added.default_vat_rate,0);assert.equal(added.debit_account,'6110')
  await page.getByRole('button',{name:'Redigera kategori: Ny kategori',exact:true}).click();await form.locator('input').nth(1).fill('Ändrat namn');await form.getByRole('button',{name:'Avbryt redigering',exact:true}).click()
  assert.equal(await page.evaluate(()=>window.rows.find(r=>r.id==='egen_ny').name),'Ny kategori')
- await page.getByRole('button',{name:'Radera kategori: Ny kategori',exact:true}).click();assert.match((await page.evaluate(()=>window.alerts)).at(-1),/Historiken måste bevaras/)
+ await page.getByRole('button',{name:'Radera kategori: Ny kategori',exact:true}).click();await expect(page.getByRole('alert').filter({hasText:'Historiken måste bevaras'})).toBeVisible()
  const writes=await page.evaluate(()=>window.writes);assert.equal(writes.some(w=>w.op==='delete'),false,'used category cannot be deleted')
  for(const write of writes){if(write.op==='insert')assert.equal(write.payload[0].user_id,'synthetic-owner');else assert.equal(write.filters.user_id,'synthetic-owner')}
  await page.getByRole('button',{name:'Lägg till kategori',exact:true}).click()

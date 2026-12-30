@@ -1,0 +1,300 @@
+[
+  {
+    "order": 111,
+    "label": "111",
+    "original": "node scripts/test-category-visibility-ui.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-category-visibility-ui.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T08:55:05.907Z",
+    "endedAt": "2026-12-30T08:55:27.795Z",
+    "stdout": "111.stdout.log",
+    "stderr": "111.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Strict-mode test locator Sparad favorit resolves both the disabled favorite action and the separate remove-favorite button. No enabled forbidden favorite action or isolation/integrity issue observed; keep whole command FAIL and later assertions unverified; continue independent commands without frozen changes."
+    }
+  },
+  {
+    "order": 113,
+    "label": "113",
+    "original": "node scripts/test-kontoplan-ux.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-kontoplan-ux.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T08:56:05.993Z",
+    "endedAt": "2026-12-30T08:56:18.537Z",
+    "stdout": "113.stdout.log",
+    "stderr": "113.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Isolated error-message assertion at test-kontoplan-ux.mjs:76 receives undefined instead of expected synthetic failure string. No demonstrated integrity/isolation or unauthorized accounting effect. Preserve FAIL and later assertions unverified; continue independent commands; no frozen-file correction."
+    }
+  },
+  {
+    "order": 123,
+    "label": "123",
+    "original": "node scripts/test-correction-year-browser.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-correction-year-browser.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T08:58:05.707Z",
+    "endedAt": "2026-12-30T08:58:13.935Z",
+    "stdout": "123.stdout.log",
+    "stderr": "123.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Synthetic correction/year browser fixture does not render expected data-economic-state succeeded (line101); shared fixture lacks result/confirmation interfaces now used by actual extracted page handlers. No successful unsafe action, isolation loss or frozen-byte change observed. Preserve whole command FAIL; downstream recovery assertions unverified; continue independent commands without fixture changes."
+    }
+  },
+  {
+    "order": 125,
+    "label": "125",
+    "original": "node scripts/test-action-availability.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-action-availability.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T08:58:58.843Z",
+    "endedAt": "2026-12-30T08:59:00.849Z",
+    "stdout": "125.stdout.log",
+    "stderr": "125.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "esbuild compile-time synthetic supplier fixture missing previewSupplierYearEndReview export; no browser test or write reached. Independent fixture compatibility failure, no safety/integrity/isolation issue observed. Keep FAIL, continue without changing frozen files."
+    }
+  },
+  {
+    "order": 126,
+    "label": "126",
+    "original": "node scripts/test-clear-booking-form.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-clear-booking-form.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T08:59:43.243Z",
+    "endedAt": "2026-12-30T08:59:44.911Z",
+    "stdout": "126.stdout.log",
+    "stderr": "126.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Same compile-time synthetic supplier fixture missing previewSupplierYearEndReview as 125. No assertions/browser/write reached; retain FAIL and continue independent commands; no frozen-file changes."
+    }
+  },
+  {
+    "order": 127,
+    "label": "127",
+    "original": "node scripts/test-action-settings.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-action-settings.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:00:28.934Z",
+    "endedAt": "2026-12-30T09:00:46.400Z",
+    "stdout": "127.stdout.log",
+    "stderr": "127.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Isolated settings test cannot find form[data-action-id=auth] submit button at line22. Missing expected UI element, cause not fully classified; no observed security/integrity/isolation violation. Preserve FAIL and unexecuted later coverage; continue independent commands without changing frozen files."
+    }
+  },
+  {
+    "order": 129,
+    "label": "129",
+    "original": "node scripts/test-action-settings-acceptance.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-action-settings-acceptance.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:01:33.293Z",
+    "endedAt": "2026-12-30T09:01:52.229Z",
+    "stdout": "129.stdout.log",
+    "stderr": "129.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Exact full-node text assertion fails because succeeded notice contains checkmark and Kvitto heading before the same expected synthetic year-lock message. No outcome/security/isolation/integrity difference observed; preserve whole command FAIL; continue independent commands without changing selectors."
+    }
+  },
+  {
+    "order": 130,
+    "label": "130",
+    "original": "node scripts/test-action-remaining.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-action-remaining.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:02:38.324Z",
+    "endedAt": "2026-12-30T09:02:52.648Z",
+    "stdout": "130.stdout.log",
+    "stderr": "130.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Compile-time mock service missing previewFixedAssetAcquisition export. Browser assertions never start; test fixture compatibility failure, no observed safety/integrity/isolation issue. Preserve FAIL and continue independent commands; no frozen changes."
+    }
+  },
+  {
+    "order": 131,
+    "label": "131",
+    "original": "node scripts/test-action-remaining-guards.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-action-remaining-guards.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:03:30.869Z",
+    "endedAt": "2026-12-30T09:03:57.120Z",
+    "stdout": "131.stdout.log",
+    "stderr": "131.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Same compile-time mock service missing previewFixedAssetAcquisition export as 130; browser/guard assertions not reached. Retain FAIL; independent verification can continue without safety/integrity/isolation change or frozen-file edits."
+    }
+  },
+  {
+    "order": 132,
+    "label": "132",
+    "original": "node scripts/test-clear-drafts.mjs",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-clear-drafts.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:05:03.123Z",
+    "endedAt": "2026-12-30T09:05:17.870Z",
+    "stdout": "132.stdout.log",
+    "stderr": "132.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Compile-time mock service missing previewFixedAssetAcquisition, same shared fixture as 130/131. Test cases do not start; preserve FAIL and continue independent commands without frozen changes. No observed integrity/isolation/security issue."
+    }
+  },
+  {
+    "order": 141,
+    "label": "extra-kan141",
+    "original": "KAN-141 exact candidate",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "scripts/test-kan141-client.mjs",
+      "--candidate",
+      "docs/reviews/KAN-153-9D9/candidate-manifest.json"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:09:25.961Z",
+    "endedAt": "2026-12-30T09:09:36.067Z",
+    "stdout": "extra-kan141.stdout.log",
+    "stderr": "extra-kan141.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "KAN-141 synthetic accountingService fixture lacks current review/purchase exports (previewForeignBooking, previewPeriodizedBooking, book/closePurchaseBookingAttempt, previewOrdinaryBooking and others). esbuild fails before browser assertions; keep FAIL, no product/integrity/isolation fault observed. Continue independent safety/type/build/lint commands with frozen files."
+    }
+  },
+  {
+    "order": 144,
+    "label": "extra-build",
+    "original": "npm run build",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+      "run",
+      "build"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:10:40.175Z",
+    "endedAt": "2026-12-30T09:11:36.363Z",
+    "stdout": "extra-build.stdout.log",
+    "stderr": "extra-build.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Next compiled successfully and completed TypeScript, then page/config collection failed evaluating /api/checkout because isolated build lacks SUPABASE_SERVICE_ROLE_KEY (supabaseKey is required). No secret read/request, placeholder substitution, network opening or rerun is authorized here. Retain build FAIL/environment configuration limitation; continue independent lint checks. Frozen bindings intact."
+    }
+  },
+  {
+    "order": 145,
+    "label": "extra-lint",
+    "original": "npm run lint -- src scripts tests supabase next.config.ts eslint.config.mjs playwright.config.ts --format json --output-file coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/lint-source.json",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+      "run",
+      "lint",
+      "--",
+      "src",
+      "scripts",
+      "tests",
+      "supabase",
+      "next.config.ts",
+      "eslint.config.mjs",
+      "playwright.config.ts",
+      "--format",
+      "json",
+      "--output-file",
+      "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/lint-source.json"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:12:13.500Z",
+    "endedAt": "2026-12-30T09:13:08.721Z",
+    "stdout": "extra-lint.stdout.log",
+    "stderr": "extra-lint.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "ESLint produced its source findings report with nonzero diagnostic exit code. This is the expected decision point before the separately authorized exact historical/base comparison, not a reason to fix frozen files or omit findings. No integrity/isolation loss observed; continue lint comparison to classify all findings."
+    }
+  },
+  {
+    "order": 146,
+    "label": "extra-lint-comparison",
+    "original": "Lint comparison against fixed HEAD and bound previous reports",
+    "executed": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY/coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/compare-lint.mjs"
+    ],
+    "status": "FAIL",
+    "exitCode": 1,
+    "error": null,
+    "startedAt": "2026-12-30T09:13:40.280Z",
+    "endedAt": "2026-12-30T09:14:05.374Z",
+    "stdout": "extra-lint-comparison.stdout.log",
+    "stderr": "extra-lint-comparison.stderr.log",
+    "assessment": {
+      "action": "continue",
+      "reason": "Exact baseline comparison completed with NEW_OR_UNCLASSIFIED lint findings. Preserve classification and all diagnostics as quality failures; no frozen-file fixes. No observed integrity/isolation issue; all requested execution is complete, proceed directly to full integrity and mandatory revocation."
+    }
+  }
+]

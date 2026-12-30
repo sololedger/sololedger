@@ -1,0 +1,279 @@
+{
+  "stage": "9D.2B follow-up",
+  "status": "PASS_LOCAL_ISOLATION_AND_MANIFEST_PREPARATION",
+  "completedAt": "2026-12-29T14:28:17.576Z",
+  "manifest": {
+    "status": "PASS_PREPARATION",
+    "manifestSha256": "d25a0d9ea60e0042b56fd679bf23e52d36eb7939d96fce5dc2b417840b19e22d",
+    "productChanges": 121,
+    "supportFiles": 509,
+    "activeMigrations": 98,
+    "kan153Migrations": 21,
+    "directUniqueFiles": 707,
+    "chainedUniqueFiles": 1439,
+    "gate": "DENIED_AS_REQUIRED",
+    "productSqlEdgeAndExistingTestBytes": "UNCHANGED",
+    "fixedBasesAndMigrationLocks": "PRESERVED"
+  },
+  "oldManifestSha256": "41303ac8f8f56bef03b7d1074c7177ec2c54255c952f097f06e6b2f04ac24cf2",
+  "isolation": {
+    "capturedAt": "2026-12-29T14:24:38.018Z",
+    "status": "PASS_LOCAL_ISOLATION_WITHIN_RECORDED_SCOPE",
+    "counts": {
+      "priorSubchecksReused": 7,
+      "manualWfpAssessments": 1,
+      "newNodeNativeWorkerGroups": 3,
+      "newBrowserGroups": 6,
+      "fontAllowanceChecks": 2,
+      "totalReportedUnits": 19
+    },
+    "profile": {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/temporary-profile-v2.json",
+      "sha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "backend": "MXC explicit, no automatic fallback",
+      "filesystem": "workspace with protected Git/agent/config paths read-only",
+      "externalAllowlist": [
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "local": "required loopback only; no project DB endpoints used",
+      "proxy": "Codex built-in, dynamic loopback port, no upstream/SOCKS bypass"
+    },
+    "evidence": {
+      "prior": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/probe-result.json",
+      "udp4": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/udp4-assessment.json",
+      "processes": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/remaining-result.json",
+      "browser": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/browser-result.json",
+      "fonts": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/font-allowance-result.json"
+    },
+    "scopes": {
+      "proved": [
+        "managed HTTP/CONNECT/redirect policy deny",
+        "own loopback HTTP/WebSocket",
+        "raw TCP IPv4/IPv6 permission denial",
+        "raw UDP IPv4 WFP packet drop",
+        "Node/native child and worker bypass denial",
+        "bundled Chromium and system Chrome proxy and direct-bypass denial",
+        "exact font origin exception with normal TLS"
+      ],
+      "notClaimed": [
+        "separate UDP IPv6 packet trace",
+        "all possible protocols/threat models",
+        "full regression",
+        "real Next/Turbopack production build",
+        "hosted Auth/Storage/Edge/data parity"
+      ]
+    },
+    "projectHostedServicesContacted": 0,
+    "permittedFontVendorReads": 2,
+    "actualFontFileBodyDownloaded": false,
+    "databaseConnections": 0,
+    "windowsOrFirewallPersistentChanges": 0,
+    "registry": "EMPTY",
+    "activation": "FORBIDDEN_UNTIL_SEPARATE_GO",
+    "next": "Renew only necessary V3 context/evidence hashes; require new exact owner approval for later regression"
+  },
+  "manualWfpAssessment": {
+    "capturedAt": "2026-12-29T14:13:44.262Z",
+    "status": "PASS_UDP4_BLOCK_PROVEN",
+    "source": {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/wfp-synthetic-events-admin.xml",
+      "sha256": "525c6ca67d8d7369cc97f1f5ef6ecf80d33056727b77f9cbba868ad654c17983"
+    },
+    "result": {
+      "eventType": "FWPM_NET_EVENT_TYPE_PUBLIC_CLASSIFY_DROP",
+      "eventTime": "2026-12-29T14:00:41.512Z",
+      "probeRecordTime": "2026-12-29T14:00:41.512Z",
+      "timeDeltaMilliseconds": 0,
+      "application": "\\device\\harddiskvolume3\\program files\\nodejs\\node.exe",
+      "protocol": "17",
+      "remoteAddress": "198.51.100.1",
+      "remotePort": "443",
+      "localPort": "52630",
+      "direction": "MS_FWP_DIRECTION_OUT",
+      "filterId": "262728",
+      "actions": [
+        "FWP_ACTION_BLOCK",
+        "FWP_ACTION_PERMIT",
+        "FWP_ACTION_PERMIT"
+      ],
+      "packageSid": "S-1-15-2-3239107479-4160397034-557498949-2933092408-2381800571-90540638-2091449725",
+      "userSid": "S-1-5-21-1455084129-3360422528-1686387326-1001",
+      "eventContainsPid": false,
+      "correlatedProbePid": 61524
+    },
+    "correlation": "Exact UTC timestamp, node.exe, UDP, target/port and block action correlate the event to the saved synthetic run. XML does not contain PID; no direct PID assertion made.",
+    "timestampHandling": "Raw JSON UTC strings preserved; PowerShell automatic JSON date conversion was not used for final comparison."
+  },
+  "allOriginalProductSqlEdgeAndExistingTestBytesPreserved": true,
+  "changedSupportEntryOnly": "scripts/kan153-candidate-context.json",
+  "oldContextAndStatusCopiesPreserved": true,
+  "original140CommandAssertionsPreserved": true,
+  "planChange": "Only NE-UX manifest pathname rebound; verified isolated execution addendum is separate",
+  "approval": {
+    "registry": "EMPTY",
+    "activation": "NEVER_ACTIVATED",
+    "realGate": "DENIED_WITHOUT_OWNER_APPROVAL",
+    "window": "Separate exact hash and UTC approval required; old window not transferred"
+  },
+  "notRun": [
+    "full project regression",
+    "KAN-141 product flow",
+    "TypeScript project check",
+    "production build",
+    "lint comparison",
+    "DB/hosted project service tests"
+  ],
+  "persistentWindowsFirewallOrAuditChanges": 0,
+  "permittedFontVendorReads": 2,
+  "projectHostedServicesContacted": 0,
+  "databaseConnections": 0,
+  "commitsPushesPublicationsJiraChanges": 0,
+  "adminFlag": "Unchanged; false per 9C.2; no DB query",
+  "kan127": "PAUSED",
+  "next": "Await separate GO for exact new manifest hash and explicit at-most-24-hour window for isolated final regression",
+  "sources": [
+    {
+      "path": "docs/reviews/KAN-153-9D2B/FOLLOWUP.md",
+      "sha256": "1bed961aefa3e03097c1bc6e454d261fe4d125044ec4e16e17cece9e669a23bb"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D2B/RUNPLAN-ISOLATED.md",
+      "sha256": "9ad5c7a990cf8064414aa7e5cdf3d801a49fbffb862063f10948a9064e09f015"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D2B/regression-commands.json",
+      "sha256": "1e90adb6c9bf9cf53b443d93e7574f7568d8ad164167a9e3d64544bcfddb3ef5"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D2B/candidate-manifest.json",
+      "sha256": "d25a0d9ea60e0042b56fd679bf23e52d36eb7939d96fce5dc2b417840b19e22d"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D2B/manifest-sha256.txt",
+      "sha256": "ddfc0fb51c0840a64a60a50e9737249df972f27c8cee06b4be5330bf8eb01e2f"
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "9d227a1de310447c58be52fd586558e711c622752da20247f23bf4da5475087d"
+    },
+    {
+      "path": "scripts/kan153-candidate-context.json",
+      "sha256": "b0e98bc46069226b3f4cb412702999d277f1ad97384249e0c675464b7a482395"
+    },
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "sha256": "9bac8e0d1c25bc2518dddab19ee371a22d3316d80244b925d46f1df19a3b8e0a"
+    },
+    {
+      "path": "scripts/product-candidate-approvals.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D1/candidate-manifest.json",
+      "sha256": "41303ac8f8f56bef03b7d1074c7177ec2c54255c952f097f06e6b2f04ac24cf2"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/PROJECT_STATE.before-renewal.md",
+      "sha256": "0c96c65c9190b1cb10dc0e1c041e70c5ff43d86516ba9d3a2b07b9ce89041915"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/browser-cache-selection.json",
+      "sha256": "10de48c011c110e96d8ec23068391a38dd734b20e639dc3d766fe8acdb1245b0"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/browser-launch-v2.json",
+      "sha256": "c784aa40d43875f2a94ccafcfdde813996da84b2e32e6d5fee5e0537ca28b32c"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/browser-probe-v2.mjs",
+      "sha256": "12ff061bc02f93881031c3703bb78bfb0d25032bedec08208ea5305da63daa4e"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/browser-progress.json",
+      "sha256": "d54e97c5ef327e572ffd5a64706ccc3189115b683604d6fa4df14af9b7898795"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/browser-result.json",
+      "sha256": "2aa298f69aff7150b435cafdd3a6f6b631e6223d0df495687867afd9efa9a0ff"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/font-allowance-launch.json",
+      "sha256": "3e69d1f9427d0a424772b1f6bd55ca17eb872203dc4c25e3b330ffad9228b408"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/font-allowance-result.json",
+      "sha256": "5c53b6233f040af6943d216e91d2e3f32da6eb5f94db5734bc3c74779583f6be"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/font-allowance.mjs",
+      "sha256": "94a617ecea4d861479b2f3e3e51bddeb559822b09707163839dd0c4b51e9c1e0"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/isolation-summary.json",
+      "sha256": "9ff8106684836662604b975fe2c3d212fca3038f9edf37f4383a6cddd9d3dd77"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/kan153-candidate-context.before-renewal.json",
+      "sha256": "2322380f3e362a03627781e262502528098cb90267883c6eade63628eb9aee0b"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/owned-process-closeout.json",
+      "sha256": "a0222c680fafaaba0d95c65e7a77b75cf03301725970c92f14252779fe90b6f4"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/refreshed-manifest-check.json",
+      "sha256": "b64473bd2f0c4afd979528a3a3ab793b802bb08b3565a2700cdbf26c1d21ba3d"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/remaining-launch.json",
+      "sha256": "e9373368230973a5726b4723f3d0ea341f1b87d56cc42d59228e5259a55bd825"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/remaining-probe.mjs",
+      "sha256": "a5f1c796dfebd0fdcd7761b6fff344f84425be8ae8d12c8a494259cb95b39f4b"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/remaining-progress.json",
+      "sha256": "125ade5b7bf4575cf605a0b1a853a514231d83cc82756c0ad4e5dd7e374c8e07"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/remaining-result.json",
+      "sha256": "7b163d51aecfffe3bf37b68a3cfa3ab27b7d7708b2c40f5eb74d184f3b81d925"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/renewal-before.json",
+      "sha256": "9503b09e351045ee71df91c6a34f78c1ffa7e101639917d537b22b29ba762e62"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/resume-integrity.json",
+      "sha256": "2c89cd7c7af39130b56f7b3a96276f355c3c6b9f518e5300aff79cdb689ba496"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/session.json",
+      "sha256": "5e95d90c0130bcd5f820bf13ed8aa2fec7c710381f3f4f61437c2046fdd103de"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/udp4-assessment.json",
+      "sha256": "960216d4cceed5425e72fc833da5e2c0193af42062d62ae0d2edf6c89d53d808"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/resume-4bdb4c0c-8fd0-4fa9-aa4a-e655667b479c/verify-refreshed-manifest.mjs",
+      "sha256": "c452c8ce6ec47e0699d46e3935e303da61c46bb9fcbbbdd6d656b8788d2acbc0"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/wfp-synthetic-events-admin.xml",
+      "sha256": "525c6ca67d8d7369cc97f1f5ef6ecf80d33056727b77f9cbba868ad654c17983"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/temporary-profile-v2.json",
+      "sha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/probe-result.json",
+      "sha256": "1dafdff32658753005fce4805765d855d75e27593878cfa20a2be27c478432b6"
+    }
+  ]
+}

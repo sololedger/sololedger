@@ -179,7 +179,7 @@ assert.ok(!('amount' in metadataActions[0][1]),'legacy amount preserved during b
 console.log('KAN-72 service, raw amount, rendered UI and actual page submit tests passed.')
 
 const canceledNe=await submitPage({amount:'1000',smallBusiness:true,confirmed:false})
-assert.equal(canceledNe.length,1);assert.equal(canceledNe[0][0],'confirm','declined tax basis never uploads or books')
+assert.equal(canceledNe.length,2);assert.equal(canceledNe[0][0],'confirm','declined tax basis never uploads or books');assert.equal(canceledNe[1][0],'alert');assert.match(canceledNe[1][1],/Granskningen avbröts/);assert.equal(canceledNe.filter(([kind])=>['upload','book','periodize'].includes(kind)).length,0,'cancel leaves only confirmation and visible cancellation notice, never a write')
 const confirmedNe=await submitPage({amount:'1000',smallBusiness:true})
 assert.equal(confirmedNe[0][0],'confirm');assert.equal(confirmedNe[1][0],'upload')
 assert.equal(confirmedNe[2][0],'book');assert.equal(confirmedNe[2][1].ne_sales_basis,'small_business_exempt')

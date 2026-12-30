@@ -23,7 +23,7 @@ const mock = {
   useAccountingData: `export const useAccountingData=(u,year)=>({accountingDataReady:window.fixture.ready,accountingDataError:window.fixture.error,isYearLocked:window.fixture.locked,transactions:[],balances:{},balanceSheetBalances:{},journalMap:{},neData:{},momsBreakdown:{},transactionHistoryComplete:true,kontoplan:[],kontoplanLoaded:true,kontoplanLoading:false,retryAccountingData:()=>{},refreshData:()=>{throw Error('Guide must not refresh')},refreshDataWithStatus:()=>{throw Error('Guide must not refresh')}});`,
   usePaymentAccountRoleConfiguration: `export const usePaymentAccountRoleConfiguration=()=>({configuredRoles:[],loaded:true,loading:false,error:null});`,
   subscriptionLimits: `export const FREE_TRANSACTION_LIMIT=15;export const getFreeTransactionUsage=async()=>0;export const canCreateTransactions=()=>true;`,
-  accountingService: forbidden + `export const getCustomerInvoices=async()=>[];export const isYearClosed=async()=>false;export const closeYear=deny,bookStandardBookingAttempt=deny,bookVatV2EuServiceReverseChargeTransaction=deny,createCorrectionTransaction=deny,updateTransaction=deny;`,
+  accountingService: forbidden + `export const getCustomerInvoices=async()=>[];export const isYearClosed=async()=>false;export const closeYear=deny,bookStandardBookingAttempt=deny,bookVatV2EuServiceReverseChargeTransaction=deny,createCorrectionTransaction=deny,updateTransaction=deny,previewForeignBooking=deny,previewPeriodizedBooking=deny,previewOrdinaryBooking=deny,bookPurchaseBookingAttempt=deny,closePurchaseBookingAttempt=deny,buildForeignPurchasePayload=deny;`,
   supabaseClient: forbidden + `export const supabase={from:()=>({insert:deny,update:deny,upsert:deny,delete:deny}),rpc:deny,storage:{from:()=>({upload:deny})}};`,
 }
 const entry = `import React from 'react';import{createRoot}from'react-dom/client';import{flushSync}from'react-dom';import Home from './src/app/page';
@@ -43,7 +43,7 @@ const bundle = await build({ stdin: { contents: entry, loader: 'tsx', resolveDir
 } }] })
 const css = (await postcss([tailwind({ base: process.cwd() })]).process(await readFile('src/app/globals.css', 'utf8'), { from: 'src/app/globals.css' })).css
 
-const out='coverage/kan112-modern';await mkdir(out,{recursive:true});await mkdir('docs/testing/kan112-modern-layout',{recursive:true})
+const out=process.env.KAN112_OUTPUT||'coverage/kan112-modern';await mkdir(out,{recursive:true});await mkdir('docs/testing/kan112-modern-layout',{recursive:true})
 const browser=await chromium.launch({headless:true});const results=[]
 try {
  for(const width of process.env.KAN112_MOBILE_ONLY==='1'?[390,320]:[1440,1024,768,390,320]){
@@ -74,7 +74,7 @@ try {
   }
   async function aligned(target){await expect.poll(()=>target.evaluate(el=>Math.abs(el.getBoundingClientRect().top-(parseFloat(getComputedStyle(el).scrollMarginTop)||0)))).toBeLessThan(3);await motionFinished()}
   async function group(index){
-   if(width<1024)await cards.nth(index).tap();else await cards.nth(index).click()
+   if(width<1024)await cards.nth(index).tap();else await cards.nth(index).click({position:{x:16,y:16}}) // A visible user click; do not auto-scroll the card's offscreen bottom.
    const list=guide.locator('aside h3');await expect(list).toBeFocused()
    if(width<1024)await aligned(list)
   }

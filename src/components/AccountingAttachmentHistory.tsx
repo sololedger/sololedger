@@ -1,5 +1,7 @@
 'use client'
 
+import { actionAvailability } from '@/lib/actionAvailability'
+import ActionReason from './ActionReason'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { supabase } from '@/lib/supabaseClient'
@@ -88,8 +90,9 @@ function HistorySession({ owner, entityType, entityId, locked, onUpload, variant
       if (alive.current) setError('Bilagan kunde inte öppnas. Kontrollera att webbläsaren tillåter en ny flik och försök igen.')
     }
   }
+  const addState = actionAvailability({ busy, busyReason: 'Hämtar eller sparar underlag…', blockedReason: locked ? 'Året är låst. Bilagor kan inte läggas till.' : !onUpload ? 'Uppladdning är inte tillgänglig här.' : null, validationReason: !file ? 'Välj en kompletterande bilaga.' : !note.trim() ? 'Beskriv vad bilagan kompletterar.' : null })
   async function add() {
-    if (inFlight.current || locked || !onUpload || !file || !note.trim()) return
+    if (inFlight.current || addState.disabled || !onUpload || !file) return
     inFlight.current = true; setBusy(true); setError('')
     try {
       const path = uploaded.current?.file === file ? uploaded.current.path : await onUpload(file)
@@ -125,7 +128,7 @@ function HistorySession({ owner, entityType, entityId, locked, onUpload, variant
         <button type="button" onClick={() => dialog.current?.close()} className="rounded px-3 py-2 hover:bg-gray-100">Stäng</button>
       </div>
       <div className="space-y-4">
-      {busy && <p role="status">Hämtar eller sparar underlag…</p>}
+      {busy && <p id={fileId+'-busy'} role="status">Hämtar eller sparar underlag…</p>}
       {error && <p role="alert" className="text-red-800">{error}</p>}
       {rows?.length === 0 && <p>Ingen bilagehistorik registrerad.</p>}
       {rows && <ul className="space-y-3">{rows.map(row => <li key={row.id} className="break-words border-b pb-2">
@@ -150,7 +153,8 @@ function HistorySession({ owner, entityType, entityId, locked, onUpload, variant
           </div>
         </div>
         <label className="block">Beskriv tillägget <input value={note} maxLength={500} disabled={busy} onChange={e => setNote(e.target.value)} className="block w-full rounded border p-2" /></label>
-        <button type="button" disabled={busy || !file || !note.trim()} onClick={() => void add()} className="rounded border px-3 py-2">Spara bilagetillägg</button>
+        <button type="button" disabled={addState.disabled} aria-busy={addState.busy} aria-describedby={fileId+(busy?'-busy':'-reason')} onClick={() => void add()} className="sl-action rounded border px-3 py-2">{busy ? 'Sparar…' : 'Spara bilagetillägg'}</button>
+        {!busy && <ActionReason state={addState} id={fileId+'-reason'} />}
         <p className="text-xs">Tillägget ändrar inte tidigare referenser eller bokföringsbelopp.</p>
       </div>}
       </div>

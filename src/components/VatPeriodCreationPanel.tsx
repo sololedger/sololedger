@@ -1,4 +1,8 @@
 'use client'
+import { economicActionMessages } from '@/lib/economicAction'
+import { useEconomicAction } from '@/hooks/useEconomicAction'
+import ResultNotice from './ResultNotice'
+import EconomicActionNotice from './EconomicActionNotice'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createMissingVatPeriods, getVatPeriodCreationPlan, type PlannedVatPeriod, type VatPeriodCreationPlan } from '@/lib/vatPeriodCreation'
@@ -13,6 +17,7 @@ function Dates({ periods }: { periods: PlannedVatPeriod[] }) {
 export default function VatPeriodCreationPanel({ year, busy, onCreated }: {
   year: number; busy: boolean; onCreated: () => Promise<void>
 }) {
+  const { action, state: actionState } = useEconomicAction()
   const [plan, setPlan] = useState<VatPeriodCreationPlan | null>(null)
   const [checking, setChecking] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -41,9 +46,12 @@ export default function VatPeriodCreationPanel({ year, busy, onCreated }: {
           inFlight.current = false
           setSaving(false)
         }
+        return true
       }
+      return false
     } catch (e) {
       if (active.current && request.current === seq) setError(e instanceof Error ? e.message : 'Periodstatus kunde inte kontrolleras.')
+      return false
     } finally {
       if (active.current && request.current === seq) setChecking(false)
     }
@@ -70,38 +78,44 @@ export default function VatPeriodCreationPanel({ year, busy, onCreated }: {
 
   async function confirm() {
     if (!preview || busy || inFlight.current || !active.current) return
+    if (!action.begin(economicActionMessages.vatPeriods)) return
     inFlight.current = true
     const seq = ++submission.current
     setSaving(true)
     setError(null)
     setNotice(null)
     try {
+      action.sent()
       const count = await createMissingVatPeriods(preview)
+      action.confirm(`${count} momsperioder är skapade. Ingen bokföring eller deklaration har skapats.`)
       if (!active.current || submission.current !== seq) return
       setNotice(`${count} momsperiod${count === 1 ? '' : 'er'} skapad${count === 1 ? '' : 'e'}. Ingen bokföring eller deklaration har skapats.`)
-      await onCreated()
-    } catch (e) {
-      if (active.current && submission.current === seq) setError(e instanceof Error ? e.message : 'Skapandet kunde inte bekräftas.')
+      await action.refresh(onCreated)
+    } catch {
+      action.fail()
+      if (active.current && submission.current === seq) setError(action.current.message)
     } finally {
       // Discard the preview even on an uncertain network result; re-read before another attempt.
       if (active.current && submission.current === seq) {
-        await load()
+        await action.refresh(load)
         if (active.current && submission.current === seq) setSaving(false)
       }
       if (submission.current === seq) inFlight.current = false
+      action.end()
     }
   }
 
   const allYear = plan?.expected.at(-1)?.end === `${year}-12-31`
   return <section aria-label="Momsperiodernas täckning" className="mt-5 border-t border-gray-100 pt-4">
+    <EconomicActionNotice state={actionState} />
     {checking && <p role="status" className="text-sm text-gray-500">Kontrollerar momsperioderna…</p>}
-    {error && <div role="alert" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
-      <p>{error}</p>
+    {error && <div className="mb-3">
+      {error !== actionState.message && <ResultNotice kind="warning" message={error} />}
       <button type="button" disabled={checking || saving} onClick={() => { setError(null); void load() }} className="mt-2 font-bold underline">Kontrollera igen</button>
     </div>}
-    {notice && <p role="status" className="mb-3 text-sm text-emerald-800">{notice}</p>}
+    {notice && actionState.kind === 'idle' && <ResultNotice kind="info" message={notice} />}
     {(saving || plan?.pending) && <div role="status" className="mb-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
-      <p>Din bekräftelse behandlas eller har okänt resultat. Att stänga vyn avbryter inte ett accepterat serveranrop. Kontrollera periodstatus innan du försöker igen.</p>
+      <p>Perioderna skapas eller behöver kontrolleras. Stängning avbryter inte ett redan skickat skapande. Kontrollera periodstatus innan du försöker igen.</p>
       <button type="button" disabled={checking} onClick={() => void load()} className="mt-2 min-h-11 font-bold underline">Kontrollera periodstatus</button>
     </div>}
     {!checking && plan?.state === 'complete' && <div role="status" className="text-sm text-emerald-800">
@@ -138,7 +152,7 @@ export default function VatPeriodCreationPanel({ year, busy, onCreated }: {
       <p className="mt-2 text-sm text-gray-600">Endast de här datumen för {year} registreras som öppna perioder. Befintliga perioder och bokföringen ändras inte.</p>
       <Dates periods={preview?.missing ?? []} />
       <p className="mt-3 text-sm text-gray-600">Kontrollera att datumen stämmer med företagets uppgifter hos Skatteverket. Inget sparas förrän du bekräftar.</p>
-      {saving && <p role="status" className="mt-3 text-sm text-amber-950">Bekräftelsen behandlas. Stängning av visningen avbryter inte serveranropet; resultatet kontrolleras innan nytt försök.</p>}
+      {saving && <p role="status" className="mt-3 text-sm text-amber-950">Perioderna skapas. Vänta tills det är klart. Att stänga vyn avbryter inte skapandet.</p>}
       <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <button type="button" onClick={cancel} className="min-h-11 rounded-xl border border-gray-300 px-5 py-3 text-sm font-bold text-gray-700">{saving ? 'Stäng visning' : 'Avbryt'}</button>
         <div className="vat-action"><button aria-describedby={(saving || busy || !preview) ? 'vat-create-reason-1' : undefined} type="button" disabled={saving || busy || !preview} onClick={() => void confirm()} className="min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-50">{saving ? 'Skapar…' : 'Bekräfta och skapa'}</button>{(saving || busy || !preview) && <p id="vat-create-reason-1" className="vat-disabled-reason" role="status">{saving ? 'Perioderna skapas. Vänta på resultatet; stängning av visningen avbryter inte anropet.' : busy ? 'En annan momsåtgärd pågår. Vänta tills den är klar innan du bekräftar.' : 'Granskningsunderlaget saknas. Stäng dialogen och granska saknade perioder på nytt.'}</p>}</div>

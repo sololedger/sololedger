@@ -1,4 +1,5 @@
 'use client'
+import OverviewDetailDialog from './OverviewDetailDialog'
 import { useState, type ReactNode } from 'react'
 import { vatNetPresentation } from '@/lib/vatNetPresentation'
 import { DashboardData } from '@/lib/calculations'
@@ -44,6 +45,12 @@ export default function OverviewCards({
   activeModal,
 }: OverviewCardsProps) {
   const [showBankCorrections, setShowBankCorrections] = useState(false)
+  const [detailTrigger, setDetailTrigger] = useState<HTMLButtonElement | null>(null)
+  const detailTitles = { bank: 'Bank (1930)', skatt: `Skatteexempel · ${selectedYear}`, moms: 'Momsberäkning', resultat: 'Resultaträkning' }
+  function openDetails(kind: NonNullable<OverviewCardsProps['activeModal']>, trigger: HTMLButtonElement) {
+    setDetailTrigger(trigger)
+    setActiveModal(kind)
+  }
   const bankHistory = buildBankAccountHistory({ transactions, journalMap })
   const bankEntries = showBankCorrections ? bankHistory.entries : bankHistory.defaultEntries
   const vatPresentation = vatNetPresentation(data.momsNetto)
@@ -55,7 +62,7 @@ export default function OverviewCards({
   function bankEntryLabel(entry: BankHistoryEntry) {
     if (entry.kind === 'correction') return 'Bokföringsrättelse'
     if (entry.kind === 'neutralized_original') return 'Rättad verifikation'
-    if (entry.kind === 'uncertain_correction') return 'Rättelse - visas för kontroll'
+    if (entry.kind === 'uncertain_correction') return 'Rättelse – visas för kontroll'
     return entry.sourceLabel
   }
 
@@ -75,7 +82,8 @@ export default function OverviewCards({
 
           {/* Bank */}
           <button
-            onClick={() => setActiveModal('bank')}
+            type="button" aria-haspopup="dialog" aria-expanded={activeModal === 'bank'}
+            onClick={event => openDetails('bank', event.currentTarget)}
             className="group flex min-w-0 flex-col items-start p-4 rounded-xl border border-slate-200 bg-white hover:border-emerald-200 hover:shadow-md transition-all text-left"
           >
             <p className="text-xs font-semibold text-slate-600 mb-2">
@@ -93,7 +101,8 @@ export default function OverviewCards({
 
           {/* Skatt */}
           <button
-            onClick={() => setActiveModal('skatt')}
+            type="button" aria-haspopup="dialog" aria-expanded={activeModal === 'skatt'}
+            onClick={event => openDetails('skatt', event.currentTarget)}
             className="group flex min-w-0 flex-col items-start p-4 rounded-xl border border-slate-200 bg-white hover:border-orange-200 hover:shadow-md transition-all text-left min-w-0"
           >
             <p className="text-xs font-semibold text-slate-600 mb-2">
@@ -112,7 +121,8 @@ export default function OverviewCards({
 
           {/* Moms */}
           <button
-            onClick={() => setActiveModal('moms')}
+            type="button" aria-haspopup="dialog" aria-expanded={activeModal === 'moms'}
+            onClick={event => openDetails('moms', event.currentTarget)}
             className="group flex min-w-0 flex-col items-start p-4 rounded-xl border border-slate-200 bg-white hover:border-green-200 hover:shadow-md transition-all text-left"
           >
             <p className="text-xs font-semibold text-slate-600 mb-2">
@@ -136,7 +146,8 @@ export default function OverviewCards({
 
           {/* Resultat */}
           <button
-            onClick={() => setActiveModal('resultat')}
+            type="button" aria-haspopup="dialog" aria-expanded={activeModal === 'resultat'}
+            onClick={event => openDetails('resultat', event.currentTarget)}
             className="group flex min-w-0 flex-col items-start p-4 rounded-xl border border-slate-200 bg-white hover:border-gray-300 hover:shadow-md transition-all text-left"
           >
             <p className="text-xs font-semibold text-slate-600 mb-2">
@@ -161,28 +172,10 @@ export default function OverviewCards({
 
       {/* ── MODALER ──────────────────────────────────────────────────── */}
       {activeModal && (
-        <div
-          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setActiveModal(null)}
-        >
-          <div
-            className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-lg p-6 sm:p-10 relative max-h-[85vh] overflow-y-auto"
-            onClick={e => e.stopPropagation()}
-          >
-            <button aria-label="Stäng"
-              onClick={() => setActiveModal(null)}
-              className="absolute top-5 right-6 sm:top-6 sm:right-8 text-gray-300 hover:text-gray-600 text-2xl font-black transition-colors"
-            >
-              ×
-            </button>
-
+        <OverviewDetailDialog key={activeModal} title={detailTitles[activeModal]} year={selectedYear} returnFocus={detailTrigger} onClose={() => setActiveModal(null)}>
             {/* ── BANK-MODAL ── */}
             {activeModal === 'bank' && (
               <>
-                <h2 className="text-xl font-black uppercase italic tracking-tighter text-emerald-600 mb-1">
-                  Bank (1930)
-                </h2>
-
                 <p className="text-[10px] text-gray-400 uppercase font-black mb-6">
                   Bokförda bankrader · inte bankverifierat kontoutdrag
                 </p>
@@ -209,14 +202,15 @@ export default function OverviewCards({
                 {bankHistory.correctionEntries.length > 0 && (
                   <button
                     type="button"
+                    aria-pressed={showBankCorrections}
                     onClick={() => setShowBankCorrections(prev => !prev)}
-                    className="mb-3 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-gray-500 hover:border-amber-200 hover:text-amber-600 transition-colors"
+                    className="mb-3 min-h-11 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-gray-500 hover:border-amber-200 hover:text-amber-600 transition-colors"
                   >
                     {showBankCorrections ? 'Dölj bokföringsrättelser' : `Visa bokföringsrättelser (${bankHistory.correctionEntries.length})`}
                   </button>
                 )}
 
-                <div className="space-y-2 max-h-[40vh] overflow-y-auto pr-2">
+                <div tabIndex={0} role="region" aria-label="Bokförda bankrader" className="space-y-2 max-h-[40vh] overflow-y-auto pr-2 focus-visible:outline-2 focus-visible:outline-emerald-700">
                   {bankEntries.length === 0 ? (
                     <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/70 px-4 py-5 text-center">
                       <p className="text-xs font-black uppercase text-gray-500">
@@ -293,10 +287,6 @@ export default function OverviewCards({
             {/* ── SKATT-MODAL ── */}
             {activeModal === 'skatt' && (
               <>
-                <h2 className="text-xl font-black uppercase italic tracking-tighter text-orange-800 mb-1">
-                  Skatteexempel · {selectedYear}
-                </h2>
-
                 <p className="text-[10px] text-gray-400 uppercase font-black mb-6">
                   Årets skatteexempel använder samma årsprocent som Säkert uttag. Uttagskortet räknar flera år och tar även hänsyn till sparade skattebeslut och skattekontot.
                 </p>
@@ -373,10 +363,6 @@ export default function OverviewCards({
             {/* ── MOMS-MODAL ── */}
             {activeModal === 'moms' && (
               <>
-                <h2 className="text-xl font-black uppercase italic tracking-tighter text-emerald-600 mb-1">
-                  Momsberäkning
-                </h2>
-
                 <p className="text-[10px] text-gray-400 uppercase font-black mb-6">
                   Hur momsen beräknas
                 </p>
@@ -445,10 +431,6 @@ export default function OverviewCards({
             {/* ── RESULTAT-MODAL ── */}
             {activeModal === 'resultat' && (
               <>
-                <h2 className="text-xl font-black uppercase italic tracking-tighter text-gray-800 mb-1">
-                  Resultaträkning
-                </h2>
-
                 <p className="text-[10px] text-gray-400 uppercase font-black mb-6">
                   Översikt av intäkter och kostnader
                 </p>
@@ -475,7 +457,7 @@ export default function OverviewCards({
 
                 <div className="mt-6 pt-4 border-t-2 border-gray-100 flex flex-wrap justify-between items-center gap-2">
                   <span className="text-xs font-black uppercase text-gray-400">
-                    Verksamhetens Resultat
+                    Bokfört resultat
                   </span>
 
                   <span className={`text-2xl font-black ${data.bokfortResultat >= 0 ? 'text-emerald-600' : 'text-red-700'}`}>
@@ -485,8 +467,7 @@ export default function OverviewCards({
               </>
             )}
 
-          </div>
-        </div>
+        </OverviewDetailDialog>
       )}
     </>
   )

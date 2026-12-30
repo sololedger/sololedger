@@ -1,3 +1,5 @@
+import { requireProfileContext } from './profileContext'
+import { verifyProfileWrite } from './profileWriteGuard'
 import { supabase } from './supabaseClient'
 
 export interface ImportSieBatchResult {
@@ -15,14 +17,16 @@ export class SieImportError extends Error {
 }
 
 // Only original bytes cross this boundary. No client-parsed accounting payload.
-export async function importSieBatch(file: File): Promise<ImportSieBatchResult> {
-  const { data: { session } } = await supabase.auth.getSession()
-  if (!session?.access_token) throw new SieImportError('Logga in igen innan import.', 'IMPORT_FAILED')
+export async function importSieBatch(file: File, expectedOwner?: string): Promise<ImportSieBatchResult> {
+  const ticket = expectedOwner ? requireProfileContext() : null
+  if (ticket && ticket.userId !== expectedOwner) throw new SieImportError('Inloggningen har ändrats.', 'IMPORT_FAILED')
+  const token = ticket ? await verifyProfileWrite(ticket) : (await supabase.auth.getSession()).data.session?.access_token
+  if (!token) throw new SieImportError('Logga in igen innan import.', 'IMPORT_FAILED')
   const body = new FormData()
   body.set('file', file)
   let response: Response
   try {
-    response = await fetch('/api/sie/import', { method: 'POST', headers: { Authorization: 'Bearer ' + session.access_token }, body })
+    response = await fetch('/api/sie/import', { method: 'POST', headers: { Authorization: 'Bearer ' + token }, body })
   } catch {
     throw new SieImportError('Importens resultat kunde inte hämtas. Kontrollera importhistoriken innan du försöker igen.', 'IMPORT_FAILED')
   }
@@ -30,6 +34,7 @@ export async function importSieBatch(file: File): Promise<ImportSieBatchResult> 
   try { result = await response.json() } catch {
     throw new SieImportError('Importens resultat kunde inte hämtas. Kontrollera importhistoriken innan du försöker igen.', 'IMPORT_FAILED')
   }
+  if (ticket) requireProfileContext(ticket)
   if (!response.ok || result.success !== true) {
     const codes: Record<string, SieImportError['code']> = { '23505': 'ALREADY_IMPORTED', P2001: 'OPENING_BALANCE_EXISTS', P2074: 'OPENING_BALANCE_CONFLICT', '22023': 'VALIDATION_FAILED' }
     // The server returns fixed, sanitized messages, never raw parser/DB errors.

@@ -1,0 +1,192 @@
+{
+  "syntheticOnly": true,
+  "source": "KAN-153 5W isolated SQL review fixture",
+  "request": {
+    "fiscal_year": 2026,
+    "year_start": "2026-01-01",
+    "year_end": "2026-12-31",
+    "normal_calendar_year_confirmed": true,
+    "all_purchases_complete": true,
+    "expected_signature": "39ff4f70cd5d0d1e9c3f52aab93304cb",
+    "expected_amount": 30000,
+    "review_version": 1,
+    "expected_review": {
+      "date": "2026-12-31",
+      "rules": {
+        "rules": {
+          "k1_fixed_assets": {
+            "small_value_comparison": "lt",
+            "small_value_threshold_basis": "half_price_base_amount",
+            "ordinary_declining_balance_percent": 30,
+            "collective_full_writeoff_comparison": "lte",
+            "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+          }
+        },
+        "taxYear": 2026,
+        "sourceUrl": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html",
+        "sourceName": "Skatteverket belopp och procent 2026 / BFN K1 2025",
+        "ruleVersion": "k1-fixed-assets-pbb-v1-2026",
+        "priceBaseAmount": 59200,
+        "sourceVerifiedOn": "2026-10-07",
+        "halfPriceBaseAmount": 29600
+      },
+      "assets": [
+        {
+          "id": "848e3488-17a8-4bd5-ade1-6ed61c05c90e",
+          "status": "active",
+          "description": "Ändrat namn, samma belopp",
+          "acquisition_date": "2026-09-15",
+          "capitalized_amount": 100000
+        }
+      ],
+      "method": "k1_main_rule_30_percent",
+      "journal": {
+        "date": "2026-12-31",
+        "rows": [
+          {
+            "date": "2026-12-31",
+            "debit": 30000,
+            "credit": 0,
+            "description": "Årets avskrivning inventarier 2026",
+            "account_name": "Avskrivningar på maskiner och inventarier",
+            "account_number": "7830"
+          },
+          {
+            "date": "2026-12-31",
+            "debit": 0,
+            "credit": 30000,
+            "description": "Årets avskrivning inventarier 2026",
+            "account_name": "Inventarier",
+            "account_number": "1220"
+          }
+        ],
+        "debit": 30000,
+        "credit": 30000,
+        "description": "Årets avskrivning inventarier 2026"
+      },
+      "user_id": "dc4c0241-2f5c-485b-9fe2-867d3a78ae93",
+      "version": 1,
+      "contract": "annual-depreciation-review-v1",
+      "signature": "39ff4f70cd5d0d1e9c3f52aab93304cb",
+      "fiscal_year": 2026,
+      "basis_amount": 100000,
+      "acquisition_total": 100000,
+      "prior_depreciation": 0,
+      "closed_through_year": null,
+      "depreciation_amount": 30000,
+      "remaining_book_value": 70000
+    }
+  },
+  "result": {
+    "date": "2026-12-31",
+    "found": true,
+    "method": "k1_main_rule_30_percent",
+    "ver_nr": 2,
+    "journal": [
+      {
+        "date": "2026-12-31",
+        "debit": 30000,
+        "credit": 0,
+        "description": "Årets avskrivning inventarier 2026",
+        "account_number": "7830"
+      },
+      {
+        "date": "2026-12-31",
+        "debit": 0,
+        "credit": 30000,
+        "description": "Årets avskrivning inventarier 2026",
+        "account_number": "1220"
+      }
+    ],
+    "matched": true,
+    "request": {
+      "year_end": "2026-12-31",
+      "year_start": "2026-01-01",
+      "fiscal_year": 2026,
+      "review_version": 1,
+      "expected_amount": 30000,
+      "expected_review": {
+        "date": "2026-12-31",
+        "rules": {
+          "rules": {
+            "k1_fixed_assets": {
+              "small_value_comparison": "lt",
+              "small_value_threshold_basis": "half_price_base_amount",
+              "ordinary_declining_balance_percent": 30,
+              "collective_full_writeoff_comparison": "lte",
+              "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+            }
+          },
+          "taxYear": 2026,
+          "sourceUrl": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html",
+          "sourceName": "Skatteverket belopp och procent 2026 / BFN K1 2025",
+          "ruleVersion": "k1-fixed-assets-pbb-v1-2026",
+          "priceBaseAmount": 59200,
+          "sourceVerifiedOn": "2026-10-07",
+          "halfPriceBaseAmount": 29600
+        },
+        "assets": [
+          {
+            "id": "848e3488-17a8-4bd5-ade1-6ed61c05c90e",
+            "status": "active",
+            "description": "Ändrat namn, samma belopp",
+            "acquisition_date": "2026-09-15",
+            "capitalized_amount": 100000
+          }
+        ],
+        "method": "k1_main_rule_30_percent",
+        "journal": {
+          "date": "2026-12-31",
+          "rows": [
+            {
+              "date": "2026-12-31",
+              "debit": 30000,
+              "credit": 0,
+              "description": "Årets avskrivning inventarier 2026",
+              "account_name": "Avskrivningar på maskiner och inventarier",
+              "account_number": "7830"
+            },
+            {
+              "date": "2026-12-31",
+              "debit": 0,
+              "credit": 30000,
+              "description": "Årets avskrivning inventarier 2026",
+              "account_name": "Inventarier",
+              "account_number": "1220"
+            }
+          ],
+          "debit": 30000,
+          "credit": 30000,
+          "description": "Årets avskrivning inventarier 2026"
+        },
+        "user_id": "dc4c0241-2f5c-485b-9fe2-867d3a78ae93",
+        "version": 1,
+        "contract": "annual-depreciation-review-v1",
+        "signature": "39ff4f70cd5d0d1e9c3f52aab93304cb",
+        "fiscal_year": 2026,
+        "basis_amount": 100000,
+        "acquisition_total": 100000,
+        "prior_depreciation": 0,
+        "closed_through_year": null,
+        "depreciation_amount": 30000,
+        "remaining_book_value": 70000
+      },
+      "expected_signature": "39ff4f70cd5d0d1e9c3f52aab93304cb",
+      "all_purchases_complete": true,
+      "normal_calendar_year_confirmed": true
+    },
+    "success": true,
+    "user_id": "dc4c0241-2f5c-485b-9fe2-867d3a78ae93",
+    "rule_year": 2026,
+    "fiscal_year": 2026,
+    "basis_amount": 100000,
+    "rule_version": "k1-fixed-assets-pbb-v1-2026",
+    "transaction_id": "907660c0-5a36-400e-bbf3-6d2746518886",
+    "receipt_contract": "annual-depreciation-receipt-v1",
+    "idempotent_replay": false,
+    "depreciation_amount": 30000,
+    "depreciation_run_id": "0fe79419-6037-45f5-a598-f8059951b2b1",
+    "full_writeoff_applied": false,
+    "half_price_base_amount": 29600
+  }
+}

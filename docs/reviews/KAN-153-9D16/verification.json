@@ -1,0 +1,206 @@
+{
+  "stage": "KAN-153 9D.16",
+  "status": "PARTIAL",
+  "completedAt": "2026-12-30T14:13:58.811Z",
+  "repair": {
+    "status": "PASS_STATIC_LOCATOR_CONTRACT",
+    "file": "scripts/test-kan141-client.mjs",
+    "edits": [
+      {
+        "before": "await expect(page.getByText(/SYN-141 är obetald/)).toBeVisible()",
+        "after": "await expect(lock).toHaveAttribute('aria-describedby','ne-lock-reason');await expect(page.locator('#ne-lock-reason')).toHaveCount(1);await expect(page.locator('#ne-lock-reason')).toContainText(/SYN-141 är obetald/);await expect(page.locator('#ne-lock-reason')).toBeVisible()"
+      },
+      {
+        "before": "card.getByRole('button',{name:'Bokför kundfordran',exact:true})",
+        "after": "card.getByRole('button',{name:'Granska kundfordran',exact:true})"
+      },
+      {
+        "before": "page.getByRole('button',{name:'Bokför kundfordran',exact:true})",
+        "after": "page.getByRole('button',{name:'Granska kundfordran',exact:true})"
+      },
+      {
+        "before": "batch.getByRole('button',{name:'Bokför kundfordran',exact:true})",
+        "after": "batch.getByRole('button',{name:'Granska kundfordringar',exact:true})"
+      }
+    ],
+    "beforeSha256": "c068d25e5240af7c112b201c58806812ea84b71b896e00d3d1fec686ea6a9c2c",
+    "afterSha256": "462574f7ebedb30ec1ee9df79a5bcf64a47b8932860d10f481f2f06a9b39f7f7",
+    "allOtherSourceBytesPreserved": true,
+    "allFunctionalAndSafetyAssertionsRetained": true,
+    "allIntegrityModesAndGatesByteIdentical": true,
+    "syntax": "PASS",
+    "runtime": "NOT_VERIFIED"
+  },
+  "existingGuardResults": [
+    {
+      "label": "baseline",
+      "status": "EXPECTED_INTEGRITY_DENIAL",
+      "startedAt": "2026-12-30T14:11:52.971Z",
+      "endedAt": "2026-12-30T14:11:54.443Z",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-kan141-client.mjs",
+        "--baseline"
+      ],
+      "exitCode": 1,
+      "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "browserStarted": false,
+      "fullProductRuntimeExecuted": false,
+      "stdout": "baseline.stdout.log",
+      "stderr": "baseline.stderr.log"
+    },
+    {
+      "label": "candidate",
+      "status": "EXPECTED_INTEGRITY_DENIAL",
+      "startedAt": "2026-12-30T14:11:57.539Z",
+      "endedAt": "2026-12-30T14:11:58.969Z",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-kan141-client.mjs",
+        "--candidate",
+        "docs/reviews/KAN-153-9D14/candidate-manifest.json"
+      ],
+      "exitCode": 1,
+      "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "browserStarted": false,
+      "fullProductRuntimeExecuted": false,
+      "stdout": "candidate.stdout.log",
+      "stderr": "candidate.stderr.log"
+    }
+  ],
+  "fullKan141": {
+    "status": "NOT_EXECUTED_BLOCKED_BEFORE_BROWSER",
+    "previousFullAttempt": "9D.15 FAIL remains recorded; no new whole-flow PASS",
+    "baselineDenial": "Unapproved new protected file: src/components/ActionReason.tsx",
+    "candidateDenial": "Candidate has no project-owner approval",
+    "technicalOnlyMode": "Same strict baseline gate and probe-only mount; not a full-product test route",
+    "newExecutionModes": false,
+    "gateBypass": false,
+    "activation": false
+  },
+  "manifest": {
+    "renewed": false,
+    "newSha256": null,
+    "condition": "GO step 6 requires complete test verification first; condition not met under existing gates without activation",
+    "previousManifestSha256": "a807df38a4e99dec32247e72b454d475555357125c64b4f7b4a7597b37ce7ab5",
+    "previousManifestBytesUnchanged": true,
+    "previousManifestCurrentForRepairedTest": false,
+    "contextIndexUnchanged": true
+  },
+  "reuse": {
+    "ordinaryPass": 140,
+    "ordinaryRerun": 0,
+    "typeScriptBuildSafety": "Prior valid PASS retained; no product/config/type changes, no reruns",
+    "lint": {
+      "status": "FAIL_ACCEPTED_WITHIN_KAN153",
+      "errors": 43,
+      "warnings": 118,
+      "furtherActions": false
+    },
+    "offlineSmoke": "Prior valid 3/3 retained",
+    "mechanismMigrationIntegrationIsolation": "Prior accepted evidence retained; same MXC profile and UDPv6 packet-trace limit"
+  },
+  "preservation": {
+    "pinsCompared": 2908,
+    "authorizedChanged": [
+      "scripts/test-kan141-client.mjs",
+      "PROJECT_STATE.md"
+    ],
+    "productSqlEdgeConfigPackageCheckerChanges": 0,
+    "previousEvidenceUnchanged": true
+  },
+  "scope": {
+    "registry": "EMPTY",
+    "realCandidateDenial": "VERIFIED",
+    "candidateActivated": false,
+    "databaseConnections": 0,
+    "fullRegression": false,
+    "commitPushDeployJira": false,
+    "admin": "OFF_PRIOR_EVIDENCE_UNCHANGED",
+    "kan127": "PAUSED",
+    "stage9E": "NO_GO",
+    "next": "Separate project-owner decision is required for a preparation/activation sequence compatible with the existing full-test gate. No gate weakening or automatic renewal."
+  },
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/repair.mjs",
+      "sha256": "2967925a337412c49f3264eb9366fff4c63daf31aadf9b4f267b7509944f42c7",
+      "bytes": 3689
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/complete-repair.mjs",
+      "sha256": "19f844abcf62e33620bb729cd20a032a3da9550bc7c0c89a97890812b7530fc7",
+      "bytes": 3283
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/verify-guarded-modes.mjs",
+      "sha256": "7ab48d4f438df3840abc3de5fe9931e103e943e7a6784f0a2d6930d861bd4505",
+      "bytes": 3902
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/repair.json",
+      "sha256": "750a7f4ed5b90fac0549a16f91bcf1afd34e87dd8ff7599c5f4b3381ac05b679",
+      "bytes": 1769
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/syntax.json",
+      "sha256": "e71451e9e1b3808c47141420a94af5811ee3e8f1d2d6c0c123dedcbc94496479",
+      "bytes": 125
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/syntax-after-repair.json",
+      "sha256": "847d39de8e8dc525ee464c42f40dfd463bebbafaea8751d6971c41bcf876629a",
+      "bytes": 125
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/baseline.json",
+      "sha256": "f5d72c74392e3c51863d65e4a0518c616fb72671c7bc9c7b38536aeba9785798",
+      "bytes": 508
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/baseline.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/baseline.stderr.log",
+      "sha256": "325ef912f1176843dda4a0afc9ceadf25897593f3d18882795365da04757c6a3",
+      "bytes": 821
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/candidate.json",
+      "sha256": "e445189b43635a934f05b22d49893167906898b6a81d5a468d29ab45fa0e4c33",
+      "bytes": 569
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/candidate.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/candidate.stderr.log",
+      "sha256": "e066fb76408a0e389699d004714176e81c9aa0d5597be743a26eec42deb16ae9",
+      "bytes": 666
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/guarded-verification.json",
+      "sha256": "9c7be6572a05d88e9638286c387a0f5c1f42c12cd00de5883a3d7fe01866f1fb",
+      "bytes": 1829
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/preservation-before.json",
+      "sha256": "37641a98f57c6de971c9a0e4909d53682f4f398215f63be26885bd34eee37715",
+      "bytes": 494801
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/before/scripts/test-kan141-client.mjs",
+      "sha256": "c068d25e5240af7c112b201c58806812ea84b71b896e00d3d1fec686ea6a9c2c",
+      "bytes": 15317
+    },
+    {
+      "path": "coverage/kan153-9D16/bdc5a003-95dd-4e7d-9524-95d8d3dc8045/before/PROJECT_STATE.md",
+      "sha256": "e93a1874494eaa4b0b67626e229b9689e4e5b1650edcc0136924da1e1bbbb15e",
+      "bytes": 210568
+    }
+  ]
+}

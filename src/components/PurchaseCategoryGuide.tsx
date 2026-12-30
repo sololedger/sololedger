@@ -14,6 +14,7 @@ type Stage =
   | { step: 'result'; result: Result }
 
 interface Props {
+  onDraftChange?: (hasDraft: boolean) => void
   triggerTarget: HTMLElement | null
   categories: readonly GuideCategory[]
   ready: boolean
@@ -28,6 +29,7 @@ const answerClass = 'min-h-11 rounded-lg border border-gray-300 bg-white px-3 py
 const actionClass = 'min-h-11 rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700'
 
 export default function PurchaseCategoryGuide({
+  onDraftChange,
   triggerTarget, categories, ready, getVatChange, onChooseCategory, onOpenForeignPurchase, onOpenFixedAssets, onOpenChart,
 }: Props) {
   const guideId = useId()
@@ -37,6 +39,9 @@ export default function PurchaseCategoryGuide({
   const heading = useRef<HTMLHeadingElement>(null)
   const [query, setQuery] = useState('')
   const [history, setHistory] = useState<{ stage: Stage; answer?: string }[]>([])
+  useEffect(() => {
+    onDraftChange?.(open || Boolean(query) || history.length > 0)
+  }, [open, query, history.length, onDraftChange])
   const stage: Stage = history.at(-1)?.stage ?? { step: 'search' }
   const { step } = stage
   const { matches, partial, equipmentCheck, spellingSuggestion } = analyzePurchaseDescription(query)
@@ -286,7 +291,7 @@ export default function PurchaseCategoryGuide({
             )}
             {availabilityMessage && availability?.status !== 'loading' && !helpArticleIds &&
               (step === 'analysis' || result === 'unavailable' || categoryConflict) && (
-              <button type="button" className={answerClass} onClick={onOpenChart}>Gå till Kontoplan</button>
+              <button type="button" className={answerClass} onClick={() => { close(false); onOpenChart() }}>Gå till Kontoplan</button>
             )}
             {result === 'foreign' && (
               <button type="button" className={actionClass} onClick={() => {

@@ -1,0 +1,104 @@
+{
+  "id": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+  "name": "sololedger",
+  "accountId": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+  "link": {
+    "type": "github",
+    "org": "sololedger",
+    "repo": "sololedger",
+    "repoId": 1244768485,
+    "productionBranch": "main"
+  },
+  "targets": {
+    "production": {
+      "id": "dpl_Ao7t4xtP4Dfxzek9sUmSxjVAmUkF",
+      "name": "sololedger",
+      "url": "sololedger-et59ypsqp-sololedger1.vercel.app",
+      "readyState": "READY",
+      "target": "production",
+      "commit": "6cfd34f9f6cfe3cfc2a40f1816181a4e1907558e",
+      "branch": "main",
+      "teamId": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+      "environment": "production"
+    },
+    "preview": {
+      "id": "dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e",
+      "name": "sololedger",
+      "url": "sololedger-mto4t47rr-sololedger1.vercel.app",
+      "readyState": "READY",
+      "target": null,
+      "commit": "9b297ebbb7089396745d2f58b35de7f4ea137501",
+      "branch": "staging",
+      "teamId": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+      "environment": "preview"
+    }
+  },
+  "envNames": [
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_URL",
+      "target": [
+        "production"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "target": [
+        "production"
+      ]
+    },
+    {
+      "key": "STRIPE_SECRET_KEY",
+      "target": [
+        "production"
+      ]
+    },
+    {
+      "key": "SUPABASE_SERVICE_ROLE_KEY",
+      "target": [
+        "production"
+      ]
+    },
+    {
+      "key": "STRIPE_WEBHOOK_SECRET",
+      "target": [
+        "production"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_SITE_URL",
+      "target": [
+        "production"
+      ]
+    },
+    {
+      "key": "STRIPE_PRICE_ID",
+      "target": [
+        "production"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_URL",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "SUPABASE_SERVICE_ROLE_KEY",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_SITE_URL",
+      "target": [
+        "preview"
+      ]
+    }
+  ]
+}

@@ -63,7 +63,7 @@ for (const key of [...lifecycleKeys, ...legacyKeys]) {
 
 const normalizedEmpty = normalizeAdminDeleteDryRunCounts({})
 for (const key of ADMIN_DELETE_DRY_RUN_COUNT_KEYS) {
-  assertEqual(normalizedEmpty[key], 0, `Missing dry-run count defaults ${key} to zero`)
+  assertEqual(normalizedEmpty[key], null, `Missing dry-run count stays unknown: ${key}`)
 }
 
 const normalizedLifecycle = normalizeAdminDeleteDryRunCounts({
@@ -131,34 +131,25 @@ assertEqual(
 assertEqual(normalizedLifecycle.transactions, 7, 'Legacy transaction count is preserved')
 assertEqual(normalizedLifecycle.journal_entries, 8, 'Legacy journal count is preserved')
 assertEqual(normalizedLifecycle.attachments, 9, 'Storage attachment count is preserved')
-assertEqual(normalizedLifecycle.import_batches, 0, 'Unspecified legacy count remains zero')
+assertEqual(normalizedLifecycle.import_batches, null, 'Unspecified legacy count remains unknown')
 
-const edgeFunctionSource = readFileSync('supabase/functions/delete-user/index.ts', 'utf8')
-
-for (const key of [...lifecycleKeys, ...legacyKeys.filter(key => key !== 'attachments')]) {
-  assert(
-    edgeFunctionSource.includes(`'${key}'`),
-    `Edge Function TABLES includes ${key}`
-  )
-}
-
-assert(
-  edgeFunctionSource.includes('attachments: attachmentPaths.length'),
-  'Edge Function still includes storage attachment count'
-)
-assert(
-  edgeFunctionSource.includes("action: 'dry-run'"),
-  'Edge Function still returns dry-run action'
-)
-assert(
-  edgeFunctionSource.includes('databaseDelete: dbDeleteResult'),
-  'Delete-success response still includes databaseDelete result'
-)
-assert(edgeFunctionSource.includes('Unauthorized'), 'Unauthorized behavior remains present')
-assert(edgeFunctionSource.includes('Forbidden'), 'Forbidden behavior remains present')
-assert(
-  edgeFunctionSource.includes('Ogiltig action'),
-  'Invalid action behavior remains present'
-)
+const migrationSource = readFileSync('supabase/migrations/20261222144535_kan153_admin_delete_protocol.sql','utf8')
+for (const key of [...lifecycleKeys,...legacyKeys]) assert(migrationSource.includes("'"+key+"'"), 'Server snapshot retains category '+key)
+const edgeFunctionSource=readFileSync('supabase/functions/delete-user/index.ts','utf8')
+const protocolSource=readFileSync('supabase/functions/delete-user/protocol.ts','utf8')
+assert(protocolSource.includes('admin-delete-v1'), 'Versioned protocol required')
+assert(protocolSource.includes('ADMIN_DELETE_PROTOCOL_REQUIRED'), 'Legacy writes denied')
+assert(edgeFunctionSource.includes("profile?.role === 'admin'"), 'Verified server admin role required')
+assert(edgeFunctionSource.includes('userClient.auth.getUser()'), 'Server verifies caller')
+assert(migrationSource.includes('p_target=p_actor'), 'Self deletion remains denied')
+assert(migrationSource.includes("target_role='admin'"), 'Admin targets remain denied')
+assert(migrationSource.includes('FROM PUBLIC,anon,authenticated,service_role'), 'No public execution of private core')
 
 console.log('admin delete dry-run contract tests passed')
+
+for (const value of [undefined, null, -1, 0.5, NaN, Infinity, -Infinity, '0', true, {}, [], Number.MAX_SAFE_INTEGER + 1]) {
+  const counts = normalizeAdminDeleteDryRunCounts({ profiles: value })
+  assertEqual(counts.profiles, null, 'Invalid counter stays unknown: ' + String(value))
+}
+assertEqual(normalizeAdminDeleteDryRunCounts({ profiles: 0 }).profiles, 0, 'Verified zero preserved')
+assertEqual(normalizeAdminDeleteDryRunCounts(Object.create({ profiles: 1 })).profiles, null, 'Inherited counts are not evidence')

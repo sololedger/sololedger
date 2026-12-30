@@ -1,0 +1,158 @@
+{
+  "task": "KAN-153 3F",
+  "status": "PASS within authorized local client scope; stage 3 not publication-ready",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "committed": false,
+  "authorization": "User GO: local client implementation and targeted synthetic tests only. No server/DB changes, full regression, commits or publication.",
+  "priorEvidence": {
+    "read": [
+      "AGENTS.md",
+      "PROJECT_STATE.md",
+      "Architecture.md",
+      "docs/reviews/KAN-153-3B/README.md",
+      "docs/reviews/KAN-153-3D/README.md",
+      "docs/reviews/KAN-153-3E/README.md"
+    ],
+    "missing": "No separate 3C report in checkout or KAN-153 Jira comments (zero comments). Its approved conclusions are referenced in 3D/3E; relevant current server definitions were inspected directly.",
+    "jira": "KAN-153 read-only: Task, High, To Do, unassigned. User GO is the current assignment; no Jira mutation."
+  },
+  "changedFiles": [
+    "src/lib/correctionYearAttempt.ts",
+    "src/lib/correctionYearService.ts",
+    "src/hooks/useCorrectionYearAttempt.ts",
+    "src/components/CorrectionYearRecovery.tsx",
+    "src/app/page.tsx",
+    "tests/fixtures/correctionYear.mjs",
+    "scripts/test-correction-year-attempt.mjs",
+    "scripts/test-correction-year-browser.mjs",
+    "scripts/test-economic-action.mjs",
+    "scripts/test-kan124-correction-ui.mjs",
+    "scripts/check-economic-action-lint.mjs",
+    "package.json",
+    "PROJECT_STATE.md",
+    "Architecture.md",
+    "docs/reviews/KAN-153-3F/README.md",
+    "docs/reviews/KAN-153-3F/verification.json",
+    "docs/reviews/KAN-153-3F/live-rpc-before.json"
+  ],
+  "implementation": {
+    "identity": "Version, local attempt UUID, verified owner; correction original transaction UUID and original VER, or exact year. Local UUID is not represented as a server receipt.",
+    "persistence": "Save and exact readback before dispatch. One unresolved correction/year attempt per owner. Web Locks with ifAvailable, cross-tab storage events. Fail closed on unavailable/corrupt storage or missing locks.",
+    "recovery": "Read-only status on the stored target. Never resend, clear or confirm an unknown attempt from existing/missing state, matching amounts or timestamps.",
+    "outcomes": "Validated direct RPC success bound to the captured owner/target, explicit 4xx PostgreSQL rollback codes for the once-only request, otherwise unknown. Generic, timeout, proxy, retry/serialization and malformed responses remain unknown.",
+    "isolation": "Verified profile generation before/after async work. Existing profileWriteGuard pins bearer to actual read/RPC. Late previous-user replies cannot publish or change the durable marker. Unique per-invocation busy ticket.",
+    "receipts": "A direct terminal receipt is preserved in the mounted view even if saving it fails. Durable unknown marker still blocks further writes and survives reload.",
+    "yearSelection": "Removed direct setIsYearLocked(true) after async close. Existing scoped refresh rejects stale year loads. Target year and receipt remain original.",
+    "userInterface": "Recovery notice outside accounting-data load boundary. Existing rejection reasons/dialog retained. Unsupported browser/storage blocks new correction/year actions."
+  },
+  "liveInspection": {
+    "project": "wbaxmuvudpnkvuliicuy",
+    "mode": "read-only catalog/functions; no business rows",
+    "definitions": "live-rpc-before.json",
+    "functions": [
+      "create_correction_transaction_atomic(uuid)",
+      "close_year_atomic(integer)",
+      "close_year_unchecked_inventory(integer)"
+    ],
+    "columnsVerified": {
+      "closed_years": [
+        "id",
+        "user_id",
+        "year",
+        "closed_at"
+      ],
+      "journal_entries": [
+        "user_id",
+        "transaction_id",
+        "ver_nr"
+      ],
+      "transactions": [
+        "id",
+        "user_id",
+        "is_correction",
+        "corrects_ver_nr"
+      ]
+    },
+    "finding": "Neither server RPC records a request/attempt identity. Existing correction/closed-year state is not proof of the current attempt."
+  },
+  "integrationImpact": {
+    "journal": "Same correction RPC and p_original_tx_id; original/periodized reversal/journal writes remain entirely server-side. No new transaction source or metadata.",
+    "yearLock": "Same close_year_atomic and p_year. Calendar/year-boundary, VAT, inventory, customer invoice, balance and earlier-year guards unchanged.",
+    "reports": "No VAT aggregation/period state, NE/result/balance, dashboard, safe withdrawal, receivable/payment or SIE calculation changes.",
+    "correctionUndoLocks": "Existing VAT/SIE/periodization/locked-year boundaries remain in deployed RPCs. No new correction, undo or replay write path.",
+    "verificationBoundary": "Targeted synthetic tests cover client orchestration and exact RPC arguments only; no new real economic end-to-end pass is claimed.",
+    "laterChecklistBeforeStagingAndProduction": [
+      "Verify exact server candidate/protocol and grants including 3E migration compatibility under separate GO.",
+      "Representative synthetic correction: original and reversed journal (including linked periodization where applicable), VAT/NE/dashboard impact, repeat and lock guards.",
+      "Representative synthetic year close: journal/report balances, VAT/inventory/receivable preconditions, correct locked year, delayed response and year-view switch.",
+      "Reuse relevant prior verified results; perform authorized final regression/build and acceptance against the exact candidate. No real bookkeeping without explicit GO."
+    ]
+  },
+  "tests": {
+    "model": {
+      "status": "PASS",
+      "groups": 38,
+      "evidence": "coverage/kan153-3F/model-2026-12-23T07-13-57.201Z/result.json"
+    },
+    "browser": {
+      "status": "PASS",
+      "chains": 13,
+      "evidence": "coverage/kan153-3F/browser-2026-12-23T07-14-35.788Z/result.json",
+      "scope": "Actual page handlers, hook, recovery component, service and profile/token guard; synthetic SDK boundary only. Double invocation, overlapping tabs, lost committed response, empty/found status, reload/restart, user switches/late responses, direct rejection, original year, storage failures, existing client guards.",
+      "externalRequests": 0,
+      "browserErrors": 0
+    },
+    "wrappers": {
+      "status": "PASS",
+      "groups": 6,
+      "command": "node scripts/test-economic-action.mjs --correction-year-only",
+      "evidence": "coverage/kan153-3B/handlers-2026-12-23T07-10-52.269Z/result.json"
+    },
+    "correctionDialog": {
+      "status": "PASS",
+      "cases": 36,
+      "command": "node scripts/test-kan124-correction-ui.mjs",
+      "evidence": "test-results/kan125-1798009737472",
+      "scope": "Adjusted legacy adapter fixture; actual current handler/dialog, desktop/mobile, reasons, focus/keyboard, no resubmit. Real durable service is covered separately."
+    },
+    "types": {
+      "status": "PASS",
+      "command": "node node_modules/typescript/bin/tsc --noEmit"
+    },
+    "lint": {
+      "status": "PASS no increase, not full product lint clean",
+      "comparison": "coverage/kan153-3B/lint-2026-12-23T07-10-07.533Z/result.json",
+      "finalFreshFiles": "ESLint zero output/exit 0 on all four final new client helpers"
+    },
+    "preservation": {
+      "status": "PASS",
+      "evidence": "coverage/kan153-3F/preservation.json",
+      "previousPathsPresent": 300,
+      "existingAccountingServiceByteIdentical": true
+    },
+    "diagnostics": "Initial bundled Chromium was absent; installed Chrome used without installing dependencies. One synthetic guard test needed a fixture rerender for its captured lock boolean. Initial lint caught the now-unused year setter; removed. Earlier outputs/profiles preserved, not counted as separate passes."
+  },
+  "limitations": [
+    "No attempt-bound server receipts for corrections/year locks: unknown attempts cannot safely be released by this client implementation.",
+    "No recovery after deleting browser storage, switching device/profile, or losing historical attempt identity.",
+    "No new hosted Auth/PostgREST parity, server crash, real DB accounting, full regression or build verification.",
+    "3E server migration and older fixture/protocol compatibility need separately authorized final verification and publication planning.",
+    "Admin test flag untouched, last verified false in 2D.1; KAN-127 remains paused."
+  ],
+  "manualApprovalRequests": 0,
+  "untouched": [
+    "Staging",
+    "Production writes/configuration",
+    "server definitions",
+    "migrations",
+    "real accounting",
+    "Admin activation",
+    "Jira mutations",
+    "Git commits/push",
+    "deployments",
+    "candidate/integrity activation",
+    "other worktrees"
+  ],
+  "next": "Stop. Await separate GO."
+}

@@ -1,0 +1,1 @@
+import assert from'node:assert/strict';import fs from'node:fs';import{randomUUID}from'node:crypto';assert.equal(process.env.SOLOLEDGER_KAN153_5P_GO,'receivable-review-implementation');export * from './kan153-5n-db.mjs';export function evidence(kind){const d='coverage/kan153-5P/'+kind+'-'+randomUUID();fs.mkdirSync(d,{recursive:true});return d}

@@ -1,0 +1,189 @@
+{
+  "capturedAt": "2026-12-29T14:04:55.485Z",
+  "stage": "9D.2B",
+  "status": "PARTIAL_ADMIN_READ_REQUIRED",
+  "profileEstablished": true,
+  "fullIsolationVerified": false,
+  "passedSubchecks": [
+    "proxy-environment",
+    "node-proxy-deny",
+    "connect-deny",
+    "node-loopback-through-proxy",
+    "redirect-deny",
+    "direct-tcp4",
+    "direct-tcp6"
+  ],
+  "udp4": "UNPROVEN; socket send acceptance is neither drop nor delivery proof",
+  "notStarted": [
+    "UDP6",
+    "Node subprocess bypass",
+    "native subprocess bypass",
+    "worker-thread bypass",
+    "bundled Chromium",
+    "system Chrome",
+    "font allowance verification"
+  ],
+  "adminStopReason": "netsh wfp show netevents returned ERROR_ACCESS_DENIED and Run as administrator",
+  "adminActionPerformed": false,
+  "firewallOrAuditChanges": 0,
+  "permanentWindowsSettingsChanges": 0,
+  "newManifestIssued": false,
+  "contextIndexChanged": false,
+  "oldManifestSha256": "41303ac8f8f56bef03b7d1074c7177ec2c54255c952f097f06e6b2f04ac24cf2",
+  "boundFilesCompared": 1386,
+  "existingBoundDifferences": [
+    "PROJECT_STATE.md"
+  ],
+  "protectedAndSupportInventories": "UNCHANGED",
+  "productSqlEdgeTestControlChanges": 0,
+  "registry": "EMPTY",
+  "candidateGate": "DENIED_WITHOUT_APPROVAL",
+  "ownProbeAndLauncherProcessesEnded": true,
+  "fullRegressionCommandsRun": 0,
+  "databaseConnections": 0,
+  "projectHostedServicesContacted": 0,
+  "fontVendorContacted": false,
+  "globalConfigMetadataOnly": {
+    "bytes": 4198,
+    "mtime": "2026-12-28T18:14:57.074Z",
+    "contentNotReadOrHashed": true
+  },
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "staged": 0,
+  "adminFlag": "Unchanged; false per 9C.2; no DB query",
+  "kan127": "PAUSED",
+  "completedAt": "2026-12-29T14:06:32.343Z",
+  "artifactRoot": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d",
+  "finalIntegrity": {
+    "oldManifestExact": true,
+    "productSqlEdgeTestControlAndInventoriesUnchanged": true,
+    "onlyBoundStatusDifference": [
+      "PROJECT_STATE.md"
+    ],
+    "oldStatusRetainedIntact": true,
+    "registry": "EMPTY",
+    "candidateGate": "DENIED_WITHOUT_APPROVAL",
+    "ownProbeAndLauncherProcessesEnded": true
+  },
+  "manualInstructions": "docs/reviews/KAN-153-9D2B/MANUELLT.md",
+  "manualAction": "Read only already-existing filtered WFP UDP history in an administrator PowerShell. No automatic elevation, new tracing, audit or firewall change.",
+  "manifestRenewal": "NOT_PERFORMED_CONDITION_NOT_MET",
+  "sources": [
+    {
+      "path": "docs/reviews/KAN-153-9D2B/README.md",
+      "sha256": "3adffb3a4a328a27b481439320ef25a23de87c346099b3e0581511c442c7c574"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D2B/MANUELLT.md",
+      "sha256": "ef55867c8ed44f5bbcb8a843a57ca1d7204993014e021238c21ced9df939feb6"
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "0c96c65c9190b1cb10dc0e1c041e70c5ff43d86516ba9d3a2b07b9ce89041915"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D1/candidate-manifest.json",
+      "sha256": "41303ac8f8f56bef03b7d1074c7177ec2c54255c952f097f06e6b2f04ac24cf2"
+    },
+    {
+      "path": "scripts/kan153-candidate-context.json",
+      "sha256": "2322380f3e362a03627781e262502528098cb90267883c6eade63628eb9aee0b"
+    },
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "sha256": "9bac8e0d1c25bc2518dddab19ee371a22d3316d80244b925d46f1df19a3b8e0a"
+    },
+    {
+      "path": "scripts/product-candidate-approvals.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9D2A/README.md",
+      "sha256": "3f647d118ffde2098be117dcf026d200b0721f6f024e8f3cab0f896bb914af93"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/PROJECT_STATE.before-status-update.md",
+      "sha256": "1d03676b09d1009638d5af21bb2719caed88f1afef2faa119652b619b596a78c"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/admin-read-required.json",
+      "sha256": "0c25ac6fe94640c6e764a76f927db74967abeec3daa6a6d9bee4231305975bd7"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/existing-wfp-events.json",
+      "sha256": "5a6ff189dd7f0ab773414163d750f250b5ea03bad533e878ebf5fb81b25b5090"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/integrity-after-stop.json",
+      "sha256": "4b99ecfcdc792cc699c9da7831040584b28678b6e8c1a026c7b94bb574e6ab25"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/integrity-before.json",
+      "sha256": "2d532a72cb601bbeb13eaf22fbf4ffe5b363bcd75b88acf64a332e4256e99980"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/isolation-probe.mjs",
+      "sha256": "74c2d32739db644abf75a235ca5db366ea9ec633939efe4237b572ed5deeb48a"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/mxc-capability-outside-parent.json",
+      "sha256": "bf4d2bfdc952f5034ad14987af32553d7014f4a6bdca46eeb9aab810e33e6b2c"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/mxc-capability.json",
+      "sha256": "81ec0cccd428892753d7e327d8844670fccb7e45fcdeb7f6f36f78b1f10eec35"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/owned-process-closeout.json",
+      "sha256": "e71116a339299e99c01bfdb5c44c937642a0131500aea21232b8491a8d839289"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/probe-launch.json",
+      "sha256": "9ebce440d641a983baf7547d4078845a881b0e2bd38f1572f7f2afd406225a3c"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/probe-progress.json",
+      "sha256": "38e77208c9057f9fa071753ee9b542f8ffc8935d12eb1756008852d9c70d35de"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/probe-result.json",
+      "sha256": "1dafdff32658753005fce4805765d855d75e27593878cfa20a2be27c478432b6"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/profile-inspect.mjs",
+      "sha256": "026ff8d768f8b73c52088187075847073edd860fb3da35e2f8165f2e854c6b7a"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/profile-start-v2.json",
+      "sha256": "6b7aff5d53e2a58788d0740fb9b7a19be769f4c397d4d0dbeacbe4a41f40fef3"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/profile-start.json",
+      "sha256": "29baddd1afb2f3fe915a6766290d52579a2220ddc0aca85ca0a4abf207282509"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/progress.json",
+      "sha256": "5dcf71f884254a100aedacf4e4a560a18cff21ad53eb2e30ca8df86fcb759079"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/session.json",
+      "sha256": "0e844b51ff1746f44aff93ed36b4f9c1565efd09ac6b2a33bf7527938aff20dd"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/status-transition.json",
+      "sha256": "fa6823ff735d944c801305cb032cb7dd287ba4f6172888f47b7473b873e08bfa"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/temporary-profile-v2.json",
+      "sha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925"
+    },
+    {
+      "path": "coverage/kan153-9D2B/86d05973-c7c7-4e24-9349-178b2904b82d/temporary-profile.json",
+      "sha256": "403759666af054efe001380ded3becc93f4f7e1db28f4bdb5f7fc9fe088b91d5"
+    }
+  ],
+  "next": "Await manual read outcome and separate GO; preserve seven passing subchecks, verify registry/processes/exact integrity before any continuation; no automatic candidate activation or full regression"
+}

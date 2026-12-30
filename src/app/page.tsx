@@ -1,5 +1,34 @@
 'use client'
+import ForeignBookingReview from '@/components/ForeignBookingReview'
+import { useForeignBookingReview } from '@/hooks/useForeignBookingReview'
+import { foreignReviewInput, type ReviewedForeignDraft } from '@/lib/foreignBookingReview'
+import PeriodizedBookingReview from '@/components/PeriodizedBookingReview'
+import { usePeriodizedBookingReview } from '@/hooks/usePeriodizedBookingReview'
+import type { ReviewedPeriodizedDraft } from '@/lib/periodizedBookingReview'
+import { useActionForm } from '@/hooks/useActionForms'
+import { passwordActionReason } from '@/lib/actionAvailability'
+import ActionReason from '@/components/ActionReason'
+import CorrectionReviewDialog from '@/components/CorrectionReviewDialog'
+import { useCorrectionReview } from '@/hooks/useCorrectionReview'
+import type { CorrectionReviewPlan } from '@/lib/correctionReview'
+import { useCorrectionYearAttempt } from '@/hooks/useCorrectionYearAttempt'
+import CorrectionYearRecovery from '@/components/CorrectionYearRecovery'
+import type { CorrectionYearTarget } from '@/lib/correctionYearAttempt'
+import { isCurrentProfileContext, requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { actionAvailability } from '@/lib/actionAvailability'
+import { usePurchaseBookingAttempt } from '@/hooks/usePurchaseBookingAttempt'
+import PurchaseBookingRecovery from '@/components/PurchaseBookingRecovery'
+import { makePurchaseBookingAttempt, PurchaseBookingUncertainError, PurchaseBookingRejectedError } from '@/lib/purchaseBookingAttempt'
+import { economicActionMessages } from '@/lib/economicAction'
+import { useEconomicAction } from '@/hooks/useEconomicAction'
+import EconomicActionNotice from '@/components/EconomicActionNotice'
+import ResultNotice, { type ResultNoticeKind } from '@/components/ResultNotice'
+import ConfirmationDialog from '@/components/ConfirmationDialog'
+import { useConfirmation } from '@/hooks/useConfirmation'
 import { parseStandardBookingAmount } from '@/lib/standardBookingAmount'
+import { ordinaryReviewKey, plannedOrdinaryAttachment, type ReviewedOrdinaryDraft } from '@/lib/ordinaryBookingReview'
+import { useOrdinaryBookingReview } from '@/hooks/useOrdinaryBookingReview'
+import OrdinaryBookingReview from '@/components/OrdinaryBookingReview'
 import { formatLocalDateOnly } from '@/lib/vatLifecycleUi'
 import { yearCloseDateBlockReason } from '@/lib/yearCloseDate'
 import { readStandardBookingAttempt, saveStandardBookingAttempt, clearStandardBookingAttempt, StandardBookingSubmissionError, type StandardBookingAttempt, type StandardBookingReceipt } from '@/lib/standardBookingAttempt'
@@ -8,7 +37,7 @@ export const dynamic = 'force-dynamic'
 
 import { useCallback, useState, useEffect, useMemo, useRef, type FormEvent } from 'react'
 import { supabase } from '@/lib/supabaseClient'
-import { bookStandardBookingAttempt, bookVatV2EuServiceReverseChargeTransaction, createCorrectionTransaction, isYearClosed, closeYear, updateTransaction, getCustomerInvoices } from '@/lib/accountingService'
+import { bookStandardBookingAttempt, buildForeignPurchasePayload, isYearClosed, updateTransaction, getCustomerInvoices } from '@/lib/accountingService'
 import { exportSIE } from '@/lib/sieExport'
 import { encodeCP437 } from '@/lib/cp437'
 import { getBankSaldo } from '@/lib/calculations'
@@ -53,22 +82,7 @@ import {
   buildPaymentAccountRoleSetups,
   paymentAccountRoleConfigurationNeedsAction,
 } from '@/lib/paymentAccountRoleStatus'
-import {
-  buildVatV2RuntimeBookingFileSignature,
-  buildVatV2RuntimeBookingIntent,
-  buildVatV2RuntimeBookingIntentDraft,
-  clearVatV2RuntimeBookingIdempotency,
-  clearVatV2RuntimeBookingIdempotencyStorage,
-  prepareVatV2RuntimeBookingIdempotencyKey,
-  readVatV2RuntimeBookingIdempotencyFromStorage,
-  reusableVatV2RuntimeBookingUploadedFileUrl,
-  VatV2RuntimeBookingSubmissionError,
-  vatV2RuntimeBookingSubmissionErrorMessage,
-  vatV2RuntimeBookingSubmissionFailureKind,
-  writeVatV2RuntimeBookingIdempotencyToStorage,
-  type VatV2RuntimeBookingIdempotencyState,
-  type VatV2RuntimeBookingRequest,
-} from '@/lib/vatRuntimeBooking'
+import { type VatV2RuntimeBookingRequest } from '@/lib/vatRuntimeBooking'
 import {
   isTransactionSystemManagedInUi,
   transactionSourceUiLabel,
@@ -193,8 +207,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     kontoplanLoading,
     kontoplanLoaded,
     kontoplanError,
-    isYearLocked, setIsYearLocked,
-    refreshData,
+    isYearLocked,
     refreshDataWithStatus,
     loadKontoplanOptions,
     momsBreakdown,
@@ -245,10 +258,9 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   // två extremt snabba submit-events. Ref:en sätts direkt och stoppar ett andra
   // anrop innan något async-arbete eller databasanrop startas.
   const submitInFlightRef = useRef(false)
-  const vatV2RuntimeBookingIdempotencyRef =
-    useRef<VatV2RuntimeBookingIdempotencyState>(
-      clearVatV2RuntimeBookingIdempotency()
-    )
+  const purchaseBooking = usePurchaseBookingAttempt(user?.id, profileContextReady)
+  const correctionYear = useCorrectionYearAttempt(user?.id, profileContextReady)
+  const correctionReview = useCorrectionReview(user?.id, JSON.stringify([profileContextKey, selectedYear, transactions, journalMap]))
   const [pendingBooking, setPendingBooking] = useState<StandardBookingAttempt | null>(null)
   const [bookingStorageError, setBookingStorageError] = useState<string | null>(null)
   const [bookingOwnerLoaded, setBookingOwnerLoaded] = useState<string | null>(null)
@@ -273,6 +285,12 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   }, [user?.id])
   const [showSieImport, setShowSieImport] = useState(false)
   const [correctionBlocked, setCorrectionBlocked] = useState<CorrectionBlockedNotice | null>(null)
+  const [pageResult, setPageResult] = useState<{ scope: string; kind: ResultNoticeKind; text: string; target: 'general' | 'economic' | 'correction' } | null>(null)
+  const resultScope = `${user?.id}:${profileContextKey}:${selectedYear}`
+  const currentPageResult = pageResult?.scope === resultScope ? pageResult : null
+  function showResult(text: string, kind: ResultNoticeKind = 'error', target: 'general' | 'economic' | 'correction' = 'general') {
+    setPageResult({ scope: resultScope, kind, text, target })
+  }
   const [activeModal, setActiveModal] = useState<null | 'bank' | 'skatt' | 'moms' | 'resultat'>(null)
   const [lastSubmitted, setLastSubmitted] = useState<{ type: string; amount: string; vatRate: number } | null>(null)
   const [customerInvoiceCheckRevision, setCustomerInvoiceCheckRevision] = useState(0)
@@ -326,9 +344,31 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   }
 
   const refreshBookkeepingAfterCustomerInvoice = useCallback(async () => {
-    await refreshData()
+    const status = await refreshDataWithStatus()
     await refreshFreeUsageCount()
-  }, [refreshData, user?.id])
+    if (!status.ok) throw new Error('Visningen kunde inte uppdateras.')
+  }, [refreshDataWithStatus, user?.id])
+  const { action: economicAction, state: economicState } = useEconomicAction()
+  const ordinaryReviewScope = ordinaryReviewKey({
+    owner: user?.id, profileContextKey, profileContextReady, selectedYear, activeTab,
+    date: formData.date, description: formData.description, amount: formData.amount,
+    type: formData.type, vatRate: formData.vatRate, deduction: formData.inputVatDeduction,
+    editingId, periodisera, periodMonth, isYearLocked,
+    retained: retainedBookingAttachment?.userId === user?.id ? retainedBookingAttachment?.path : null,
+    category: kontoplan.find(account => account.id === formData.type),
+    profile: profile && { vat_status: profile.vat_status, domestic_sales_vat_treatment: profile.domestic_sales_vat_treatment,
+      default_deduction_entitlement: profile.default_deduction_entitlement, vat_period_type: profile.vat_period_type,
+      vat_management_from: profile.vat_management_from, org_nr: profile.org_nr, vat_number: profile.vat_number },
+  })
+  const ordinaryReview = useOrdinaryBookingReview(user?.id, ordinaryReviewScope, formData.file)
+  const confirmation = useConfirmation(useMemo(() => ({ ordinaryReviewScope, file: formData.file, blocked: correctionYear.blocked, correctionBusy: correctionYear.busy, economicBusy: economicState.busy }), [ordinaryReviewScope, formData.file, correctionYear.blocked, correctionYear.busy, economicState.busy]))
+  const periodizedReview = usePeriodizedBookingReview(user?.id, ordinaryReviewScope, formData.file)
+  const [foreignDraftKey, setForeignDraftKey] = useState('')
+  const [foreignBookingGeneration, setForeignBookingGeneration] = useState(0)
+  const uploadedForeignFile = useRef<{ userId: string; file: File; path: string } | null>(null)
+  const foreignReviewScope = ordinaryReviewKey({ ordinaryReviewScope, foreignDraftKey, roles: paymentAccountRoles.configuredRoles,
+    foreignPurchaseReporting: profile?.foreign_purchase_reporting })
+  const foreignReview = useForeignBookingReview(user?.id, foreignReviewScope, formData.file)
 
   useEffect(() => {
     let cancelled = false
@@ -408,7 +448,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       a.click()
       URL.revokeObjectURL(url)
     } catch (err: any) {
-      alert('SIE-export misslyckades: ' + err.message)
+      showResult('SIE-export misslyckades: ' + err.message)
     }
   }
 
@@ -439,7 +479,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     profile?.domestic_sales_vat_treatment,
   ])
 
-  async function handleFileUpload(file: File): Promise<string> {
+  async function handleFileUpload(file: File, plannedPath?: string): Promise<string> {
     if (!user) throw new Error("Ingen inloggad användare.")
     await verifyProfile()
     const ALLOWED_TYPES: Record<string, string> = {
@@ -452,7 +492,8 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     if (!ext) {
       throw new Error(`Filtypen "${file.type}" är inte tillåten. Endast JPG, PNG, WebP och PDF accepteras.`)
     }
-    const safeName = `${user.id}/${Date.now()}-${crypto?.randomUUID?.() || Date.now().toString()}.${ext}`
+    if (plannedPath && (!plannedPath.startsWith(user.id + '/') || !plannedPath.endsWith('.' + ext))) throw new Error('Bilagevalet behöver granskas igen.')
+    const safeName = plannedPath ?? `${user.id}/${Date.now()}-${crypto?.randomUUID?.() || Date.now().toString()}.${ext}`
     const { error } = await supabase.storage.from('attachments').upload(safeName, file)
     if (error) throw new Error('Filuppladdning misslyckades: ' + error.message)
     return safeName
@@ -466,161 +507,151 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     return transactionSourceUiLabel(tx) ?? 'Systemverifikationer'
   }
 
-  function vatV2RuntimeBookingStorage() {
-    try {
-      return typeof window === 'undefined' ? null : window.sessionStorage
-    } catch {
-      return null
-    }
-  }
-
-  function resetVatV2RuntimeBookingIdempotency() {
-    vatV2RuntimeBookingIdempotencyRef.current =
-      clearVatV2RuntimeBookingIdempotency()
-    clearVatV2RuntimeBookingIdempotencyStorage(vatV2RuntimeBookingStorage())
-  }
-
-  async function handleVatV2RuntimeBooking(
-    request: VatV2RuntimeBookingRequest,
-    file: File | null
-  ) {
-    if (isYearLocked) {
-      throw new Error('Räkenskapsåret är låst för ändringar.')
-    }
-    if (submitInFlightRef.current) {
-      throw new Error('Bokningen behandlas redan.')
-    }
-
+  async function runForeignPurchase(recover: boolean, reviewed?: ReviewedForeignDraft, close = false) {
+    if (!user?.id || submitInFlightRef.current) throw new Error('Bokningen behandlas redan.')
+    if (!economicAction.begin(economicActionMessages.foreignPurchase)) return
+    setPageResult(null)
     submitInFlightRef.current = true
     setUploading(true)
-
     try {
-      await verifyProfile()
-      const currentUsage = await refreshFreeUsageCount()
-      const allowed = canCreateTransactions(
-        profile ?? { subscription_type: 'free', subscription_end: null },
-        currentUsage,
-        1
-      )
-
-      if (!allowed) {
-        setShowLimitPaywall(true)
-        throw new Error('Gratisgränsen är nådd för nya verifikationer.')
-      }
-
-      const targetYear = parseInt(request.date.slice(0, 4))
-      const isTargetYearClosed = await isYearClosed(targetYear)
-      if (isTargetYearClosed) {
-        throw new Error(`Räkenskapsår ${targetYear} är låst för ändringar.`)
-      }
-
-      const intentDraft = buildVatV2RuntimeBookingIntentDraft(request)
-      const fileSignature = buildVatV2RuntimeBookingFileSignature(file)
-      const storedIdempotency =
-        readVatV2RuntimeBookingIdempotencyFromStorage(
-          vatV2RuntimeBookingStorage()
-        )
-      const reusableUploadedFileUrl =
-        reusableVatV2RuntimeBookingUploadedFileUrl(
-          storedIdempotency,
-          intentDraft,
-          fileSignature
-        )
-
-      let fileUrl: string | null = reusableUploadedFileUrl
-      if (!fileUrl && file) {
-        fileUrl = await handleFileUpload(file)
-      }
-
-      const intent = buildVatV2RuntimeBookingIntent(request, fileUrl)
-      const idempotencyFileSignature =
-        fileUrl && fileUrl === storedIdempotency.intent?.fileUrl
-          ? storedIdempotency.fileSignature
-          : fileSignature
-      const seedState = vatV2RuntimeBookingIdempotencyRef.current.key
-        ? vatV2RuntimeBookingIdempotencyRef.current
-        : storedIdempotency
-      const preparedIdempotency = prepareVatV2RuntimeBookingIdempotencyKey(
-        seedState,
-        intent,
-        () => crypto.randomUUID(),
-        idempotencyFileSignature
-      )
-      vatV2RuntimeBookingIdempotencyRef.current = preparedIdempotency.state
-      writeVatV2RuntimeBookingIdempotencyToStorage(
-        vatV2RuntimeBookingStorage(),
-        preparedIdempotency.state
-      )
-
-      await verifyProfile()
-      const result = await bookVatV2EuServiceReverseChargeTransaction({
-        date: request.date,
-        description: request.description,
-        treatment: request.treatment,
-        businessFacts: request.businessFacts,
-        paymentAccountNumber: request.paymentAccountNumber,
-        paymentRole: request.paymentRole,
-        idempotencyKey: preparedIdempotency.key,
-        fileUrl,
-      })
-
+      const result = await purchaseBooking.run('foreign', recover, async () => {
+        if (!reviewed) throw new Error('Granska utlandsköpet innan du bekräftar.')
+        foreignReview.assertCurrent(reviewed)
+        if (isYearLocked) throw new Error('Räkenskapsåret är låst för ändringar.')
+        await verifyProfile()
+        const currentUsage = await refreshFreeUsageCount()
+        const allowed = canCreateTransactions(profile ?? { subscription_type: 'free', subscription_end: null }, currentUsage, 1)
+        if (!allowed) {
+          setShowLimitPaywall(true)
+          throw new Error('Gratisgränsen är nådd för nya verifikationer.')
+        }
+        const targetYear = parseInt(reviewed.input.date.slice(0, 4))
+        if (await isYearClosed(targetYear)) throw new Error(`Räkenskapsår ${targetYear} är låst för ändringar.`)
+        const fileUrl = reviewed.input.file_url
+        if (reviewed.file && fileUrl) {
+          const cached = uploadedForeignFile.current
+          if (!cached || cached.userId !== user.id || cached.file !== reviewed.file || cached.path !== fileUrl) {
+            await handleFileUpload(reviewed.file, fileUrl)
+            uploadedForeignFile.current = { userId: user.id, file: reviewed.file, path: fileUrl }
+          }
+        }
+        await verifyProfile()
+        foreignReview.assertCurrent(reviewed)
+        return makePurchaseBookingAttempt(user.id, 'foreign', { ...reviewed.input,
+          idempotency_key: crypto.randomUUID(), review_version: 1, expected_review: reviewed.server })
+      }, () => economicAction.sent(), close)
+      if (!purchaseBooking.isCurrent()) return
+      const receipt = result.receipt
+      let notice = (receipt.idempotentReplay ? 'Utlandsköpet var redan bokfört.' : 'Utlandsköpet är bokfört.') + ' VER-' + receipt.verNr + '.'
+      if (result.cleanupError) notice += ' Det sparade försöket kunde inte avslutas. Ladda om och återuppta samma försök.'
+      economicAction.confirm(notice)
+      foreignReview.close()
+      uploadedForeignFile.current = null
+      setForeignBookingGeneration(value => value + 1)
       setLastSubmitted(null)
-      setFormData(prev => ({
-        ...prev,
-        date: formatLocalDateOnly(new Date()),
-        description: '',
-        amount: '',
-        type: '',
-        vatRate: 0,
-        file: null,
-      }))
+      setFormData(prev => ({ ...prev, date: formatLocalDateOnly(new Date()), description: '', amount: '', type: '', vatRate: 0, file: null }))
       setPeriodisera(false)
-
-      try {
-        await refreshData()
-        await refreshFreeUsageCount()
-      } catch (refreshError) {
-        console.error('Utlandsinköp skapat men uppdatering misslyckades:', refreshError)
-        resetVatV2RuntimeBookingIdempotency()
-        alert(`${result.idempotentReplay ? 'Utlandsinköpet var redan skapat' : '✅ Utlandsinköp skapat'} som VER-${result.verNr}. Uppdatera sidan om den inte syns direkt.`)
-        return
-      }
-
-      resetVatV2RuntimeBookingIdempotency()
-      alert(result.idempotentReplay
-        ? `Utlandsinköpet var redan skapat som VER-${result.verNr}.`
-        : `✅ Utlandsinköp skapat som VER-${result.verNr}.`)
-    } catch (err: unknown) {
-      console.error('Fel vid utlandsinköp:', err)
-      if (!(err instanceof VatV2RuntimeBookingSubmissionError)) {
-        throw new Error(
-          err instanceof Error
-            ? err.message
-            : 'Utlandsinköpet kunde inte bokföras.'
-        )
-      }
-      if (
-        vatV2RuntimeBookingSubmissionFailureKind(err) ===
-        'authoritative_rejection'
-      ) {
-        resetVatV2RuntimeBookingIdempotency()
-      }
-      throw new Error(vatV2RuntimeBookingSubmissionErrorMessage(err))
+      await economicAction.refresh(async () => { const status = await refreshDataWithStatus(); await refreshFreeUsageCount(); return status })
+    } catch (error) {
+      if (!purchaseBooking.isCurrent()) return
+      // An earlier stored attempt may already have reached the server.
+      if (error instanceof PurchaseBookingUncertainError) economicAction.sent()
+      economicAction.fail(error instanceof PurchaseBookingRejectedError)
+      foreignReview.close()
+      throw new Error(error instanceof Error ? error.message : economicAction.current.message)
     } finally {
+      economicAction.end()
       submitInFlightRef.current = false
       setUploading(false)
     }
   }
 
+  async function handleVatV2RuntimeBooking(request: VatV2RuntimeBookingRequest, file: File | null) {
+    if (!user?.id || submitInFlightRef.current || economicAction.current.busy || correctionYear.busy) return
+    submitInFlightRef.current = true
+    try {
+      await foreignReview.start(async () => {
+        await verifyProfile()
+        if (file !== formData.file || editingId || !profileContextReady || isYearLocked) throw new Error('Kontrollera formulär och räkenskapsår innan du granskar.')
+        if (bookingOwnerLoaded !== user.id || bookingStorageError || readStandardBookingAttempt(window.localStorage, user.id) || !purchaseBooking.ready || purchaseBooking.pending) throw new Error('Återuppta sparade försök innan du granskar ett nytt köp.')
+        const cached = uploadedForeignFile.current
+        const fileUrl = file ? cached?.userId === user.id && cached.file === file ? cached.path : plannedOrdinaryAttachment(user.id, file) : null
+        return foreignReviewInput(buildForeignPurchasePayload({ ...request, idempotencyKey: '', fileUrl }))
+      })
+    } finally { submitInFlightRef.current = false }
+  }
+
+  async function resumeForeignPurchase() {
+    try { await runForeignPurchase(true) }
+    catch (error) { if (purchaseBooking.isCurrent()) showResult(error instanceof Error ? error.message : 'Återuppta samma sparade försök.', 'warning', 'economic') }
+  }
+
+  async function startOrdinaryReview() {
+    if (!user?.id || submitInFlightRef.current || economicAction.current.busy || correctionYear.busy) return
+    submitInFlightRef.current = true
+    try {
+      await ordinaryReview.start(async () => {
+        await verifyProfile()
+        if (editingId || periodisera || !profileContextReady || isYearLocked) throw new Error('Kontrollera formulär och räkenskapsår innan du granskar.')
+        if (bookingOwnerLoaded !== user.id || bookingStorageError || readStandardBookingAttempt(window.localStorage, user.id) || !purchaseBooking.ready || purchaseBooking.pending) throw new Error('Återuppta sparade försök innan du granskar en ny bokning.')
+        const categoryError = newBookingCategoryError(kontoplan, formData.type, kontoplanLoaded && !kontoplanLoading && !kontoplanError)
+        if (categoryError) throw new Error(categoryError)
+        const category = kontoplan.find(account => account.id === formData.type)
+        if (category && categoryRedirectsToFixedAssets(category)) throw new Error('Utrustning bokförs under Inventarier.')
+        const smallBusinessSale = category?.credit_account === '3010' && profile?.domestic_sales_vat_treatment === 'small_business_exempt'
+        if (smallBusinessSale) {
+          const confirmed = await confirmation.ask({ title: 'Bekräfta småföretagarundantaget',
+            description: 'Bekräfta att detta är vanlig svensk försäljning och att småföretagarundantaget gällde försäljningen på angivet datum. Beloppet kommer då att visas i NE R2.',
+            confirmLabel: 'Bekräfta uppgifterna och granska bokföringen' })
+          if (!confirmed || !confirmation.isCurrent()) throw new Error('Granskningen avbröts. Dina uppgifter finns kvar.')
+          await verifyProfile()
+          if (!confirmation.isCurrent()) throw new Error('Uppgifterna ändrades. Granska bokföringen igen.')
+        }
+        const cached = uploadedOrdinaryFile.current
+        const fileUrl = formData.file
+          ? cached?.userId === user.id && cached.file === formData.file ? cached.path : plannedOrdinaryAttachment(user.id, formData.file)
+          : retainedBookingAttachment?.userId === user.id ? retainedBookingAttachment.path : null
+        return { date: formData.date, description: formData.description, amount: parseStandardBookingAmount(formData.amount),
+          type: formData.type, vat_rate: formData.vatRate, input_vat_deduction_entitlement: formData.inputVatDeduction,
+          file_url: fileUrl, ne_sales_basis: smallBusinessSale ? 'small_business_exempt' : null, ne_sales_basis_confirmed: smallBusinessSale }
+      })
+    } finally { submitInFlightRef.current = false }
+  }
+
+  async function startPeriodizedReview() {
+    if (!user?.id || submitInFlightRef.current || economicAction.current.busy || correctionYear.busy) return
+    submitInFlightRef.current = true
+    try {
+      await periodizedReview.start(async () => {
+        await verifyProfile()
+        if (editingId || !periodisera || !profileContextReady || isYearLocked) throw new Error('Kontrollera formulär och räkenskapsår innan du granskar.')
+        if (bookingOwnerLoaded !== user.id || bookingStorageError || readStandardBookingAttempt(window.localStorage, user.id) || !purchaseBooking.ready || purchaseBooking.pending) throw new Error('Återuppta sparade försök innan du granskar en ny bokning.')
+        const categoryError = newBookingCategoryError(kontoplan, formData.type, kontoplanLoaded && !kontoplanLoading && !kontoplanError)
+        if (categoryError) throw new Error(categoryError)
+        const category = kontoplan.find(account => account.id === formData.type)
+        if (category && categoryRedirectsToFixedAssets(category)) throw new Error('Utrustning bokförs under Inventarier.')
+        const cached = uploadedOrdinaryFile.current
+        const fileUrl = formData.file
+          ? cached?.userId === user.id && cached.file === formData.file ? cached.path : plannedOrdinaryAttachment(user.id, formData.file)
+          : retainedBookingAttachment?.userId === user.id ? retainedBookingAttachment.path : null
+        return { date: formData.date, description: formData.description, amount: parseStandardBookingAmount(formData.amount),
+          type: formData.type, vat_rate: formData.vatRate, input_vat_deduction_entitlement: formData.inputVatDeduction,
+          file_url: fileUrl, future_date: periodMonth + '-01' }
+      })
+    } finally { submitInFlightRef.current = false }
+  }
+
   async function finishStandardBooking(attempt: StandardBookingAttempt, result: StandardBookingReceipt) {
     // Booking is confirmed. Every subsequent failure is a display/local-storage issue.
-    let notice = (result.idempotent_replay ? 'Bokningen var redan genomförd' : 'Bokningen är bekräftad') +
-      ' som VER-' + result.ver_nr + (result.reversal_ver_nr ? ' och VER-' + result.reversal_ver_nr : '') + '.'
+    let notice = (result.idempotent_replay ? 'Bokföringen var redan klar.' : 'Bokföringen är klar.') +
+      ' VER-' + result.ver_nr + (result.reversal_ver_nr ? ' och VER-' + result.reversal_ver_nr : '') + '.'
+    economicAction.confirm(notice)
     try {
       clearStandardBookingAttempt(window.localStorage, attempt)
       setPendingBooking(null)
     } catch {
-      notice += ' Bokningskvittot kunde inte avslutas lokalt. Återuppta samma försök efter omladdning.'
+      notice += ' Det sparade försöket kunde inte avslutas. Ladda om och återuppta samma försök.'
+      economicAction.confirm(notice)
     }
     setLastSubmitted({ type: attempt.payload.type, amount: String(attempt.payload.amount), vatRate: attempt.payload.vat_rate })
     setFormData(prev => ({ ...prev, date: formatLocalDateOnly(new Date()), description: '', amount: '', type: '', vatRate: 0, inputVatDeduction: 'profile_default', file: null }))
@@ -630,30 +661,37 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     try {
       const status = await refreshDataWithStatus()
       await refreshFreeUsageCount()
-      if (!status.ok) notice += ' Uppdatera sidan för att läsa aktuella siffror.'
+      if (!status.ok) { economicAction.displayFailed(); notice += ' Uppdatera sidan för att läsa aktuella siffror.' }
     } catch {
+      economicAction.displayFailed()
       notice += ' Uppdatera sidan för att läsa aktuella siffror.'
     }
-    alert(notice)
   }
 
-  async function runStandardBooking(recover: boolean) {
+  async function runStandardBooking(recover: boolean, reviewed?: ReviewedOrdinaryDraft | ReviewedPeriodizedDraft) {
     if (!user?.id || submitInFlightRef.current) return
     // Same-browser tabs cannot both create an attempt from stale empty storage.
-    if (!navigator.locks) { alert('Webbläsaren saknar stöd för säker bokningsåterhämtning. Använd en uppdaterad webbläsare.'); return }
+    if (!navigator.locks) { showResult('Webbläsaren saknar stöd för säker bokningsåterhämtning. Använd en uppdaterad webbläsare.'); return }
     const owner = user.id
+    let originTicket: ProfileTicket | null = null
+    if (!economicAction.begin(economicActionMessages.booking)) return
+    setPageResult(null)
     submitInFlightRef.current = true
     setUploading(true)
     try {
+      originTicket = requireProfileContext()
       await navigator.locks.request('sololedger.standardBooking.' + owner, { ifAvailable: true }, async lock => {
-        if (!lock) { alert('Ett bokningsförsök hanteras i en annan flik. Vänta tills det är klart.'); return }
+        if (!lock) { showResult('Ett bokningsförsök hanteras i en annan flik. Vänta tills det är klart.', 'error', 'economic'); return }
         await verifyProfile()
         let attempt = readStandardBookingAttempt(window.localStorage, owner)
         if (attempt) {
           setPendingBooking(attempt)
-          if (!recover) { alert('Återuppta det sparade bokningsförsöket först.'); return }
+          if (!recover) { showResult('Återuppta det sparade bokningsförsöket först.', 'error', 'economic'); return }
         } else {
           if (recover) { setPendingBooking(null); return }
+          if (!reviewed) throw new Error('Granska bokföringen innan du bekräftar. Ingen bokning skickades.')
+          if (periodisera) periodizedReview.assertCurrent(reviewed as ReviewedPeriodizedDraft)
+          else ordinaryReview.assertCurrent(reviewed as ReviewedOrdinaryDraft)
           if (bookingOwnerLoaded !== owner || bookingStorageError) throw new Error('Bokningslagringen är inte klar. Ladda om sidan.')
           if (isYearLocked) throw new Error('Räkenskapsåret är låst för ändringar.')
           const categoryError = newBookingCategoryError(kontoplan, formData.type,
@@ -672,13 +710,16 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           if (await isYearClosed(Number(formData.date.slice(0,4)))) throw new Error('Räkenskapsåret är låst för ändringar.')
           const neSmallBusinessSale = !periodisera && category?.credit_account === '3010' &&
             profile?.domestic_sales_vat_treatment === 'small_business_exempt'
-          if (neSmallBusinessSale && !window.confirm('Bekräfta att detta är vanlig svensk försäljning och att småföretagarundantaget gällde försäljningen på angivet datum. Beloppet kommer då att visas i NE R2.')) return
+          // Ordinary NE facts were explicitly confirmed before server review.
           let fileUrl: string | null = retainedBookingAttachment && retainedBookingAttachment.userId === owner ? retainedBookingAttachment.path : null
           if (formData.file) {
             const cached = uploadedOrdinaryFile.current
-            fileUrl = cached && cached.userId === owner && cached.file === formData.file ? cached.path : await handleFileUpload(formData.file)
+            fileUrl = cached && cached.userId === owner && cached.file === formData.file ? cached.path : await handleFileUpload(formData.file, reviewed?.input.file_url ?? undefined)
             uploadedOrdinaryFile.current = { userId: owner, file: formData.file, path: fileUrl }
           }
+          if (periodisera) periodizedReview.assertCurrent(reviewed as ReviewedPeriodizedDraft)
+          else ordinaryReview.assertCurrent(reviewed as ReviewedOrdinaryDraft)
+          if (fileUrl !== reviewed.input.file_url) throw new Error('Bilagan ändrades. Granska bokföringen igen.')
           attempt = {
             version: 1, userId: owner, kind: periodisera ? 'periodized' : 'ordinary',
             payload: {
@@ -692,6 +733,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
               }),
             },
           }
+          attempt.payload = { ...reviewed!.input, idempotency_key: attempt.payload.idempotency_key, review_version: 1, expected_review: reviewed!.server }
           await verifyProfile()
           saveStandardBookingAttempt(window.localStorage, attempt)
           setPendingBooking(attempt)
@@ -699,8 +741,11 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         let result: StandardBookingReceipt
         try {
           await verifyProfile()
+          economicAction.sent()
           result = await bookStandardBookingAttempt(attempt)
+          if (!isCurrentProfileContext(originTicket!)) return
         } catch (error) {
+          if (!isCurrentProfileContext(originTicket!)) return
           if (error instanceof StandardBookingSubmissionError && error.confirmedRejection) {
             // Only an explicit DB rejection after locked receipt lookup releases the attempt.
             clearStandardBookingAttempt(window.localStorage, attempt)
@@ -713,11 +758,16 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           }
           throw error
         }
+        ordinaryReview.close(); periodizedReview.close()
         await finishStandardBooking(attempt, result)
       })
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Bokningen kunde inte bekräftas. Återuppta det sparade försöket.')
+      if (originTicket && !isCurrentProfileContext(originTicket)) return
+      economicAction.fail(error instanceof StandardBookingSubmissionError && error.confirmedRejection)
+      showResult(error instanceof Error ? error.message : economicAction.current.message, 'error', 'economic')
     } finally {
+      ordinaryReview.close(); periodizedReview.close()
+      economicAction.end()
       submitInFlightRef.current = false
       setUploading(false)
     }
@@ -725,12 +775,14 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
 
   async function handleAddTransaction(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!editingId) { await runStandardBooking(false); return }
+    if (!editingId) { if (periodisera) await startPeriodizedReview(); else await startOrdinaryReview(); return }
     if (isYearLocked || submitInFlightRef.current) return
     const editingTx = transactions.find(tx => tx.id === editingId)
     if (isSystemManagedTransaction(editingTx)) {
-      alert(describeSystemManagedTransaction(editingTx) + ' är systemverifikationer och kan inte ändras.'); return
+      showResult(describeSystemManagedTransaction(editingTx) + ' är systemverifikationer och kan inte ändras.'); return
     }
+    if (!economicAction.begin(economicActionMessages.transactionEdit)) return
+    setPageResult(null)
     submitInFlightRef.current = true
     setUploading(true)
     try {
@@ -742,54 +794,89 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         updatePayload.vat_rate = formData.vatRate
       }
       if (formData.file) updatePayload.file_url = await handleFileUpload(formData.file)
+      economicAction.sent()
       await updateTransaction(editingId, updatePayload)
+      economicAction.confirm('Ändringen är sparad.')
       setEditingId(null); setEditingBooked(false)
       setLastSubmitted({ type: formData.type, amount: formData.amount, vatRate: formData.vatRate })
       setFormData(prev => ({ ...prev, date: formatLocalDateOnly(new Date()), description: '', amount: '', type: '', vatRate: 0, inputVatDeduction: 'profile_default', file: null }))
       setPeriodisera(false)
-      try { await refreshData(); await refreshFreeUsageCount() }
-      catch { alert('Ändringen är sparad. Uppdatera sidan för att läsa aktuella siffror.') }
-    } catch (error) {
-      alert('Fel: ' + (error instanceof Error ? error.message : 'Ändringen kunde inte sparas.'))
+      await economicAction.refresh(async () => { const status = await refreshDataWithStatus(); await refreshFreeUsageCount(); return status })
+    } catch {
+      economicAction.fail()
     } finally {
+      economicAction.end()
       submitInFlightRef.current = false
       setUploading(false)
     }
   }
 
+  function getCorrectionAvailability(tx: (typeof transactions)[number]) {
+    const verNr = journalMap[tx.id]?.[0]?.ver_nr
+    return actionAvailability({ busy: economicAction.current.busy || correctionYear.busy || correctionReview.loading,
+      blockedReason: !profileContextReady ? 'Företagsprofilen behöver kontrolleras först.'
+        : isYearLocked ? 'Räkenskapsåret är låst för ändringar.'
+        : correctionYear.blocked ? correctionYear.attempt?.outcome.kind === 'unknown'
+          ? 'Kontrollera och avsluta det sparade rättelse- eller årslåsförsöket först.'
+          : correctionYear.error || 'Kontrollera lagringen för rättelser och årslås först.'
+        : !Number.isSafeInteger(verNr) || verNr <= 0 ? 'Originalverifikationen kunde inte identifieras säkert. Läs in bokföringen igen.' : null })
+  }
+  function getEditAvailability() {
+    return actionAvailability({ busy: economicAction.current.busy || correctionYear.busy,
+      blockedReason: !profileContextReady ? 'Företagsprofilen behöver kontrolleras först.' : isYearLocked ? 'Räkenskapsåret är låst för ändringar.' : null })
+  }
   async function handleDelete(tx: any) {
-    if (isYearLocked) return
+    if (getCorrectionAvailability(tx).disabled) return
     if (isSystemManagedTransaction(tx)) {
-      alert(`${describeSystemManagedTransaction(tx)} är systemverifikationer och kan inte korrigeras här.`)
+      showResult(`${describeSystemManagedTransaction(tx)} är systemverifikationer och kan inte korrigeras här.`)
       return
     }
 
     const journal = journalMap[tx.id] || []
     const verNr = journal[0]?.ver_nr
-    const confirmed = confirm(
-      verNr
-        ? `Skapa korrigeringsverifikation VER-? för VER-${verNr}?\n\nDetta nollar ut bokföringen och kan inte ångras.`
-        : `Skapa korrigeringsverifikation för "${tx.description}"?\n\nDetta kan inte ångras.`
-    )
-    if (!confirmed) return
+    const preview = await correctionReview.start({ kind: 'correction', transactionId: tx.id, verNr })
+    if (preview?.blocked) setCorrectionBlocked({ message: preview.blocked, verNr, description: tx.description ?? '' })
+  }
+
+  async function confirmReviewedCorrection() {
+    const draft = correctionReview.review
+    if (!draft || correctionYear.blocked || correctionYear.busy || economicAction.current.busy) return
+    correctionReview.assertCurrent(draft)
+    await runCorrectionYear(draft.input, draft.server.bookings[0].original.description, draft.server)
+    correctionReview.close()
+  }
+
+  async function runCorrectionYear(target: CorrectionYearTarget, description = '', review?: CorrectionReviewPlan) {
+    const ticket = requireProfileContext()
+    setPageResult(null)
     try {
-      const newVerNr = await createCorrectionTransaction(tx.id)
-      alert(`✅ Korrigeringsverifikation VER-${newVerNr} skapad.`)
-      await refreshData()
-    } catch (err: any) {
-      console.error('Fel vid korrigering:', err)
-      if (err instanceof Error && err.name === 'CorrectionBlockedError') {
-        setCorrectionBlocked({ message: err.message, verNr, description: tx.description ?? '' })
-      } else {
-        alert('Kunde inte skapa korrigering: ' + err.message)
+      const result = await correctionYear.run(target, review)
+      requireProfileContext(ticket)
+      if (result.outcome.correctionBlocked && target.kind === 'correction') {
+        setCorrectionBlocked({ message: result.outcome.message, verNr: target.verNr, description })
       }
+      if (result.outcome.kind === 'succeeded') {
+        // The existing refresh rejects stale year scopes. Never apply an old
+        // year's boolean to the selected year after a delayed response.
+        try {
+          const status = await refreshDataWithStatus()
+          requireProfileContext(ticket)
+          if (!status.ok) showResult('Sidan kunde inte uppdateras. Ladda om uppgifterna. Skicka inte åtgärden igen.', 'warning', 'correction')
+        } catch {
+          requireProfileContext(ticket)
+          showResult('Sidan kunde inte uppdateras. Ladda om uppgifterna. Skicka inte åtgärden igen.', 'warning', 'correction')
+        }
+      }
+    } catch {
+      try { requireProfileContext(ticket) } catch { return }
+      showResult('Försöket kunde inte slutföras säkert. Kontrollera det sparade försöket innan du fortsätter.', 'warning')
     }
   }
 
   const handleEdit = (tx: any) => {
-    if (isYearLocked) return
+    if (getEditAvailability().disabled) return
     if (isSystemManagedTransaction(tx)) {
-      alert(`${describeSystemManagedTransaction(tx)} är systemverifikationer och kan inte ändras.`)
+      showResult(`${describeSystemManagedTransaction(tx)} är systemverifikationer och kan inte ändras.`)
       return
     }
 
@@ -824,22 +911,19 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   }
 
   async function handleLockYear() {
+    if (economicAction.current.busy || correctionYear.blocked || correctionYear.busy) return
     const dateBlockReason = yearCloseDateBlockReason(selectedYear)
     if (dateBlockReason) {
-      alert(dateBlockReason)
+      showResult(dateBlockReason)
       return
     }
-    const confirmed = confirm(
-      `Är du säker på att du vill låsa ${selectedYear}?\n\nDetta låser alla verifikationer permanent och kan inte ångras enligt god redovisningssed.`
-    )
-    if (!confirmed) return
-    try {
-      await closeYear(selectedYear)
-      setIsYearLocked(true)
-      await refreshData()
-    } catch (err: any) {
-      alert('Fel vid låsning: ' + err.message)
-    }
+    const confirmed = await confirmation.ask({ title: `Lås bokföringsår ${selectedYear}`,
+      description: `Detta låser alla verifikationer för ${selectedYear} permanent och kan inte ångras enligt god redovisningssed.`,
+      confirmLabel: `Lås bokföringsår ${selectedYear}`, danger: true })
+    if (!confirmed || !confirmation.isCurrent() || economicAction.current.busy || correctionYear.blocked || correctionYear.busy) return
+    const currentDateBlockReason = yearCloseDateBlockReason(selectedYear)
+    if (currentDateBlockReason) { showResult(currentDateBlockReason); return }
+    await runCorrectionYear({ kind: 'yearLock', year: selectedYear })
   }
 
   async function handleFavorite(name: string) {
@@ -860,7 +944,10 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     (!profile?.subscription_end || new Date(profile.subscription_end).getTime() > Date.now())
   const showFreeBanner = !hasActiveSubscription
 
-  if (authLoading) {
+  const authAction = useActionForm('auth', { busyReason: showResetForm ? 'Skickar återställningslänken…' : 'Kontrollerar inloggningen…' })
+  const recoveryAction = useActionForm('recovery', { busy: recoverySaving, busyReason: 'Uppdaterar lösenordet…', validationReason: passwordActionReason(recoveryPassword, recoveryPasswordConfirm) })
+
+  if (authLoading && !authAction.state.busy) {
     return <div className="min-h-screen bg-gray-50 flex items-center justify-center font-bold text-gray-400">Laddar...</div>
   }
 
@@ -894,21 +981,15 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   if (passwordRecoveryMode) {
     return (
       <div className="sl-auth min-h-screen bg-gray-50 flex items-center justify-center p-6">
-        <form
+        <form {...recoveryAction.formProps}
           onSubmit={async (e) => {
             e.preventDefault()
+            if (!recoveryAction.begin(e.currentTarget)) return
             setRecoveryNotice(null)
-            if (recoveryPassword.length < 6) {
-              setRecoveryNotice({ type: 'error', text: 'Lösenordet måste vara minst 6 tecken.' })
-              return
-            }
-            if (recoveryPassword !== recoveryPasswordConfirm) {
-              setRecoveryNotice({ type: 'error', text: 'Lösenorden matchar inte.' })
-              return
-            }
             setRecoverySaving(true)
-            const result = await updatePassword(recoveryPassword)
-            setRecoverySaving(false)
+            let result
+            try { result = await updatePassword(recoveryPassword) }
+            finally { setRecoverySaving(false); recoveryAction.end() }
             if (result.success) {
               setRecoveryNotice({ type: 'success', text: '✓ Lösenordet är uppdaterat! Du kan nu använda appen som vanligt.' })
               setRecoveryPassword('')
@@ -924,15 +1005,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           <h1 className="text-lg font-black uppercase tracking-tighter italic text-gray-800 mb-2">SoloLedger</h1>
           <h2 className="auth-title">Sätt nytt lösenord</h2>
 
-          {recoveryNotice && (
-            <div role={recoveryNotice.type === 'error' ? 'alert' : 'status'} className={`mb-4 rounded-2xl px-4 py-3 text-[11px] font-bold text-left ${
-              recoveryNotice.type === 'error'
-                ? 'bg-red-50 text-red-600 border border-red-200'
-                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-            }`}>
-              {recoveryNotice.text}
-            </div>
-          )}
+          {recoveryNotice && <ResultNotice kind={recoveryNotice.type} message={recoveryNotice.text} receipt={recoveryNotice.type === 'success'} eventKey={recoveryNotice} />}
 
           <label className="auth-label">Nytt lösenord (minst 6 tecken)<input
             type="password"
@@ -952,11 +1025,12 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           /></label>
           <button
             type="submit"
-            disabled={recoverySaving}
-            className="w-full bg-emerald-600 text-white p-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-emerald-700 transition-all shadow-md disabled:opacity-50"
+            disabled={recoveryAction.state.disabled} aria-busy={recoveryAction.state.busy} aria-describedby="recovery-reason"
+            className="sl-action w-full bg-emerald-600 text-white p-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-emerald-700 transition-all shadow-md disabled:opacity-50"
           >
             {recoverySaving ? 'Uppdaterar...' : 'Spara nytt lösenord'}
           </button>
+          <ActionReason state={recoveryAction.state} id="recovery-reason" />
         </form>
       </div>
     )
@@ -982,20 +1056,14 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
                 : 'Logga in'}
           </h2>
   
-          {authNotice && (
-            <div role={authNotice.type === 'error' ? 'alert' : 'status'}
-              className={`mb-4 rounded-2xl px-4 py-3 text-[11px] font-bold text-left ${
-                authNotice.type === 'error'
-                  ? 'bg-red-50 text-red-600 border border-red-200'
-                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-              }`}
-            >
-              {authNotice.text}
-            </div>
-          )}
+          {authNotice && <ResultNotice kind={authNotice.type} message={authNotice.text} receipt={authNotice.type === 'success'} eventKey={authNotice} />}
   
   {showResetForm ? (
-            <form>
+            <form key="reset" {...authAction.formProps} onSubmit={async e => {
+              e.preventDefault()
+              if (!authAction.begin(e.currentTarget)) return
+              try { await resetPassword(email) } finally { authAction.end() }
+            }}>
               <label className="auth-label">E-postadress<input
                 type="email"
                 value={email}
@@ -1010,15 +1078,16 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
               </p>
 
               <button
-                type="button"
-                onClick={() => resetPassword(email)}
-                className="w-full bg-emerald-600 text-white p-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-emerald-700 transition-all shadow-md mb-4"
+                type="submit"
+                disabled={authAction.state.disabled} aria-busy={authAction.state.busy} aria-describedby="auth-reason"
+                className="sl-action w-full bg-emerald-600 text-white p-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-emerald-700 transition-all shadow-md mb-4"
               >
-                Skicka återställningslänk
+                {authAction.state.busy ? 'Skickar…' : 'Skicka återställningslänk'}
               </button>
 
+              <ActionReason state={authAction.state} id="auth-reason" />
               <button
-                type="button"
+                type="button" disabled={authAction.state.busy}
                 onClick={() => { setShowResetForm(false); dismissAuthNotice() }}
                 className="text-[10px] text-gray-400 hover:text-emerald-600 font-black uppercase tracking-wider transition-colors"
               >
@@ -1026,14 +1095,12 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
               </button>
             </form>
           ) : (
-            <form
-              onSubmit={(e) =>
-                handleAuth(e, {
-                  email,
-                  password,
-                  isRegistering,
-                })
-              }
+            <form key="login" {...authAction.formProps}
+              onSubmit={async e => {
+                e.preventDefault()
+                if (!authAction.begin(e.currentTarget)) return
+                try { await handleAuth(e, { email, password, isRegistering }) } finally { authAction.end() }
+              }}
             >
               <label className="auth-label">E-postadress<input
                 type="email"
@@ -1055,7 +1122,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   
               {!isRegistering && (
                 <button
-                  type="button"
+                  type="button" disabled={authAction.state.busy}
                   onClick={() => {
                     setShowResetForm(true)
                     dismissAuthNotice()
@@ -1067,16 +1134,17 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
               )}
   
               <button
-                type="submit"
-                className={`w-full bg-emerald-600 text-white p-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-emerald-700 transition-all shadow-md mb-4 ${
+                type="submit" disabled={authAction.state.disabled} aria-busy={authAction.state.busy} aria-describedby="auth-reason"
+                className={`sl-action w-full bg-emerald-600 text-white p-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-emerald-700 transition-all shadow-md mb-4 ${
                   isRegistering ? '' : 'mt-2'
                 }`}
               >
-                {isRegistering ? 'Registrera dig' : 'Logga in'}
+                {authAction.state.busy ? 'Vänta…' : isRegistering ? 'Registrera dig' : 'Logga in'}
               </button>
   
+              <ActionReason state={authAction.state} id="auth-reason" />
               <button
-                type="button"
+                type="button" disabled={authAction.state.busy}
                 onClick={() => {
                   setIsRegistering(!isRegistering)
                   dismissAuthNotice()
@@ -1101,15 +1169,22 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       onLogout={handleLogout}
       isAdmin={isAdmin}
     >
+      <ConfirmationDialog controller={confirmation} />
+      {correctionReview.error && <p role="alert" className="my-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{correctionReview.error}</p>}
+      {correctionReview.review && <CorrectionReviewDialog draft={correctionReview.review} busy={correctionYear.busy} onBack={correctionReview.close} onConfirm={confirmReviewedCorrection} />}
+      <CorrectionYearRecovery key={`${user.id}:${profileContextKey}`} controller={correctionYear} onResolved={refreshDataWithStatus} warning={currentPageResult?.target === 'correction' ? currentPageResult.text : undefined} onWarningHandled={() => setPageResult(previous => previous?.target === 'correction' ? null : previous)} />
+      <EconomicActionNotice id="bookkeeping-economic-status" state={economicState} detail={currentPageResult?.target === 'economic' ? currentPageResult.text : undefined} />
+      {currentPageResult?.target === 'general' && <ResultNotice kind={currentPageResult.kind} message={currentPageResult.text} />}
+      <fieldset disabled={economicState.busy || correctionYear.busy} className="m-0 min-w-0 border-0 p-0">
       {correctionBlocked && <CorrectionBlockedDialog notice={correctionBlocked}
         onClose={() => setCorrectionBlocked(null)}
         onOpenVatReport={() => { setCorrectionBlocked(null); setActiveTab('moms') }} />}
       {showLimitPaywall && <PremiumQuotaDialog user={user} onClose={() => setShowLimitPaywall(false)} />}
 
-      <SieImportModal
+      <SieImportModal key={`sie-import:${user.id}:${profileContextKey}`}
         isOpen={showSieImport}
         onClose={() => setShowSieImport(false)}
-        refreshData={refreshData}
+        refreshData={refreshBookkeepingAfterCustomerInvoice}
         userId={user.id}
         profile={profile}
         onLimitReached={() => {
@@ -1211,6 +1286,11 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   </div>
 </div>
 
+      {activeTab !== 'inventarier' && <PurchaseBookingRecovery pending={purchaseBooking.pending} error={purchaseBooking.error}
+        ready={purchaseBooking.ready} busy={uploading || economicState.busy} onRefresh={purchaseBooking.refresh}
+        onClose={purchaseBooking.pending?.kind === 'foreign' ? () => { void runForeignPurchase(true, undefined, true).catch(error => { if (purchaseBooking.isCurrent()) showResult(error.message, 'warning', 'economic') }) } : undefined}
+        onResume={() => { if (purchaseBooking.pending?.kind === 'asset') setActiveTab('inventarier'); else void resumeForeignPurchase() }} />}
+
       {activeTab === 'dashboard' && bookingOwnerLoaded === user.id && pendingBooking && pendingBooking.userId === user.id && (
         <div role="status" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
           <p className="font-bold">Ett bokningsförsök behöver bekräftas</p>
@@ -1245,8 +1325,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
             activeModal={activeModal}
           />
       )}
-      {activeTab === 'sakert-uttag' ? null : activeTab === 'dashboard' ? (
-        <>
+      <div key={user.id} hidden={activeTab !== 'dashboard'}>
           {isYearLocked && (
             <div className="flex items-center gap-3 bg-amber-50 border-2 border-amber-300 rounded-[2rem] px-6 py-4 mb-4 shadow-sm animate-in fade-in duration-200">
               <span className="text-xl">🔒</span>
@@ -1282,14 +1361,18 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           )}
 
           <div id="transaction-form-section">
+            {periodizedReview.error && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{periodizedReview.error}</p>}
+            {ordinaryReview.error && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{ordinaryReview.error}</p>}
             {bookingStorageError && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-red-800">{bookingStorageError}</p>}
             {!pendingBooking && retainedBookingAttachment?.userId === user.id && (
               <p className="mb-3 text-sm text-gray-700">Bilagan från det avvisade försöket följer med nästa bokning. En ny vald fil ersätter den. <button type="button" onClick={() => setRetainedBookingAttachment(null)} className="underline">Ta bort sparad bilaga</button></p>
             )}
-            <fieldset disabled={Boolean(pendingBooking || bookingStorageError || bookingOwnerLoaded !== user.id)} className="min-w-0">
+            <fieldset disabled={Boolean(pendingBooking || bookingStorageError || bookingOwnerLoaded !== user.id || !purchaseBooking.ready || purchaseBooking.pending)} className="min-w-0">
             <TransactionForm
               userId={user.id}
               onUploadAttachment={handleFileUpload}
+              onClearAttachmentDraft={() => { setRetainedBookingAttachment(null); uploadedOrdinaryFile.current = null; uploadedForeignFile.current = null }}
+              hasRetainedAttachmentDraft={retainedBookingAttachment?.userId === user.id}
               vatStatus={profile?.vat_status ?? 'unknown'}
               domesticSalesVatTreatment={
                 profile?.domestic_sales_vat_treatment ?? 'unknown'
@@ -1302,13 +1385,24 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
               isYearLocked={isYearLocked}
               editingId={editingId}
               editingBooked={editingBooked}
-              uploading={uploading}
+              uploading={uploading || ordinaryReview.loading || periodizedReview.loading || foreignReview.loading}
+              reviewing={ordinaryReview.loading || periodizedReview.loading || foreignReview.loading}
+              externalBusy={economicState.busy || correctionYear.busy}
+              externalStatusId={economicState.busy ? 'bookkeeping-economic-status' : undefined}
+              externalBlockReason={economicState.busy || correctionYear.busy ? 'En åtgärd pågår. Vänta tills den är klar.'
+                : !profileContextReady ? 'Företagsprofilen behöver kontrolleras först.'
+                : pendingBooking ? 'Återuppta samma sparade bokningsförsök först.'
+                : bookingStorageError ? 'Bokningslagringen behöver kontrolleras först.'
+                : bookingOwnerLoaded !== user.id || !purchaseBooking.ready ? 'Kontrollera sparade bokningsförsök innan du fortsätter.'
+                : purchaseBooking.pending ? 'Återuppta samma sparade köpförsök först.' : null}
               periodisera={periodisera}
               setPeriodisera={setPeriodisera}
               periodMonth={periodMonth}
               setPeriodMonth={setPeriodMonth}
               onSubmit={handleAddTransaction}
               onVatV2Submit={handleVatV2RuntimeBooking}
+              onForeignDraftChange={setForeignDraftKey}
+              foreignBookingGeneration={foreignBookingGeneration}
               onCancelEdit={cancelEdit}
               lastSubmitted={lastSubmitted}
               onSaveFavorite={handleFavorite}
@@ -1324,8 +1418,21 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
               onOpenChart={() => setActiveTab('kontoplan')}
             />
             </fieldset>
+            {foreignReview.error && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{foreignReview.error}</p>}
+            {foreignReview.review && <ForeignBookingReview draft={foreignReview.review} busy={uploading}
+              onBack={() => { if (!submitInFlightRef.current) foreignReview.close() }}
+              onConfirm={async () => { try { await runForeignPurchase(false, foreignReview.review!) } catch (error) { if (purchaseBooking.isCurrent()) showResult(error instanceof Error ? error.message : 'Köpets resultat kunde inte bekräftas.', 'warning', 'economic') } }} />}
+            {periodizedReview.review && <PeriodizedBookingReview draft={periodizedReview.review} busy={uploading}
+              onBack={() => { if (!submitInFlightRef.current) periodizedReview.close() }}
+              onConfirm={() => runStandardBooking(false, periodizedReview.review!)} />}
+            {ordinaryReview.review && <OrdinaryBookingReview draft={ordinaryReview.review} busy={uploading}
+              onBack={() => { if (!submitInFlightRef.current) ordinaryReview.close() }}
+              onConfirm={() => runStandardBooking(false, ordinaryReview.review!)} />}
           </div>
 
+      </div>
+      {activeTab === 'sakert-uttag' ? null : activeTab === 'dashboard' ? (
+        <>
           {transactionHistoryError && (
             <div className="bg-red-50 border-2 border-red-200 rounded-[2rem] px-6 py-5 mb-4 shadow-sm">
               <p className="text-[11px] font-black uppercase tracking-widest text-red-700">
@@ -1365,6 +1472,8 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     selectedYear={selectedYear}
     onEdit={handleEdit}
     onDelete={handleDelete}
+    getCorrectionAvailability={getCorrectionAvailability}
+    getEditAvailability={getEditAvailability}
     onFavorite={handleFavorite}
   />
 ) : null}        </>
@@ -1396,10 +1505,14 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       ) : activeTab === 'leverantorsskulder' ? (
         <SupplierYearEndPanel key={`${user.id}:${selectedYear}:${profileContextKey}`}
           owner={user.id} selectedYear={selectedYear} isYearLocked={isYearLocked||!accountingDataReady} accountingReady={accountingDataReady}
+          externalBusy={economicState.busy || correctionYear.busy}
+          externalActionReason={!profileContextReady ? 'Företagsprofilen behöver kontrolleras först.' : null}
           onUploadAttachment={handleFileUpload} onBookkeepingChanged={refreshBookkeepingAfterCustomerInvoice}
           onOpenBookkeeping={year=>{setSelectedYear(year);setActiveTab('dashboard')}}/>
       ) : activeTab === 'inventarier' ? (
         <FixedAssetsPanel
+          owner={user.id}
+          onOpenForeignPurchase={() => setActiveTab('dashboard')}
           key={`${user.id}:${selectedYear}`}
           verifyProfile={verifyProfile}
           selectedYear={selectedYear}
@@ -1411,7 +1524,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           paymentAccountRolesError={paymentAccountRoles.error}
           onRefreshPaymentAccountRoles={paymentAccountRoles.reload}
           onOpenPaymentAccountSettings={() => setActiveTab('profil')}
-          onBookkeepingChanged={refreshData}
+          onBookkeepingChanged={refreshBookkeepingAfterCustomerInvoice}
         />
       ) : activeTab === 'moms' ? (
         <SubscriptionGuard
@@ -1445,7 +1558,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           profile={profile} 
           onProfileUpdate={(updated) => setProfile(updated)} 
           onUpdatePassword={updatePassword}
-          onBookkeepingChanged={refreshData}
+          onBookkeepingChanged={refreshBookkeepingAfterCustomerInvoice}
           kontoplan={kontoplan}
           kontoplanLoading={kontoplanLoading}
           kontoplanLoaded={kontoplanLoaded}
@@ -1484,7 +1597,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
             initialGuideOpenDetails={neGuideRestore?.scope === yearEndScope ? neGuideRestore.openDetails : undefined}
             selectedYear={selectedYear}
             isYearLocked={isYearLocked}
-            externalYearCloseBlockReason={yearCloseDateBlockReason(selectedYear) ?? customerInvoiceYearCloseBlocker}
+            externalYearCloseBlockReason={correctionYear.blocked ? 'Kontrollera det sparade försöket för rättelse eller årslås innan du fortsätter.' : yearCloseDateBlockReason(selectedYear) ?? customerInvoiceYearCloseBlocker}
             onLockYear={handleLockYear}
           />
           </AccountingDataBoundary>
@@ -1502,6 +1615,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         </SubscriptionGuard>
       )}
       </AccountingDataBoundary>
+      </fieldset>
     </Layout>
   )
 }

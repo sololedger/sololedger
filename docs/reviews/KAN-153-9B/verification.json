@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "capturedAt": "2026-12-29T08:21:33.799Z",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "fixedPinsUnchanged": {
+    "productionRevision": "'74af580db7f8367848c71a8c220d64c52e65fc0c'",
+    "productionTree": "'cf36e813d4daf649884e421e1551a21d632f18cb'",
+    "manifestHash": "'c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3'",
+    "protectedFileCount": "358",
+    "kan122": "'supabase/migrations/20261031133758_kan122_closed_year_boundary.sql'",
+    "kan122Hash": "'ccea0bda6cad36470d81a1dfcf8613933eaf2c123525240ec5970863b0cf01de'",
+    "migration": "'supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql'",
+    "kan124Hash": "'b7bef556583827457303d6a129e0c618ef2de984378645b7e38d03f2d97d5e90'",
+    "requiredMigration": "'supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql'",
+    "requiredMigrationHash": "'1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d'"
+  },
+  "serverChecks": 118,
+  "legacyChecks": 119,
+  "strictChangedAndMissingBaselineFiles": 358,
+  "preservedUnchangedFiles": 740,
+  "expectedChangedFiles": [
+    "docs/PRODUCT-INTEGRITY.md",
+    "PROJECT_STATE.md",
+    "scripts/check-kan124-product-integrity.mjs"
+  ],
+  "syntaxChecks": "PASS: node --check on checker and new test",
+  "trackedDiffCheck": "PASS: git diff --check",
+  "newFileWhitespaceCheck": "PASS: raw text assertion (git --no-index returned 1 for an added file without whitespace findings)",
+  "sandboxFirstAttempts": "Both stopped at junction creation with EPERM; unchanged assertions passed outside sandbox with approved execution permission",
+  "realRegistryEmpty": true,
+  "stagedFiles": [],
+  "realCandidateApproval": false,
+  "permanentReferenceTransition": false,
+  "fullRegression": false,
+  "databaseConnection": false,
+  "productSqlEdgeChanges": false,
+  "adminFlag": "Untouched; not reverified; remains off according to prior evidence",
+  "kan127": "Paused",
+  "next": "Await separate GO for 9C",
+  "bindings": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "sha256": "9bac8e0d1c25bc2518dddab19ee371a22d3316d80244b925d46f1df19a3b8e0a"
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "sha256": "c515ee98527bfa0f5fcda0bae98c673eb8a5888bf69d9fa4f8e93731408b4a73"
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "sha256": "444f0ef0c2ddfd0206d5b14663a1de590593f764ebde7164bfcfdfd625ec1980"
+    },
+    {
+      "path": "scripts/product-candidate-approvals.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "docs/PRODUCT-INTEGRITY.md",
+      "sha256": "daf3c3a57b91d1ec903640fc78c399cc45ea6b31624921e9f8f176be8d7b6a57"
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "d3c42a1b35bc1018939b8052aa3728fe1b9246ab1ea43fee96c6dbe11c1fbeeb"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9B/README.md",
+      "sha256": "51796d27897d98cdda3e7770c34e3e3952a9cd1d2390c13f56af3adc7f0a0987"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9B/server-mechanism.json",
+      "sha256": "b0fb0cdfb90135af7851757658c7f7785275d24cd52e1284b5e240d85523d287"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9B/legacy-mechanism.json",
+      "sha256": "539bcb0808e3a184604a6d8899b0c32c29deb0af3d9a38c11c48354febc483e3"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9B/ordinary-mode.json",
+      "sha256": "b6053124fe238a966e4d4187f5594ec4e02b5ba879aa7464f935fbdeb64ead23"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9B/preservation-before.json",
+      "sha256": "d45a5e324ad5ccac93791d752cf98ac99665ff3a8dced3140d77ce4393817ea7"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9B/preservation-after.json",
+      "sha256": "e73311f5b9ce903bad7df78220428c4667902f4e1c8faacd90417d86d9f0e6f2"
+    }
+  ]
+}

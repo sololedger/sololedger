@@ -28,13 +28,23 @@ const handler=(await transform(pageSource.slice(pageSource.indexOf('  async func
 // Verify the actual page's only report action remains local navigation.
 assert.match(pageSource,/onOpenVatReport=\{\(\) => \{ setCorrectionBlocked\(null\); setActiveTab\('moms'\) \}\}/)
 const fixture=`import {useState} from 'react';import {createRoot} from 'react-dom/client';import Dialog from './src/components/CorrectionBlockedDialog';
-window.calls=[];window.refreshes=0;window.report=0;function App(){const [notice,setCorrectionBlocked]=useState(null);
+window.calls=[];window.refreshes=0;window.report=0;function App(){const [notice,setCorrectionBlocked]=useState(null);const[result,setResult]=useState(null);
 const journalMap={'synthetic':[{ver_nr:3}]},isYearLocked=false,isSystemManagedTransaction=()=>false,describeSystemManagedTransaction=()=>'';
 const getUserId=async()=>{};const supabase={rpc:async(name,args)=>{window.calls.push({name,args});return window.result}};
 const refreshData=async()=>{window.refreshes++};
+const refreshDataWithStatus=async()=>{await refreshData();return{ok:true}},requireProfileContext=()=>true,economicAction={current:{busy:false}};
+const setPageResult=()=>{},showResult=message=>setResult({kind:"unknown",message});
+const getCorrectionAvailability=()=>({disabled:false}); // Actual guard paths are covered by 4B/3F.1 browser fixtures.
+// Dedicated 3F tests exercise the real durable controller/token-bound service.
+// This legacy fixture keeps its original KAN124 service/dialog contract scope.
+const correctionReview={loading:false,start:async target=>{await runCorrectionYear(target,'Syntetisk bokning')}};
+const correctionYear={blocked:false,busy:false,run:async target=>{
+let outcome;try{const nr=await createCorrectionTransaction(target.transactionId);outcome={kind:'succeeded',message:'Rättelsen är bokförd. VER-'+nr+'.'}}
+catch(e){outcome=e.name==='CorrectionBlockedError'?{kind:'rejected',message:e.message,correctionBlocked:true}:{kind:'unknown',message:'Resultatet av rättelsen är okänt.'}}
+setResult(outcome);return{outcome}}};
 ${service}
 ${handler}
-return <><button id="correct" onClick={()=>handleDelete({id:'synthetic',description:'Syntetisk bokning'})}>Korrigera</button><button>Bakgrund</button>{notice&&<Dialog notice={notice} onClose={()=>setCorrectionBlocked(null)} onOpenVatReport={()=>{setCorrectionBlocked(null);window.report++}}/>}</>}
+return <><button id="correct" onClick={()=>handleDelete({id:'synthetic',description:'Syntetisk bokning'})}>Korrigera</button><button>Bakgrund</button>{result&&<output data-result={result.kind}>{result.message}</output>}{notice&&<Dialog notice={notice} onClose={()=>setCorrectionBlocked(null)} onOpenVatReport={()=>{setCorrectionBlocked(null);window.report++}}/>}</>}
 createRoot(document.getElementById('root')).render(<App/>);`
 const bundled=await build({stdin:{contents:fixture,loader:'tsx',resolveDir:process.cwd()},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'}})
 const css=await postcss([tailwindcss()]).process(fs.readFileSync('src/app/globals.css','utf8').replace('@import "tailwindcss";','@import "tailwindcss" source(none);\n@source "./src/components/CorrectionBlockedDialog.tsx";'),{from:path.resolve('kan125-ui.css')})
@@ -59,7 +69,7 @@ try{
    await expect(dialog).toContainText(error.message.split(' Öppna momsrapporten för perioden')[0].replace(/ Inget har bokförts\.$/,''))
    await expect(dialog).toContainText('Ingen ny verifikation har skapats och inget verifikationsnummer har förbrukats.')
    await expect(dialog.getByRole('heading',{name:'Rättelsen har stoppats'})).toBeFocused();assert.equal(await dialog.evaluate(e=>e.scrollTop),0)
-   assert.deepEqual(dialogs.map(d=>d.type),['confirm'],'No browser rejection alert')
+   assert.deepEqual(dialogs,[],'No browser confirmation or rejection alert in the prepared lifecycle fixture')
    assert.equal(await page.evaluate(()=>window.calls.length),1)
    assert.equal(await page.evaluate(()=>window.refreshes),0,'No false success refresh')
    const box=await dialog.boundingBox();assert(box.x>=0&&box.x+box.width<=width)
@@ -81,14 +91,14 @@ try{
   await page.evaluate(()=>{window.calls=[];window.result={data:{success:true,ver_nr:44},error:null}})
   await page.getByRole('button',{name:'Korrigera',exact:true}).click()
   await expect.poll(()=>page.evaluate(()=>window.refreshes)).toBe(1)
-  assert.equal(dialogs[1].message,'✅ Korrigeringsverifikation VER-44 skapad.')
+  await expect(page.locator('[data-result="succeeded"]')).toContainText('VER-44')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   assert.deepEqual(await page.evaluate(()=>window.calls),[{name:'create_correction_transaction_atomic',args:{p_original_tx_id:'synthetic'}}])
   // Generic errors must not claim known atomic VAT rejection.
   dialogs.length=0;await page.evaluate(()=>window.result={data:null,error:{message:'Other rejection'}})
   await page.getByRole('button',{name:'Korrigera',exact:true}).click()
-  await expect.poll(()=>dialogs.length).toBe(2)
-  assert.match(dialogs[1].message,/Kunde inte skapa korrigering/)
+  await expect(page.locator('[data-result="unknown"]')).toContainText('okänt')
+  assert.equal(dialogs.length,0,'No false rejection alert')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   assert.deepEqual(errors,[])
   checks+=2;await page.close()
