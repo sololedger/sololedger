@@ -1,6 +1,12 @@
+# Aktuell permanent integritetsreferens – KAN-153 9F.6
+
+Exakt övergångsförslag 3adc659ace6107ad166361979067193bb6d45f79f77387ed7a0dbafa6887aaaf uttryckligen godkänt av projektledaren. Ny produktcheckpoint `66e0434b2dd85959aafdb8e81ef739f6161da630`, träd `5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc`, manifest `eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f`, **446 skyddade filer och 99 aktiva migrationer**. Samtliga tidigare 445 skyddade sökvägar och KAN-122/124/145-lås bevaras. Enbart godkänd exakt CR-komplettering har tillkommit; V3:s append-regel och validerings-/godkännandelogik är oförändrade. Inget kandidatgodkännande har skapats; register ska förbli exakt tomt. [9F.6-underlag](reviews/KAN-153-9F6/README.md).
+
+Följande tidigare fasta referens och underlag bevaras som historik.
+
 # Produktintegritet – godkänd referens och tillfälliga kandidater
 
-## Permanent referens – KAN-153 9E
+## Historisk permanent referens – KAN-153 9E
 
 Projektledaren slutgodkände hela 9D (140/140 ordinarie prov, hela KAN-141, TypeScript, full produktionsbuild och skrivskyddsprov) och gav uttryckligt GO för lokal produktcheckpoint och separat permanent referensövergång. Lint kvarstår som accepterad FAIL: 43 historiska fel/118 varningar. Detta är en lokal referens, ingen publicering.
 

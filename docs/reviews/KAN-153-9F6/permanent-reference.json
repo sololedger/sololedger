@@ -1,0 +1,65 @@
+{
+  "productCommit": "66e0434b2dd85959aafdb8e81ef739f6161da630",
+  "productTree": "5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc",
+  "manifestSha256": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f",
+  "protectedFiles": 446,
+  "migrations": 99,
+  "previous": {
+    "revision": "08976d7ebecb11ab983defe2b76c6b046ddb9d22",
+    "tree": "ad2551b049692707eb4184a3522892683de4ba64",
+    "hash": "2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e"
+  },
+  "changes": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "replacements": [
+        {
+          "before": "productionRevision='08976d7ebecb11ab983defe2b76c6b046ddb9d22'",
+          "after": "productionRevision='66e0434b2dd85959aafdb8e81ef739f6161da630'"
+        },
+        {
+          "before": "productionTree='ad2551b049692707eb4184a3522892683de4ba64'",
+          "after": "productionTree='5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc'"
+        },
+        {
+          "before": "manifestHash='2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e'",
+          "after": "manifestHash='eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f'"
+        },
+        {
+          "before": "protectedFileCount=445",
+          "after": "protectedFileCount=446"
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "replacements": [
+        {
+          "before": "const protectedFileCount=445",
+          "after": "const protectedFileCount=446"
+        },
+        {
+          "before": "assert.equal(original.baselineFiles.size,445)",
+          "after": "assert.equal(original.baselineFiles.size,446)"
+        },
+        {
+          "before": "2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e",
+          "after": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f"
+        },
+        {
+          "before": "ad2551b049692707eb4184a3522892683de4ba64",
+          "after": "5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc"
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "replacements": [
+        {
+          "before": "2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e",
+          "after": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f"
+        }
+      ]
+    }
+  ]
+}
