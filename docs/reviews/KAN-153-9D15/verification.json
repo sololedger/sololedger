@@ -1,0 +1,303 @@
+{
+  "stage": "KAN-153 9D.15",
+  "status": "PARTIAL",
+  "aggregate9D": "NOT_APPROVED; KAN141 remains FAIL",
+  "completedAt": "2026-12-30T14:07:37.863Z",
+  "manifestSha256": "a807df38a4e99dec32247e72b454d475555357125c64b4f7b4a7597b37ce7ab5",
+  "approval": {
+    "registeredBeforeRegistryWriteAt": "2026-12-30T14:02:54.852Z",
+    "source": "Explicit project-owner GO KAN-153 9D.15 for this exact digest; actual activation, no extension",
+    "approval": {
+      "manifestSha256": "a807df38a4e99dec32247e72b454d475555357125c64b4f7b4a7597b37ce7ab5",
+      "approvedAt": "2026-12-30T14:02:54.852Z",
+      "expiresAt": "2026-12-31T14:02:54.852Z"
+    },
+    "maxHours": 24,
+    "registryWriteCompletedAt": "2026-12-30T14:02:54.853Z",
+    "revokedAt": "2026-12-30T14:04:21.071Z",
+    "autoExtended": false,
+    "originalRegistryBytesRestored": true,
+    "registry": "EMPTY"
+  },
+  "results": {
+    "ordinary": {
+      "pass": 140,
+      "fail": 0,
+      "reused": 140,
+      "rerun": 0,
+      "evidence": "docs/reviews/KAN-153-9D14/reuse-results.json"
+    },
+    "kan141": {
+      "status": "FAIL",
+      "fullCandidateCommandInvoked": true,
+      "completedProductFlow": false,
+      "attempts": 1,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-kan141-client.mjs",
+        "--candidate",
+        "docs/reviews/KAN-153-9D14/candidate-manifest.json"
+      ],
+      "receipt": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/kan141.json",
+      "failure": {
+        "classification": "TEST_SELECTOR_AMBIGUITY",
+        "file": "scripts/test-kan141-client.mjs",
+        "line": 106,
+        "selector": "getByText(/SYN-141 är obetald/)",
+        "observed": "Strict-mode violation: both an explanatory div and p#ne-lock-reason[role=status] contain the same expected unpaid-invoice text.",
+        "productDefect": "NOT_ESTABLISHED",
+        "laterAssertions": "NOT_REACHED; no successful end-to-end KAN-141 claimed",
+        "fixApplied": false,
+        "rerun": false,
+        "next": "Separate GO required for a focused locator correction and subsequent exact-candidate verification."
+      }
+    },
+    "typeScript": "REUSED_PASS",
+    "productionBuild": "REUSED_FULL_PASS",
+    "writeProtection": "REUSED_PASS",
+    "offlineSmoke": "REUSED_PASS_3_OF_3",
+    "lint": {
+      "status": "FAIL",
+      "errors": 43,
+      "warnings": 118,
+      "acceptedWithinKAN153": true,
+      "rerun": false
+    },
+    "mechanismMigrationIntegration": "PRIOR_ACCEPTED_EVIDENCE_REUSED"
+  },
+  "integrity": {
+    "before": "PASS_FULL_CHAIN_EMPTY_REGISTRY",
+    "activated": "PASS_REAL_OWNER_APPROVED_GATE",
+    "afterWhileActive": "PASS_FULL_CHAIN_AND_REAL_GATE",
+    "afterRevocation": "PASS_FULL_CHAIN_AND_REAL_DENIAL",
+    "direct": 713,
+    "chained": 2905,
+    "frozenPinsChecked": 2908,
+    "changedFrozenFiles": [],
+    "fixedBasesAndMigrationLocks": "PRESERVED",
+    "kan153Migrations": 21,
+    "actualDenial": "Candidate has no project-owner approval"
+  },
+  "isolation": {
+    "sameOfficialMxcProfile": true,
+    "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+    "managedProxyPresent": true,
+    "previousVerifiedNetworkEvidenceReused": true,
+    "newNetworkProbes": false,
+    "acceptedUdpV6PacketTraceLimitRetained": true,
+    "allOwnJobsExited": true,
+    "processes": {
+      "capturedAt": "2026-12-30T14:05:51.1415101Z",
+      "ownMarkers": [],
+      "loopback3169": [],
+      "scope": "Read-only task/profile process markers and loopback listener; no process terminated",
+      "jobs": "All own official per-command MXC jobs have exited"
+    }
+  },
+  "orchestratorNote": {
+    "issue": "ReferenceError finalActive is not defined in last console.log; correct variable name in runner is activeFinal.",
+    "timing": "After successful final active check, revocation, full empty-registry check, real denial, closure.json, progress.json and session.json were written.",
+    "impact": "Final console summary only; no safety step skipped. Saved receipts and all frozen bytes were directly rechecked without rerun.",
+    "runnerModified": false
+  },
+  "scope": {
+    "candidateBoundFilesChanged": 0,
+    "projectState": "PRESERVED_FROZEN; current final status recorded only in this new unbound report",
+    "newReportsOnly": true,
+    "manifestRenewed": false,
+    "databaseConnections": 0,
+    "ordinaryTypecheckBuildSafetyReruns": 0,
+    "commitPushDeployJira": false,
+    "admin": "OFF_PRIOR_EVIDENCE_UNCHANGED",
+    "kan127": "PAUSED",
+    "stage9E": "NO_GO",
+    "next": "Separate project-owner GO; no automatic fix, activation or 9E"
+  },
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/setup.mjs",
+      "sha256": "fab2a50883a825c3da95c7ed3e95e567376dada7afe137d449e82a1f8d23bc9d",
+      "bytes": 2975
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/run-final.mjs",
+      "sha256": "8fdd4ef454b9ceee622c8308be6c6870692a7c94649f223485ebffe34b7e828d",
+      "bytes": 9895
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/inner-runtime.mjs",
+      "sha256": "fe56e067750c7f5e986606daa6395583cb8792c31785cd93bdd2042dfebd1184",
+      "bytes": 849
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/frozen-inputs.json",
+      "sha256": "37641a98f57c6de971c9a0e4909d53682f4f398215f63be26885bd34eee37715",
+      "bytes": 494801
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/authority.json",
+      "sha256": "e431cd4b944315f1e228897ee36a9b26d68cc8ee867502df655be554be56778c",
+      "bytes": 627
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/runtime.json",
+      "sha256": "ade178afe398dbc46c42940d586c49056731a673c8bde7cc76ac0d824ef8bcb7",
+      "bytes": 371
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/activation-window.json",
+      "sha256": "82288456ef945202098ac569e5d340fdc13b4d57504d3a60a7c38b56ca58786b",
+      "bytes": 397
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/activation.json",
+      "sha256": "c408b10ab45a51f63ad14f7e529617fa1d99ec34c1ef3ce2045d6ea54c14358c",
+      "bytes": 361
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/revocation.json",
+      "sha256": "834902f9d7681e11ad28694badbd8ffe5fe99f7f489bf074f9cc5fc891b5b320",
+      "bytes": 307
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/closure.json",
+      "sha256": "0c46c0d74186507b208d0b7a3e98a172862fa88aa8914bc15c06a91e612397ce",
+      "bytes": 5739
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/controlled-stop.json",
+      "sha256": "c0f878a30514a9d058abfad6a63fbe8b596e968b58b0e6089ba9e1c36df50641",
+      "bytes": 542
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/progress.json",
+      "sha256": "8e4a759c4bb3320ac628fc0f67726c343cca0a71f1e15c3a60192ac6ae71ab40",
+      "bytes": 5596
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/session.json",
+      "sha256": "acda5531675da6e486ce52fb3b942713112542c0e62af931764510ef42e2085d",
+      "bytes": 188
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/process-before.json",
+      "sha256": "0b2cdb876b50c2e3382cc4150b687585afa41ff25d2eec09c3540a7746e14a29",
+      "bytes": 197
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/process-closure.json",
+      "sha256": "a3a5c513ab0185157a24dd0ac18a37f632746dd0dbd895d0a10347dfb10ae74c",
+      "bytes": 261
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/approval-registry.before.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "bytes": 3
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/isolated-runtime.json",
+      "sha256": "b7d45ec4fed168a4065464aa1e473d83a5af10642fec0422e8971098a0c50a6a",
+      "bytes": 584
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/isolated-runtime.stdout.log",
+      "sha256": "9ea5e2878610d7adfdc004d684a975f989318a74e7f9ee1b09408f68f4523b21",
+      "bytes": 235
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/isolated-runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/preflight-empty.json",
+      "sha256": "f66142bca2701b2c6bcb3cc88ff7b0dc3ad3ef84de970469a95f44babee53ff8",
+      "bytes": 511
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/preflight-empty.stdout.log",
+      "sha256": "407182dc9aa040c47d440f79712c3c0154ae86d787e2f44cd7ea93eadb78d9fa",
+      "bytes": 609
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/preflight-empty.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/activated-integrity.json",
+      "sha256": "a5832a64b24b7f2c004f3e093150fe9c31ac97c5a0e590ec30f5c83b1fabcf10",
+      "bytes": 530
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/activated-integrity.stdout.log",
+      "sha256": "f178d7a0ccfe3c79daf1d63cd4339ddf3fcc7b1dc525c11c1fd495550189e485",
+      "bytes": 623
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/activated-integrity.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/kan141.json",
+      "sha256": "fecd47775d723a44f8b4d2128aea69ecb005cd6e20ec7a5556558162e69fdffd",
+      "bytes": 527
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/kan141.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/kan141.stderr.log",
+      "sha256": "b62864fdc71f38c82462c855e0fe41a9e26323701da7b35d6959c88dcda9012a",
+      "bytes": 2420
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/final-active.json",
+      "sha256": "f4eedaa898e5a6526fd713dd60b415b5db86f84ecca85f864223e02664faa5ec",
+      "bytes": 509
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/final-active.stdout.log",
+      "sha256": "f178d7a0ccfe3c79daf1d63cd4339ddf3fcc7b1dc525c11c1fd495550189e485",
+      "bytes": 623
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/final-active.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/final-empty.json",
+      "sha256": "a71af7c4f9abf31cb582a6f8fa8c9f18677bfa993cc990a7dd360a37f84af9f1",
+      "bytes": 499
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/final-empty.stdout.log",
+      "sha256": "407182dc9aa040c47d440f79712c3c0154ae86d787e2f44cd7ea93eadb78d9fa",
+      "bytes": 609
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/final-empty.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/real-denial.json",
+      "sha256": "c89fb3c81a562c5d755f20c4d838ce3843894f4bacdbae9820fc51fd70140f44",
+      "bytes": 554
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/real-denial.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e563c5d3-9215-4e70-b3ea-1291897d1439/real-denial.stderr.log",
+      "sha256": "456f56a98d8b4f585218220f560c9a6eeed1dde806c6be6469b4d49c9e967ff5",
+      "bytes": 887
+    }
+  ]
+}

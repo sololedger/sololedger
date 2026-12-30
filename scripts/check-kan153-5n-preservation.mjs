@@ -1,0 +1,16 @@
+import assert from'node:assert/strict'
+import fs from'node:fs'
+import{createHash}from'node:crypto'
+import{read,q,evidence,saveNew,m}from'./kan153-5n-db.mjs'
+const prep=JSON.parse(fs.readFileSync(process.argv[2])),prior=JSON.parse(fs.readFileSync(prep.dataBefore)),dir=evidence('preservation')
+assert.deepEqual(read(prior.dataSql)[0],prior.hashes)
+const catalog=read(`SELECT jsonb_build_object('constraints',(SELECT jsonb_agg(jsonb_build_object('table',conrelid::regclass::text,'name',conname,'definition',pg_get_constraintdef(oid)) ORDER BY conrelid::regclass::text,conname) FROM pg_constraint WHERE connamespace='public'::regnamespace),'indexes',(SELECT jsonb_agg(to_jsonb(x)) FROM pg_indexes x WHERE schemaname='public'),'policies',(SELECT jsonb_agg(to_jsonb(x)) FROM pg_policies x WHERE schemaname IN ('public','storage')),'tableRights',(SELECT jsonb_agg(jsonb_build_object('name',relname,'rls',relrowsecurity,'acl',relacl::text)) FROM pg_class WHERE relnamespace='public'::regnamespace AND relkind='r'),'triggers',(SELECT jsonb_agg(pg_get_triggerdef(t.oid)) FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid WHERE c.relnamespace='public'::regnamespace AND NOT t.tgisinternal));`)[0]
+assert.deepEqual(catalog,JSON.parse(fs.readFileSync(prep.catalogBefore)))
+const oldFunctions=JSON.parse(fs.readFileSync(prep.functionsBefore)),now=read("SELECT jsonb_agg(jsonb_build_object('signature',oid::regprocedure::text,'definition',pg_get_functiondef(oid),'acl',proacl::text) ORDER BY oid::regprocedure::text) FROM pg_proc WHERE pronamespace='public'::regnamespace AND prokind='f';")[0]
+const changedFunctions=['create_customer_invoice_atomic_core_kan153_3e','record_customer_invoice_payment_atomic_core_kan153_3e','settle_customer_invoice_receivable_atomic_core_kan153_3e','undo_customer_invoice_payment_atomic_core_kan153_3e']
+for(const f of oldFunctions){const n=now.find(n=>n.signature===f.signature);assert(n,f.signature);assert.equal(n.acl,f.acl);if(!changedFunctions.some(name=>f.signature.startsWith(name+'(')))assert.equal(n.definition,f.definition,f.signature)}
+const manifest=JSON.parse(fs.readFileSync('coverage/kan153-5N/start/manifest.json')),changed=[],allowed=['src/components/CustomerInvoicesPanel.tsx','src/lib/accountingService.ts','src/lib/invoiceBookingAttempt.ts','Architecture.md','PROJECT_STATE.md']
+for(const[original,hash]of Object.entries(manifest)){const p=original.replaceAll('\\','/');assert(fs.existsSync(p),p+' missing');if(createHash('sha256').update(fs.readFileSync(p)).digest('hex')!==hash){changed.push(p);assert(allowed.includes(p),p+' changed outside scope')}}
+const beforeUi='coverage/kan153-5L1/start/files/'
+for(const p of allowed.slice(0,3))assert.equal(createHash('sha256').update(fs.readFileSync(beforeUi+p)).digest('hex'),(manifest[p]??manifest[p.replaceAll('/','\\')]),'Lint comparison preimage must match actual session start')
+saveNew(dir+'/result.json',{status:'PASS',identity:m,historicalPublicTables:Object.keys(prior.hashes).length,earlierFilesPreserved:Object.keys(manifest).length,changed,oldFunctions:oldFunctions.length,onlyFourCoreDefinitionsChanged:true,allOldFunctionACLsUnchanged:true,constraintsIndexesPoliciesGrantsTriggersUnchanged:true,newFunctionCount:now.length-oldFunctions.length,adminActivation:false,hosted:false});console.log(JSON.stringify({status:'PASS',evidence:dir}))

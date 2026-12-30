@@ -1,0 +1,887 @@
+[
+  {
+    "jsonb_build_object": {
+      "grants": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "vat_v2_booking_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "INSERT",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "vat_v2_booking_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "SELECT",
+          "with_hierarchy": "YES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "vat_v2_booking_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "UPDATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "vat_v2_booking_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "DELETE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "vat_v2_booking_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRUNCATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "vat_v2_booking_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "REFERENCES",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "vat_v2_booking_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRIGGER",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "vat_v2_booking_idempotency",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "SELECT",
+          "with_hierarchy": "YES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "INSERT",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "SELECT",
+          "with_hierarchy": "YES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "UPDATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "DELETE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRUNCATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "REFERENCES",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRIGGER",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "INSERT",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "SELECT",
+          "with_hierarchy": "YES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "UPDATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "DELETE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRUNCATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "REFERENCES",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRIGGER",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "table_name": "customer_invoice_bookings",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "SELECT",
+          "with_hierarchy": "YES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "INSERT",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "SELECT",
+          "with_hierarchy": "YES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "UPDATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "DELETE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRUNCATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "REFERENCES",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "YES",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRIGGER",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "INSERT",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "SELECT",
+          "with_hierarchy": "YES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "UPDATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "DELETE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRUNCATE",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "REFERENCES",
+          "with_hierarchy": "NO"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "table_name": "fixed_asset_acquisition_idempotency",
+          "is_grantable": "NO",
+          "table_schema": "public",
+          "table_catalog": "postgres",
+          "privilege_type": "TRIGGER",
+          "with_hierarchy": "NO"
+        }
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "invoice_id",
+          "type": "uuid",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "transaction_id",
+          "type": "uuid",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "booking_kind",
+          "type": "text",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "booking_date",
+          "type": "date",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "fiscal_year",
+          "type": "integer",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "gross_amount",
+          "type": "numeric",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "net_amount",
+          "type": "numeric",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "vat_amount",
+          "type": "numeric",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "uuid",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "table": "customer_invoice_bookings",
+          "nullable": "NO"
+        },
+        {
+          "name": "reverses_booking_id",
+          "type": "uuid",
+          "table": "customer_invoice_bookings",
+          "nullable": "YES"
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "table": "fixed_asset_acquisition_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "table": "fixed_asset_acquisition_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "uuid",
+          "table": "fixed_asset_acquisition_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "request_payload",
+          "type": "jsonb",
+          "table": "fixed_asset_acquisition_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "result",
+          "type": "jsonb",
+          "table": "fixed_asset_acquisition_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "transaction_id",
+          "type": "uuid",
+          "table": "fixed_asset_acquisition_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "asset_id",
+          "type": "uuid",
+          "table": "fixed_asset_acquisition_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "table": "fixed_asset_acquisition_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "table": "standard_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "uuid",
+          "table": "standard_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "booking_kind",
+          "type": "text",
+          "table": "standard_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "request_payload",
+          "type": "jsonb",
+          "table": "standard_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "result",
+          "type": "jsonb",
+          "table": "standard_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "table": "standard_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "table": "vat_v2_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "table": "vat_v2_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "uuid",
+          "table": "vat_v2_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "request_canonical",
+          "type": "jsonb",
+          "table": "vat_v2_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "transaction_id",
+          "type": "uuid",
+          "table": "vat_v2_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "vat_audit_snapshot_id",
+          "type": "uuid",
+          "table": "vat_v2_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "result",
+          "type": "jsonb",
+          "table": "vat_v2_booking_idempotency",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "table": "vat_v2_booking_idempotency",
+          "nullable": "NO"
+        }
+      ],
+      "policies": [
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() = user_id)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "customer_invoice_bookings",
+          "permissive": "PERMISSIVE",
+          "policyname": "Users can read their own customer invoice bookings",
+          "schemaname": "public",
+          "with_check": null
+        }
+      ],
+      "functions": [
+        {
+          "name": "book_fixed_asset_acquisition_atomic_unchecked_kan54",
+          "definition": "CREATE OR REPLACE FUNCTION public.book_fixed_asset_acquisition_atomic_unchecked_kan54(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_idempotency_key uuid;\n  v_existing_idempotency public.fixed_asset_acquisition_idempotency%ROWTYPE;\n  v_date date;\n  v_fiscal_year integer;\n  v_description text;\n  v_supplier_country text;\n  v_payment_account_role text;\n  v_payment_account_number text;\n  v_vat_deduction_entitlement text;\n  v_vat_rate numeric;\n  v_useful_life_answer text;\n  v_connection_assessment text;\n  v_acquisition_group_id uuid;\n  v_group_name text;\n  v_connected_asset_ids uuid[] := ARRAY[]::uuid[];\n  v_prior_asset_ids uuid[] := ARRAY[]::uuid[];\n  v_expected_prior_asset_ids uuid[];\n  v_prior_asset_count integer := 0;\n  v_distinct_group_count integer := 0;\n  v_planned_group_basis_amount numeric;\n  v_prior_recorded_basis_amount numeric := 0;\n  v_taxable_base_amount numeric;\n  v_threshold_basis_amount numeric;\n  v_supplier_vat_amount numeric;\n  v_deductible_vat_amount numeric;\n  v_non_deductible_vat_amount numeric;\n  v_current_acquisition_basis_amount numeric;\n  v_paid_amount numeric;\n  v_expensed_amount numeric := 0;\n  v_capitalized_amount numeric := 0;\n  v_decision_type text;\n  v_status text;\n  v_tax_params jsonb;\n  v_price_base_amount numeric;\n  v_half_price_base_amount numeric;\n  v_rule_version text;\n  v_source_verified_on text;\n  v_ver_nr integer;\n  v_tx_id uuid;\n  v_asset_id uuid;\n  v_written_debit numeric;\n  v_written_credit numeric;\n  v_matching_vat_periods integer;\n  v_blocking_vat_periods integer;\n  v_reclassification_tx_id uuid;\n  v_reclassification_ver_nr integer;\n  v_reclassification_amount numeric := 0;\n  v_prior_asset record;\n  v_audit_snapshot jsonb;\n  v_result jsonb;\nBEGIN\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen inloggad användare.'\n      USING ERRCODE = '28000';\n  END IF;\n\n  IF jsonb_typeof(p_payload) IS DISTINCT FROM 'object' THEN\n    RAISE EXCEPTION 'Inventarieunderlaget är ogiltigt.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF nullif(p_payload->>'idempotency_key', '') IS NULL THEN\n    RAISE EXCEPTION 'Idempotency-nyckel saknas för inventarieköpet.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  BEGIN\n    v_idempotency_key := (p_payload->>'idempotency_key')::uuid;\n  EXCEPTION WHEN OTHERS THEN\n    RAISE EXCEPTION 'Ogiltig idempotency-nyckel för inventarieköpet.'\n      USING ERRCODE = '22023';\n  END;\n\n  PERFORM pg_advisory_xact_lock(hashtext(v_user_id::text), hashtext(v_idempotency_key::text));\n\n  SELECT *\n    INTO v_existing_idempotency\n  FROM public.fixed_asset_acquisition_idempotency\n  WHERE user_id = v_user_id\n    AND idempotency_key = v_idempotency_key;\n\n  IF FOUND THEN\n    IF v_existing_idempotency.request_payload IS DISTINCT FROM p_payload THEN\n      RAISE EXCEPTION 'Idempotency-nyckeln har redan använts för ett annat inventarieköp.'\n        USING ERRCODE = '23505';\n    END IF;\n\n    RETURN v_existing_idempotency.result || jsonb_build_object('idempotent_replay', true);\n  END IF;\n\n  IF p_payload->>'date' IS NULL\n     OR p_payload->>'date' !~ '^\\d{4}-\\d{2}-\\d{2}$' THEN\n    RAISE EXCEPTION 'Ogiltigt eller saknat inköpsdatum.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  BEGIN\n    v_date := (p_payload->>'date')::date;\n  EXCEPTION WHEN OTHERS THEN\n    RAISE EXCEPTION 'Ogiltigt inköpsdatum: %.', p_payload->>'date'\n      USING ERRCODE = '22023';\n  END;\n\n  v_fiscal_year := extract(year from v_date)::integer;\n  PERFORM pg_advisory_xact_lock(hashtextextended('kan62-fixed-assets:' || v_user_id::text || ':' || v_fiscal_year::text, 0));\n  IF p_payload->>'booking_contract_version' IS DISTINCT FROM 'kan62-rule-contract-v1' THEN\n    RAISE EXCEPTION 'Inventarieformuläret behöver uppdateras innan bokning.' USING ERRCODE = '23514';\n  END IF;\n  v_tax_params := public.get_tax_rule_parameters_for_year(v_fiscal_year);\n  v_price_base_amount := (v_tax_params->>'priceBaseAmount')::numeric;\n  v_half_price_base_amount := (v_tax_params->>'halfPriceBaseAmount')::numeric;\n  v_rule_version := v_tax_params->>'ruleVersion';\n  v_source_verified_on := v_tax_params->>'sourceVerifiedOn';\n\n  v_description := btrim(coalesce(p_payload->>'description', ''));\n  IF v_description = '' THEN\n    RAISE EXCEPTION 'Beskrivning saknas.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  v_supplier_country := upper(btrim(coalesce(p_payload->>'supplier_country', '')));\n  IF v_supplier_country <> 'SE' THEN\n    RAISE EXCEPTION 'Inventarieinköp av varor från utlandet stöds inte i KAN-36 V1. Bokningen stoppades.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_payment_account_role := btrim(coalesce(p_payload->>'payment_account_role', ''));\n  v_payment_account_number := public.fixed_asset_payment_account(v_user_id, v_payment_account_role);\n\n  v_vat_deduction_entitlement := btrim(coalesce(p_payload->>'vat_deduction_entitlement', ''));\n  IF v_vat_deduction_entitlement = 'partial' THEN\n    RAISE EXCEPTION 'Delvis momsavdragsrätt stöds inte i KAN-36 V1.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_vat_deduction_entitlement NOT IN ('full', 'none') THEN\n    RAISE EXCEPTION 'Inventarieinköp stöder bara full eller ingen momsavdragsrätt i KAN-36 V1.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF p_payload->>'gross_amount' IS NULL\n     OR p_payload->>'gross_amount' !~ '^\\d+(\\.\\d+)?$' THEN\n    RAISE EXCEPTION 'Belopp inklusive moms saknas eller är ogiltigt.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  v_paid_amount := round((p_payload->>'gross_amount')::numeric, 2);\n  IF v_paid_amount IS DISTINCT FROM (p_payload->>'gross_amount')::numeric THEN\n    RAISE EXCEPTION 'Ange fakturabelopp med högst två decimaler.' USING ERRCODE = '22023';\n  END IF;\n  IF v_paid_amount <= 0 THEN\n    RAISE EXCEPTION 'Belopp inklusive moms måste vara större än 0.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF p_payload->>'vat_rate' IS NULL\n     OR p_payload->>'vat_rate' !~ '^\\d+(\\.\\d+)?$' THEN\n    RAISE EXCEPTION 'Momssats för inventarieinköpet saknas eller är ogiltig.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  v_vat_rate := (p_payload->>'vat_rate')::numeric;\n  IF v_vat_rate NOT IN (0, 6, 12, 25) THEN\n    RAISE EXCEPTION 'Inventarieinköp stöder bara momssatserna 0, 6, 12 och 25 procent.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_vat_rate = 0 THEN\n    v_taxable_base_amount := v_paid_amount;\n  ELSE\n    v_taxable_base_amount := round(v_paid_amount / (1 + v_vat_rate / 100), 2);\n  END IF;\n  v_supplier_vat_amount := round(v_paid_amount - v_taxable_base_amount, 2);\n\n  IF p_payload ? 'taxable_base_amount' THEN\n    IF p_payload->>'taxable_base_amount' !~ '^\\d+(\\.\\d+)?$'\n       OR round((p_payload->>'taxable_base_amount')::numeric, 2) IS DISTINCT FROM v_taxable_base_amount THEN\n      RAISE EXCEPTION 'Belopp exklusive moms stämmer inte med belopp inklusive moms och vald momssats.'\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  IF p_payload ? 'supplier_vat_amount' THEN\n    IF p_payload->>'supplier_vat_amount' !~ '^\\d+(\\.\\d+)?$'\n       OR round((p_payload->>'supplier_vat_amount')::numeric, 2) IS DISTINCT FROM v_supplier_vat_amount THEN\n      RAISE EXCEPTION 'Momsbeloppet stämmer inte med belopp inklusive moms och vald momssats.'\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  v_connection_assessment := btrim(coalesce(p_payload->>'connection_assessment', ''));\n  IF v_connection_assessment = 'uncertain' THEN\n    RAISE EXCEPTION 'SoloLedger kan inte avgöra om köpet hör ihop med andra inventarier. Välj fristående eller koppla det till en anskaffningsgrupp.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_connection_assessment NOT IN ('standalone', 'connected') THEN\n    RAISE EXCEPTION 'Ange om utrustningsköpet är fristående eller hör ihop med en anskaffningsgrupp.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_group_name := nullif(btrim(coalesce(p_payload->>'acquisition_group_name', '')), '');\n\n  IF nullif(p_payload->>'acquisition_group_id', '') IS NOT NULL THEN\n    BEGIN\n      v_acquisition_group_id := (p_payload->>'acquisition_group_id')::uuid;\n    EXCEPTION WHEN OTHERS THEN\n      RAISE EXCEPTION 'Ogiltig anskaffningsgrupp.'\n        USING ERRCODE = '22023';\n    END;\n  END IF;\n\n  IF p_payload ? 'connected_asset_ids'\n     AND jsonb_typeof(p_payload->'connected_asset_ids') IS DISTINCT FROM 'array' THEN\n    RAISE EXCEPTION 'Kopplade inventarier är ogiltiga.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  BEGIN\n    SELECT coalesce(array_agg(DISTINCT value::uuid), ARRAY[]::uuid[])\n      INTO v_connected_asset_ids\n    FROM jsonb_array_elements_text(coalesce(p_payload->'connected_asset_ids', '[]'::jsonb)) AS ids(value);\n  EXCEPTION WHEN OTHERS THEN\n    RAISE EXCEPTION 'Kopplade inventarier innehåller ogiltigt id.'\n      USING ERRCODE = '22023';\n  END;\n\n  IF v_vat_deduction_entitlement = 'full' THEN\n    v_deductible_vat_amount := v_supplier_vat_amount;\n    v_non_deductible_vat_amount := 0;\n  ELSE\n    v_deductible_vat_amount := 0;\n    v_non_deductible_vat_amount := v_supplier_vat_amount;\n  END IF;\n\n  v_current_acquisition_basis_amount := round(v_taxable_base_amount + v_non_deductible_vat_amount, 2);\n\n  IF p_payload->>'planned_group_basis_amount' IS NOT NULL THEN\n    IF p_payload->>'planned_group_basis_amount' !~ '^\\d+(\\.\\d+)?$' THEN\n      RAISE EXCEPTION 'Känt samlat anskaffningsvärde är ogiltigt.'\n        USING ERRCODE = '22023';\n    END IF;\n    v_planned_group_basis_amount := round((p_payload->>'planned_group_basis_amount')::numeric, 2);\n    IF v_planned_group_basis_amount < v_taxable_base_amount THEN\n      RAISE EXCEPTION 'Känt samlat anskaffningsvärde kan inte vara lägre än aktuellt inköp exklusive fakturamoms.'\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  IF v_connection_assessment = 'standalone' THEN\n    IF v_acquisition_group_id IS NOT NULL\n       OR cardinality(v_connected_asset_ids) > 0\n       OR v_planned_group_basis_amount IS NOT NULL THEN\n      RAISE EXCEPTION 'Ett fristående inventarieköp får inte kopplas till en anskaffningsgrupp.'\n        USING ERRCODE = '23514';\n    END IF;\n    v_threshold_basis_amount := v_taxable_base_amount;\n  ELSE\n    IF v_group_name IS NULL THEN\n      v_group_name := v_description;\n    END IF;\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = v_fiscal_year\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.', v_fiscal_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  PERFORM public.lock_vat_months(v_user_id, ARRAY[v_date]::date[]);\n\n  IF v_connection_assessment = 'connected' THEN\n    PERFORM 1\n    FROM public.fixed_assets fa\n    WHERE fa.user_id = v_user_id\n      AND fa.id = ANY (v_connected_asset_ids)\n      AND fa.fiscal_year = v_fiscal_year\n      AND fa.status <> 'retired'\n      AND fa.acquisition_date <= v_date\n    FOR UPDATE;\n\n    SELECT count(*)::integer\n      INTO v_prior_asset_count\n    FROM public.fixed_assets fa\n    WHERE fa.user_id = v_user_id\n      AND fa.id = ANY (v_connected_asset_ids)\n      AND fa.fiscal_year = v_fiscal_year\n      AND fa.status <> 'retired'\n      AND fa.acquisition_date <= v_date;\n\n    IF v_prior_asset_count <> cardinality(v_connected_asset_ids) THEN\n      RAISE EXCEPTION 'Ett eller flera kopplade inventarier saknas, är avslutade eller hör till ett annat år.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    SELECT count(DISTINCT fa.acquisition_group_id)::integer\n      INTO v_distinct_group_count\n    FROM public.fixed_assets fa\n    WHERE fa.user_id = v_user_id\n      AND fa.id = ANY (v_connected_asset_ids)\n      AND fa.acquisition_group_id IS NOT NULL;\n\n    IF v_distinct_group_count > 1 THEN\n      RAISE EXCEPTION 'De valda inventarierna hör redan till olika anskaffningsgrupper.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF v_acquisition_group_id IS NULL THEN\n      SELECT fa.acquisition_group_id\n        INTO v_acquisition_group_id\n      FROM public.fixed_assets fa\n      WHERE fa.user_id = v_user_id\n        AND fa.id = ANY (v_connected_asset_ids)\n        AND fa.acquisition_group_id IS NOT NULL\n      LIMIT 1;\n    END IF;\n\n    IF v_acquisition_group_id IS NOT NULL THEN\n      PERFORM 1\n      FROM public.fixed_asset_acquisition_groups g\n      WHERE g.id = v_acquisition_group_id\n        AND g.user_id = v_user_id\n        AND g.fiscal_year = v_fiscal_year\n      FOR UPDATE;\n\n      IF NOT FOUND THEN\n        RAISE EXCEPTION 'Anskaffningsgruppen saknas eller hör till ett annat år.'\n          USING ERRCODE = '23514';\n      END IF;\n\n      IF EXISTS (\n        SELECT 1\n        FROM public.fixed_assets fa\n        WHERE fa.user_id = v_user_id\n          AND fa.id = ANY (v_connected_asset_ids)\n          AND fa.acquisition_group_id IS NOT NULL\n          AND fa.acquisition_group_id <> v_acquisition_group_id\n      ) THEN\n        RAISE EXCEPTION 'Valda inventarier kan inte kopplas till en annan anskaffningsgrupp.'\n          USING ERRCODE = '23514';\n      END IF;\n    ELSE\n      INSERT INTO public.fixed_asset_acquisition_groups (\n        user_id,\n        fiscal_year,\n        name,\n        rule_year,\n        rule_version,\n        price_base_amount,\n        half_price_base_amount\n      ) VALUES (\n        v_user_id,\n        v_fiscal_year,\n        v_group_name,\n        v_fiscal_year,\n        v_rule_version,\n        v_price_base_amount,\n        v_half_price_base_amount\n      )\n      RETURNING id INTO v_acquisition_group_id;\n    END IF;\n\n    IF EXISTS (\n      SELECT 1 FROM public.fixed_assets fa\n      WHERE fa.acquisition_group_id = v_acquisition_group_id AND fa.user_id = v_user_id\n        AND fa.status <> 'retired' AND (fa.fiscal_year <> v_fiscal_year OR fa.acquisition_date > v_date)\n    ) THEN\n      RAISE EXCEPTION 'Anskaffningsgruppen innehåller ett annat år eller senare köp. Kontroll krävs.' USING ERRCODE = '23514';\n    END IF;\n    WITH locked_prior_assets AS (\n      SELECT\n        fa.id,\n        fa.taxable_base_amount,\n        fa.decision_type\n      FROM public.fixed_assets fa\n      WHERE fa.user_id = v_user_id\n        AND fa.fiscal_year = v_fiscal_year\n        AND fa.status <> 'retired'\n        AND (\n          fa.acquisition_group_id = v_acquisition_group_id\n          OR fa.id = ANY (v_connected_asset_ids)\n        )\n      FOR UPDATE\n    )\n    SELECT\n      coalesce(array_agg(DISTINCT locked_prior_assets.id), ARRAY[]::uuid[]),\n      round(coalesce(sum(locked_prior_assets.taxable_base_amount) FILTER (WHERE locked_prior_assets.decision_type <> 'immediate_expense_short_life'), 0), 2)\n    INTO\n      v_prior_asset_ids,\n      v_prior_recorded_basis_amount\n    FROM locked_prior_assets;\n\n    v_threshold_basis_amount := round(v_taxable_base_amount + v_prior_recorded_basis_amount, 2);\n    IF EXISTS (\n      SELECT 1 FROM public.fixed_assets fa WHERE fa.user_id=v_user_id AND fa.id=ANY(v_prior_asset_ids)\n        AND fa.audit_snapshot->'facts'->>'plannedGroupBasisAmount' IS NOT NULL\n        AND (fa.audit_snapshot->'rule'->>'thresholdBasisDefinition' IS DISTINCT FROM 'excluding_supplier_vat'\n          OR jsonb_typeof(fa.audit_snapshot->'facts'->'plannedGroupBasisAmount') IS DISTINCT FROM 'number'\n          OR (fa.audit_snapshot->'facts'->>'plannedGroupBasisAmount')::numeric < 0)\n    ) THEN\n      RAISE EXCEPTION 'Ett äldre planerat paketbelopp behöver kontrolleras innan bokning.' USING ERRCODE='23514';\n    END IF;\n    -- An already known planned package value cannot silently disappear later.\n    SELECT greatest(v_threshold_basis_amount, coalesce(max((fa.audit_snapshot->'facts'->>'plannedGroupBasisAmount')::numeric),0))\n      INTO v_threshold_basis_amount FROM public.fixed_assets fa\n      WHERE fa.user_id=v_user_id AND fa.id=ANY(v_prior_asset_ids);\n\n    IF v_planned_group_basis_amount IS NOT NULL THEN\n      v_threshold_basis_amount := greatest(v_threshold_basis_amount, v_planned_group_basis_amount);\n    END IF;\n  END IF;\n\n  v_useful_life_answer := nullif(btrim(coalesce(p_payload->>'useful_life_answer', '')), '');\n  IF v_useful_life_answer IS NOT NULL AND v_useful_life_answer NOT IN ('max_three_years', 'more_than_three_years_or_unknown') THEN\n    RAISE EXCEPTION 'Ogiltig uppgift om ekonomisk livslängd.' USING ERRCODE = '23514';\n  END IF;\n  IF v_threshold_basis_amount < v_half_price_base_amount AND v_useful_life_answer IS DISTINCT FROM 'max_three_years' THEN\n    v_decision_type := 'immediate_expense_small_value';\n    v_status := 'expensed';\n    v_expensed_amount := v_current_acquisition_basis_amount;\n  ELSE\n    IF v_useful_life_answer IS NULL OR v_useful_life_answer NOT IN ('max_three_years', 'more_than_three_years_or_unknown') THEN\n      RAISE EXCEPTION 'Ange om utrustningen väntas användas högst tre år.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF v_useful_life_answer = 'max_three_years' THEN\n      v_decision_type := 'immediate_expense_short_life';\n      v_status := 'expensed';\n      v_expensed_amount := v_current_acquisition_basis_amount;\n    ELSE\n      v_decision_type := 'capitalized';\n      v_status := 'active';\n      v_capitalized_amount := v_current_acquisition_basis_amount;\n    END IF;\n  END IF;\n\n  -- Do not silently inherit an incomplete legacy group. Explicit selection of\n  -- every known part can resolve membership; no inferred historical backfill.\n  IF EXISTS (\n    SELECT 1 FROM public.fixed_assets fa\n    CROSS JOIN LATERAL jsonb_array_elements_text(coalesce(fa.audit_snapshot->'facts'->'linkedAssetIds', '[]'::jsonb)) linked(id)\n    WHERE fa.user_id = v_user_id AND fa.id = ANY(v_prior_asset_ids)\n      AND NOT (linked.id::uuid = ANY(v_prior_asset_ids))\n  ) THEN\n    RAISE EXCEPTION 'En äldre paketkoppling är ofullständig. Kontrollera och välj samtliga delar innan bokning.' USING ERRCODE = '23514';\n  END IF;\n  -- Derive on server, reject a stale preview before any journal/membership write.\n  IF p_payload->>'expected_threshold_basis_amount' IS NULL OR\n     p_payload->>'expected_threshold_basis_amount' !~ '^\\d+(\\.\\d+)?$' OR\n     (p_payload->>'expected_threshold_basis_amount')::numeric IS DISTINCT FROM v_threshold_basis_amount THEN\n    RAISE EXCEPTION 'Paketets bedömningsvärde har ändrats. Uppdatera inventarieregistret och kontrollera igen.' USING ERRCODE = '23514';\n  END IF;\n  IF jsonb_typeof(p_payload->'expected_prior_asset_ids') IS DISTINCT FROM 'array' THEN\n    RAISE EXCEPTION 'Paketets förhandsunderlag saknas.' USING ERRCODE = '23514';\n  END IF;\n  SELECT coalesce(array_agg(DISTINCT value::uuid ORDER BY value::uuid), ARRAY[]::uuid[])\n    INTO v_expected_prior_asset_ids FROM jsonb_array_elements_text(p_payload->'expected_prior_asset_ids') ids(value);\n  IF v_expected_prior_asset_ids IS DISTINCT FROM ARRAY(SELECT unnest(v_prior_asset_ids) ORDER BY 1) THEN\n    RAISE EXCEPTION 'Paketets delar har ändrats. Uppdatera inventarieregistret och kontrollera igen.' USING ERRCODE = '23514';\n  END IF;\n  IF v_decision_type = 'capitalized' THEN\n    SELECT round(coalesce(sum(fa.expensed_amount), 0), 2) INTO v_reclassification_amount\n    FROM public.fixed_assets fa WHERE fa.user_id = v_user_id AND fa.id = ANY(v_prior_asset_ids)\n      AND fa.decision_type = 'immediate_expense_small_value' AND fa.status = 'expensed';\n  END IF;\n  IF p_payload->>'expected_reclassification_amount' IS NULL OR\n     p_payload->>'expected_reclassification_amount' !~ '^\\d+(\\.\\d+)?$' OR\n     (p_payload->>'expected_reclassification_amount')::numeric IS DISTINCT FROM v_reclassification_amount THEN\n    RAISE EXCEPTION 'Omklassificeringsbeloppet har ändrats. Uppdatera inventarieregistret och kontrollera igen.' USING ERRCODE = '23514';\n  END IF;\n\n  SELECT\n    count(*)::integer,\n    count(*) FILTER (WHERE vp.status IN ('closed', 'declared'))::integer\n  INTO\n    v_matching_vat_periods,\n    v_blocking_vat_periods\n  FROM public.vat_periods vp\n  WHERE vp.user_id = v_user_id\n    AND vp.source = 'sololedger'\n    AND v_date BETWEEN vp.period_start AND vp.period_end;\n\n  IF v_matching_vat_periods > 1 THEN\n    RAISE EXCEPTION\n      'Flera överlappande SoloLedger-momsperioder matchar inköpsdatum %. Bokningen stoppades för manuell kontroll.',\n      v_date\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_blocking_vat_periods > 0 THEN\n    RAISE EXCEPTION\n      'Momsperioden för inköpsdatum % är redan stängd eller deklarerad. Bokningen kan inte genomföras.',\n      v_date\n      USING ERRCODE = '23514';\n  END IF;\n\n\n  IF (v_capitalized_amount > 0 OR v_reclassification_amount > 0) AND EXISTS (\n    SELECT 1 FROM public.fixed_asset_depreciation_runs WHERE user_id=v_user_id AND fiscal_year>=v_fiscal_year\n  ) THEN\n    RAISE EXCEPTION 'Inventarieunderlaget för året är fastställt genom årsavskrivning. Senare aktivering eller omklassning kräver en kontrollerad rättelse som ännu inte stöds.' USING ERRCODE='23514';\n  END IF;\n  SELECT public.get_next_ver_nr(v_user_id) INTO v_ver_nr;\n  IF v_ver_nr IS NULL THEN\n    RAISE EXCEPTION 'Kunde inte generera verifikationsnummer.';\n  END IF;\n\n  INSERT INTO public.transactions (\n    user_id,\n    date,\n    description,\n    amount,\n    type,\n    vat_rate,\n    file_url,\n    booked,\n    source\n  ) VALUES (\n    v_user_id,\n    v_date,\n    v_description,\n    v_paid_amount,\n    NULL,\n    v_vat_rate,\n    nullif(p_payload->>'file_url', ''),\n    true,\n    'fixed_asset'\n  )\n  RETURNING id INTO v_tx_id;\n\n  IF v_decision_type = 'capitalized' THEN\n    INSERT INTO public.journal_entries (\n      transaction_id, ver_nr, account_number, debit, credit, description, date, user_id\n    ) VALUES (\n      v_tx_id, v_ver_nr, '1220', v_capitalized_amount, 0, v_description, v_date, v_user_id\n    );\n  ELSE\n    INSERT INTO public.journal_entries (\n      transaction_id, ver_nr, account_number, debit, credit, description, date, user_id\n    ) VALUES (\n      v_tx_id, v_ver_nr, '5410', v_expensed_amount, 0, v_description, v_date, v_user_id\n    );\n  END IF;\n\n  IF v_deductible_vat_amount > 0 THEN\n    INSERT INTO public.journal_entries (\n      transaction_id, ver_nr, account_number, debit, credit, description, date, user_id\n    ) VALUES (\n      v_tx_id, v_ver_nr, '2641', v_deductible_vat_amount, 0,\n      'Ingående moms på ' || v_description, v_date, v_user_id\n    );\n  END IF;\n\n  INSERT INTO public.journal_entries (\n    transaction_id, ver_nr, account_number, debit, credit, description, date, user_id\n  ) VALUES (\n    v_tx_id, v_ver_nr, v_payment_account_number, 0, v_paid_amount, v_description, v_date, v_user_id\n  );\n\n  SELECT\n    round(coalesce(sum(coalesce(debit, 0)), 0), 2),\n    round(coalesce(sum(coalesce(credit, 0)), 0), 2)\n  INTO v_written_debit, v_written_credit\n  FROM public.journal_entries\n  WHERE transaction_id = v_tx_id\n    AND user_id = v_user_id;\n\n  IF v_written_debit IS DISTINCT FROM v_written_credit THEN\n    RAISE EXCEPTION 'Inventariejournalen balanserar inte (debet %, kredit %).',\n      v_written_debit, v_written_credit\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_audit_snapshot := jsonb_build_object(\n    'schemaVersion', 'fixed-asset-audit-v3',\n    'rule', jsonb_build_object(\n      'taxYear', v_fiscal_year,\n      'ruleVersion', v_rule_version,\n      'priceBaseAmount', v_price_base_amount,\n      'halfPriceBaseAmount', v_half_price_base_amount,\n      'sourceVerifiedOn', v_source_verified_on,\n      'smallValueComparison', 'lt',\n      'thresholdBasisDefinition', 'excluding_supplier_vat'\n    ),\n    'facts', jsonb_build_object(\n      'supplierCountry', v_supplier_country,\n      'grossAmount', v_paid_amount,\n      'vatRate', v_vat_rate,\n      'taxableBaseAmount', v_taxable_base_amount,\n      'supplierVatAmount', v_supplier_vat_amount,\n      'vatDeductionEntitlement', v_vat_deduction_entitlement,\n      'deductibleVatAmount', v_deductible_vat_amount,\n      'nonDeductibleVatAmount', v_non_deductible_vat_amount,\n      'acquisitionBasisAmount', v_current_acquisition_basis_amount,\n      'thresholdBasisAmount', v_threshold_basis_amount,\n      'connectionAssessment', v_connection_assessment,\n      'acquisitionGroupId', v_acquisition_group_id,\n      'linkedAssetIds', to_jsonb(v_prior_asset_ids),\n      'plannedGroupBasisAmount', v_planned_group_basis_amount,\n      'usefulLifeAnswer', v_useful_life_answer,\n      'paymentAccountRole', v_payment_account_role,\n      'paymentAccountNumber', v_payment_account_number\n    ),\n    'decision', jsonb_build_object(\n      'type', v_decision_type,\n      'expensedAmount', v_expensed_amount,\n      'capitalizedAmount', v_capitalized_amount\n    ),\n    'journal', jsonb_build_object(\n      'transactionId', v_tx_id,\n      'verNr', v_ver_nr,\n      'debitTotal', v_written_debit,\n      'creditTotal', v_written_credit\n    )\n  );\n\n  INSERT INTO public.fixed_assets (\n    user_id,\n    name,\n    acquisition_date,\n    fiscal_year,\n    supplier_country,\n    connection_assessment,\n    acquisition_group_id,\n    naturally_connected,\n    connected_acquisition_key,\n    threshold_basis_amount,\n    taxable_base_amount,\n    supplier_vat_amount,\n    deductible_vat_amount,\n    non_deductible_vat_amount,\n    expensed_amount,\n    capitalized_amount,\n    payment_account_role,\n    payment_account_number,\n    vat_deduction_entitlement,\n    useful_life_answer,\n    decision_type,\n    status,\n    acquisition_transaction_id,\n    rule_year,\n    rule_version,\n    price_base_amount,\n    half_price_base_amount,\n    audit_snapshot\n  ) VALUES (\n    v_user_id,\n    v_description,\n    v_date,\n    v_fiscal_year,\n    v_supplier_country,\n    v_connection_assessment,\n    v_acquisition_group_id,\n    v_connection_assessment = 'connected',\n    CASE WHEN v_connection_assessment = 'connected' THEN v_acquisition_group_id::text ELSE NULL END,\n    v_threshold_basis_amount,\n    v_taxable_base_amount,\n    v_supplier_vat_amount,\n    v_deductible_vat_amount,\n    v_non_deductible_vat_amount,\n    v_expensed_amount,\n    v_capitalized_amount,\n    v_payment_account_role,\n    v_payment_account_number,\n    v_vat_deduction_entitlement,\n    v_useful_life_answer,\n    v_decision_type,\n    v_status,\n    v_tx_id,\n    v_fiscal_year,\n    v_rule_version,\n    v_price_base_amount,\n    v_half_price_base_amount,\n    v_audit_snapshot\n  )\n  RETURNING id INTO v_asset_id;\n\n  INSERT INTO public.fixed_asset_events (\n    user_id, asset_id, transaction_id, event_type, event_date, fiscal_year, amount, audit_snapshot\n  ) VALUES (\n    v_user_id,\n    v_asset_id,\n    v_tx_id,\n    'acquisition',\n    v_date,\n    v_fiscal_year,\n    CASE WHEN v_decision_type = 'capitalized' THEN v_capitalized_amount ELSE v_expensed_amount END,\n    v_audit_snapshot\n  );\n\n  -- Durable membership; original decision facts, journal and events are preserved.\n  UPDATE public.fixed_assets fa\n  SET connection_assessment = 'connected', acquisition_group_id = v_acquisition_group_id,\n      naturally_connected = true, connected_acquisition_key = v_acquisition_group_id::text,\n      audit_snapshot = fa.audit_snapshot || jsonb_build_object('groupLinks',\n        coalesce(fa.audit_snapshot->'groupLinks', '[]'::jsonb) || jsonb_build_array(jsonb_build_object(\n          'groupId', v_acquisition_group_id, 'linkedByTransactionId', v_tx_id,\n          'linkedByAssetId', v_asset_id, 'date', v_date, 'thresholdBasisAmount', v_threshold_basis_amount,\n          'thresholdBasisDefinition', 'excluding_supplier_vat', 'journalEffect', 'none')))\n  WHERE fa.user_id = v_user_id AND fa.id = ANY(v_prior_asset_ids) AND fa.fiscal_year = v_fiscal_year\n    AND fa.acquisition_group_id IS DISTINCT FROM v_acquisition_group_id;\n\n  IF v_decision_type = 'capitalized' THEN\n    SELECT round(coalesce(sum(fa.expensed_amount), 0), 2)\n      INTO v_reclassification_amount\n    FROM public.fixed_assets fa\n    WHERE fa.user_id = v_user_id\n      AND fa.id = ANY (v_prior_asset_ids)\n      AND fa.decision_type = 'immediate_expense_small_value'\n      AND fa.status = 'expensed';\n\n    IF v_reclassification_amount > 0 THEN\n      SELECT public.get_next_ver_nr(v_user_id) INTO v_reclassification_ver_nr;\n      IF v_reclassification_ver_nr IS NULL THEN\n        RAISE EXCEPTION 'Kunde inte generera verifikationsnummer för omklassning.';\n      END IF;\n\n      INSERT INTO public.transactions (\n        user_id,\n        date,\n        description,\n        amount,\n        type,\n        vat_rate,\n        booked,\n        source\n      ) VALUES (\n        v_user_id,\n        v_date,\n        'Omklassning till inventarium: ' || v_group_name,\n        v_reclassification_amount,\n        NULL,\n        0,\n        true,\n        'fixed_asset_reclassification'\n      )\n      RETURNING id INTO v_reclassification_tx_id;\n\n      INSERT INTO public.journal_entries (\n        transaction_id, ver_nr, account_number, debit, credit, description, date, user_id\n      ) VALUES\n        (\n          v_reclassification_tx_id, v_reclassification_ver_nr, '1220',\n          v_reclassification_amount, 0,\n          'Omklassning till inventarium: ' || v_group_name,\n          v_date, v_user_id\n        ),\n        (\n          v_reclassification_tx_id, v_reclassification_ver_nr, '5410',\n          0, v_reclassification_amount,\n          'Omklassning till inventarium: ' || v_group_name,\n          v_date, v_user_id\n        );\n\n      FOR v_prior_asset IN\n        SELECT *\n        FROM public.fixed_assets fa\n        WHERE fa.user_id = v_user_id\n          AND fa.id = ANY (v_prior_asset_ids)\n          AND fa.decision_type = 'immediate_expense_small_value'\n          AND fa.status = 'expensed'\n        FOR UPDATE\n      LOOP\n        UPDATE public.fixed_assets\n        SET connection_assessment = 'connected',\n            acquisition_group_id = v_acquisition_group_id,\n            naturally_connected = true,\n            connected_acquisition_key = v_acquisition_group_id::text,\n            threshold_basis_amount = v_threshold_basis_amount,\n            useful_life_answer = v_useful_life_answer,\n            decision_type = 'capitalized',\n            status = 'active',\n            capitalized_amount = v_prior_asset.expensed_amount,\n            expensed_amount = 0,\n            audit_snapshot = audit_snapshot || jsonb_build_object(\n              'reclassifiedBy', jsonb_build_object(\n                'transactionId', v_reclassification_tx_id,\n                'verNr', v_reclassification_ver_nr,\n                'date', v_date,\n                'reason', 'connected_acquisition_threshold_exceeded',\n                'groupId', v_acquisition_group_id,\n                'thresholdBasisAmount', v_threshold_basis_amount\n              )\n            )\n        WHERE id = v_prior_asset.id;\n\n        INSERT INTO public.fixed_asset_events (\n          user_id, asset_id, transaction_id, event_type, event_date, fiscal_year, amount, audit_snapshot\n        ) VALUES (\n          v_user_id,\n          v_prior_asset.id,\n          v_reclassification_tx_id,\n          'reclassification',\n          v_date,\n          v_fiscal_year,\n          v_prior_asset.expensed_amount,\n          jsonb_build_object(\n            'schemaVersion', 'fixed-asset-reclassification-v1',\n            'reason', 'connected_acquisition_threshold_exceeded',\n            'assetId', v_prior_asset.id,\n            'groupId', v_acquisition_group_id,\n            'thresholdBasisAmount', v_threshold_basis_amount,\n            'transactionId', v_reclassification_tx_id,\n            'verNr', v_reclassification_ver_nr\n          )\n        );\n      END LOOP;\n    END IF;\n  END IF;\n\n  v_result := jsonb_build_object(\n    'success', true,\n    'idempotent_replay', false,\n    'asset_id', v_asset_id,\n    'transaction_id', v_tx_id,\n    'ver_nr', v_ver_nr,\n    'acquisition_group_id', v_acquisition_group_id,\n    'reclassification_transaction_id', v_reclassification_tx_id,\n    'reclassification_amount', v_reclassification_amount,\n    'decision_type', v_decision_type,\n    'status', v_status,\n    'rule_year', v_fiscal_year,\n    'rule_version', v_rule_version,\n    'half_price_base_amount', v_half_price_base_amount,\n    'gross_amount', v_paid_amount,\n    'vat_rate', v_vat_rate,\n    'taxable_base_amount', v_taxable_base_amount,\n    'supplier_vat_amount', v_supplier_vat_amount,\n    'expensed_amount', v_expensed_amount,\n    'capitalized_amount', v_capitalized_amount,\n    'deductible_vat_amount', v_deductible_vat_amount,\n    'non_deductible_vat_amount', v_non_deductible_vat_amount,\n    'threshold_basis_amount', v_threshold_basis_amount\n  );\n\n  INSERT INTO public.fixed_asset_acquisition_idempotency (\n    user_id,\n    idempotency_key,\n    request_payload,\n    result,\n    transaction_id,\n    asset_id\n  ) VALUES (\n    v_user_id,\n    v_idempotency_key,\n    p_payload,\n    v_result,\n    v_tx_id,\n    v_asset_id\n  );\n\n  RETURN v_result;\nEND;\n$function$\n"
+        },
+        {
+          "name": "book_vat_v2_eu_service_reverse_charge_atomic_unchecked_kan55",
+          "definition": "CREATE OR REPLACE FUNCTION public.book_vat_v2_eu_service_reverse_charge_atomic_unchecked_kan55(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nDECLARE\r\n  v_user_id uuid := auth.uid();\r\n  v_idempotency_key uuid;\r\n  v_existing public.vat_v2_booking_idempotency%ROWTYPE;\r\n  v_request_intent_canonical jsonb;\r\n  v_request_canonical jsonb;\r\n  v_legacy_request_canonical jsonb;\r\n  v_result jsonb;\r\n  v_date date;\r\n  v_description text;\r\n  v_taxable_base numeric;\r\n  v_output_vat_amount numeric;\r\n  v_deductible_input_vat_amount numeric;\r\n  v_expected_vat_amount numeric;\r\n  v_deduction_entitlement text;\r\n  v_deductible_input_vat_report_field text;\r\n  v_payment_account_role text;\r\n  v_payment_account_number text;\r\n  v_legacy_payment_account_number text;\r\n  v_rule_version text;\r\n  v_facts_version text;\r\n  v_business_facts jsonb;\r\n  v_file_url text;\r\n  v_ver_nr integer;\r\n  v_tx_id uuid;\r\n  v_audit_snapshot_id uuid;\r\n  v_snapshot jsonb;\r\n  v_written_debit numeric;\r\n  v_written_credit numeric;\r\n  v_matching_vat_periods integer := 0;\r\n  v_blocking_vat_periods integer := 0;\r\nBEGIN\r\n  IF v_user_id IS NULL THEN\r\n    RAISE EXCEPTION 'Ingen inloggad användare.'\r\n      USING ERRCODE = '28000';\r\n  END IF;\r\n\r\n  IF p_payload IS NULL OR jsonb_typeof(p_payload) <> 'object' THEN\r\n    RAISE EXCEPTION 'Ogiltig VAT V2-payload.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF p_payload ? 'journal_rows' OR p_payload ? 'journalRows' THEN\r\n    RAISE EXCEPTION 'VAT V2-journalrader ska härledas i databasen, inte skickas från klienten.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF p_payload ? 'audit_snapshot' OR p_payload ? 'auditSnapshot' THEN\r\n    RAISE EXCEPTION 'VAT V2-audit snapshot ska härledas i databasen, inte skickas från klienten.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF nullif(p_payload->>'idempotency_key', '') IS NULL THEN\r\n    RAISE EXCEPTION 'Idempotency-nyckel saknas.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  BEGIN\r\n    v_idempotency_key := (p_payload->>'idempotency_key')::uuid;\r\n  EXCEPTION WHEN OTHERS THEN\r\n    RAISE EXCEPTION 'Ogiltig idempotency-nyckel.'\r\n      USING ERRCODE = '22023';\r\n  END;\r\n\r\n  IF p_payload->>'date' IS NULL\r\n     OR p_payload->>'date' !~ '^\\d{4}-\\d{2}-\\d{2}$' THEN\r\n    RAISE EXCEPTION 'Ogiltigt eller saknat bokföringsdatum.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  BEGIN\r\n    v_date := (p_payload->>'date')::date;\r\n  EXCEPTION WHEN OTHERS THEN\r\n    RAISE EXCEPTION 'Ogiltigt bokföringsdatum: %.', p_payload->>'date'\r\n      USING ERRCODE = '22023';\r\n  END;\r\n\r\n  v_description := btrim(coalesce(p_payload->>'description', ''));\r\n  IF v_description = '' THEN\r\n    RAISE EXCEPTION 'Beskrivning saknas.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF coalesce(p_payload->>'treatment_code', '') <> 'EU_SERVICE_REVERSE_CHARGE' THEN\r\n    RAISE EXCEPTION 'Denna VAT V2-bokning stöder endast EU_SERVICE_REVERSE_CHARGE.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF p_payload->>'calculation_rate' IS NULL\r\n     OR p_payload->>'calculation_rate' !~ '^-?\\d+(\\.\\d+)?$'\r\n     OR (p_payload->>'calculation_rate')::numeric <> 25 THEN\r\n    RAISE EXCEPTION 'Denna VAT V2-bokning stöder endast 25 procent.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  v_deduction_entitlement :=\r\n    coalesce(p_payload->>'deduction_entitlement', '');\r\n  IF v_deduction_entitlement NOT IN ('full', 'none') THEN\r\n    RAISE EXCEPTION 'Denna VAT V2-bokning stöder endast full eller ingen avdragsrätt.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF coalesce(p_payload->>'acquisition_base_field', '') <> '21'\r\n     OR coalesce(p_payload->>'output_vat_report_field', '') <> '30' THEN\r\n    RAISE EXCEPTION 'VAT V2-rapportfälten måste använda 21 och 30 för detta flöde.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  v_deductible_input_vat_report_field :=\r\n    nullif(p_payload->>'deductible_input_vat_report_field', '');\r\n  IF v_deduction_entitlement = 'full'\r\n     AND coalesce(v_deductible_input_vat_report_field, '') <> '48' THEN\r\n    RAISE EXCEPTION 'Full avdragsrätt kräver momsrapportfält 48 för avdragsgill ingående moms.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF v_deduction_entitlement = 'none'\r\n     AND v_deductible_input_vat_report_field IS NOT NULL THEN\r\n    RAISE EXCEPTION 'Ingen avdragsrätt får inte använda momsrapportfält 48.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF p_payload->>'taxable_base' IS NULL\r\n     OR p_payload->>'taxable_base' !~ '^-?\\d+(\\.\\d+)?$' THEN\r\n    RAISE EXCEPTION 'Ogiltigt eller saknat beskattningsunderlag.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n  v_taxable_base := (p_payload->>'taxable_base')::numeric;\r\n\r\n  IF v_taxable_base <= 0 OR round(v_taxable_base, 2) <> v_taxable_base THEN\r\n    RAISE EXCEPTION 'Beskattningsunderlaget måste vara ett positivt belopp avrundat till två decimaler.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  v_expected_vat_amount := round((v_taxable_base * 0.25)::numeric, 2);\r\n\r\n  IF p_payload->>'output_vat_amount' IS NULL\r\n     OR p_payload->>'output_vat_amount' !~ '^-?\\d+(\\.\\d+)?$' THEN\r\n    RAISE EXCEPTION 'Ogiltig eller saknad beräknad utgående moms.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n  v_output_vat_amount := (p_payload->>'output_vat_amount')::numeric;\r\n\r\n  IF p_payload->>'deductible_input_vat_amount' IS NULL\r\n     OR p_payload->>'deductible_input_vat_amount' !~ '^-?\\d+(\\.\\d+)?$' THEN\r\n    RAISE EXCEPTION 'Ogiltig eller saknad avdragsgill beräknad ingående moms.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n  v_deductible_input_vat_amount :=\r\n    (p_payload->>'deductible_input_vat_amount')::numeric;\r\n\r\n  IF v_output_vat_amount <> v_expected_vat_amount THEN\r\n    RAISE EXCEPTION 'Beräknad utgående moms måste vara 25 procent av beskattningsunderlaget.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF v_deduction_entitlement = 'full'\r\n     AND v_deductible_input_vat_amount <> v_expected_vat_amount THEN\r\n    RAISE EXCEPTION 'Full avdragsrätt kräver att avdragsgill ingående moms matchar beräknad utgående moms.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF v_deduction_entitlement = 'none'\r\n     AND v_deductible_input_vat_amount <> 0 THEN\r\n    RAISE EXCEPTION 'Ingen avdragsrätt kräver att avdragsgill ingående moms är 0.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  v_payment_account_role :=\r\n    btrim(coalesce(p_payload->>'payment_account_role', ''));\r\n\r\n  v_rule_version := btrim(coalesce(p_payload->>'rule_version', ''));\r\n  IF v_rule_version = '' THEN\r\n    RAISE EXCEPTION 'VAT-regelversion saknas.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  v_facts_version := btrim(coalesce(p_payload->>'facts_version', ''));\r\n  IF v_facts_version = '' THEN\r\n    RAISE EXCEPTION 'VAT-faktaversion saknas.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  v_business_facts := p_payload->'business_facts';\r\n  IF v_business_facts IS NULL OR jsonb_typeof(v_business_facts) <> 'object' THEN\r\n    RAISE EXCEPTION 'Affärsfakta för momsbedömningen saknas.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF coalesce(v_business_facts->>'schemaVersion', '') <> 'vat-v2-business-facts-v1' THEN\r\n    RAISE EXCEPTION 'Affärsfakta har en version som inte stöds.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF coalesce(v_business_facts->>'customerCountry', '') <> 'SE'\r\n     OR coalesce(v_business_facts->>'currency', '') <> 'SEK' THEN\r\n    RAISE EXCEPTION 'Affärsfakta måste avse svenskt företag och SEK.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF coalesce(v_business_facts->>'supplierCountry', '') NOT IN (\n    'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL', 'ES',\n    'FI', 'FR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT',\n    'NL', 'PL', 'PT', 'RO', 'SI', 'SK'\n  ) THEN\n    RAISE EXCEPTION 'Leverantörsland i affärsfakta är ogiltigt för detta utlandsinköp.'\n      USING ERRCODE = '22023';\n  END IF;\n\r\n  IF coalesce(v_business_facts->>'purchaseClassification', '') NOT IN (\r\n    'software_subscription_service',\r\n    'other_service'\r\n  )\r\n     OR coalesce(v_business_facts->>'goodsOrService', '') <> 'service'\r\n     OR coalesce(v_business_facts->>'supplierVatCharged', '') <> 'no' THEN\r\n    RAISE EXCEPTION 'Affärsfakta matchar inte stödd EU-tjänst utan leverantörsmoms.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF coalesce(v_business_facts->>'calculationRate', '') !~ '^-?\\d+(\\.\\d+)?$'\r\n     OR (v_business_facts->>'calculationRate')::numeric <> 25 THEN\r\n    RAISE EXCEPTION 'Affärsfakta måste använda stödd svensk momssats 25 procent.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF coalesce(v_business_facts->>'taxableBase', '') !~ '^-?\\d+(\\.\\d+)?$'\r\n     OR (v_business_facts->>'taxableBase')::numeric <> v_taxable_base THEN\r\n    RAISE EXCEPTION 'Affärsfaktas inköpsbelopp matchar inte bokningsunderlaget.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF coalesce(v_business_facts->>'deductionEntitlement', '') <> v_deduction_entitlement\r\n     OR coalesce(v_business_facts->>'deductionEntitlementSource', '') NOT IN (\r\n       'company_profile_default',\r\n       'transaction_override'\r\n     ) THEN\r\n    RAISE EXCEPTION 'Affärsfaktas avdragsrätt matchar inte bokningen.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  v_file_url := nullif(p_payload->>'file_url', '');\r\n\r\n  IF v_payment_account_role IN (\r\n    'business_payment_account',\r\n    'owner_private_payment'\r\n  ) THEN\r\n    v_request_intent_canonical := jsonb_build_object(\r\n      'date', v_date,\r\n      'description', v_description,\r\n      'treatment_code', 'EU_SERVICE_REVERSE_CHARGE',\r\n      'calculation_rate', 25,\r\n      'deduction_entitlement', v_deduction_entitlement,\r\n      'taxable_base', v_taxable_base,\r\n      'output_vat_amount', v_output_vat_amount,\r\n      'deductible_input_vat_amount', v_deductible_input_vat_amount,\r\n      'acquisition_base_field', '21',\r\n      'output_vat_report_field', '30',\r\n      'deductible_input_vat_report_field',\r\n        v_deductible_input_vat_report_field,\r\n      'payment_account_role', v_payment_account_role,\r\n      'rule_version', v_rule_version,\r\n      'facts_version', v_facts_version,\r\n      'file_url', v_file_url\r\n    );\r\n  END IF;\r\n\r\n  PERFORM pg_advisory_xact_lock(\r\n    hashtextextended(\r\n      'sololedger:vat_v2_booking_idem:'\r\n      || v_user_id::text\r\n      || ':'\r\n      || v_idempotency_key::text,\r\n      0\r\n    )\r\n  );\r\n\r\n  SELECT *\r\n    INTO v_existing\r\n  FROM public.vat_v2_booking_idempotency i\r\n  WHERE i.user_id = v_user_id\r\n    AND i.idempotency_key = v_idempotency_key;\r\n\r\n  IF FOUND THEN\r\n    IF v_existing.request_canonical ? 'payment_account_role' THEN\r\n      IF v_request_intent_canonical IS NULL\r\n         OR (v_existing.request_canonical - 'payment_account_number')\r\n            IS DISTINCT FROM v_request_intent_canonical THEN\r\n        RAISE EXCEPTION 'Idempotency-nyckeln har redan använts med andra VAT V2-bokningsuppgifter.'\r\n          USING ERRCODE = '23505';\r\n      END IF;\r\n    ELSE\r\n      v_legacy_payment_account_number :=\r\n        btrim(coalesce(p_payload->>'payment_account_number', ''));\r\n\r\n      IF v_legacy_payment_account_number ~ '^[1-9]\\d{3}$' THEN\r\n        v_legacy_request_canonical := jsonb_build_object(\r\n          'date', v_date,\r\n          'description', v_description,\r\n          'treatment_code', 'EU_SERVICE_REVERSE_CHARGE',\r\n          'calculation_rate', 25,\r\n          'deduction_entitlement', 'full',\r\n          'taxable_base', v_taxable_base,\r\n          'output_vat_amount', v_output_vat_amount,\r\n          'deductible_input_vat_amount', v_deductible_input_vat_amount,\r\n          'acquisition_base_field', '21',\r\n          'output_vat_report_field', '30',\r\n          'deductible_input_vat_report_field', '48',\r\n          'payment_account_number', v_legacy_payment_account_number,\r\n          'rule_version', v_rule_version,\r\n          'facts_version', v_facts_version,\r\n          'file_url', v_file_url\r\n        );\r\n\r\n        IF v_existing.request_canonical IS DISTINCT FROM v_legacy_request_canonical THEN\r\n          RAISE EXCEPTION 'Idempotency-nyckeln har redan använts med andra VAT V2-bokningsuppgifter.'\r\n            USING ERRCODE = '23505';\r\n        END IF;\r\n      ELSIF v_request_intent_canonical IS NOT NULL THEN\r\n        v_legacy_payment_account_number :=\r\n          v_existing.request_canonical->>'payment_account_number';\r\n\r\n        IF (\r\n          v_payment_account_role = 'business_payment_account'\r\n          AND left(v_legacy_payment_account_number, 1) <> '1'\r\n        )\r\n        OR (\r\n          v_payment_account_role = 'owner_private_payment'\r\n          AND left(v_legacy_payment_account_number, 1) <> '2'\r\n        )\r\n        OR (\r\n          (v_existing.request_canonical - 'payment_account_number')\r\n          IS DISTINCT FROM\r\n          (v_request_intent_canonical - 'payment_account_role')\r\n        ) THEN\r\n          RAISE EXCEPTION 'Idempotency-nyckeln har redan använts med andra VAT V2-bokningsuppgifter.'\r\n            USING ERRCODE = '23505';\r\n        END IF;\r\n      ELSE\r\n        RAISE EXCEPTION 'Idempotency-nyckeln har redan använts med andra VAT V2-bokningsuppgifter.'\r\n          USING ERRCODE = '23505';\r\n      END IF;\r\n    END IF;\r\n\r\n    RETURN v_existing.result || jsonb_build_object('idempotent_replay', true);\r\n  END IF;\r\n\r\n  IF v_request_intent_canonical IS NULL THEN\r\n    RAISE EXCEPTION 'Betalningsroll saknas eller är ogiltig för VAT V2-bokning.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF p_payload ? 'payment_account_number' THEN\r\n    RAISE EXCEPTION 'VAT V2-betalningskonto ska härledas i databasen från sparad betalningsroll, inte skickas från klienten.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  SELECT r.account_number\r\n    INTO v_payment_account_number\r\n  FROM public.company_payment_account_roles r\r\n  WHERE r.user_id = v_user_id\r\n    AND r.role = v_payment_account_role;\r\n\r\n  IF NOT FOUND THEN\r\n    RAISE EXCEPTION 'Betalningskonto för % är inte inställt.', v_payment_account_role\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  IF NOT public.payment_account_is_valid_for_payment_role(\r\n    v_payment_account_role,\r\n    v_payment_account_number\r\n  ) THEN\r\n    RAISE EXCEPTION 'Det konfigurerade betalningskontot är inte giltigt för VAT V2-bokning: %.', v_payment_account_number\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  IF NOT EXISTS (\r\n    SELECT 1\r\n    FROM public.accounts a\r\n    WHERE a.user_id = v_user_id\r\n      AND (\r\n        a.debit_account = v_payment_account_number\r\n        OR a.credit_account = v_payment_account_number\r\n      )\r\n  ) THEN\r\n    RAISE EXCEPTION 'Det konfigurerade betalningskontot finns inte i användarens kontoplan: %.', v_payment_account_number\r\n      USING ERRCODE = '23503';\r\n  END IF;\r\n\r\n  v_request_canonical := v_request_intent_canonical\r\n    || jsonb_build_object('payment_account_number', v_payment_account_number);\r\n\r\n  IF EXISTS (\r\n    SELECT 1\r\n    FROM public.closed_years\r\n    WHERE user_id = v_user_id\r\n      AND year = extract(year from v_date)::int\r\n  ) THEN\r\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\r\n      extract(year from v_date)::int\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  PERFORM public.lock_vat_months(\r\n    v_user_id,\r\n    ARRAY[v_date]::date[]\r\n  );\r\n\r\n  SELECT\r\n    count(*)::integer,\r\n    count(*) FILTER (\r\n      WHERE vp.status IN ('closed', 'declared')\r\n    )::integer\r\n  INTO\r\n    v_matching_vat_periods,\r\n    v_blocking_vat_periods\r\n  FROM public.vat_periods vp\r\n  WHERE vp.user_id = v_user_id\r\n    AND vp.source = 'sololedger'\r\n    AND v_date BETWEEN vp.period_start AND vp.period_end;\r\n\r\n  IF v_matching_vat_periods > 1 THEN\r\n    RAISE EXCEPTION\r\n      'Flera överlappande SoloLedger-momsperioder matchar bokföringsdatum %. Bokningen stoppades för manuell kontroll.',\r\n      v_date\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  IF v_blocking_vat_periods > 0 THEN\r\n    RAISE EXCEPTION\r\n      'Momsperioden för bokföringsdatum % är redan stängd eller deklarerad. Bokningen kan inte genomföras.',\r\n      v_date\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  SELECT public.get_next_ver_nr(v_user_id)\r\n    INTO v_ver_nr;\r\n\r\n  IF v_ver_nr IS NULL THEN\r\n    RAISE EXCEPTION 'Kunde inte generera verifikationsnummer.';\r\n  END IF;\r\n\r\n  INSERT INTO public.transactions (\r\n    user_id,\r\n    date,\r\n    description,\r\n    amount,\r\n    type,\r\n    vat_rate,\r\n    file_url,\r\n    booked,\r\n    source\r\n  ) VALUES (\r\n    v_user_id,\r\n    v_date,\r\n    v_description,\r\n    v_taxable_base,\r\n    NULL,\r\n    25,\r\n    v_file_url,\r\n    true,\r\n    'vat_v2'\r\n  )\r\n  RETURNING id INTO v_tx_id;\r\n\r\n  INSERT INTO public.journal_entries (\r\n    transaction_id, ver_nr, account_number,\r\n    debit, credit, description, date, user_id\r\n  )\r\n  VALUES (\r\n    v_tx_id, v_ver_nr, '4535',\r\n    v_taxable_base, 0, v_description, v_date, v_user_id\r\n  );\r\n\r\n  IF v_deduction_entitlement = 'full' THEN\r\n    INSERT INTO public.journal_entries (\r\n      transaction_id, ver_nr, account_number,\r\n      debit, credit, description, date, user_id\r\n    )\r\n    VALUES (\r\n      v_tx_id, v_ver_nr, '2645',\r\n      v_deductible_input_vat_amount, 0,\r\n      'Beräknad ingående moms på ' || v_description,\r\n      v_date, v_user_id\r\n    );\r\n  ELSE\r\n    INSERT INTO public.journal_entries (\r\n      transaction_id, ver_nr, account_number,\r\n      debit, credit, description, date, user_id\r\n    )\r\n    VALUES (\r\n      v_tx_id, v_ver_nr, '4535',\r\n      v_output_vat_amount, 0,\r\n      'Ej avdragsgill beräknad moms på ' || v_description,\r\n      v_date, v_user_id\r\n    );\r\n  END IF;\r\n\r\n  INSERT INTO public.journal_entries (\r\n    transaction_id, ver_nr, account_number,\r\n    debit, credit, description, date, user_id\r\n  )\r\n  VALUES\r\n    (\r\n      v_tx_id, v_ver_nr, '2614',\r\n      0, v_output_vat_amount,\r\n      'Beräknad utgående moms på ' || v_description,\r\n      v_date, v_user_id\r\n    ),\r\n    (\r\n      v_tx_id, v_ver_nr, v_payment_account_number,\r\n      0, v_taxable_base, v_description, v_date, v_user_id\r\n    );\r\n\r\n  SELECT\r\n    coalesce(sum(coalesce(debit, 0)), 0)::numeric,\r\n    coalesce(sum(coalesce(credit, 0)), 0)::numeric\r\n  INTO\r\n    v_written_debit,\r\n    v_written_credit\r\n  FROM public.journal_entries\r\n  WHERE transaction_id = v_tx_id\r\n    AND user_id = v_user_id;\r\n\r\n  IF v_written_debit IS DISTINCT FROM v_written_credit THEN\r\n    RAISE EXCEPTION 'VAT V2-journalen balanserar inte (debet %, kredit %).',\r\n      v_written_debit, v_written_credit\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  IF v_written_debit IS DISTINCT FROM round((v_taxable_base + v_expected_vat_amount)::numeric, 2) THEN\r\n    RAISE EXCEPTION 'VAT V2-journalens totalbelopp stämmer inte med förväntad avstämning.'\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  v_snapshot := jsonb_build_object(\r\n    'schemaVersion', 'vat-audit-snapshot-v1',\r\n    'journalPlanVersion', 'vat-journal-plan-v1',\r\n    'treatmentCode', 'EU_SERVICE_REVERSE_CHARGE',\r\n    'ruleVersion', v_rule_version,\r\n    'factsVersion', v_facts_version,\r\n    'businessFacts', v_business_facts,\r\n    'paymentAccountRole', v_payment_account_role,\r\n    'paymentAccountNumber', v_payment_account_number,\r\n    'vat', jsonb_build_object(\r\n      'taxableBase', v_taxable_base,\r\n      'calculationRate', 25,\r\n      'acquisitionBaseField', '21',\r\n      'outputVat', jsonb_build_object(\r\n        'amount', v_output_vat_amount,\r\n        'reportField', '30'\r\n      ),\r\n      'deductibleInputVat', jsonb_build_object(\r\n        'amount', v_deductible_input_vat_amount,\r\n        'reportField', v_deductible_input_vat_report_field,\r\n        'entitlement', v_deduction_entitlement\r\n      )\r\n    ),\r\n    'journal', jsonb_build_object(\r\n      'rows', jsonb_build_array(\r\n        jsonb_build_object(\r\n          'role', 'acquisition_base',\r\n          'accountNumber', '4535',\r\n          'debit', v_taxable_base,\r\n          'credit', 0\r\n        )\r\n      )\r\n      || CASE\r\n        WHEN v_deduction_entitlement = 'full' THEN jsonb_build_array(\r\n          jsonb_build_object(\r\n            'role', 'deductible_calculated_input_vat',\r\n            'accountNumber', '2645',\r\n            'debit', v_deductible_input_vat_amount,\r\n            'credit', 0\r\n          )\r\n        )\r\n        ELSE jsonb_build_array(\r\n          jsonb_build_object(\r\n            'role', 'non_deductible_calculated_vat_cost',\r\n            'accountNumber', '4535',\r\n            'debit', v_output_vat_amount,\r\n            'credit', 0\r\n          )\r\n        )\r\n      END\r\n      || jsonb_build_array(\r\n        jsonb_build_object(\r\n          'role', 'calculated_output_vat',\r\n          'accountNumber', '2614',\r\n          'debit', 0,\r\n          'credit', v_output_vat_amount\r\n        ),\r\n        jsonb_build_object(\r\n          'role', 'payment_payable',\r\n          'paymentAccountRole', v_payment_account_role,\r\n          'accountNumber', v_payment_account_number,\r\n          'debit', 0,\r\n          'credit', v_taxable_base\r\n        )\r\n      )\r\n    ),\r\n    'reconciliation', jsonb_build_object(\r\n      'balanced', true,\r\n      'totalDebit', v_written_debit,\r\n      'totalCredit', v_written_credit,\r\n      'acquisitionBase', v_taxable_base,\r\n      'outputVat', v_output_vat_amount,\r\n      'deductibleInputVat', v_deductible_input_vat_amount,\r\n      'paymentPayable', v_taxable_base,\r\n      'acquisitionBaseField', '21',\r\n      'outputVatReportField', '30',\r\n      'deductibleInputVatReportField', v_deductible_input_vat_report_field\r\n    )\r\n  );\r\n\r\n  INSERT INTO public.vat_audit_snapshots (\r\n    user_id,\r\n    transaction_id,\r\n    schema_version,\r\n    journal_plan_version,\r\n    treatment_code,\r\n    rule_version,\r\n    facts_version,\r\n    snapshot\r\n  ) VALUES (\r\n    v_user_id,\r\n    v_tx_id,\r\n    'vat-audit-snapshot-v1',\r\n    'vat-journal-plan-v1',\r\n    'EU_SERVICE_REVERSE_CHARGE',\r\n    v_rule_version,\r\n    v_facts_version,\r\n    v_snapshot\r\n  )\r\n  RETURNING id INTO v_audit_snapshot_id;\r\n\r\n  v_result := jsonb_build_object(\r\n    'success', true,\r\n    'idempotent_replay', false,\r\n    'transaction_id', v_tx_id,\r\n    'ver_nr', v_ver_nr,\r\n    'vat_audit_snapshot_id', v_audit_snapshot_id,\r\n    'payment_account_role', v_payment_account_role,\r\n    'payment_account_number', v_payment_account_number\r\n  );\r\n\r\n  INSERT INTO public.vat_v2_booking_idempotency (\r\n    user_id,\r\n    idempotency_key,\r\n    request_canonical,\r\n    transaction_id,\r\n    vat_audit_snapshot_id,\r\n    result\r\n  ) VALUES (\r\n    v_user_id,\r\n    v_idempotency_key,\r\n    v_request_canonical,\r\n    v_tx_id,\r\n    v_audit_snapshot_id,\r\n    v_result\r\n  );\r\n\r\n  RETURN v_result;\r\nEND;\r\n$function$\n"
+        },
+        {
+          "name": "customer_invoice_booking_replay",
+          "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_booking_replay(p_user_id uuid, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_existing public.customer_invoice_bookings%ROWTYPE;\nBEGIN\n  SELECT *\n    INTO v_existing\n  FROM public.customer_invoice_bookings\n  WHERE user_id = p_user_id\n    AND idempotency_key = p_idempotency_key;\n\n  IF FOUND THEN\n    RETURN jsonb_build_object(\n      'success', true,\n      'idempotent_replay', true,\n      'invoice_id', v_existing.invoice_id,\n      'booking_id', v_existing.id,\n      'transaction_id', v_existing.transaction_id,\n      'booking_kind', v_existing.booking_kind\n    );\n  END IF;\n\n  RETURN NULL;\nEND;\n$function$\n"
+        },
+        {
+          "name": "delete_user_data_atomic",
+          "definition": "CREATE OR REPLACE FUNCTION public.delete_user_data_atomic(p_user_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE r jsonb; invoices integer; events integer; checklist_count integer; history_count integer; target_role text;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(p_user_id,true);\n  SELECT role INTO target_role FROM public.profiles WHERE id=p_user_id;\n  IF NOT FOUND THEN RAISE EXCEPTION 'Användaren hittades inte.' USING ERRCODE='P0002'; END IF;\n  IF target_role='admin' THEN RAISE EXCEPTION 'Admin-konton kan inte raderas här.' USING ERRCODE='42501'; END IF;\n  INSERT INTO public.delete_user_data_atomic_lifecycle_context(backend_pid,user_id) VALUES(pg_backend_pid(),p_user_id)\n    ON CONFLICT(backend_pid,user_id) DO UPDATE SET created_at=excluded.created_at;\n  DELETE FROM public.accounting_attachment_history WHERE user_id=p_user_id;\n  GET DIAGNOSTICS history_count=ROW_COUNT;\n  SELECT count(*) INTO invoices FROM public.supplier_year_end_invoices WHERE user_id=p_user_id;\n  SELECT count(*) INTO events FROM public.supplier_year_end_events WHERE user_id=p_user_id;\n  SELECT count(*) INTO checklist_count FROM public.year_end_checklist WHERE user_id=p_user_id;\n  DELETE FROM public.year_end_checklist WHERE user_id=p_user_id;\n  r:=public.delete_user_data_atomic_pre_kan98(p_user_id);\n  IF EXISTS(SELECT 1 FROM public.year_end_checklist WHERE user_id=p_user_id)\n    OR EXISTS(SELECT 1 FROM public.supplier_year_end_invoices WHERE user_id=p_user_id)\n    OR EXISTS(SELECT 1 FROM public.supplier_year_end_events WHERE user_id=p_user_id)\n    OR EXISTS(SELECT 1 FROM public.accounting_attachment_history WHERE user_id=p_user_id) THEN\n    RAISE EXCEPTION 'Underlagsdata finns kvar; raderingen rullas tillbaka.'; END IF;\n  RETURN jsonb_set(r,'{deleted}',(r->'deleted')||jsonb_build_object('year_end_checklist',checklist_count,\n    'supplier_year_end_invoices',invoices,'supplier_year_end_events',events,'accounting_attachment_history',history_count));\nEND $function$\n"
+        }
+      ],
+      "constraints": [
+        {
+          "def": "PRIMARY KEY (id)",
+          "name": "vat_v2_booking_idempotency_pkey",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "CHECK ((jsonb_typeof(request_canonical) = 'object'::text))",
+          "name": "vat_v2_booking_idempotency_request_object",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "CHECK ((jsonb_typeof(result) = 'object'::text))",
+          "name": "vat_v2_booking_idempotency_result_object",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "UNIQUE (vat_audit_snapshot_id)",
+          "name": "vat_v2_booking_idempotency_snapshot_unique",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "CHECK ((COALESCE(((result ->> 'success'::text))::boolean, false) IS TRUE))",
+          "name": "vat_v2_booking_idempotency_success_result",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE CASCADE",
+          "name": "vat_v2_booking_idempotency_transaction_id_fkey",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "UNIQUE (transaction_id)",
+          "name": "vat_v2_booking_idempotency_transaction_unique",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "name": "vat_v2_booking_idempotency_user_id_fkey",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "UNIQUE (user_id, idempotency_key)",
+          "name": "vat_v2_booking_idempotency_user_key_unique",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "FOREIGN KEY (vat_audit_snapshot_id) REFERENCES vat_audit_snapshots(id) ON DELETE CASCADE",
+          "name": "vat_v2_booking_idempotency_vat_audit_snapshot_id_fkey",
+          "table": "vat_v2_booking_idempotency"
+        },
+        {
+          "def": "CHECK (((gross_amount > (0)::numeric) AND (net_amount > (0)::numeric) AND (vat_amount >= (0)::numeric) AND (gross_amount = round((net_amount + vat_amount), 2))))",
+          "name": "customer_invoice_bookings_amounts_check",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "FOREIGN KEY (invoice_id) REFERENCES customer_invoices(id) ON DELETE CASCADE",
+          "name": "customer_invoice_bookings_invoice_id_fkey",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "CHECK ((booking_kind = ANY (ARRAY['payment_same_year'::text, 'year_end_receivable'::text, 'receivable_settlement'::text, 'payment_same_year_reversal'::text, 'receivable_settlement_reversal'::text, 'historical_payment_same_year'::text])))",
+          "name": "customer_invoice_bookings_kind_check",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "PRIMARY KEY (id)",
+          "name": "customer_invoice_bookings_pkey",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "FOREIGN KEY (reverses_booking_id) REFERENCES customer_invoice_bookings(id)",
+          "name": "customer_invoice_bookings_reverses_booking_id_fkey",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "FOREIGN KEY (transaction_id) REFERENCES transactions(id)",
+          "name": "customer_invoice_bookings_transaction_id_fkey",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "UNIQUE (transaction_id)",
+          "name": "customer_invoice_bookings_transaction_unique",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "name": "customer_invoice_bookings_user_id_fkey",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "UNIQUE (user_id, idempotency_key)",
+          "name": "customer_invoice_bookings_user_key_unique",
+          "table": "customer_invoice_bookings"
+        },
+        {
+          "def": "FOREIGN KEY (asset_id) REFERENCES fixed_assets(id) ON DELETE RESTRICT",
+          "name": "fixed_asset_acquisition_idempotency_asset_id_fkey",
+          "table": "fixed_asset_acquisition_idempotency"
+        },
+        {
+          "def": "UNIQUE (asset_id)",
+          "name": "fixed_asset_acquisition_idempotency_asset_unique",
+          "table": "fixed_asset_acquisition_idempotency"
+        },
+        {
+          "def": "PRIMARY KEY (id)",
+          "name": "fixed_asset_acquisition_idempotency_pkey",
+          "table": "fixed_asset_acquisition_idempotency"
+        },
+        {
+          "def": "CHECK ((jsonb_typeof(request_payload) = 'object'::text))",
+          "name": "fixed_asset_acquisition_idempotency_request_object",
+          "table": "fixed_asset_acquisition_idempotency"
+        },
+        {
+          "def": "CHECK ((jsonb_typeof(result) = 'object'::text))",
+          "name": "fixed_asset_acquisition_idempotency_result_object",
+          "table": "fixed_asset_acquisition_idempotency"
+        },
+        {
+          "def": "FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE RESTRICT",
+          "name": "fixed_asset_acquisition_idempotency_transaction_id_fkey",
+          "table": "fixed_asset_acquisition_idempotency"
+        },
+        {
+          "def": "UNIQUE (transaction_id)",
+          "name": "fixed_asset_acquisition_idempotency_transaction_unique",
+          "table": "fixed_asset_acquisition_idempotency"
+        },
+        {
+          "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "name": "fixed_asset_acquisition_idempotency_user_id_fkey",
+          "table": "fixed_asset_acquisition_idempotency"
+        },
+        {
+          "def": "UNIQUE (user_id, idempotency_key)",
+          "name": "fixed_asset_acquisition_idempotency_user_key_unique",
+          "table": "fixed_asset_acquisition_idempotency"
+        }
+      ],
+      "functionGrants": [
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "record_customer_invoice_payment_atomic"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "customer_invoice_booking_replay"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "insert_customer_invoice_transaction"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "customer_invoice_output_vat_account"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "customer_invoice_year_end_fiscal_year"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "update_customer_invoice_unbooked_atomic"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "undo_customer_invoice_payment_atomic"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "validate_customer_invoice_booking_consistency"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "validate_customer_invoice_vat_policy_snapshot"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "assert_customer_invoice_booking_vat_policy_snapshot"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "book_customer_invoice_year_end_receivable_atomic"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "prevent_customer_invoice_booking_mutation"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "create_customer_invoice_atomic"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "settle_customer_invoice_receivable_atomic"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "book_vat_v2_eu_service_reverse_charge_atomic"
+        },
+        {
+          "acl": [
+            "postgres=X/postgres",
+            "authenticated=X/postgres",
+            "service_role=X/postgres"
+          ],
+          "name": "book_fixed_asset_acquisition_atomic"
+        }
+      ]
+    }
+  }
+]

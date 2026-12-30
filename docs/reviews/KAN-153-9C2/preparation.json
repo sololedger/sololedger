@@ -1,0 +1,16 @@
+{
+  "status": "PASS_PREPARED_ROLLBACK",
+  "token": "169505ec-3de7-44f5-9943-bd1356271ee2",
+  "dir": "coverage/kan153-9C2/169505ec-3de7-44f5-9943-bd1356271ee2",
+  "database": "sololedger_kan153_9c_20261229_0c4b6c76",
+  "oid": "116922",
+  "migration": "supabase/migrations/20261225000000_kan153_invoice_registration_lf_preimage.sql",
+  "version": "20261225000000",
+  "sha256": "2deab3c7e2dd2ccc6aaac6ca68c61e6c69e93bd6331237d82622ec1557ce0f40",
+  "cliOriginalFilename": "20261229090637_kan153_invoice_registration_lf_preimage.sql",
+  "assignedBefore": "20261227070314",
+  "beforeDefinitionSha256": "d2d86c6100e0c3911701ffcd91acab586fcee4586ea65d052b3e4b6cf818a4c5",
+  "afterDefinitionSha256": "dfde10f61f54a8b97561549c66a3e928753ae48487031519b79405a6ce44cf91",
+  "exactCatalogAndSchemaRestoredAfterRollback": true,
+  "unexpectedInputDenied": true
+}

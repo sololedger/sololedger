@@ -1,3 +1,5 @@
+import {invoiceReviewExports} from '../tests/fixtures/legacyInvoiceReviewAdapter.mjs'
+import {currentServiceExports,profileRpcFixture} from '../tests/fixtures/currentServiceInterface.mjs'
 // Real React components, synthetic inputs, mocked service boundary; no remote access.
 import assert from 'node:assert/strict'
 import { readFile, mkdir } from 'node:fs/promises'
@@ -12,6 +14,7 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import TransactionForm from './src/components/TransactionForm'
 import CustomerInvoicesPanel from './src/components/CustomerInvoicesPanel'
+import {beginProfileContext,acceptProfileContext} from './src/lib/profileContext';const fixtureOwner='00000000-0153-4000-8000-000000000001';window.fixtureServiceOwner=fixtureOwner;acceptProfileContext(beginProfileContext(fixtureOwner),fixtureOwner);
 import { profileToCompanyVatProfile } from './src/lib/vatProfileAdapter'
 // The about:blank offline harness has no secure-context randomUUID API.
 let testKey=0
@@ -41,38 +44,42 @@ function App(){
  companyVatProfileResult={profileToCompanyVatProfile(profile)} lastSubmitted={null} onSaveFavorite={async()=>{}} onDismissFavorite={()=>{}}
  paymentAccountRoles={[]} paymentAccountRolesLoading={false} paymentAccountRolesLoaded={true} paymentAccountRolesError={null}
  onRefreshPaymentAccountRoles={async()=>{}} onOpenPaymentAccountSettings={()=>{}} onOpenCustomerInvoices={()=>{}} onOpenFixedAssets={()=>{}} />:
- <CustomerInvoicesPanel selectedYear={2026} isYearLocked={false} vatStatus="registered" domesticSalesVatTreatment="taxable"
- verifyProfile={async()=> 'synthetic-only'} onUploadAttachment={async()=>{throw Error('unexpected upload')}} onBookkeepingChanged={async()=>{}}/>
+ <CustomerInvoicesPanel owner={fixtureOwner} selectedYear={2026} isYearLocked={false} vatStatus="registered" domesticSalesVatTreatment="taxable"
+ verifyProfile={async()=>fixtureOwner} onUploadAttachment={async()=>{throw Error('unexpected upload')}} onBookkeepingChanged={async()=>{}}/>
 }
-const invoice=(id,number,extra={})=>({id,invoiceNumber:number,customerName:'Syntetisk kund',invoiceDate:'2026-10-01',serviceDate:'2026-10-01',dueDate:'2026-10-31',grossAmount:1250,netAmount:1000,vatAmount:250,vatRate:25,vatTreatment:'taxable',paymentStatus:'unpaid',paidAt:null,attachmentUrl:null,bookings:[],...extra})
+const invoice=(id,number,extra={})=>({id:'00000000-0153-4000-8000-'+({same:'000000000011',cross:'000000000012',exempt:'000000000013',unknown:'000000000014',paid:'000000000015'}[id]),fixtureId:id,invoiceNumber:number,customerName:'Syntetisk kund',invoiceDate:'2026-10-01',serviceDate:'2026-10-01',dueDate:'2026-10-31',grossAmount:1250,netAmount:1000,vatAmount:250,vatRate:25,vatTreatment:'taxable',paymentStatus:'unpaid',paidAt:null,attachmentUrl:null,bookings:[],...extra})
 window.testInvoices=[invoice('same','SAME'),invoice('cross','CROSS',{bookings:[{id:'yr',bookingKind:'year_end_receivable',fiscalYear:2026,bookingDate:'2026-12-31',verNr:10,transactionId:'receivable'}]}),invoice('exempt','EXEMPT',{grossAmount:1000,netAmount:1000,vatAmount:0,vatRate:null,vatTreatment:'exempt'}),invoice('unknown','UNKNOWN',{vatTreatment:'unknown',vatRate:null}),invoice('paid','PAID',{customerName:'Syntetisk kund med ett längre företagsnamn',grossAmount:9876543.21,netAmount:7901234.57,vatAmount:1975308.64,paymentStatus:'paid',paidAt:'2026-10-10',bookings:[{id:'paid-booking',bookingKind:'payment_same_year',bookingDate:'2026-10-10',fiscalYear:2026,verNr:21,transactionId:'paid-tx'}]})]
 createRoot(document.getElementById('root')).render(<App/> )
 `
-const serviceMock = `
+const serviceMock = currentServiceExports(["buildCustomerInvoicePayload"])+invoiceReviewExports+`const fixtureInvoice=id=>window.testInvoices.find(i=>i.id===id);
+export async function submitInvoiceBookingAttempt(a,assertOwner){assertOwner();const id=a.request.args.p_invoice_id,date=a.request.args.p_payment_date,action=a.request.action;if(action==='record_customer_invoice_payment_atomic')await recordCustomerInvoicePayment(id,date);else if(action==='settle_customer_invoice_receivable_atomic')await settleCustomerInvoiceReceivable(id,date);else if(action==='undo_customer_invoice_payment_atomic')await undoCustomerInvoicePayment(id);else throw Error('Unexpected synthetic submit');assertOwner();return{success:true,review_contract:'customer-invoice-review-v1',invoice_id:id,transaction_id:crypto.randomUUID(),ver_nr:20,attempt_user:a.userId,attempt_key:a.key,attempt_request:{action,...a.request.args}}}
+
 export const getCustomerInvoices=async()=>structuredClone(window.testInvoices)
 function pay(kind,id,date){
- window.fixtureCalls.push([kind,id,date]);const i=window.testInvoices.find(i=>i.id===id)
+ window.fixtureCalls.push([kind,fixtureInvoice(id).fixtureId,date]);const i=window.testInvoices.find(i=>i.id===id)
  if(i.vatTreatment==='unknown')throw Error('Momsstatus är osäker.')
  i.paymentStatus='paid';i.paidAt=date;i.bookings.push({id:'payment',bookingKind:kind==='settle'?'receivable_settlement':'payment_same_year',bookingDate:date,fiscalYear:Number(date.slice(0,4)),verNr:20,transactionId:'payment-tx'})
  return {success:true}
 }
 export const recordCustomerInvoicePayment=async(id,date)=>pay('record',id,date)
+window.fixtureRecordCustomerInvoicePayment=recordCustomerInvoicePayment
 export const settleCustomerInvoiceReceivable=async(id,date)=>pay('settle',id,date)
-export const undoCustomerInvoicePayment=async id=>{window.fixtureCalls.push(['undo',id]);if(window.pauseUndo)await new Promise(resolve=>{window.releaseUndo=resolve});const i=window.testInvoices.find(i=>i.id===id);i.paymentStatus='unpaid';i.paidAt=null;i.bookings=i.bookings.filter(b=>b.id!=='payment');return {success:true}}
+export const undoCustomerInvoicePayment=async id=>{window.fixtureCalls.push(['undo',fixtureInvoice(id).fixtureId]);if(window.pauseUndo)await new Promise(resolve=>{window.releaseUndo=resolve});const i=window.testInvoices.find(i=>i.id===id);i.paymentStatus='unpaid';i.paidAt=null;i.bookings=i.bookings.filter(b=>b.id!=='payment');return {success:true}}
 export const bookCustomerInvoiceYearEndReceivable=async()=>{throw Error('unexpected year-end write')}
 export const createCustomerInvoice=async()=>{throw Error('unexpected create')}
 export const updateCustomerInvoiceUnbooked=async()=>{throw Error('unexpected edit')}
 `
 const bundle=await build({stdin:{contents:fixture,resolveDir:process.cwd(),loader:'tsx'},tsconfig:path.resolve('tsconfig.json'),bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'offline-services',setup(b){
+ b.onResolve({filter:/^fixture-current-accounting-service$/},()=>({path:path.resolve('src/lib/accountingService.ts')}))
  b.onResolve({filter:/accountingService$/},()=>({path:'service',namespace:'fixture'}))
  b.onResolve({filter:/supabaseClient$/},()=>({path:'supabase',namespace:'fixture'}))
  b.onLoad({filter:/.*/,namespace:'fixture'},args=>({contents:args.path==='service'?serviceMock:`
  export const supabase={from:table=>{if(table!=='favorites')throw Error('Unexpected read');return {select:()=>({eq:()=>({order:async()=>({data:[{id:'f1',name:'Insättningsfavorit',type:'egen_insattning',amount:100,vat_rate:25},{id:'f2',name:'Äldre favorit',type:'egen_insättning',amount:100,vat_rate:12}]})})})}}}
- `}))
+ `+profileRpcFixture,loader:'tsx',resolveDir:process.cwd()}))
 }}]})
 const styles=(await readFile('src/app/globals.css','utf8')).replace('@import "tailwindcss";','@import "tailwindcss" source(none);\n@source "./src/components/TransactionForm.tsx";\n@source "./src/components/CustomerInvoicesPanel.tsx";\n@source "./src/components/SwedishDateInput.tsx";\n@source "./src/components/FavoriteChips.tsx";')
 const css=await postcss([tailwindcss()]).process(styles,{from:path.resolve('ui-round.css')})
-await mkdir('test-results/ui-round',{recursive:true})
+const output=process.env.KAN_UI_ROUND_OUTPUT||'test-results/ui-round';await mkdir(output,{recursive:true})
 const browser=await chromium.launch({headless:true})
 try{
  for(const width of [1440,390]){
@@ -80,13 +87,13 @@ try{
   page.setDefaultTimeout(10000)
   const errors=[],requests=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.route('**/*',r=>{requests.push(r.request().url());return r.abort()})
-  await page.setContent('<html lang="sv"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>')
+  await page.route('**/*',r=>{if(r.request().url()==='https://ui-round.test/')return r.fulfill({contentType:'text/html',body:'<html lang="sv"><meta name="viewport" content="width=device-width, initial-scale=1"><div id="root"></div></html>'});requests.push(r.request().url());return r.abort()})
+  await page.goto('https://ui-round.test/')
   await page.addStyleTag({content:css.css});await page.addScriptTag({content:bundle.outputFiles[0].text})
   const configure=async options=>{await page.evaluate(p=>window.configure(p),options);await expect(page.getByText('Kategori',{exact:true})).toBeVisible()}
   const category=page.locator('select').filter({has:page.locator('option[value="cost"]')})
   const vat=page.locator('select').filter({has:page.locator('option[value="25"]')})
-  const submit=()=>page.getByRole('button',{name:'Bokför',exact:true}).filter({visible:true}).click()
+  const submit=()=>page.getByRole('button',{name:'Granska bokföring',exact:true}).filter({visible:true}).click()
   // KAN-64: actual rendered profile matrix, without changing deduction product code.
   for(const deduction of ['full','none','unknown','missing'])for(const vatRate of [25,0]){
    await configure({deduction,missing:deduction==='missing',form:{vatRate}})
@@ -126,11 +133,11 @@ try{
   }
   await configure({form:{type:'egen_insattning',vatRate:25}})
   const before=await page.evaluate(()=>window.fixtureCalls.length)
-  await submit();assert.equal(await page.evaluate(()=>window.fixtureCalls.length),before)
+  await expect(page.getByRole('button',{name:'Granska bokföring',exact:true})).toBeDisabled();await page.locator('form').dispatchEvent('submit');assert.equal(await page.evaluate(()=>window.fixtureCalls.length),before)
   await expect(page.getByRole('alert')).toContainText('0 % moms')
   for(const type of ['forsaljning','eget_uttag']){await configure({});await category.selectOption(type);await expect(vat).toHaveCount(1)}
   await configure({form:{type:'egen_insattning',vatRate:0}})
-  await page.screenshot({path:'test-results/ui-round/'+width+'-deposit.png',fullPage:true})
+  await page.screenshot({path:output+'/'+width+'-deposit.png',fullPage:true})
   console.log('PASS KAN-85 '+width+': both IDs, favorites, category switching, hidden VAT, fail-closed stale value')
   await page.evaluate(()=>{window.fixtureCalls=[];window.showInvoices()})
   const panel=page.getByTestId('customer-invoices-panel')
@@ -175,7 +182,7 @@ try{
   await expect(edit.getByLabel('Kund',{exact:true})).toHaveValue('Syntetiskt osparat namn')
   await expect(edit.getByRole('textbox',{name:'Fakturadatum',exact:true})).toHaveValue('31/02/2026')
   await expect(paymentDraft).toHaveValue('31/02/2027')
-  await expect(draftCard.getByRole('button',{name:'Registrera betalning',exact:true})).toBeDisabled()
+  await expect(draftCard.getByRole('button',{name:'Granska betalning',exact:true})).toBeDisabled()
   await paymentDraft.press('Enter')
   assert.equal(await page.evaluate(()=>window.fixtureCalls.length),0,'collapsing never revives a last valid payment date')
   await edit.getByRole('button',{name:'Avbryt',exact:true}).click()
@@ -202,7 +209,7 @@ try{
    assert.ok(width===1440?layout.sideBySide:layout.stacked)
    assert.equal(await c.getByText(amount,{exact:true}).evaluateAll(es=>es.filter(el=>parseFloat(getComputedStyle(el).fontSize)>=18).length),1)
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
-   await c.screenshot({path:'test-results/ui-round/'+width+'-invoice-'+number.toLowerCase()+'.png'})
+   await c.screenshot({path:output+'/'+width+'-invoice-'+number.toLowerCase()+'.png'})
    await c.getByRole('button').first().click()
   }
   assert.equal(await page.evaluate(()=>window.fixtureCalls.length),0)
@@ -211,11 +218,11 @@ try{
    const c=card(number);await c.getByRole('button').first().click()
    const payment=c.getByRole('form',{name:'Registrera betalning för faktura '+number})
    const date=payment.getByRole('textbox',{name:'Betalningsdatum',exact:true})
-   const pay=payment.getByRole('button',{name:'Registrera betalning',exact:true})
+   const pay=payment.getByRole('button',{name:'Granska betalning',exact:true})
    await expect(date).toHaveValue('');await expect(payment).toContainText('1 250 kr')
    await expect(pay).toBeDisabled()
    await expect(pay).toHaveCSS('background-color','rgb(226, 232, 240)')
-   await expect(payment).toContainText('Ange ett giltigt betalningsdatum')
+   await expect(payment.getByRole('status')).toHaveText(/^(Datum krävs\.|Fyll i betalningsdatum\.)$/)
    if(number==='CROSS')await expect(payment).toContainText('Ingen ny försäljning eller moms')
    for(const text of ['', '31/02/2027', 'abc']){await date.fill(text);await expect(pay).toBeDisabled();await date.press('Enter');assert.equal(await page.evaluate(()=>window.fixtureCalls.length),0)}
    await date.fill(number==='SAME'?'10/10/2026':'15/01/2027')
@@ -231,18 +238,19 @@ try{
    await page.mouse.move(0,0)
    await pay.focus();await expect(pay).toHaveCSS('color','rgb(255, 255, 255)')
    await expect(pay).toHaveCSS('background-color','rgb(4, 120, 87)')
-   await pay.click();await expect(c).toContainText('Betald')
+   await pay.click();assert.equal(await page.evaluate(()=>window.fixtureCalls.length),0,'review does not submit');await page.getByRole('button',{name:'Bekräfta och bokför',exact:true}).click();await expect(c).toContainText('Betald')
    assert.deepEqual(await page.evaluate(()=>window.fixtureCalls[0]),[number==='SAME'?'record':'settle',number.toLowerCase(),number==='SAME'?'2026-10-10':'2027-01-15'])
-   const undo=c.getByRole('button',{name:'Ångra registrerad betalning'})
+   const undo=c.getByRole('button',{name:'Granska återföring'})
    await undo.focus();await undo.press('Enter')
    const undoDialog=page.getByRole('dialog')
-   await expect(undoDialog.getByRole('button',{name:'Avbryt',exact:true})).toBeFocused()
+   await expect(undoDialog.getByRole('heading',{name:'Granska återföring',exact:true})).toBeFocused()
+   await page.keyboard.press('Tab');await expect(undoDialog.getByRole('button',{name:'Tillbaka',exact:true})).toBeFocused()
    await page.keyboard.press('Tab')
-   await expect(undoDialog.getByRole('button',{name:'Ångra betalning',exact:true})).toBeFocused()
+   await expect(undoDialog.getByRole('button',{name:'Bekräfta och ångra betalning',exact:true})).toBeFocused()
    await page.keyboard.press('Tab')
-   await expect(undoDialog.getByRole('button',{name:'Avbryt',exact:true})).toBeFocused()
+   await expect(undoDialog.getByRole('button',{name:'Tillbaka',exact:true})).toBeFocused()
    await page.keyboard.press('Shift+Tab')
-   await expect(undoDialog.getByRole('button',{name:'Ångra betalning',exact:true})).toBeFocused()
+   await expect(undoDialog.getByRole('button',{name:'Bekräfta och ångra betalning',exact:true})).toBeFocused()
    const beforeEscape=await page.evaluate(()=>window.fixtureCalls.length)
    await page.keyboard.press('Escape')
    await expect(undoDialog).toHaveCount(0)
@@ -250,9 +258,9 @@ try{
    assert.equal(await page.evaluate(()=>window.fixtureCalls.length),beforeEscape,'Escape cancels presentation only, never reverses payment')
    await undo.press('Enter')
    await page.evaluate(()=>{window.pauseUndo=true})
-   await page.getByRole('dialog').getByRole('button',{name:'Ångra betalning',exact:true}).click()
-   await expect(undoDialog.getByRole('button',{name:'Ångrar...',exact:true})).toBeDisabled()
-   await expect(undoDialog.getByRole('button',{name:'Avbryt',exact:true})).toBeDisabled()
+   await page.getByRole('dialog').getByRole('button',{name:'Bekräfta och ångra betalning',exact:true}).click()
+   await expect(undoDialog.getByRole('button',{name:'Åtgärden pågår…',exact:true})).toBeDisabled()
+   await expect(undoDialog.getByRole('button',{name:'Tillbaka',exact:true})).toBeDisabled()
    await page.keyboard.press('Escape');await expect(undoDialog).toBeVisible()
    await page.keyboard.press('Enter')
    assert.equal(await page.evaluate(()=>window.fixtureCalls.filter(call=>call[0]==='undo').length),1,'busy correction cannot send a second reversal')
@@ -266,17 +274,18 @@ try{
   const unknown=card('UNKNOWN');await unknown.locator(':scope > button').click()
   const unknownPayment=unknown.getByRole('form',{name:'Registrera betalning för faktura UNKNOWN'})
   const unknownDate=unknownPayment.getByRole('textbox',{name:'Betalningsdatum',exact:true})
-  const unknownPay=unknownPayment.getByRole('button',{name:'Registrera betalning',exact:true})
+  const unknownPay=unknownPayment.getByRole('button',{name:'Granska betalning',exact:true})
   await expect(unknownPay).toBeDisabled()
   await unknownDate.fill('10/10/2026');await expect(unknownPay).toBeDisabled()
   await expect(unknownPayment).toContainText('SoloLedger stoppar betalning och bokslut')
   await unknownDate.press('Enter');assert.equal(await page.evaluate(()=>window.fixtureCalls.length),0)
-  // Keep the existing service rejection observable even if disabled UI is bypassed.
-  await unknownPayment.dispatchEvent('submit')
-  await expect(panel.getByRole('alert')).toContainText('Momsstatus är osäker.')
+  // 4D: direct submit is stopped before service; preserve the independent synthetic boundary rejection too.
+  await unknownPayment.dispatchEvent('submit');assert.deepEqual(await page.evaluate(()=>window.fixtureCalls),[])
+  await expect(unknownPayment.getByRole('status')).toContainText('SoloLedger stoppar betalning och bokslut')
+  const rejection=await page.evaluate(async()=>{try{await window.fixtureRecordCustomerInvoicePayment(window.testInvoices.find(i=>i.fixtureId==='unknown').id,'2026-10-10');return null}catch(error){return error.message}});assert.equal(rejection,'Momsstatus är osäker.')
   assert.deepEqual(await page.evaluate(()=>window.fixtureCalls),[['record','unknown','2026-10-10']])
   await page.evaluate(()=>{window.fixtureCalls=[]})
-  await page.screenshot({path:'test-results/ui-round/'+width+'-invoices.png',fullPage:true})
+  await page.screenshot({path:output+'/'+width+'-invoices.png',fullPage:true})
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[])
   console.log('PASS KAN-67/68 '+width+': empty/invalid/cleared/valid-to-invalid, exact date and RPC choice, amount, undo reset, help and mobile layout; zero remote calls')

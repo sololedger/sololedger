@@ -1,0 +1,1427 @@
+{
+  "packageScript": "test:regression",
+  "execution": "NOT_STARTED; requires separate 9D.2 GO and exact expiring approval",
+  "leaves": [
+    {
+      "order": 1,
+      "via": [
+        "test:regression",
+        "test:ne-ux"
+      ],
+      "original": "node scripts/test-ne-navigation.mjs",
+      "planned": "node scripts/test-ne-navigation.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 2,
+      "via": [
+        "test:regression",
+        "test:ne-ux"
+      ],
+      "original": "node scripts/test-ne-ux.mjs",
+      "planned": "node scripts/test-ne-ux.mjs --integrity-candidate docs/reviews/KAN-153-9D1/candidate-manifest.json",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 3,
+      "via": [
+        "test:regression",
+        "test:help-center",
+        "test:help-content"
+      ],
+      "original": "tsx scripts/test-help-center.ts",
+      "planned": "tsx scripts/test-help-center.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 4,
+      "via": [
+        "test:regression",
+        "test:help-center"
+      ],
+      "original": "node scripts/test-help-center-browser.mjs",
+      "planned": "node scripts/test-help-center-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 5,
+      "via": [
+        "test:regression",
+        "test:vat-periods"
+      ],
+      "original": "node scripts/test-vat-period-creation-browser.mjs",
+      "planned": "node scripts/test-vat-period-creation-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 6,
+      "via": [
+        "test:regression",
+        "test:vat-periods"
+      ],
+      "original": "node scripts/test-vat-presentation.mjs",
+      "planned": "node scripts/test-vat-presentation.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 7,
+      "via": [
+        "test:regression"
+      ],
+      "original": "node scripts/test-declaration-archive-client.mjs",
+      "planned": "node scripts/test-declaration-archive-client.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 8,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:kan128"
+      ],
+      "original": "node scripts/test-kan128-attachment-ui-v2.mjs",
+      "planned": "node scripts/test-kan128-attachment-ui-v2.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 9,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:kan124"
+      ],
+      "original": "node scripts/test-kan124-correction-ui.mjs",
+      "planned": "node scripts/test-kan124-correction-ui.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 10,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:kan122"
+      ],
+      "original": "node scripts/test-kan122-year-lock-message.mjs",
+      "planned": "node scripts/test-kan122-year-lock-message.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 11,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-annual-tax.mjs",
+      "planned": "node scripts/test-annual-tax.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 12,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-withdrawal.ts",
+      "planned": "node scripts/test-withdrawal.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 13,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node --test scripts/test-withdrawal-regressions.ts scripts/test-withdrawal-invoices.ts",
+      "planned": "node --test scripts/test-withdrawal-regressions.ts scripts/test-withdrawal-invoices.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 14,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-withdrawal-conflicts.mjs",
+      "planned": "node scripts/test-withdrawal-conflicts.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 15,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-withdrawal-transport.mjs",
+      "planned": "node scripts/test-withdrawal-transport.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 16,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/check-withdrawal-migration.mjs",
+      "planned": "node scripts/check-withdrawal-migration.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 17,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-withdrawal-browser.mjs",
+      "planned": "node scripts/test-withdrawal-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 18,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-withdrawal-presentation.ts",
+      "planned": "node scripts/test-withdrawal-presentation.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 19,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-withdrawal-guidance.mjs",
+      "planned": "node scripts/test-withdrawal-guidance.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 20,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-auth-focus.mjs",
+      "planned": "node scripts/test-auth-focus.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 21,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-profile-context.mjs",
+      "planned": "node scripts/test-profile-context.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 22,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-profile-draft-domain.ts",
+      "planned": "node scripts/test-profile-draft-domain.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 23,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-profile-drafts.mjs",
+      "planned": "node scripts/test-profile-drafts.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 24,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-profile-sie-presentation.mjs",
+      "planned": "node scripts/test-profile-sie-presentation.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 25,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-admin-presentation.mjs",
+      "planned": "node scripts/test-admin-presentation.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 26,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-accounting-load-ui.mjs",
+      "planned": "node scripts/test-accounting-load-ui.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 27,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-accounting-panel-loads.mjs",
+      "planned": "node scripts/test-accounting-panel-loads.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 28,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-standard-booking-attempt.ts",
+      "planned": "node scripts/test-standard-booking-attempt.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 29,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-standard-booking-page.mjs",
+      "planned": "node scripts/test-standard-booking-page.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 30,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-standard-booking-amount.mjs",
+      "planned": "node scripts/test-standard-booking-amount.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 31,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-result-engine.ts",
+      "planned": "node scripts/test-result-engine.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 32,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-warnings.mjs",
+      "planned": "node scripts/test-ne-warnings.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 33,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-tax-adjustments.mjs",
+      "planned": "node scripts/test-ne-tax-adjustments.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 34,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-account-coverage.mjs",
+      "planned": "node scripts/test-ne-account-coverage.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 35,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-chart-review.mjs",
+      "planned": "node scripts/test-ne-chart-review.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 36,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-sales-classification.ts",
+      "planned": "node scripts/test-ne-sales-classification.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 37,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-equity.mjs",
+      "planned": "node scripts/test-ne-equity.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 38,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-review.mjs",
+      "planned": "node scripts/test-ne-review.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 39,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:kan96"
+      ],
+      "original": "node scripts/test-kan96-safety.mjs",
+      "planned": "node scripts/test-kan96-safety.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 40,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-declaration-guide.mjs",
+      "planned": "node scripts/test-ne-declaration-guide.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 41,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-balance.ts",
+      "planned": "node scripts/test-ne-balance.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 42,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ne-b14-ui.mjs",
+      "planned": "node scripts/test-ne-b14-ui.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 43,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-accounting-knowledge.ts",
+      "planned": "node scripts/test-accounting-knowledge.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 44,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-account-category-ui.ts",
+      "planned": "node scripts/test-account-category-ui.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 45,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-domestic-sales-vat-policy.ts",
+      "planned": "node scripts/test-domestic-sales-vat-policy.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 46,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-domain.ts",
+      "planned": "node scripts/test-vat-domain.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 47,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-company-profile.ts",
+      "planned": "node scripts/test-company-profile.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 48,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-profile-adapter.ts",
+      "planned": "node scripts/test-vat-profile-adapter.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 49,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-treatment-decision.ts",
+      "planned": "node scripts/test-vat-treatment-decision.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 50,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-journal-plan.ts",
+      "planned": "node scripts/test-vat-journal-plan.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 51,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-audit-snapshot.ts",
+      "planned": "node scripts/test-vat-audit-snapshot.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 52,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-supabase-fetch-all.ts",
+      "planned": "node scripts/test-supabase-fetch-all.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 53,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-transaction-history-loader.ts",
+      "planned": "node scripts/test-transaction-history-loader.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 54,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-transaction-history-state.ts",
+      "planned": "node scripts/test-transaction-history-state.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 55,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-transaction-history-filters.ts",
+      "planned": "node scripts/test-transaction-history-filters.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 56,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-customer-invoice-filters.ts",
+      "planned": "node scripts/test-customer-invoice-filters.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 57,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-customer-invoice-vat-policy.ts",
+      "planned": "node scripts/test-customer-invoice-vat-policy.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 58,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-bank-account-history.ts",
+      "planned": "node scripts/test-bank-account-history.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 59,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-stripe-server-config.ts",
+      "planned": "node scripts/test-stripe-server-config.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 60,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-sie-export-completeness.ts",
+      "planned": "node scripts/test-sie-export-completeness.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 61,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-sie-export-balances.mjs",
+      "planned": "node scripts/test-sie-export-balances.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 62,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-report-aggregation.ts",
+      "planned": "node scripts/test-vat-report-aggregation.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 63,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-report-service.ts",
+      "planned": "node scripts/test-vat-report-service.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 64,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-inventory-reports.ts",
+      "planned": "node scripts/test-inventory-reports.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 65,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-report-presentation.ts",
+      "planned": "node scripts/test-vat-report-presentation.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 66,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-transaction-preflight.ts",
+      "planned": "node scripts/test-vat-transaction-preflight.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 67,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-payment-account-roles.ts",
+      "planned": "node scripts/test-payment-account-roles.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 68,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-payment-account-role-status.ts",
+      "planned": "node scripts/test-payment-account-role-status.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 69,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-payment-source.ts",
+      "planned": "node scripts/test-vat-payment-source.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 70,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-runtime-booking.ts",
+      "planned": "node scripts/test-vat-runtime-booking.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 71,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-fixed-assets.ts",
+      "planned": "node scripts/test-fixed-assets.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 72,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-fixed-asset-rule-contract.ts",
+      "planned": "node scripts/test-fixed-asset-rule-contract.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 73,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-fixed-asset-service.mjs",
+      "planned": "node scripts/test-fixed-asset-service.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 74,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-fixed-asset-panel.mjs",
+      "planned": "node scripts/test-fixed-asset-panel.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 75,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-fixed-asset-presentation.mjs",
+      "planned": "node scripts/test-fixed-asset-presentation.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 76,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-inventory-trace-ui.mjs",
+      "planned": "node scripts/test-inventory-trace-ui.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 77,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-transaction-form-ui.ts",
+      "planned": "node scripts/test-transaction-form-ui.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 78,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-transaction-vat-presentation.ts",
+      "planned": "node scripts/test-transaction-vat-presentation.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 79,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-ordinary-purchase-vat-ui.ts",
+      "planned": "node scripts/test-ordinary-purchase-vat-ui.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 80,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-lifecycle-ui.ts",
+      "planned": "node scripts/test-vat-lifecycle-ui.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 81,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-settlement-ui.ts",
+      "planned": "node scripts/test-vat-settlement-ui.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 82,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-tax-account-movement-ui.ts",
+      "planned": "node scripts/test-tax-account-movement-ui.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 83,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-action-review.mjs",
+      "planned": "node scripts/test-vat-action-review.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 84,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-dashboard-calculations.ts",
+      "planned": "node scripts/test-dashboard-calculations.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 85,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "tsx scripts/test-safe-withdrawal-presentation.tsx",
+      "planned": "tsx scripts/test-safe-withdrawal-presentation.tsx",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 86,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-dashboard-vat.ts",
+      "planned": "node scripts/test-dashboard-vat.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 87,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-vat-net-presentation.mjs",
+      "planned": "node scripts/test-vat-net-presentation.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 88,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-sie-vat-periods.ts",
+      "planned": "node scripts/test-sie-vat-periods.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 89,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node --experimental-vm-modules scripts/test-sie-import.mjs",
+      "planned": "node --experimental-vm-modules scripts/test-sie-import.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 90,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:sie-review"
+      ],
+      "original": "node scripts/test-sie-review.mjs",
+      "planned": "node scripts/test-sie-review.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 91,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:sie-review",
+        "test:sie-presentation"
+      ],
+      "original": "node scripts/test-kan153-5v3-presentation.mjs",
+      "planned": "node scripts/test-kan153-5v3-presentation.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 92,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-booking-category-visibility.ts",
+      "planned": "node scripts/test-booking-category-visibility.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 93,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:supplier-year-end"
+      ],
+      "original": "node scripts/test-supplier-year-end-reports.ts",
+      "planned": "node scripts/test-supplier-year-end-reports.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 94,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:supplier-year-end"
+      ],
+      "original": "node scripts/test-supplier-year-end-service.mjs",
+      "planned": "node scripts/test-supplier-year-end-service.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 95,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:supplier-year-end"
+      ],
+      "original": "node scripts/test-supplier-year-end-panel.mjs",
+      "planned": "node scripts/test-supplier-year-end-panel.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 96,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:supplier-year-end",
+        "test:supplier-withdrawal"
+      ],
+      "original": "node --test scripts/test-withdrawal-suppliers.ts",
+      "planned": "node --test scripts/test-withdrawal-suppliers.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 97,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:supplier-year-end",
+        "test:supplier-withdrawal"
+      ],
+      "original": "node scripts/test-withdrawal-supplier-transport.mjs",
+      "planned": "node scripts/test-withdrawal-supplier-transport.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 98,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:year-end-guide"
+      ],
+      "original": "node scripts/test-year-close-date.ts",
+      "planned": "node scripts/test-year-close-date.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 99,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:year-end-guide",
+        "test:year-end-checklist"
+      ],
+      "original": "node scripts/test-year-end-checklist.mjs",
+      "planned": "node scripts/test-year-end-checklist.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 100,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:year-end-guide",
+        "test:year-end-checklist"
+      ],
+      "original": "node scripts/test-year-end-checklist-client.mjs",
+      "planned": "node scripts/test-year-end-checklist-client.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 101,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:year-end-guide",
+        "test:year-end-checklist"
+      ],
+      "original": "node scripts/test-year-end-auth.mjs",
+      "planned": "node scripts/test-year-end-auth.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 102,
+      "via": [
+        "test:regression",
+        "test:domain",
+        "test:year-end-guide"
+      ],
+      "original": "node scripts/test-year-end-guide.mjs",
+      "planned": "node scripts/test-year-end-guide.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 103,
+      "via": [
+        "test:regression",
+        "test:domain"
+      ],
+      "original": "node scripts/test-kontoplan-presentation.ts",
+      "planned": "node scripts/test-kontoplan-presentation.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 104,
+      "via": [
+        "test:regression",
+        "test:history-groups"
+      ],
+      "original": "node scripts/test-transaction-attachment-groups.ts",
+      "planned": "node scripts/test-transaction-attachment-groups.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 105,
+      "via": [
+        "test:regression",
+        "test:history-presentation"
+      ],
+      "original": "node scripts/test-transaction-history-presentation.ts",
+      "planned": "node scripts/test-transaction-history-presentation.ts",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 106,
+      "via": [
+        "test:regression",
+        "test:history-ui"
+      ],
+      "original": "node scripts/test-transaction-attachment-ui.mjs",
+      "planned": "node scripts/test-transaction-attachment-ui.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 107,
+      "via": [
+        "test:regression",
+        "test:history-ui"
+      ],
+      "original": "node scripts/test-kan129-correction-history.mjs",
+      "planned": "node scripts/test-kan129-correction-history.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 108,
+      "via": [
+        "test:regression",
+        "test:history-presentation-ui"
+      ],
+      "original": "node scripts/test-transaction-presentation-ui.mjs",
+      "planned": "node scripts/test-transaction-presentation-ui.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 109,
+      "via": [
+        "test:regression",
+        "test:ui-round"
+      ],
+      "original": "node scripts/test-ui-round.mjs",
+      "planned": "node scripts/test-ui-round.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 110,
+      "via": [
+        "test:regression",
+        "test:e2e:smoke"
+      ],
+      "original": "node scripts/run-playwright-e2e.mjs tests/e2e/public-auth.spec.ts --project=chromium",
+      "planned": "node scripts/run-playwright-e2e.mjs coverage/kan153-9D2/<UUID>/public-auth.spec.ts --project=chromium --config coverage/kan153-9D2/<UUID>/playwright.config.ts",
+      "kind": "signed-out-local-smoke-needs-network-guard",
+      "boundary": "Only import adapter + config/output paths may change; all original spec assertions unchanged. See RUNPLAN-9D2.md."
+    },
+    {
+      "order": 111,
+      "via": [
+        "test:regression"
+      ],
+      "original": "node scripts/test-category-visibility-ui.mjs",
+      "planned": "node scripts/test-category-visibility-ui.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 112,
+      "via": [
+        "test:regression"
+      ],
+      "original": "node scripts/test-standard-booking-browser.mjs",
+      "planned": "node scripts/test-standard-booking-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 113,
+      "via": [
+        "test:regression"
+      ],
+      "original": "node scripts/test-kontoplan-ux.mjs",
+      "planned": "node scripts/test-kontoplan-ux.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 114,
+      "via": [
+        "test:regression",
+        "test:economic-action"
+      ],
+      "original": "node scripts/test-economic-action.mjs",
+      "planned": "node scripts/test-economic-action.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 115,
+      "via": [
+        "test:regression",
+        "test:economic-action"
+      ],
+      "original": "node scripts/test-economic-action-browser.mjs",
+      "planned": "node scripts/test-economic-action-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 116,
+      "via": [
+        "test:regression",
+        "test:economic-action"
+      ],
+      "original": "node scripts/test-economic-action-invoice-browser.mjs",
+      "planned": "node scripts/test-economic-action-invoice-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 117,
+      "via": [
+        "test:regression",
+        "test:purchase-booking"
+      ],
+      "original": "node scripts/test-purchase-booking-attempt.mjs",
+      "planned": "node scripts/test-purchase-booking-attempt.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 118,
+      "via": [
+        "test:regression",
+        "test:purchase-booking"
+      ],
+      "original": "node scripts/test-purchase-booking-browser.mjs",
+      "planned": "node scripts/test-purchase-booking-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 119,
+      "via": [
+        "test:regression",
+        "test:invoice-attempt"
+      ],
+      "original": "node scripts/test-invoice-booking-attempt.mjs",
+      "planned": "node scripts/test-invoice-booking-attempt.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 120,
+      "via": [
+        "test:regression",
+        "test:invoice-attempt"
+      ],
+      "original": "node scripts/test-invoice-booking-browser.mjs",
+      "planned": "node scripts/test-invoice-booking-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 121,
+      "via": [
+        "test:regression",
+        "test:correction-year",
+        "test:correction-review"
+      ],
+      "original": "node scripts/test-correction-review.mjs",
+      "planned": "node scripts/test-correction-review.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 122,
+      "via": [
+        "test:regression",
+        "test:correction-year"
+      ],
+      "original": "node scripts/test-correction-year-attempt.mjs",
+      "planned": "node scripts/test-correction-year-attempt.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 123,
+      "via": [
+        "test:regression",
+        "test:correction-year"
+      ],
+      "original": "node scripts/test-correction-year-browser.mjs",
+      "planned": "node scripts/test-correction-year-browser.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 124,
+      "via": [
+        "test:regression",
+        "test:action-availability"
+      ],
+      "original": "node scripts/test-action-availability-model.mjs",
+      "planned": "node scripts/test-action-availability-model.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 125,
+      "via": [
+        "test:regression",
+        "test:action-availability"
+      ],
+      "original": "node scripts/test-action-availability.mjs",
+      "planned": "node scripts/test-action-availability.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 126,
+      "via": [
+        "test:regression",
+        "test:action-availability"
+      ],
+      "original": "node scripts/test-clear-booking-form.mjs",
+      "planned": "node scripts/test-clear-booking-form.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 127,
+      "via": [
+        "test:regression",
+        "test:action-settings"
+      ],
+      "original": "node scripts/test-action-settings.mjs",
+      "planned": "node scripts/test-action-settings.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 128,
+      "via": [
+        "test:regression",
+        "test:action-settings"
+      ],
+      "original": "node scripts/test-action-settings-guards.mjs",
+      "planned": "node scripts/test-action-settings-guards.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 129,
+      "via": [
+        "test:regression",
+        "test:action-settings"
+      ],
+      "original": "node scripts/test-action-settings-acceptance.mjs",
+      "planned": "node scripts/test-action-settings-acceptance.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 130,
+      "via": [
+        "test:regression",
+        "test:action-remaining"
+      ],
+      "original": "node scripts/test-action-remaining.mjs",
+      "planned": "node scripts/test-action-remaining.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 131,
+      "via": [
+        "test:regression",
+        "test:action-remaining"
+      ],
+      "original": "node scripts/test-action-remaining-guards.mjs",
+      "planned": "node scripts/test-action-remaining-guards.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 132,
+      "via": [
+        "test:regression",
+        "test:clear-drafts"
+      ],
+      "original": "node scripts/test-clear-drafts.mjs",
+      "planned": "node scripts/test-clear-drafts.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 133,
+      "via": [
+        "test:regression",
+        "test:clear-drafts"
+      ],
+      "original": "node scripts/test-invoice-result-copy.mjs",
+      "planned": "node scripts/test-invoice-result-copy.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 134,
+      "via": [
+        "test:regression",
+        "test:annual-depreciation"
+      ],
+      "original": "node scripts/test-annual-depreciation-review.mjs",
+      "planned": "node scripts/test-annual-depreciation-review.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 135,
+      "via": [
+        "test:regression",
+        "test:asset-status"
+      ],
+      "original": "node scripts/test-kan153-8c-model.mjs",
+      "planned": "node scripts/test-kan153-8c-model.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 136,
+      "via": [
+        "test:regression",
+        "test:result-notices"
+      ],
+      "original": "node scripts/test-result-notice-handlers.mjs",
+      "planned": "node scripts/test-result-notice-handlers.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 137,
+      "via": [
+        "test:regression",
+        "test:result-notices"
+      ],
+      "original": "node scripts/test-result-notices.mjs",
+      "planned": "node scripts/test-result-notices.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 138,
+      "via": [
+        "test:regression",
+        "test:confirmations"
+      ],
+      "original": "node scripts/test-confirmations.mjs",
+      "planned": "node scripts/test-confirmations.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 139,
+      "via": [
+        "test:regression",
+        "test:overview-details"
+      ],
+      "original": "node scripts/check-native-dialogs.mjs",
+      "planned": "node scripts/check-native-dialogs.mjs",
+      "kind": "existing-local-test"
+    },
+    {
+      "order": 140,
+      "via": [
+        "test:regression",
+        "test:overview-details"
+      ],
+      "original": "node scripts/test-overview-details.mjs",
+      "planned": "node scripts/test-overview-details.mjs",
+      "kind": "existing-local-test"
+    }
+  ]
+}

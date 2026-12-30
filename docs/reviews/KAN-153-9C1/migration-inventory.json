@@ -1,0 +1,303 @@
+[
+  {
+    "order": 1,
+    "file": "supabase/migrations/20261222144535_kan153_admin_delete_protocol.sql",
+    "sha256": "9bac74959432778173ec7933ba9d8b3b1e0d4469fa60677861b7316734e1d7fb",
+    "explicitFunctionWriters": [
+      "admin_delete_keys_v1",
+      "admin_delete_counts_valid_v1",
+      "admin_delete_require_admin_v1",
+      "admin_delete_basis_v1",
+      "admin_delete_view_v1",
+      "admin_delete_preview_v1",
+      "admin_delete_status_v1",
+      "admin_delete_claim_v1",
+      "delete_user_data_atomic",
+      "admin_delete_step_v1",
+      "admin_delete_database_v1",
+      "admin_delete_finish_v1",
+      "admin_delete_uncertain_v1"
+    ],
+    "functionPreconditions": 3
+  },
+  {
+    "order": 2,
+    "file": "supabase/migrations/20261222194017_kan153_invoice_receipts_and_purchase_close.sql",
+    "sha256": "6b0465c7a20254882329403c2414cafe4ec2d9fe19a8239287cbce569c1ab762",
+    "explicitFunctionWriters": [
+      "book_customer_invoice_year_end_receivable_atomic_core_kan153_3e",
+      "book_customer_invoice_year_end_receivable_atomic",
+      "create_customer_invoice_atomic_core_kan153_3e",
+      "create_customer_invoice_atomic",
+      "record_customer_invoice_payment_atomic_core_kan153_3e",
+      "record_customer_invoice_payment_atomic",
+      "settle_customer_invoice_receivable_atomic_core_kan153_3e",
+      "settle_customer_invoice_receivable_atomic",
+      "undo_customer_invoice_payment_atomic_core_kan153_3e",
+      "undo_customer_invoice_payment_atomic",
+      "update_customer_invoice_unbooked_atomic_core_kan153_3e",
+      "update_customer_invoice_unbooked_atomic",
+      "purchase_closed_receipt_kan153",
+      "book_vat_v2_eu_service_reverse_charge_atomic",
+      "book_fixed_asset_acquisition_atomic",
+      "close_purchase_attempt_kan153",
+      "guard_attempt_receipt_kan153",
+      "get_kan153_attempt_protocol"
+    ],
+    "functionPreconditions": 0
+  },
+  {
+    "order": 3,
+    "file": "supabase/migrations/20261223072138_kan153_correction_year_receipts.sql",
+    "sha256": "bf240975b9d6918eb3630a17320b56c201332f83dc5b1b6bbdfdcef854055d09",
+    "explicitFunctionWriters": [
+      "assert_correction_year_receipt_terminal_kan153",
+      "guard_legacy_correction_year_kan153",
+      "correction_year_attempt_internal_kan153",
+      "perform_correction_year_attempt_kan153",
+      "resolve_correction_year_attempt_kan153",
+      "get_correction_year_protocol_kan153"
+    ],
+    "functionPreconditions": 0
+  },
+  {
+    "order": 4,
+    "file": "supabase/migrations/20261223185830_kan153_ordinary_booking_review.sql",
+    "sha256": "008584dc364b71f61d442124183a76484352d461c3a4a6670f9e955ead002272",
+    "explicitFunctionWriters": [
+      "ordinary_purchase_vat_facts_v1",
+      "ordinary_sales_vat_check_v1",
+      "ordinary_equipment_check_v1",
+      "ordinary_ne_plan_v1",
+      "ordinary_booking_plan_v1",
+      "assert_full_input_vat_deduction_allowed",
+      "resolve_purchase_input_vat_deduction",
+      "enforce_domestic_sales_vat_treatment",
+      "enforce_manual_equipment_purchase_redirect",
+      "capture_ne_manual_sale",
+      "book_transaction_atomic",
+      "preview_ordinary_booking"
+    ],
+    "functionPreconditions": 6
+  },
+  {
+    "order": 5,
+    "file": "supabase/migrations/20261224103112_kan153_periodized_booking_review.sql",
+    "sha256": "7707f8af2435b66294cbfd013c15f3571f244669aa6fbf6a4556ddeb96769ce4",
+    "explicitFunctionWriters": [
+      "periodized_booking_plan_v1",
+      "preview_periodized_booking",
+      "book_periodized_transaction_atomic"
+    ],
+    "functionPreconditions": 1
+  },
+  {
+    "order": 6,
+    "file": "supabase/migrations/20261224110914_kan153_foreign_booking_review.sql",
+    "sha256": "ec5d104a292bea790ed831d61b900275bb62c468debaa2bd71b98fd89805df94",
+    "explicitFunctionWriters": [
+      "foreign_booking_context_v1",
+      "foreign_booking_plan_v1",
+      "preview_foreign_booking",
+      "book_vat_v2_eu_service_reverse_charge_atomic_unchecked_kan55",
+      "book_vat_v2_eu_service_reverse_charge_atomic"
+    ],
+    "functionPreconditions": 2
+  },
+  {
+    "order": 7,
+    "file": "supabase/migrations/20261224120220_kan153_fixed_asset_review.sql",
+    "sha256": "be32e9ced95f9490e53764bc4c5c13e64060a930bf8a2e20300eeb0d53ecd285",
+    "explicitFunctionWriters": [
+      "fixed_asset_acquisition_plan_v1",
+      "preview_fixed_asset_acquisition",
+      "book_fixed_asset_acquisition_atomic_unchecked_kan54",
+      "book_fixed_asset_acquisition_atomic"
+    ],
+    "functionPreconditions": 2
+  },
+  {
+    "order": 8,
+    "file": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+    "sha256": "49510f6b96bfaac5ba8ca8426e00ee48745d664bd16748f8e378db6096559129",
+    "explicitFunctionWriters": [
+      "customer_invoice_registration_plan_v1",
+      "create_customer_invoice_atomic_core_kan153_3e",
+      "customer_invoice_payment_rows_v1",
+      "record_customer_invoice_payment_atomic_core_kan153_3e",
+      "settle_customer_invoice_receivable_atomic_core_kan153_3e",
+      "customer_invoice_reversal_rows_v1",
+      "undo_customer_invoice_payment_atomic_core_kan153_3e",
+      "customer_invoice_action_facts_1_v1",
+      "customer_invoice_action_facts_2_v1",
+      "customer_invoice_action_facts_3_v1",
+      "customer_invoice_review_plan_v1",
+      "preview_customer_invoice_review",
+      "confirm_customer_invoice_review"
+    ],
+    "functionPreconditions": 10
+  },
+  {
+    "order": 9,
+    "file": "supabase/migrations/20261227075807_kan153_receivable_review.sql",
+    "sha256": "1523492f2afe0879e70e742083576e48a03cf45874b3e0c1570fd7df1fe9e738",
+    "explicitFunctionWriters": [
+      "customer_invoice_receivable_rows_v1",
+      "customer_invoice_receivable_facts_v1",
+      "book_customer_invoice_year_end_receivable_atomic_core_kan153_3e",
+      "customer_invoice_review_plan_v1",
+      "confirm_customer_invoice_review",
+      "preview_customer_invoice_receivables",
+      "get_customer_invoice_review_receipt"
+    ],
+    "functionPreconditions": 5
+  },
+  {
+    "order": 10,
+    "file": "supabase/migrations/20261227173022_kan153_supplier_review.sql",
+    "sha256": "cec5aed24114e322b4991e102078547dafc62f0dbb8244b0c21dd0d1edb69b78",
+    "explicitFunctionWriters": [
+      "supplier_year_end_facts_v1",
+      "supplier_year_end_review_plan_v1",
+      "preview_supplier_year_end_review",
+      "supplier_year_end_execute_v1",
+      "manage_supplier_year_end_invoice"
+    ],
+    "functionPreconditions": 1
+  },
+  {
+    "order": 11,
+    "file": "supabase/migrations/20261227175040_kan153_supplier_review_event_binding.sql",
+    "sha256": "986964d5c44e253be2f573791eb4fe6c0cebb0c2a93a3ec641272a5810dc121a",
+    "explicitFunctionWriters": [
+      "supplier_year_end_review_plan_v1"
+    ],
+    "functionPreconditions": 1
+  },
+  {
+    "order": 12,
+    "file": "supabase/migrations/20261227204232_kan153_vat_action_review.sql",
+    "sha256": "cbcaa22f3bc17f088d03e0bd12fef884a9232030d8afab08154882b4ac1ec713",
+    "explicitFunctionWriters": [
+      "vat_tax_rows_v1",
+      "vat_movement_description_v1",
+      "vat_closing_facts_v1",
+      "vat_settle_facts_v1",
+      "vat_move_facts_v1",
+      "close_vat_period_atomic_core_kan153_5t",
+      "record_vat_settlement_atomic_core_kan153_5t",
+      "record_tax_account_movement_atomic_core_kan153_5t",
+      "vat_review_locks_v1",
+      "vat_review_plan_v1",
+      "preview_vat_action_review",
+      "confirm_vat_action_review",
+      "get_vat_action_review_receipt",
+      "record_vat_settlement_atomic",
+      "record_tax_account_movement_atomic",
+      "close_vat_period_atomic",
+      "resolve_legacy_vat_attempt"
+    ],
+    "functionPreconditions": 3
+  },
+  {
+    "order": 13,
+    "file": "supabase/migrations/20261227204921_kan153_vat_review_native_receipt_guard.sql",
+    "sha256": "a647088c71964f6a8dd033c30938f2d601f8b83a2b32194256a846fe18a6b0b7",
+    "explicitFunctionWriters": [
+      "confirm_vat_action_review"
+    ],
+    "functionPreconditions": 1
+  },
+  {
+    "order": 14,
+    "file": "supabase/migrations/20261227223312_kan153_correction_review.sql",
+    "sha256": "f6e8e67e1e29b445a8d4923b18dfa50ce9d55b00163d68e735e196a1eb634fa6",
+    "explicitFunctionWriters": [
+      "guard_correction_review_facts_v1",
+      "correction_facts_v1",
+      "correction_review_plan_v1",
+      "preview_correction_review",
+      "correction_execute_v1",
+      "create_correction_transaction_atomic",
+      "correction_review_attempt_v1",
+      "confirm_correction_review",
+      "resolve_correction_review"
+    ],
+    "functionPreconditions": 3
+  },
+  {
+    "order": 15,
+    "file": "supabase/migrations/20261227224243_kan153_correction_preview_source_guard.sql",
+    "sha256": "856180996c852b0e74e38372bf61016242655ef3db65db868e6bab122edb15d9",
+    "explicitFunctionWriters": [
+      "correction_review_plan_v1"
+    ],
+    "functionPreconditions": 1
+  },
+  {
+    "order": 16,
+    "file": "supabase/migrations/20261228082131_kan153_sie_undo_review.sql",
+    "sha256": "8c49733c1dd1d1c0779864ce880b5ea18b64a95b9db23640a55e8be6f59e7d0a",
+    "explicitFunctionWriters": [
+      "sie_undo_facts_v1",
+      "sie_undo_rows_v1",
+      "sie_undo_plan_v1",
+      "preview_sie_undo_review",
+      "sie_undo_execute_v1",
+      "undo_sie_import_atomic",
+      "sie_undo_attempt_v1",
+      "confirm_sie_undo_review",
+      "resolve_sie_undo_review"
+    ],
+    "functionPreconditions": 1
+  },
+  {
+    "order": 17,
+    "file": "supabase/migrations/20261228082406_kan153_sie_undo_plan_aliases.sql",
+    "sha256": "d0015382b3da428aae878ad1200857c4fc18b4fc8a53e2c4e7efbf6a67c98374",
+    "explicitFunctionWriters": [
+      "sie_undo_plan_v1"
+    ],
+    "functionPreconditions": 1
+  },
+  {
+    "order": 18,
+    "file": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+    "sha256": "a6ba6256e28fbd6649fb895a5074c83b25b6e71d1d44b1f92645b85a43653a0e",
+    "explicitFunctionWriters": [
+      "annual_depreciation_journal_v1",
+      "annual_depreciation_review_v1",
+      "get_fixed_asset_depreciation_receipt",
+      "book_fixed_asset_depreciation_unchecked_inventory",
+      "get_fixed_asset_depreciation_preview",
+      "book_fixed_asset_depreciation_checked"
+    ],
+    "functionPreconditions": 6
+  },
+  {
+    "order": 19,
+    "file": "supabase/migrations/20261228230316_kan153_fixed_asset_status.sql",
+    "sha256": "f0d269db76827b740143a11e0811dcf559990102eb32b8008a0cf29cb6d79a2d",
+    "explicitFunctionWriters": [
+      "fixed_asset_status_event_valid_kan153",
+      "fixed_asset_status_context_kan153",
+      "get_fixed_asset_status_context",
+      "fixed_asset_status_request_valid_kan153",
+      "get_fixed_asset_status_receipt",
+      "fixed_asset_status_apply_kan153",
+      "reactivate_fixed_asset_atomic",
+      "retire_fixed_asset_checked",
+      "retire_fixed_asset_atomic"
+    ],
+    "functionPreconditions": 0
+  },
+  {
+    "order": 20,
+    "file": "supabase/migrations/20261228231525_kan153_asset_status_profile_context.sql",
+    "sha256": "f80961394433c5ad078e6597b47b2d708fb46c0d850f0f527256660e38e0ddcb",
+    "explicitFunctionWriters": [
+      "fixed_asset_status_context_kan153"
+    ],
+    "functionPreconditions": 0
+  }
+]

@@ -1,6 +1,6 @@
 # KAN-114 / KAN-106 – 2A checkpoint och Staging
 
-Pågående godkänd release. Produktmålet och prioriteringarna i AGENTS.md gäller: tillförlitlig bokföring, spårbarhet och användarisolering för Jessika går först. Lokal funktionell verifiering 112/112 inklusive 106/106 regression är godkänd; känd lintbaslinje accepterad. Praktisk Staging-acceptans återstår.
+**PASS: Staging publicerad och tekniskt verifierad; praktisk produktägaracceptans återstår.** Produktmålet och prioriteringarna i AGENTS.md gäller: tillförlitlig bokföring, spårbarhet och användarisolering för Jessika går först. Lokal funktionell verifiering 112/112 inklusive 106/106 regression är godkänd; känd lintbaslinje accepterad. Praktisk Staging-acceptans återstår.
 
 ## Lokal checkpoint och permanent integritetsreferens
 
@@ -22,6 +22,20 @@ Stagings workflow-filer och övrigt orelaterat innehåll ska bevaras från dess 
 
 Vercel-pluginen saknade tillgängligt anslutnings-ID. Befintlig autentiserad CLI 64.5.0 används som etablerad fallback. API-svar filtreras till release-metadata; miljövariabelvärden och bypassuppgifter sparas/skrivs inte ut av releasehjälparen. Aliashelpern får köras först efter exakt godkänd Staging-commit och READY-verifiering.
 
-## Nästa steg och gränser
+## Publicerat resultat
 
-Staging-publicering och kontroll återstår i denna pågående etapp. Ingen Production-publicering, databasändring, migration, kunddataändring eller Jira-ändring ingår. Slutrapport kompletteras med exakt Staging-commit, deployment, alias, publik Supabase-identitet och publika röktester. Manuella uppdragsgodkännanden hittills: två (2A-GO samt de två KAN-70-testfilerna). Inga extra produktägargodkännanden för rutinmässiga lokala steg.
+Staging-commit: `9b297ebbb7089396745d2f58b35de7f4ea137501`. Deployment `dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e`, **READY**, vanlig Preview från Git-grenen staging på rätt repo/projekt/team. [Staging](https://sololedger-git-staging-sololedger1.vercel.app/). [Deployment-metadata](deployment.json).
+
+Aliashelpern flyttade fasta Staging-aliaset från `dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe` till den nya deploymenten och verifierade efteråt samma levererade JavaScript på unik Preview och alias, korrekt publik Supabase `fzxqiqenqjzhlyxxpvhg` samt övriga alias/Production oförändrade. [Alias-kvitto](alias-verification.json). Serverhemligheternas värden har inte lästs eller individuellt verifierats.
+
+**3/3 publika röktester PASS** på fasta aliaset med oförändrade assertions i befintliga public-auth.spec.ts. Endast GET/HEAD på Staging-origin tilläts; externa/Supabase-anrop och WebSockets blockerades. Kortlivad OIDC användes endast i requestheadern till rätt origin, utan lagring eller utskrift. Ingen authlagring, trace, video eller screenshot. [Röktest](public-smoke.log), [wrapperns säkerhetsgränser](public-smoke-wrapper.json).
+
+Permanent integritet PASS även efter publicering; kandidatregister tomt. [Slutkontroll](final-integrity.json). Fjärr-main är fortsatt `2294a4cc29df9ef642266e43cde1c33bb6b5a476`; Production-deployment fortsatt `dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN` READY. Projekt-/deploymentmetadata jämförda före/efter. Inga Production-, databas-, migrations-, kunddata- eller Jira-ändringar.
+
+## Praktisk acceptans efter projektledarens nästa beslut
+
+Använd endast ett syntetiskt Staging-testkonto. Granska Bokföring på desktop/mobil: år/SIE, nyckeltal, konto-tooltipar och utlandsköpsdetaljer. Kontrollera sökning, sortering, bilagor och gemensamma underlag. Granska vanlig bokföring/utlandsköp, kategorihjälp, lägesbyte, tangentbord och inaktiva bokföringsknappar. Följ direktlänken till Profil och kontrollera inkomstår, sparad/osparad procent samt återgång till skattekort, Säkert uttag och historik. Eventuella spar-/bokningsprov ska avgränsas till godkänt syntetiskt underlag i nästa acceptanssteg.
+
+Tidigare 112/112 lokala körsteg inklusive 106/106 regression, TypeScript och build återanvänds. Kända lintanmärkningar accepterade av projektledaren. Ingen onödig full regression. Praktisk inloggad acceptans och full hosted Auth/RPC-paritet ersätts inte av publik smoke.
+
+Manuella uppdragsgodkännanden: **2** (2A-GO och avgränsat tillägg av två KAN-70-testfiler). Inga extra manuella godkännanden för rutinmässiga steg. Den ursprungliga implementationsbranchen och samtliga tidigare commits är bevarade. Lokalt dokumentationsslutkvitto hålls separat från publicerad commit för att undvika ett onödigt nytt deploybygge. [Samlat kvitto](result.json). Nästa steg: invänta projektledarens beslut om praktisk Staging-acceptans.

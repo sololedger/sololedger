@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "originalAssertions": 18,
+  "currentAssertions": 18,
+  "removed": 0,
+  "changes": [
+    {
+      "index": 7,
+      "original": "assert.equal(writes, 1, `${name}/${mode}: reached write`)",
+      "current": "assert.equal(writes, 1, `${name}/${mode}: reached write${thrown?' ('+thrown.message+')':''}`)"
+    },
+    {
+      "index": 14,
+      "original": "assert(action.current.message.startsWith('1 kundfordran är bokförd.'), 'partial receipt survives failed reload')",
+      "current": "assert(action.current.message.startsWith('1 kundfordringar är bekräftade.'), 'partial receipt survives failed reload')"
+    }
+  ],
+  "justification": [
+    "Write count 1 remains; label adds caught-error diagnostic",
+    "Partial-receipt count/message assertion remains, wording follows approved batch-review copy"
+  ],
+  "originalCopiesPreserved": true
+}

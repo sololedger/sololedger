@@ -310,7 +310,7 @@ assert(
 )
 
 assert(
-  transactionFormSource.includes('Bokför utlandsköp') &&
+  transactionFormSource.includes('Granska utlandsköp') &&
     transactionFormSource.includes('Programvara/prenumeration') &&
     transactionFormSource.includes('Avdragsrätt för detta köp') &&
     transactionFormSource.includes('Moms hanteras automatiskt') &&
@@ -494,7 +494,7 @@ assert(
 )
 
 assert(
-  customerInvoicesPanelSource.includes('Bokför kundfordran') &&
+  customerInvoicesPanelSource.includes('Granska kundfordran') &&
     customerInvoicesPanelSource.includes('kundfordran vid bokslut') &&
     !customerInvoicesPanelSource.includes('Ta med i bokslutet') &&
     !customerInvoicesPanelSource.includes('Ta med fakturorna i bokslutet') &&

@@ -1,6 +1,11 @@
 'use client'
 import { standardBookingAmountError } from '@/lib/standardBookingAmount'
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { actionAvailability, formActionAvailability, type ActionConditions } from '@/lib/actionAvailability'
+import { useActionForms } from '@/hooks/useActionForms'
+import ActionReason from './ActionReason'
+import { formatLocalDateOnly } from '@/lib/vatLifecycleUi'
+import { formatIsoDateSv } from '@/lib/dateUi'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import FavoriteChips, { Favorite } from './FavoriteChips'
 import AccountingAttachmentHistory from './AccountingAttachmentHistory'
 import SwedishDateInput from './SwedishDateInput'
@@ -82,6 +87,14 @@ interface TransactionFormProps {
   editingId: string | null
   editingBooked: boolean
   uploading: boolean
+  reviewing?: boolean
+  onForeignDraftChange?: (key: string) => void
+  foreignBookingGeneration?: number
+  externalBlockReason?: string | null
+  externalBusy?: boolean
+  externalStatusId?: string
+  onClearAttachmentDraft?: () => void
+  hasRetainedAttachmentDraft?: boolean
   periodisera: boolean
   setPeriodisera: (val: boolean) => void
   periodMonth: string
@@ -168,6 +181,14 @@ export default function TransactionForm({
   editingId,
   editingBooked,
   uploading,
+  reviewing = false,
+  onForeignDraftChange,
+  foreignBookingGeneration = 0,
+  externalBlockReason = null,
+  externalBusy = false,
+  externalStatusId,
+  onClearAttachmentDraft,
+  hasRetainedAttachmentDraft = false,
   periodisera,
   setPeriodisera,
   periodMonth,
@@ -195,8 +216,14 @@ export default function TransactionForm({
 }: TransactionFormProps) {
   const formFieldId = useId()
   const modeHelpId = useId()
+  const [resetGeneration, setResetGeneration] = useState(0)
+  const [invalidDateDraft, setInvalidDateDraft] = useState(false)
+  const [categoryGuideDraft, setCategoryGuideDraft] = useState(false)
   const [categoryHelpTarget, setCategoryHelpTarget] = useState<HTMLDivElement | null>(null)
   const [ordinaryAmountSubmitAttempted, setOrdinaryAmountSubmitAttempted] = useState(false)
+  const favoritePending = useRef(false)
+  const [favoriteSaving, setFavoriteSaving] = useState(false)
+  const [favoriteError, setFavoriteError] = useState('')
   const [favName, setFavName] = useState('')
   const [showFavInput, setShowFavInput] = useState(false)
   const [descriptionHighlight, setDescriptionHighlight] = useState(false)
@@ -214,6 +241,15 @@ export default function TransactionForm({
     typeof createVatV2RuntimeSubmitGuard
   > | null>(null)
   const vatV2StatusRef = useRef<HTMLDivElement | null>(null)
+  const completedForeign = useRef(foreignBookingGeneration)
+  useEffect(() => {
+    if (completedForeign.current === foreignBookingGeneration) return
+    completedForeign.current = foreignBookingGeneration
+    setVatV2Facts(initialVatV2Facts)
+    setVatV2PaymentSourceChoice('business_account')
+  }, [foreignBookingGeneration])
+  const foreignDraftKey = JSON.stringify({ facts: vatV2Facts, payment: vatV2PaymentSourceChoice })
+  useEffect(() => { onForeignDraftChange?.(foreignDraftKey) }, [foreignDraftKey, onForeignDraftChange])
   // Presentation only: show the reset notice when the user has foreign draft facts.
   const hasForeignDraft = vatV2Facts.supplierCountry !== initialVatV2Facts.supplierCountry ||
     vatV2Facts.purchaseClassification !== initialVatV2Facts.purchaseClassification ||
@@ -250,7 +286,9 @@ export default function TransactionForm({
   const selectedCategoryError = !editingId && showOrdinaryV1Fields
     ? categoryError(formData.type) : null
 
+  const { connect: connectForms, observe: observeForms, reason: formReason } = useActionForms()
   function handleOrdinarySubmit(e: FormEvent<HTMLFormElement>) {
+    if (formActionAvailability(e.currentTarget, bookingConditions).disabled) { e.preventDefault(); return }
     if (!editingId && categoryError(formData.type)) {
       e.preventDefault()
       return
@@ -468,7 +506,7 @@ export default function TransactionForm({
     }))
   }
 
-  function handleVatV2Toggle(enabled: boolean) {
+  function resetVatV2Draft(enabled: boolean) {
     vatV2SubmitGuard.current = null
     setVatV2SubmitError(null)
     setVatV2BlockedSubmitAttempted(false)
@@ -482,14 +520,17 @@ export default function TransactionForm({
       setPeriodisera(false)
     }
 
-    if (enabled) {
-      void onRefreshPaymentAccountRoles()
-    }
+  }
+
+  function handleVatV2Toggle(enabled: boolean) {
+    resetVatV2Draft(enabled)
+    if (enabled) void onRefreshPaymentAccountRoles()
   }
 
   async function handleVatV2Submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     e.stopPropagation()
+    if (formActionAvailability(e.currentTarget, bookingConditions).disabled) return
 
     setVatV2SubmitError(null)
 
@@ -515,8 +556,7 @@ export default function TransactionForm({
         return
       }
 
-      setVatV2Facts(initialVatV2Facts)
-      setVatV2PaymentSourceChoice('business_account')
+      // Opening the review preserves every foreign field; only confirmed booking resets it.
     } catch (error) {
       setVatV2SubmitError(
         error instanceof Error
@@ -525,6 +565,67 @@ export default function TransactionForm({
       )
     }
   }
+
+  const bookingConditions: ActionConditions = {
+    busy: uploading || externalBusy,
+    busyReason: reviewing ? 'Granskningen hämtas. Vänta tills den är klar.' : externalBusy && !uploading ? 'En åtgärd pågår. Vänta tills den är klar.' : editingId ? 'Ändringen sparas. Vänta tills den är klar.' : 'Bokföring pågår. Vänta tills den är klar.',
+    blockedReason: externalBlockReason || (isYearLocked ? 'Räkenskapsåret är låst för ändringar.'
+      : selectedCategoryRedirectsToFixedAssets ? 'Bokför utrustningen under Inventarier.'
+      : ordinarySalesVatBlocked ? 'Kontrollera försäljningens momsuppgifter i Profil.'
+      : ordinaryCategoryMissing ? (selectedCategoryError || 'Välj en bokföringskategori.')
+      : ownerDepositVatInvalid ? 'Kontrollera momsen för egen insättning.' : null),
+    validationReason: vatV2AssessmentEnabled
+      ? (vatV2RuntimeBooking.status === 'ready' ? null : vatV2PreflightBlockerMessages[0] || vatV2RuntimeBlockerMessages[0] || 'Fyll i uppgifterna för utlandsköpet.')
+      : !editingBooked ? standardBookingAmountError(formData.amount) : null,
+  }
+  const bookingState = actionAvailability({ ...bookingConditions, validationReason: formReason('transaction') || bookingConditions.validationReason })
+  const localBookingReasonId = useId()
+  const localClearReasonId = useId()
+  const sharedBusyStatus = externalBusy && Boolean(externalStatusId)
+  const bookingReasonId = sharedBusyStatus ? externalStatusId! : localBookingReasonId
+  const clearReasonId = sharedBusyStatus ? externalStatusId! : localClearReasonId
+  const today = formatLocalDateOnly(new Date())
+  const defaultPeriodMonth = `${Number(today.slice(0, 4)) + 1}-01`
+  const hasDraft = Boolean(formData.type || formData.description || formData.amount ||
+    formData.date !== today || formData.vatRate !== 0 ||
+    formData.inputVatDeduction !== 'profile_default' || formData.file ||
+    periodisera || periodMonth !== defaultPeriodMonth || vatV2Facts.enabled || hasForeignDraft || invalidDateDraft || categoryGuideDraft || hasRetainedAttachmentDraft)
+  const clearState = actionAvailability({
+    busy: uploading || externalBusy,
+    busyReason: 'Bokföring pågår. Vänta tills den är klar.',
+    blockedReason: externalBlockReason,
+    validationReason: hasDraft ? null : 'Formuläret är redan rensat.',
+  })
+  const clearExplanation = clearState.busy || externalBlockReason ? clearState.reason : null
+
+  function clearDraft(event: React.MouseEvent<HTMLButtonElement>) {
+    if (clearState.disabled || event.currentTarget.matches(':disabled')) return
+    setFormData({ date: formatLocalDateOnly(new Date()), description: '', amount: '',
+      type: '', vatRate: 0, inputVatDeduction: 'profile_default', file: null })
+    setPeriodisera(false)
+    setPeriodMonth(`${new Date().getFullYear() + 1}-01`)
+    // Reset the whole registration view, including the selected booking mode.
+    resetVatV2Draft(false)
+    setOrdinaryAmountSubmitAttempted(false)
+    setInvalidDateDraft(false)
+    setCategoryGuideDraft(false)
+    setDescriptionHighlight(false)
+    setShowFavInput(false)
+    setFavName('')
+    onClearAttachmentDraft?.()
+    // Also reset the native file input, uncommitted date text and category guide.
+    setResetGeneration(value => value + 1)
+  }
+  const clearButton = !editingId && !editingBooked ? (
+    <button type="button" onClick={clearDraft} disabled={clearState.disabled}
+      aria-describedby={clearState.disabled && clearExplanation ? clearReasonId : undefined}
+      className="inline-flex min-h-9 items-center justify-center gap-1.5 self-end whitespace-nowrap rounded text-xs font-medium text-emerald-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:text-slate-600">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" className="size-3.5 shrink-0" stroke="currentColor" strokeWidth="1.5">
+        <path d="M3 6a5 5 0 1 1 0 4M3 2v4h4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span>Rensa formulär</span>
+    </button>
+  ) : null
 
   function categoryVatRate(id: string) {
     const account = kontoplan.find(item => item.id === id)
@@ -591,12 +692,15 @@ export default function TransactionForm({
     setTimeout(() => setDescriptionHighlight(false), 2000)
   }
 
+  const favoriteState = actionAvailability({ busy: favoriteSaving, busyReason: 'Sparar favoriten…', validationReason: !favName.trim() ? 'Ange ett namn på favoriten.' : null })
   async function handleSaveFav() {
-    if (!favName.trim()) return
-    await onSaveFavorite(favName.trim())
-    setFavName('')
-    setShowFavInput(false)
-    setFavRefreshKey(k => k + 1)
+    if (favoritePending.current || favoriteState.disabled) return
+    favoritePending.current = true; setFavoriteSaving(true); setFavoriteError('')
+    try {
+      await onSaveFavorite(favName.trim())
+      setFavName(''); setShowFavInput(false); setFavRefreshKey(k => k + 1)
+    } catch { setFavoriteError('Favoriten kunde inte sparas. Försök igen.') }
+    finally { favoritePending.current = false; setFavoriteSaving(false) }
   }
 
   return (
@@ -647,9 +751,13 @@ export default function TransactionForm({
         />
       )}
 
-      {selectedCategoryError && <p role="alert" className="mb-3 text-sm text-amber-800">{selectedCategoryError}</p>}
+      {formData.type && selectedCategoryError && <p role="alert" className="mb-3 text-sm text-amber-800">{selectedCategoryError}</p>}
       {editingId && <AccountingAttachmentHistory owner={userId} entityType="transaction" entityId={editingId} locked={isYearLocked} onUpload={onUploadAttachment} />}
-      <form onSubmit={vatV2AssessmentEnabled ? handleVatV2Submit : handleOrdinarySubmit}>
+      <form key={resetGeneration} ref={connectForms} data-action-id="transaction" onInput={event => {
+        observeForms()
+        const target = event.target
+        if (target instanceof HTMLInputElement && target.getAttribute('aria-label') === 'Datum') setInvalidDateDraft(target.value !== formatIsoDateSv(formData.date))
+      }} onChange={observeForms} onSubmit={vatV2AssessmentEnabled ? handleVatV2Submit : handleOrdinarySubmit}>
         {editingBooked ? (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-100 bg-amber-50/60 px-5 py-4">
             <div>
@@ -960,61 +1068,7 @@ export default function TransactionForm({
               </>
             )}
 
-            {/* Submit / Cancel — endast desktop */}
-            {!vatV2AssessmentEnabled && (<div className={`hidden lg:flex lg:flex-col gap-1 ${
-              vatV2AssessmentEnabled ? 'lg:col-span-4' : 'lg:col-span-1'
-            }`}>
-              {editingId && (
-                <label className="text-[13px] font-semibold text-amber-400 ml-1">
-                  Redigerar
-                </label>
-              )}
 
-              <div className="flex gap-2">
-                <button
-                  type="submit"
-                  disabled={
-                    uploading ||
-                    isYearLocked ||
-                    ordinaryCategoryMissing ||
-                    ordinarySalesVatBlocked ||
-                    selectedCategoryRedirectsToFixedAssets
-                  }
-                  className={`flex-1 min-h-11 rounded-xl font-semibold text-[13px] shadow-md transition-all text-white disabled:cursor-not-allowed disabled:border disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none ${
-                    uploading
-                      ? 'bg-gray-400'
-                      : isYearLocked ||
-                        ordinaryCategoryMissing ||
-                        ordinarySalesVatBlocked ||
-                        selectedCategoryRedirectsToFixedAssets
-                      ? 'bg-gray-300 opacity-40 cursor-not-allowed'
-                      : vatV2AssessmentEnabled
-                      ? 'bg-emerald-700 hover:bg-emerald-800'
-                      : editingId
-                      ? 'bg-amber-500 hover:bg-amber-600'
-                      : 'bg-emerald-700 hover:bg-emerald-800'
-                  }`}
-                >
-                  {uploading
-                    ? '...'
-                    : vatV2AssessmentEnabled
-                    ? 'Bokför utlandsköp'
-                    : editingId
-                    ? 'Spara'
-                    : 'Bokför'}
-                </button>
-
-                {editingId && (
-                  <button
-                    type="button"
-                    onClick={onCancelEdit}
-                    className="min-h-11 px-3 rounded-xl text-slate-600 hover:text-gray-600 font-bold text-sm transition-colors"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-            </div>)}
             {isNotVatRegistered && (
               <div className="col-span-2 lg:col-span-12 -mt-1 px-1">
                 <p className="sl-secondary-copy text-[13px] font-bold">
@@ -1492,6 +1546,7 @@ export default function TransactionForm({
 
         {showVatV2Assessment && showOrdinaryV1Fields && !isYearLocked && (
           <PurchaseCategoryGuide
+            onDraftChange={setCategoryGuideDraft}
             triggerTarget={categoryHelpTarget}
             categories={kontoplan}
             ready={kontoplanReady}
@@ -1517,6 +1572,12 @@ export default function TransactionForm({
           </span>
 
           <label
+            role="button" tabIndex={isYearLocked ? -1 : 0} aria-disabled={isYearLocked}
+            onKeyDown={event => {
+              if (!isYearLocked && (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault(); event.currentTarget.querySelector('input')?.click()
+              }
+            }}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold transition-all shadow-sm ${
               isYearLocked
                 ? 'bg-gray-200 text-slate-600 cursor-not-allowed opacity-50'
@@ -1530,6 +1591,7 @@ export default function TransactionForm({
 
             <input
               type="file"
+              ref={node => { if (node && !formData.file) node.value = '' }}
               accept="image/jpeg,image/png,image/webp,application/pdf"
               disabled={isYearLocked}
               onChange={e =>
@@ -1577,8 +1639,8 @@ export default function TransactionForm({
 
             <button
               type="submit"
-              disabled={uploading || isYearLocked}
-              className={`min-h-11 px-5 rounded-xl font-semibold text-[13px] shadow-md transition-all text-white disabled:cursor-not-allowed disabled:border disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none ${
+              disabled={bookingState.disabled} aria-busy={bookingState.busy} aria-describedby={bookingState.disabled ? bookingReasonId : undefined}
+              className={`sl-action min-h-11 px-5 rounded-xl font-semibold text-[13px] shadow-md transition-all text-white disabled:cursor-not-allowed disabled:border disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none ${
                 uploading
                   ? 'bg-gray-400'
                   : isYearLocked
@@ -1673,26 +1735,20 @@ export default function TransactionForm({
           </div>
         )}
 
-        {/* Submit / Cancel — endast mobil */}
+        {/* Gemensam åtgärdsrad på desktop och mobil */}
         {!editingBooked && !vatV2AssessmentEnabled && (
-          <div className="lg:hidden mt-4 pt-4 border-t border-gray-100">
+          <div className="mt-4 pt-4 border-t border-gray-100">
             {editingId && (
               <p className="mb-2 text-[13px] font-semibold text-amber-400 tracking-wide">
                 Redigerar
               </p>
             )}
 
-            <div className="flex gap-2">
+            <div className="flex gap-2 lg:ml-auto lg:w-fit lg:min-w-48">
               <button
                 type="submit"
-                disabled={
-                  uploading ||
-                  isYearLocked ||
-                  ordinaryCategoryMissing ||
-                  ordinarySalesVatBlocked ||
-                  selectedCategoryRedirectsToFixedAssets
-                }
-                className={`flex-1 min-h-11 rounded-xl font-semibold text-[13px] shadow-md transition-all text-white disabled:cursor-not-allowed disabled:border disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none ${
+                disabled={bookingState.disabled} aria-busy={bookingState.busy} aria-describedby={bookingState.disabled ? bookingReasonId : undefined}
+                className={`sl-action flex-1 min-h-11 whitespace-nowrap px-5 rounded-xl font-semibold text-[13px] shadow-md transition-all text-white disabled:cursor-not-allowed disabled:border disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none ${
                   uploading
                     ? 'bg-gray-400'
                     : isYearLocked ||
@@ -1707,13 +1763,13 @@ export default function TransactionForm({
                     : 'bg-emerald-700 hover:bg-emerald-800'
                 }`}
               >
-                {uploading
+                {reviewing ? 'Granskar…' : uploading
                   ? '...'
                   : vatV2AssessmentEnabled
-                    ? 'Bokför utlandsköp'
+                    ? 'Granska utlandsköp'
                   : editingId
                   ? 'Spara'
-                  : 'Bokför'}
+                  : 'Granska bokföring'}
               </button>
 
               {editingId && (
@@ -1726,17 +1782,21 @@ export default function TransactionForm({
                 </button>
               )}
             </div>
+            <div className="mt-1 flex justify-end">{clearButton}</div>
           </div>
         )}
         {vatV2AssessmentEnabled && !editingBooked && (
-          <div className="mt-4 flex justify-end border-t border-blue-100 pt-4">
+          <div className="mt-4 flex flex-col items-end gap-1 border-t border-blue-100 pt-4">
             <button type="submit"
-              disabled={uploading || isYearLocked || ordinaryCategoryMissing || ordinarySalesVatBlocked || selectedCategoryRedirectsToFixedAssets}
-              className="min-h-11 w-full rounded-xl border border-blue-700 bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none sm:w-auto">
-              {uploading ? '...' : 'Bokför utlandsköp'}
+              disabled={bookingState.disabled} aria-busy={bookingState.busy} aria-describedby={bookingState.disabled ? bookingReasonId : undefined}
+              className="sl-action min-h-11 w-full rounded-xl border border-blue-700 bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:opacity-100 disabled:shadow-none sm:w-auto">
+              {reviewing ? 'Granskar…' : uploading ? '...' : 'Granska utlandsköp'}
             </button>
+            {clearButton}
           </div>
         )}
+        {!sharedBusyStatus && <ActionReason id={bookingReasonId} state={bookingState} />}
+        {!sharedBusyStatus && !editingId && !editingBooked && <ActionReason id={clearReasonId} state={{ ...clearState, reason: clearExplanation }} />}
       </form>
 
       {/* ⭐ Favorit-banner — dyker upp efter att en transaktion bokförts */}
@@ -1749,30 +1809,27 @@ export default function TransactionForm({
           </p>
 
           {showFavInput ? (
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="w-full sm:w-auto"><div className="flex items-center gap-2">
               <input
                 type="text"
                 value={favName}
                 onChange={e =>
                   setFavName(e.target.value)
                 }
-                onKeyDown={e =>
-                  e.key === 'Enter' &&
-                  handleSaveFav()
-                }
+                onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void handleSaveFav() } }}
                 placeholder="Namn på favorit..."
                 autoFocus
                 className="text-[13px] font-bold bg-white border border-emerald-200 rounded-lg px-3 py-1.5 outline-none focus:border-emerald-400 transition-colors flex-1 min-w-0 sm:flex-none"
               />
 
-              <button
+              <button type="button" disabled={favoriteState.disabled} aria-busy={favoriteState.busy} aria-describedby="favorite-save-reason"
                 onClick={handleSaveFav}
-                className="text-[13px] font-semibold bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg transition-colors"
+                className="sl-action text-[13px] font-semibold bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg transition-colors"
               >
-                Spara
+                  {favoriteSaving ? 'Sparar…' : 'Spara'}
               </button>
 
-              <button
+              <button type="button" disabled={favoriteSaving}
                 onClick={() => {
                   setShowFavInput(false)
                   setFavName('')
@@ -1781,7 +1838,7 @@ export default function TransactionForm({
               >
                 ✕
               </button>
-            </div>
+            </div><ActionReason state={favoriteState} id="favorite-save-reason" />{favoriteError && <p role="alert">{favoriteError}</p>}</div>
           ) : (
             <div className="flex items-center gap-2">
               <button

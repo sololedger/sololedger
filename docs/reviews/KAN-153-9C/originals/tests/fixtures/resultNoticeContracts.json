@@ -1,0 +1,92 @@
+{
+  "src/app/page.tsx": {
+    "calls": "90aaeaa043233fcb3b1a9b0d959d3c5eb97e10bee8a0c0f6b97ee4819270ce20",
+    "guards": "586b7a572eddc163c91b62653b6bcd1e78127880bf41dab7c5d3a2bde0b4ef72",
+    "callCount": 35,
+    "guardCount": 107
+  },
+  "src/components/EconomicActionNotice.tsx": {
+    "calls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "guards": "27c46f82ef30ec2e1df54e98a0407864e68e8a70cfc0fe2205f693aa03ca2762",
+    "callCount": 0,
+    "guardCount": 1
+  },
+  "src/components/ProfileSettings.tsx": {
+    "calls": "95ccfe17cc0f8fa17fadbf190e5c69ddb344de9d0d7c7020fc12831881e45e1a",
+    "guards": "ed29f28f83a705d1920d2a74bd06a3504ef5303e1081eb718d5b0370465d2844",
+    "callCount": 12,
+    "guardCount": 24
+  },
+  "src/components/SubscribeButton.tsx": {
+    "calls": "e91e015842c3fe4efb0c2c33713ddece1cb7af21fe537ee765614ce6b9abc081",
+    "guards": "2f60520aa2ec9787974c9d53ed7a6f845957bb0de2db86954c9ef981f7a1a8cf",
+    "callCount": 1,
+    "guardCount": 3
+  },
+  "src/components/Kontoplan.tsx": {
+    "calls": "4e9188843faef341dc430f2977cdb98dd75070b7192b42941d34d2aa8fda8b66",
+    "guards": "1a6c15aaaac4d8a7e2baf441d4ca86eac809fa893e40098d59107a2da9fe4eef",
+    "callCount": 27,
+    "guardCount": 26
+  },
+  "src/components/Momsrapport.tsx": {
+    "calls": "f1bc4ef317a7859961d8309addd1d2823bf8c5f2713a14e7345140ae5d5d641e",
+    "guards": "28b5470952d29d183a4a4c225cd57bc6de778a88539ac8ab1c2bf7523301c1b3",
+    "callCount": 11,
+    "guardCount": 60
+  },
+  "src/components/TransactionTable.tsx": {
+    "calls": "ac53a7f3f6584fdbc374dacdb242fb8376e69a0db2434037401329018de26e7c",
+    "guards": "e65d4b8f8e96b86770bb2735205c87b51002d16d7e5d5a238c4e0fe6cfda5e80",
+    "callCount": 4,
+    "guardCount": 17
+  },
+  "src/components/CustomerInvoicesPanel.tsx": {
+    "calls": "f51c7e6d68a4a06f2d1e643130a2992f977a437260405c3ba3f8e2abcd8f182f",
+    "guards": "6fb09a8dd71d542c159a99b77e98d4f26d05f6f98b1813f13a199cdd20806f16",
+    "callCount": 21,
+    "guardCount": 70
+  },
+  "src/components/FixedAssetsPanel.tsx": {
+    "calls": "83196840eac8ffbc77d79002cb3345802be04589983af17e1069e4d9ecb61f39",
+    "guards": "ce6a837f1fc7f9e5f8af07829c2c8305aa8e44dcf62da0511a5bd365fecba35c",
+    "callCount": 13,
+    "guardCount": 54
+  },
+  "src/components/SupplierYearEndPanel.tsx": {
+    "calls": "68943ed8c22072e24ad9ac5cc3d7e4029c47b12039118799cf9f6790b4aae7c9",
+    "guards": "035df81edd8e0dc28f356916d7c7df33340d5e5da18ae0ef2e79d26c93927214",
+    "callCount": 14,
+    "guardCount": 32
+  },
+  "src/components/AnnualDepreciationFeedback.tsx": {
+    "calls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "guards": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "callCount": 0,
+    "guardCount": 0
+  },
+  "src/components/SieUndoReviewFeedback.tsx": {
+    "calls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "guards": "6c776e311b4e986c6a4745d1eedf73083bf7b720e445e32a6835546eafafca43",
+    "callCount": 0,
+    "guardCount": 1
+  },
+  "src/components/SieImportModal.tsx": {
+    "calls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "guards": "933ff917f191b2162f497e70f33fc349c8ca26097224bbf7632e32d011d755bf",
+    "callCount": 0,
+    "guardCount": 18
+  },
+  "src/components/CorrectionYearRecovery.tsx": {
+    "calls": "345fdc457997a2c018ca509b9a118979205824a7acdacf4814a34742fa23fd0b",
+    "guards": "4bba42faa711b098966239d519db3b7ce8803d4b03b56c69f5509dec11e74fed",
+    "callCount": 5,
+    "guardCount": 4
+  },
+  "src/components/VatPeriodCreationPanel.tsx": {
+    "calls": "194b008810e0568bda633c247bb7c822bb26a06516ed7d371b82d74f10ebb2ff",
+    "guards": "d87b8bbef8d76d3e041fc901eb24e32c137b9d6daa15a424ccac1a43714958ee",
+    "callCount": 2,
+    "guardCount": 13
+  }
+}

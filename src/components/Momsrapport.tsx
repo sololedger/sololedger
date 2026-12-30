@@ -1,4 +1,13 @@
 'use client'
+import { economicActionMessages } from '@/lib/economicAction'
+import { useEconomicAction } from '@/hooks/useEconomicAction'
+import EconomicActionNotice from './EconomicActionNotice'
+import ConfirmationDialog from './ConfirmationDialog'
+import { useConfirmation } from '@/hooks/useConfirmation'
+import VatActionReviewDialog from './VatActionReviewDialog'
+import { useVatActionReview } from '@/hooks/useVatActionReview'
+import { VatReviewRejectedError, type LegacyVatMarker } from '@/lib/vatActionReview'
+import { requireProfileContext, isCurrentProfileContext } from '@/lib/profileContext'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { supabase } from '@/lib/supabaseClient'
 import {
@@ -6,14 +15,10 @@ import {
   type FetchAllRangeQuery,
 } from '@/lib/supabaseFetchAll'
 import {
-  closeVatPeriod,
   declareVatPeriod,
   getTaxAccountEventsForPeriod,
   getTaxAccountMovementsForPeriod,
   getVatPeriods,
-  recordTaxAccountMovement,
-  recordVatSettlement,
-  type CloseVatPeriodResult,
   type DeclareVatPeriodResult,
   type TaxAccountEvent,
   type TaxAccountMovement,
@@ -44,57 +49,31 @@ import {
   vatDeclarationStatusText,
 } from '@/lib/vatLifecycleUi'
 import {
-  EMPTY_SETTLEMENT_IDEMPOTENCY_STATE,
   canStartVatSettlementSubmit,
-  clearSettlementIdempotency,
-  clearSettlementIdempotencyStorage,
   deriveVatSettlementReadModel,
-  isVatSettlementSubmitContextCurrent,
   payableOrRefundHeading,
-  prepareSettlementIdempotencyKey,
-  readSettlementIdempotencyFromStorage,
-  settlementActionLabel,
   settlementAmountLabel,
   settlementEventText,
   settlementQuestion,
   settlementStateText,
   validateVatSettlementInput,
-  writeSettlementIdempotencyToStorage,
-  type VatSettlementIdempotencyState,
 } from '@/lib/vatSettlementUi'
 import {
-  vatSettlementSubmissionErrorMessage,
-  vatSettlementSubmissionFailureKind,
-} from '@/lib/vatSettlementErrors'
-import {
-  EMPTY_TAX_ACCOUNT_MOVEMENT_IDEMPOTENCY_STATE,
   TAX_ACCOUNT_MOVEMENT_MIXED_TRANSFER_COPY,
   TAX_ACCOUNT_MOVEMENT_UNSURE_COPY,
   canStartTaxAccountMovementSubmit,
-  clearTaxAccountMovementIdempotency,
-  clearTaxAccountMovementIdempotencyStorage,
   deriveTaxAccountMovementReadModel,
-  isTaxAccountMovementSubmitContextCurrent,
   nextTaxAccountMovementChoiceForContext,
-  prepareTaxAccountMovementIdempotencyKey,
-  readTaxAccountMovementIdempotencyFromStorage,
   paymentRoleRequiredForTaxAccountMovement,
-  taxAccountMovementActionLabel,
   taxAccountMovementAmountLabel,
   taxAccountMovementHistoryText,
   taxAccountMovementKindForChoice,
   taxAccountMovementQuestion,
   taxAccountMovementStateText,
   validateTaxAccountMovementInput,
-  writeTaxAccountMovementIdempotencyToStorage,
   type TaxAccountMovementChoice,
   type TaxAccountMovementDirection,
-  type TaxAccountMovementIdempotencyState,
 } from '@/lib/taxAccountMovementUi'
-import {
-  taxAccountMovementSubmissionErrorMessage,
-  taxAccountMovementSubmissionFailureKind,
-} from '@/lib/taxAccountMovementErrors'
 import type { AccountingRefreshResult } from '@/hooks/useAccountingData'
 import type { AuthProfile } from '@/hooks/useAuth'
 import SwedishDateInput from './SwedishDateInput'
@@ -222,6 +201,7 @@ export default function Momsrapport({
   onRefreshPaymentAccountRoles,
   onOpenPaymentAccountSettings,
 }: MomsrapportProps) {
+  const { action, state: actionState } = useEconomicAction()
   const declarationDateField = useVatDateField()
   const settlementDateField = useVatDateField()
   const movementDateField = useVatDateField()
@@ -272,8 +252,6 @@ export default function Momsrapport({
   const [settlementSubmitError, setSettlementSubmitError] = useState<string | null>(null)
   const [settlementEventDate, setSettlementEventDate] = useState(todayIso)
   const [settlementAmountText, setSettlementAmountText] = useState('')
-  const [settlementIdempotency, setSettlementIdempotency] =
-    useState<VatSettlementIdempotencyState>(EMPTY_SETTLEMENT_IDEMPOTENCY_STATE)
   const [taxAccountMovements, setTaxAccountMovements] = useState<TaxAccountMovement[]>([])
   const [taxAccountMovementsPeriodId, setTaxAccountMovementsPeriodId] = useState<string | null>(null)
   const [taxAccountMovementsContextKey, setTaxAccountMovementsContextKey] = useState<string | null>(null)
@@ -285,10 +263,6 @@ export default function Momsrapport({
   const [movementAmountText, setMovementAmountText] = useState('')
   const [movementChoice, setMovementChoice] =
     useState<TaxAccountMovementChoice>('not_yet')
-  const [movementIdempotency, setMovementIdempotency] =
-    useState<TaxAccountMovementIdempotencyState>(
-      EMPTY_TAX_ACCOUNT_MOVEMENT_IDEMPOTENCY_STATE
-    )
 
   const selectedPeriod = useMemo(
     () => vatPeriods.find(p => p.id === selectedPeriodId) ?? null,
@@ -302,6 +276,8 @@ export default function Momsrapport({
   const selectedPeriodContextKey = selectedPeriod
     ? `${year}|${profileKey}|${selectedPeriod.id}`
     : null
+  const vatReview = useVatActionReview(profile?.id, JSON.stringify({period:selectedPeriodContextKey,profile,settlementEventDate,settlementAmountText,movementDate,movementAmountText,movementChoice,paymentAccountRoleSetups}))
+  const reviewBlockedReason = vatReview.pending ? 'Återuppta samma sparade momsförsök först.' : vatReview.legacy.length ? 'Kontrollera och avsluta det äldre momsförsöket först.' : vatReview.loading ? 'Hämtar granskningsunderlaget...' : vatReview.busy ? 'Ett momsförsök behandlas.' : !vatReview.ready ? vatReview.error ?? 'Kontrollerar säker försökslagring...' : null
   const hasCurrentReport =
     Boolean(selectedPeriod) &&
     fetched &&
@@ -353,12 +329,13 @@ export default function Momsrapport({
     vatReport?.closingReconciliationRequired === true ||
     (hasCurrentReport && selectedPeriod?.closing_amount != null &&
       Math.abs((vatReport?.netVat ?? 0) - Number(selectedPeriod.closing_amount)) >= 0.005)
-  const canCloseSelectedPeriod = lifecycleCanCloseSelectedPeriod && hasCurrentReport && !reportNeedsReview
+  const canCloseSelectedPeriod = !vatReview.blocked && lifecycleCanCloseSelectedPeriod && hasCurrentReport && !reportNeedsReview
   const canDeclareSelectedPeriod =
     lifecycleCanDeclareSelectedPeriod &&
     hasCurrentReport &&
     !reportNeedsReview &&
     declarationSubmittedOnIsValid && declarationDateField.valid
+  const confirmation = useConfirmation(JSON.stringify([profile, selectedPeriod, selectedPeriodContextKey, declarationSubmittedOnValue, canDeclareSelectedPeriod, actionState.busy, reportNeedsReview]))
   const autoLoadCurrentReport = shouldAutoLoadVatReport({
     selectedPeriod,
     hasCurrentReport,
@@ -629,7 +606,7 @@ export default function Momsrapport({
     todayIso,
     remainingAmount: settlementReadModel.remainingAmount,
   })
-  const canSubmitSettlement =
+  const canSubmitSettlement = !vatReview.blocked &&
     settlementReadModel.actionable &&
     settlementReadModel.state !== 'fully_settled' &&
     hasCurrentSettlementEvents &&
@@ -643,7 +620,7 @@ export default function Momsrapport({
     todayIso,
     remainingAmount: taxAccountMovementReadModel.remainingAmount,
   })
-  const canSubmitTaxAccountMovement =
+  const canSubmitTaxAccountMovement = !vatReview.blocked &&
     taxAccountMovementReadModel.actionable &&
     taxAccountMovementReadModel.state !== 'fully_moved' &&
     selectedMovementKind !== null &&
@@ -697,6 +674,7 @@ export default function Momsrapport({
       setReportPeriodId(periodForFetch.id)
       setReportContextKey(contextForFetch)
       setFetched(true)
+      return true
     } catch (err) {
       if (
         reportRequestSeqRef.current !== requestSeq ||
@@ -714,6 +692,7 @@ export default function Momsrapport({
       setReportErrorPeriodId(periodForFetch.id)
       setReportErrorContextKey(contextForFetch)
       setFetched(false)
+      return false
     } finally {
       if (reportRequestSeqRef.current === requestSeq) {
         setLoading(false)
@@ -826,82 +805,8 @@ export default function Momsrapport({
     }
   }
 
-  function resetSettlementIntent() {
-    setSettlementIdempotency(clearSettlementIdempotency())
-    clearSettlementIdempotencyStorage(settlementStorage())
-  }
-
-  function settlementStorage() {
-    return typeof window === 'undefined' ? null : window.sessionStorage
-  }
-
-  function movementStorage() {
-    return typeof window === 'undefined' ? null : window.sessionStorage
-  }
-
-  function resetMovementIntent() {
-    setMovementIdempotency(clearTaxAccountMovementIdempotency())
-    clearTaxAccountMovementIdempotencyStorage(movementStorage())
-  }
-
-  function closeErrorMessage(message: string) {
-    if (message.includes('Importerad historik') || message.includes('Endast SoloLedger')) {
-      return 'Importerad momshistorik kan inte stängas som en SoloLedger-period.'
-    }
-    if (message.includes('redan deklarerad')) {
-      return 'Momsperioden är redan deklarerad och kan inte stängas igen.'
-    }
-    if (message.includes('Framtida momsperioder')) {
-      return 'Framtida momsperioder kan inte stängas.'
-    }
-    if (message.includes('räkenskapsår') && message.includes('är låst')) {
-      return 'Momsperioden ligger i ett låst räkenskapsår och kan inte stängas.'
-    }
-    if (message.includes('aktivitet på 265x')) {
-      return 'Perioden innehåller aktivitet på 265x och behöver manuell kontroll före stängning.'
-    }
-    if (message.includes('alla relevanta momskonton är redan noll')) {
-      return 'Perioden har momsaktivitet men relevanta momskonton är redan noll. Kontrollera perioden manuellt.'
-    }
-    if (message.includes('hittades inte') || message.includes('tillhör inte dig')) {
-      return 'Momsperioden kunde inte hittas för ditt konto.'
-    }
-    return 'Momsperioden kunde inte stängas. Kontrollera perioden och försök igen.'
-  }
-
-  function closeSuccessMessage(result: CloseVatPeriodResult) {
-    if (result.already_closed) {
-      return 'Momsperioden var redan stängd. Statusen har uppdaterats.'
-    }
-    if (result.transaction_created) {
-      return result.ver_nr
-        ? `Momsperioden stängdes och systemverifikation VER-${result.ver_nr} skapades.`
-        : 'Momsperioden stängdes och en systemverifikation skapades.'
-    }
-    return 'Momsperioden stängdes. Ingen systemverifikation behövdes eftersom perioden saknade momsaktivitet.'
-  }
-
-  function declareErrorMessage(message: string) {
-    if (message.includes('Importerad historik') || message.includes('Endast SoloLedger') || message.includes('source')) {
-      return 'Importerad momshistorik kan inte markeras som deklarerad i SoloLedgers deklarationsflöde.'
-    }
-    if (message.includes('måste vara stängd') || message.includes('status') || message.includes('closed')) {
-      return 'Endast stängda SoloLedger-momsperioder kan markeras som deklarerade.'
-    }
-    if (message.includes('hittades inte') || message.includes('tillhör inte dig') || message.includes('not found')) {
-      return 'Momsperioden kunde inte hittas för ditt konto.'
-    }
-    if (message.includes('framtiden') || message.includes('future')) {
-      return 'Datumet för inlämning kan inte vara i framtiden.'
-    }
-    if (message.includes('periodens slut') || message.includes('period_end')) {
-      return 'Datumet för inlämning kan inte vara före momsperiodens slut.'
-    }
-    if (message.includes('annat inlämningsdatum') || message.includes('redan deklarerad')) {
-      return 'Momsperioden är redan bekräftad med ett annat inlämningsdatum. Ändring behöver hanteras separat.'
-    }
-    return 'Momsperioden kunde inte markeras som deklarerad. Kontrollera perioden och försök igen.'
-  }
+  function resetSettlementIntent() { /* Saved attempts survive form edits. */ }
+  function resetMovementIntent() { /* Saved attempts survive form edits. */ }
 
   function declareSuccessMessage(result: DeclareVatPeriodResult) {
     if (result.already_declared) {
@@ -911,311 +816,98 @@ export default function Momsrapport({
   }
 
   async function handleRecordSettlement() {
-    if (!settlementDateField.checkValidity(settlementEventDate)) return
-    if (!canStartVatSettlementSubmit({
-      hasSelectedPeriod: Boolean(selectedPeriod),
-      hasSelectedContext: Boolean(selectedPeriodContextKey),
-      canSubmitSettlement,
-      amount: settlementValidation.amount,
-      inFlight: settlementInFlightRef.current,
-    })) {
-      return
-    }
-
-    if (!selectedPeriod || !selectedPeriodContextKey || !settlementValidation.amount) return
-
-    const direction = settlementReadModel.direction
-    if (!direction) return
-
-    const amount = settlementValidation.amount
-    const confirmed = window.confirm(
-      `${settlementActionLabel(direction)}?\n\n` +
-      `Datum på skattekontot: ${fmtDate(settlementEventDate)}\n` +
-      `Belopp: ${fmt(amount)} kr\n\n` +
-      'Detta registrerar händelsen som visas på ditt skattekonto hos Skatteverket. En banköverföring hanteras inte här.'
-    )
-    if (!confirmed) return
-
-    const periodId = selectedPeriod.id
-    const contextAtStart = selectedPeriodContextKey
-    const intent = {
-      periodId,
-      eventDate: settlementEventDate,
-      amount,
-    }
-    const storedIdempotency =
-      readSettlementIdempotencyFromStorage(settlementStorage())
-    const seedIdempotency =
-      settlementIdempotency.key ? settlementIdempotency : storedIdempotency
-    const prepared = prepareSettlementIdempotencyKey(
-      seedIdempotency,
-      intent,
-      () => crypto.randomUUID()
-    )
-
-    setSettlementIdempotency(prepared.state)
-    writeSettlementIdempotencyToStorage(settlementStorage(), prepared.state)
-    settlementInFlightRef.current = true
-    setSettlementSubmitting(true)
-    setSettlementSubmitError(null)
-
-    try {
-      const result = await recordVatSettlement(
-        periodId,
-        settlementEventDate,
-        amount,
-        prepared.key
-      )
-      const centralRefreshResult = await onBookkeepingRefresh?.()
-      const centralRefreshFailed = centralRefreshResult?.ok === false
-
-      if (
-        !isVatSettlementSubmitContextCurrent(selectionContextRef.current, {
-          periodId,
-          contextKey: contextAtStart,
-        })
-      ) {
-        return
-      }
-
-      const metadataRefresh = await reloadDeclaredPeriodMetadata(
-        periodId,
-        contextAtStart
-      )
-      if (!metadataRefresh) return
-
-      await loadSettlementEventsForPeriod(
-        metadataRefresh.refreshedPeriod,
-        contextAtStart
-      )
-      await fetchMomsForPeriod(metadataRefresh.refreshedPeriod, contextAtStart)
-      setSettlementAmountText('')
-      resetSettlementIntent()
-
-      const refreshWarning = centralRefreshFailed
-        ? '\n\nAvräkningen registrerades, men delar av bokföringsvyn kunde inte uppdateras automatiskt. Ladda om sidan om verifikationen inte syns.'
-        : ''
-      const replayText = result.idempotent_replay
-        ? 'Avräkningen var redan registrerad och visades igen.'
-        : result.ver_nr
-        ? `Avräkningen registrerades som VER-${result.ver_nr}.`
-        : 'Avräkningen registrerades.'
-
-      alert(replayText + refreshWarning)
-    } catch (err) {
-      const kind = vatSettlementSubmissionFailureKind(err)
-      if (kind === 'authoritative_rejection') {
-        resetSettlementIntent()
-      }
-      setSettlementSubmitError(vatSettlementSubmissionErrorMessage(kind))
-    } finally {
-      settlementInFlightRef.current = false
-      setSettlementSubmitting(false)
-    }
+    if (action.current.busy || vatReview.blocked || !settlementDateField.checkValidity(settlementEventDate)) return
+    if (!canStartVatSettlementSubmit({hasSelectedPeriod:!!selectedPeriod,hasSelectedContext:!!selectedPeriodContextKey,canSubmitSettlement,amount:settlementValidation.amount,inFlight:settlementInFlightRef.current}) || !selectedPeriod || !settlementValidation.amount) return
+    await vatReview.start('settle',{p_vat_period_id:selectedPeriod.id,p_event_date:settlementEventDate,p_amount:settlementValidation.amount})
   }
-
   async function handleRecordTaxAccountMovement() {
-    if (!movementDateField.checkValidity(movementDate)) return
-    if (!canStartTaxAccountMovementSubmit({
-      hasSelectedPeriod: Boolean(selectedPeriod),
-      hasSelectedContext: Boolean(selectedPeriodContextKey),
-      canSubmitMovement: canSubmitTaxAccountMovement,
-      amount: movementValidation.amount,
-      movementKind: selectedMovementKind,
-      inFlight: movementInFlightRef.current,
-    })) {
-      return
-    }
-
-    if (
-      !selectedPeriod ||
-      !selectedPeriodContextKey ||
-      !movementValidation.amount ||
-      !selectedMovementKind
-    ) {
-      return
-    }
-
-    const amount = movementValidation.amount
-    const confirmed = window.confirm(
-      `${taxAccountMovementActionLabel(selectedMovementKind)}?\n\n` +
-      `Datum: ${fmtDate(movementDate)}\n` +
-      `Belopp: ${fmt(amount)} kr\n\n` +
-      'Detta kopplar pengaflytten till den valda momsperiodens momsbelopp. Om överföringen också gäller andra skatter ska du inte registrera hela beloppet här utan tydligt underlag.'
-    )
-    if (!confirmed) return
-
-    const periodId = selectedPeriod.id
-    const contextAtStart = selectedPeriodContextKey
-    const intent = {
-      periodId,
-      movementKind: selectedMovementKind,
-      movementDate,
-      amount,
-    }
-    const storedIdempotency =
-      readTaxAccountMovementIdempotencyFromStorage(movementStorage())
-    const seedIdempotency =
-      movementIdempotency.key ? movementIdempotency : storedIdempotency
-    const prepared = prepareTaxAccountMovementIdempotencyKey(
-      seedIdempotency,
-      intent,
-      () => crypto.randomUUID()
-    )
-
-    setMovementIdempotency(prepared.state)
-    writeTaxAccountMovementIdempotencyToStorage(movementStorage(), prepared.state)
-    movementInFlightRef.current = true
-    setMovementSubmitting(true)
-    setMovementSubmitError(null)
-
-    try {
-      const result = await recordTaxAccountMovement(
-        selectedMovementKind,
-        movementDate,
-        amount,
-        periodId,
-        prepared.key
-      )
-      const centralRefreshResult = await onBookkeepingRefresh?.()
-      const centralRefreshFailed = centralRefreshResult?.ok === false
-
-      if (
-        !isTaxAccountMovementSubmitContextCurrent(selectionContextRef.current, {
-          periodId,
-          contextKey: contextAtStart,
-        })
-      ) {
-        return
-      }
-
-      const metadataRefresh = await reloadDeclaredPeriodMetadata(
-        periodId,
-        contextAtStart
-      )
-      if (!metadataRefresh) return
-
-      await loadTaxAccountMovementsForPeriod(
-        metadataRefresh.refreshedPeriod,
-        contextAtStart
-      )
-      await fetchMomsForPeriod(metadataRefresh.refreshedPeriod, contextAtStart)
-      setMovementAmountText('')
-      resetMovementIntent()
-
-      const refreshWarning = centralRefreshFailed
-        ? '\n\nÖverföringen registrerades, men delar av bokföringsvyn kunde inte uppdateras automatiskt. Ladda om sidan om verifikationen inte syns.'
-        : ''
-      const replayText = result.idempotent_replay
-        ? 'Överföringen var redan registrerad och visades igen.'
-        : result.ver_nr
-        ? `Överföringen registrerades som VER-${result.ver_nr}.`
-        : 'Överföringen registrerades.'
-
-      alert(replayText + refreshWarning)
-    } catch (err) {
-      const kind = taxAccountMovementSubmissionFailureKind(err)
-      if (kind === 'authoritative_rejection') {
-        resetMovementIntent()
-      }
-      setMovementSubmitError(taxAccountMovementSubmissionErrorMessage(err))
-    } finally {
-      movementInFlightRef.current = false
-      setMovementSubmitting(false)
-    }
+    if (action.current.busy || vatReview.blocked || !movementDateField.checkValidity(movementDate)) return
+    if (!canStartTaxAccountMovementSubmit({hasSelectedPeriod:!!selectedPeriod,hasSelectedContext:!!selectedPeriodContextKey,canSubmitMovement:canSubmitTaxAccountMovement,amount:movementValidation.amount,movementKind:selectedMovementKind,inFlight:movementInFlightRef.current}) || !selectedPeriod || !movementValidation.amount || !selectedMovementKind) return
+    await vatReview.start('move',{p_vat_period_id:selectedPeriod.id,p_movement_kind:selectedMovementKind,p_movement_date:movementDate,p_amount:movementValidation.amount})
   }
-
   async function handleClosePeriod() {
-    if (!selectedPeriod || !canCloseSelectedPeriod || closeInFlightRef.current || declareInFlightRef.current) return
-
-    const confirmed = window.confirm(
-      `Stäng momsperioden ${periodLabel(selectedPeriod)}?\n\n` +
-      'SoloLedger kommer att stänga momsperioden och, vid behov, skapa en systemverifikation som nollar periodens relevanta momskonton mot 2650.\n\n' +
-      'Efter stängning låses perioden för vanlig momsrelaterad bokföring enligt befintlig serverlogik.'
-    )
-    if (!confirmed) return
-
-    const periodId = selectedPeriod.id
-    closeInFlightRef.current = true
-    setClosing(true)
-    setPeriodError(null)
-
-    try {
-      const result = await closeVatPeriod(periodId)
-
-      const centralRefreshResult = await onBookkeepingRefresh?.()
-      const centralRefreshFailed = centralRefreshResult?.ok === false
-
-      const periods = await loadVatPeriods(periodId)
-      let periodRefreshFailed = false
-      if (!periods) {
-        periodRefreshFailed = true
-      } else {
-        const refreshedPeriod = periods.find(p => p.id === periodId)
-        if (refreshedPeriod) {
-          await fetchMomsForPeriod(refreshedPeriod, `${year}|${profileKey}|${refreshedPeriod.id}`)
-        }
-      }
-
-      const refreshWarning = centralRefreshFailed && periodRefreshFailed
-        ? '\n\nStängningen lyckades, men vyn kunde inte uppdateras korrekt. Ladda om sidan för att se periodstatus och eventuell systemverifikation.'
-        : centralRefreshFailed
-        ? '\n\nStängningen lyckades, men delar av bokföringsvyn kunde inte uppdateras automatiskt. Ladda om sidan om systemverifikationen inte syns.'
-        : periodRefreshFailed
-        ? '\n\nStängningen lyckades, men periodstatus kunde inte uppdateras automatiskt. Ladda om sidan.'
-        : ''
-
-      alert(closeSuccessMessage(result) + refreshWarning)
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err)
-      alert(closeErrorMessage(message))
-    } finally {
-      closeInFlightRef.current = false
-      setClosing(false)
-    }
+    if (!selectedPeriod || !canCloseSelectedPeriod || vatReview.blocked || action.current.busy || declareInFlightRef.current) return
+    await vatReview.start('close',{p_vat_period_id:selectedPeriod.id})
   }
+  async function confirmReviewedVat(recover=false, legacy?:LegacyVatMarker) {
+    const ticket=requireProfileContext()
+    const kind=vatReview.pending?.request.action ?? legacy?.action ?? vatReview.review?.input.action
+    if (!kind || !action.begin(kind==='close'?economicActionMessages.vatClose:kind==='settle'?economicActionMessages.vatSettlement:economicActionMessages.taxAccountMovement)) return
+    const periodId=selectedPeriodId, context=selectedPeriodContextKey
+    setPeriodError(null);setSettlementSubmitError(null);setMovementSubmitError(null)
+    setClosing(kind==='close');setSettlementSubmitting(kind==='settle');setMovementSubmitting(kind==='move')
+    try {
+      const result=await vatReview.run(recover,()=>action.sent(),legacy)
+      if (!isCurrentProfileContext(ticket)) return
+      const message=kind==='close'?'Momsperioden är stängd.':kind==='settle'?'Momshändelsen är registrerad.':'Överföringen är registrerad.'
+      action.confirm(message+(result.ver_nr ? ' VER-'+result.ver_nr+'.' : ' Ingen verifikation behövdes.'))
+      await action.refresh(async()=>onBookkeepingRefresh?.())
+      if (!isCurrentProfileContext(ticket)) return
+      const periods=await loadVatPeriods(periodId)
+      if (!periods) action.displayFailed()
+      const updated=periods?.find(p=>p.id===periodId)
+      if (updated && context && isVatReportRequestCurrent(selectionContextRef.current,{periodId,contextKey:context})) {
+        await action.refresh(async()=>!!await fetchMomsForPeriod(updated,context))
+        await action.refresh(async()=>!!await loadSettlementEventsForPeriod(updated,context))
+        await action.refresh(async()=>!!await loadTaxAccountMovementsForPeriod(updated,context))
+      }
+    } catch(e) {
+      vatReview.close()
+      if (!isCurrentProfileContext(ticket)) return
+      action.fail(e instanceof VatReviewRejectedError)
+      if (e instanceof VatReviewRejectedError) setPeriodError(e.message)
+    } finally { action.end();setClosing(false);setSettlementSubmitting(false);setMovementSubmitting(false) }
+  }
+
+  const [declarationResult, setDeclarationResult] = useState<string | null>(null)
 
   async function handleDeclarePeriod() {
+    setDeclarationResult(null)
     if (!declarationDateField.checkValidity(declarationSubmittedOnValue)) return
     if (!selectedPeriod || !canDeclareSelectedPeriod || declareInFlightRef.current || closeInFlightRef.current) return
 
-    const confirmed = window.confirm(
-      `${CONFIRM_DECLARATION_BUTTON_LABEL}?\n\n` +
+    let ticket
+    try { ticket = requireProfileContext() } catch { setPeriodError('Företagsprofilen behöver verifieras innan deklarationen kan bekräftas.'); return }
+    if (ticket.userId !== profile?.id) return
+    const confirmed = await confirmation.ask({ title: CONFIRM_DECLARATION_BUTTON_LABEL,
+      confirmLabel: 'Bekräfta inlämnad momsdeklaration',
+      description:
       `${DECLARATION_DOES_NOT_SUBMIT_COPY}\n\n` +
       `${DECLARATION_ALREADY_SUBMITTED_COPY}\n\n` +
       `${DECLARATION_SUBMITTED_ON_LABEL}: ${fmtDate(declarationSubmittedOnValue)}\n` +
       `Period: ${periodLabel(selectedPeriod)}\n\n` +
-      'Detta registrerar deklarationen i SoloLedger. Ingen ny bokföringsverifikation eller betalning skapas.'
-    )
-    if (!confirmed) return
+      'Detta registrerar deklarationen i SoloLedger. Ingen ny bokföringsverifikation eller betalning skapas.' })
+    if (!confirmed || !confirmation.isCurrent() || !isCurrentProfileContext(ticket) || action.current.busy || declareInFlightRef.current || closeInFlightRef.current) return
+    if (!declarationDateField.checkValidity(declarationSubmittedOnValue) || !canDeclareSelectedPeriod) return
 
     const periodId = selectedPeriod.id
     const contextAtStart = selectedPeriodContextKey
+    if (!action.begin(economicActionMessages.vatDeclare)) return
     declareInFlightRef.current = true
     setDeclaring(true)
     setPeriodError(null)
 
     try {
+      action.sent()
       const result = await declareVatPeriod(periodId, declarationSubmittedOnValue)
+      action.confirm("Momsperioden är markerad som deklarerad. Ingen deklaration har skickats från SoloLedger.")
       const refreshResult = await reloadDeclaredPeriodMetadata(periodId, contextAtStart)
       const periodRefreshFailed = !refreshResult
+      if (periodRefreshFailed) action.displayFailed()
       const contextStillCurrent =
         selectionContextRef.current.periodId === periodId &&
         selectionContextRef.current.contextKey === contextAtStart
 
-      const refreshWarning = periodRefreshFailed
-        ? '\n\nMomsperioden markerades som deklarerad, men vyn kunde inte uppdateras automatiskt. Ladda om sidan för att se aktuell status.'
-        : ''
-
-      alert(declareSuccessMessage(result) + refreshWarning)
+      setDeclarationResult(declareSuccessMessage(result))
 
       if (refreshResult && contextStillCurrent && reportPeriodId === periodId) {
         setReportContextKey(contextAtStart)
       }
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err)
-      alert(declareErrorMessage(message))
+    } catch {
+      action.fail()
+      setDeclarationResult(null)
     } finally {
+      action.end()
       declareInFlightRef.current = false
       setDeclaring(false)
     }
@@ -1367,7 +1059,11 @@ export default function Momsrapport({
   const movementBlockedReason = movementSubmitting ? 'Överföringen registreras. Vänta på resultatet innan du försöker igen.' : movementLoadError ? 'Överföringshistoriken kunde inte läsas. Läs om perioden innan du registrerar en ny överföring.' : movementLoading || !hasCurrentTaxAccountMovements ? 'Överföringshistoriken kontrolleras. Vänta tills kontrollen är klar.' : taxAccountMovementReadModel.state === 'fully_moved' ? 'Hela momsbeloppets pengaflytt är registrerad. Ingen ytterligare överföring behövs här.' : !selectedMovementPaymentRoleReady ? (selectedMovementPaymentRoleGuidance + ' Kontrollera betalningskontot under Profil eller välj Uppdatera när inläsningen är klar.') : !movementDateField.valid ? 'Ange ett giltigt överföringsdatum i det synliga datumfältet.' : movementValidation.message || 'Välj hur pengarna har flyttats och kontrollera uppgifterna.'
 
   return (
-    <div className="sl-vat"><section className="vat-card vat-selection" aria-label="Välj momsperiod"><div className="vat-section-title"><h2>Välj momsperiod</h2><span>SKV 4700</span></div><div className="vat-select-row"><div className="flex flex-col gap-1 sm:w-auto">
+    <><ConfirmationDialog controller={confirmation} /><div className="sl-vat"><EconomicActionNotice state={actionState} detail={declarationResult ?? undefined} />
+      {vatReview.error && <p role="alert" className="vat-disabled-reason">{vatReview.error}</p>}
+      {vatReview.pending && <button type="button" disabled={vatReview.busy||actionState.busy} onClick={()=>void confirmReviewedVat(true)}>Återuppta samma momsförsök</button>}
+      {!vatReview.pending && vatReview.legacy.map(marker=><button type="button" key={marker.key} disabled={vatReview.busy||actionState.busy} onClick={()=>void confirmReviewedVat(true,marker)}>Kontrollera och avsluta äldre momsförsök</button>)}
+      {reviewBlockedReason && <p role="status">{reviewBlockedReason}</p>}<fieldset disabled={actionState.busy} className="m-0 min-w-0 border-0 p-0"><section className="vat-card vat-selection" aria-label="Välj momsperiod"><div className="vat-section-title"><h2>Välj momsperiod</h2><span>SKV 4700</span></div><div className="vat-select-row"><div className="flex flex-col gap-1 sm:w-auto">
             <label className="text-[9px] font-black uppercase text-gray-400 ml-1">År</label>
             <select aria-label="År" value={year} onChange={e => handleYearChange(Number(e.target.value))} disabled={closing || declaring || periodsLoading} className="bg-gray-50 rounded-xl px-4 py-2.5 font-black text-sm text-gray-700 outline-none cursor-pointer hover:bg-gray-100 transition-colors border border-transparent focus:border-emerald-300">
               {availableYears.map(y => (<option key={y} value={y}>{y}</option>))}
@@ -1406,7 +1102,8 @@ export default function Momsrapport({
                 Ingen avslutsverifikation behövdes för perioden.
               </span>)}
           </div>)}<VatPeriodCreationPanel key={`${profile?.id}|${year}|${profileKey}|${vatPeriods.map(p => `${p.id}:${p.status}:${p.period_start}:${p.period_end}:${p.source}`).join(',')}`} year={year} busy={periodsLoading || loading || closing || declaring} onCreated={async () => {
-        await loadVatPeriods(undefined, { preserveReport: true, preservePeriodsOnError: true });
+        const periods = await loadVatPeriods(undefined, { preserveReport: true, preservePeriodsOnError: true });
+        if (!periods) throw new Error('Momsperioderna skapades, men periodstatus kunde inte läsas om.');
         await loadAvailableYears();
     }}/>{periodError && (<p className="mt-4 text-[10px] font-bold text-red-500">
             Kunde inte hämta momsperioderna för {year}. {periodError}
@@ -1598,8 +1295,8 @@ export default function Momsrapport({
               {VAT_RECLASSIFIED_NOT_SETTLED_COPY}
             </p>
           </div>)}<div className="vat-lifecycle-actions">{lifecycleCanCloseSelectedPeriod && (<div className="vat-action"><button aria-describedby={(closing || declaring || periodsLoading || loading || !canCloseSelectedPeriod) ? 'vat-reason-1' : undefined} onClick={handleClosePeriod} disabled={closing || declaring || periodsLoading || loading || !canCloseSelectedPeriod} className="h-[42px] px-6 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-black uppercase text-[10px] tracking-wider transition-all shadow-md disabled:bg-gray-300 w-full sm:w-auto">
-              {closing ? 'Stänger...' : 'Stäng momsperiod'}
-            </button>{(closing || declaring || periodsLoading || loading || !canCloseSelectedPeriod) && <p id="vat-reason-1" className="vat-disabled-reason" role="status">{closeBlockedReason}</p>}</div>)}
+              {closing ? 'Stänger...' : 'Granska momsavslut'}
+            </button>{(closing || declaring || periodsLoading || loading || !canCloseSelectedPeriod) && <p id="vat-reason-1" className="vat-disabled-reason" role="status">{reviewBlockedReason ?? closeBlockedReason}</p>}</div>)}
     {lifecycleCanDeclareSelectedPeriod && (<div className="flex flex-col gap-1 w-full sm:w-auto">
               <label className="text-[9px] font-black uppercase text-gray-400 ml-1">
                 {DECLARATION_SUBMITTED_ON_LABEL}
@@ -1708,8 +1405,8 @@ export default function Momsrapport({
                   <div className="vat-action"><button aria-describedby={(!canSubmitSettlement) ? 'vat-reason-3' : undefined} onClick={handleRecordSettlement} disabled={!canSubmitSettlement} className="h-[42px] px-6 bg-sky-600 hover:bg-sky-700 text-white rounded-xl font-black uppercase text-[10px] tracking-wider transition-all shadow-md disabled:bg-gray-300 w-full sm:w-auto">
                     {settlementSubmitting
                 ? 'Registrerar...'
-                : settlementActionLabel(settlementReadModel.direction)}
-                  </button>{(!canSubmitSettlement) && <p id="vat-reason-3" className="vat-disabled-reason" role="status">{settlementBlockedReason}</p>}</div>
+                : 'Granska momshändelse'}
+                  </button>{(!canSubmitSettlement) && <p id="vat-reason-3" className="vat-disabled-reason" role="status">{reviewBlockedReason ?? settlementBlockedReason}</p>}</div>
                 </div>)}
 
               {settlementReadModel.state !== 'fully_settled' &&
@@ -1905,8 +1602,8 @@ export default function Momsrapport({
                   <div className="vat-action"><button aria-describedby={(!canSubmitTaxAccountMovement) ? 'vat-reason-4' : undefined} onClick={handleRecordTaxAccountMovement} disabled={!canSubmitTaxAccountMovement} className="h-[42px] px-6 bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl font-black uppercase text-[10px] tracking-wider transition-all shadow-md disabled:bg-gray-300 w-full sm:w-auto">
                     {movementSubmitting
                 ? 'Registrerar...'
-                : taxAccountMovementActionLabel(selectedMovementKind)}
-                  </button>{(!canSubmitTaxAccountMovement) && <p id="vat-reason-4" className="vat-disabled-reason" role="status">{movementBlockedReason}</p>}</div>
+                : 'Granska överföring'}
+                  </button>{(!canSubmitTaxAccountMovement) && <p id="vat-reason-4" className="vat-disabled-reason" role="status">{reviewBlockedReason ?? movementBlockedReason}</p>}</div>
                 </div>)}
 
               {taxAccountMovementReadModel.state !== 'fully_moved' &&
@@ -1975,6 +1672,6 @@ export default function Momsrapport({
                       </div>))}
                   </div>)}
               </div>
-            </div>)}{!taxAccountMovementReadModel.actionable && <div className="vat-card"><h3>Överföring av pengar</h3><p id="vat-unavailable-movement" className="vat-essential">{periodsLoading ? 'Momsperioderna kontrolleras. Vänta tills kontrollen är klar.' : !selectedPeriod ? 'Ingen period är vald. Välj en momsperiod först.' : selectedPeriod.source !== 'sololedger' ? 'Importerad momshistorik hanteras separat. Kontrollera periodens underlag; registrera inte en ny händelse här.' : selectedPeriod.status === 'open' ? 'Perioden är öppen. Beräkna och granska rapporten, och stäng sedan perioden.' : 'Momsavslutets nettobelopp är noll. Ingen pengaöverföring behöver registreras för perioden.'}</p><button disabled aria-describedby="vat-unavailable-movement" className="vat-inactive-placeholder">Registrera överföring</button></div>}</section></div></div>
+    </div>)}{!taxAccountMovementReadModel.actionable && <div className="vat-card"><h3>Överföring av pengar</h3><p id="vat-unavailable-movement" className="vat-essential">{periodsLoading ? 'Momsperioderna kontrolleras. Vänta tills kontrollen är klar.' : !selectedPeriod ? 'Ingen period är vald. Välj en momsperiod först.' : selectedPeriod.source !== 'sololedger' ? 'Importerad momshistorik hanteras separat. Kontrollera periodens underlag; registrera inte en ny händelse här.' : selectedPeriod.status === 'open' ? 'Perioden är öppen. Beräkna och granska rapporten, och stäng sedan perioden.' : 'Momsavslutets nettobelopp är noll. Ingen pengaöverföring behöver registreras för perioden.'}</p><button disabled aria-describedby="vat-unavailable-movement" className="vat-inactive-placeholder">Registrera överföring</button></div>}</section></div></fieldset></div>{vatReview.review && <VatActionReviewDialog draft={vatReview.review} busy={vatReview.busy||actionState.busy} onBack={vatReview.close} onConfirm={()=>confirmReviewedVat()} />}</>
   )
 }

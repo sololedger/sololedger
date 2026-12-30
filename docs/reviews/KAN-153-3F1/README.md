@@ -1,0 +1,11 @@
+# KAN-153 3F.1 – säkert avslut
+
+**PASS inom godkänd lokal omfattning.** Produktmålet/prioriteringarna i [AGENTS.md](../../../AGENTS.md) gäller: tillförlitlig bokföring, moms, bokslut och begripliga deklarationsunderlag för Jessika. Osäker → SoloLedger gissar inte.
+
+- **Ändringar:** befintlig privat kvittotabell återanvänds. Användare, försöksnyckel, åtgärd och exakt mål binds till ett atomiskt resultat. Återhämtning returnerar befintligt kvitto eller avslutar nyckeln under lås utan ny bokföring. Sena anrop med avslutad nyckel kan inte genomföra åtgärden. Nya klientförsök använder version 2; version 1 skickas aldrig om.
+- **Äldre försök:** servern väntar ut tidigare skrivningar och spärrar senare äldre skrivningar för samma mål. Aktuell rättelse-/låsstatus redovisas utan att tillskrivas försöket. Ett särskilt avslutsbesked frigör klienten. En ny, uttryckligen bekräftad åtgärd använder ny nyckel och samtliga ekonomiska kontroller.
+- **Verifieringar:** 15 DB-grupper, 54 modell-/tjänstegrupper och 19 browserkedjor PASS. Verkliga låsväntningar i båda ordningarna, full rollback före avslag, förlorat svar, återhämtning, användarisolering, äldre försök, oförändrade journaler/moms/resultat/saldon och låsregler. Även avgränsning mot fakturabetalningsångring samt raderingslivscykel PASS. TypeScript och riktad lint PASS utan ökade anmärkningar; tidigare lintfel kvarstår. [Exakta filer, databasidentitet och bevis](verification.json).
+- **Migration:** `20261223072138_kan153_correction_year_receipts.sql`. Inga äldre migrationer eller ekonomiska RPC-kroppar ändrade. Alla provdatabaser/artefakter och tidigare arbete bevarade.
+- **Etapp 3:** återhämtningsluckan är lokalt åtgärdad, även för bevarade äldre rättelse-/årslåsförsök. Publiceringsklarheten återstår: full regression/build, hosted kompatibilitet och separata migrations-/kandidat-/publiceringsbeslut. Förlorad browserlagring/nyckel kan inte återskapas; saknat historiskt underlag behöver granskning även efter säkert avslut.
+
+Branch/HEAD oförändrade; allt okommitterat. Staging/Production orörda, ingen verklig bokföring, Jira-ändring eller kandidataktivering. Admin-provflaggan inte aktiverad; KAN-127 pausat. **Manuella godkännandeförfrågningar: 0. Invänta separat GO.**

@@ -13,7 +13,7 @@ const bookingAmount = 1000
 const bankAccount = '1930'
 const loanAccount = '2330'
 
-type E2EReadClient = any
+type E2EReadClient = Awaited<ReturnType<typeof createE2EReadClient>>
 
 interface TransactionRow {
   id: string

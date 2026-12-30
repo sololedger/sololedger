@@ -1,0 +1,40 @@
+{
+  "status": "PASS within presentation scope; awaiting final stage 8 approval",
+  "previousFilesChecked": 858,
+  "changed": [
+    "src/components/FixedAssetStatusPanel.tsx",
+    "PROJECT_STATE.md",
+    "Architecture.md"
+  ],
+  "old8CEvidenceAndBoundServerAttemptMigrationFilesUnchanged": true,
+  "presentationResult": "coverage/kan153-8C1/presentation-d282eaf8-d44f-436e-bfab-647c8e352c4d/result.json",
+  "preview": "coverage/kan153-8C1/preview-2dba4a9b-2e73-4e05-9350-b8156bdb04e1",
+  "htmlSha256": "8c2943142a93a797f8c3202f21add1743639a51cede352a2d6c93dce6a69f1a5",
+  "sourceBindings": {
+    "src/components/SieImportDialogFrame.tsx": "04d8827412b2ce37f8d3ff5530a7eb74efd59d8919835aca72cde3d2736ef757",
+    "src/components/ConfirmationDialog.tsx": "037baf5a66ccc0ee61581e3fdb4d78f3e9b8cfe294dea1a46de0fae24ee864c3",
+    "src/components/ResultNotice.tsx": "661b1345caaf2b25325640b74e4ef422cbc0b07ada80fd261e797f9a35f5bcb5",
+    "src/components/FixedAssetStatusPresentation.tsx": "0d0cec2d8304735a72ec229b17a53d2871afc765f13aa5dda1f3059759145fe7",
+    "src/hooks/useConfirmation.ts": "d9e347328da48693972169ab357159d7a43ac4a6f38d9dcf02091b4386a5b548",
+    "src/lib/profileContext.ts": "37a7b1ca77cf887cb44c862ab55e24b15007708c06d2ab472165a4c5bde60e83",
+    "src/lib/profileWriteGuard.ts": "a851add901e4316fb3873906f4426c64ba94019e25b23889f82fce38f5fdf265",
+    "src/lib/neTaxAdjustments.ts": "27f8669d4bb4aae8ce5ec945fff6405c266ae251cc0434d58522a5a2ff13c49e",
+    "src/lib/resultEngine.ts": "b165e54e57f73823075583d82a2d0693ca4d0199e7a516ecc616657a9789f8a2",
+    "src/lib/correctionReview.ts": "037011bd89866f64ddd3f0e99fc6cfeb0cc6bc6e56adad880db643f78e6295c2",
+    "src/lib/fixedAssetStatus.ts": "f0616f7137253cdf539417caeee88c61d87f89d87ec42190fafc19e306ddc0ff",
+    "src/lib/fixedAssetStatusService.ts": "076e9bd10e1ebdbc017e5ea8c839a9a694d3a9ddc64bec02342a139c9c080b59",
+    "src/hooks/useFixedAssetStatus.ts": "aaa6ab59907785dc6902d2de0818d617c5407b2513cc8e6c195d431f285dc147",
+    "src/components/FixedAssetStatusPanel.tsx": "aa806a2b7bcb0f5496234aaa566074dd828976eb8475b94839f743d7c26f3ec0",
+    "src/app/globals.css": "4d88b91ae81cd6e943de2fec693cf70d63dd1ad24dd1c1528a033e334c4662b6",
+    "scripts/asset-status-presentation-harness.mjs": "422841f74dc9cd4fb9ccca402d66cbd3f03d741c1e789d4271886922a2c865cb"
+  },
+  "typecheck": "PASS",
+  "targetedLint": "PASS",
+  "databaseConnected": false,
+  "databaseChanged": false,
+  "fullRegression": false,
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "adminFlagTouched": false,
+  "kan127": "paused"
+}

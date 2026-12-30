@@ -1,0 +1,516 @@
+{
+  "source": "Actual isolated SQL outputs; synthetic owners only",
+  "cases": [
+    {
+      "attempt": {
+        "version": 1,
+        "owner": "3cf75555-913f-48b1-b115-085a2b185aaf",
+        "key": "2757ba7b-880c-45c8-a070-2506e03d1fbe",
+        "request": {
+          "args": {
+            "p_vat_period_id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8"
+          },
+          "action": "close",
+          "review_version": 1,
+          "expected_review": {
+            "date": "2025-03-31",
+            "input": {
+              "p_vat_period_id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8"
+            },
+            "action": "close",
+            "amount": 200,
+            "period": {
+              "id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8",
+              "end": "2025-03-31",
+              "start": "2025-01-01",
+              "closing_amount": null
+            },
+            "context": {
+              "period": {
+                "id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8",
+                "source": "sololedger",
+                "status": "open",
+                "user_id": "3cf75555-913f-48b1-b115-085a2b185aaf",
+                "created_at": "2026-12-27T21:04:26.540068+00:00",
+                "period_end": "2025-03-31",
+                "updated_at": "2026-12-27T21:04:26.540068+00:00",
+                "declared_at": null,
+                "period_type": "quarter",
+                "period_start": "2025-01-01",
+                "closing_amount": null,
+                "skv_submitted_on": null,
+                "closing_transaction_id": null
+              },
+              "user_id": "3cf75555-913f-48b1-b115-085a2b185aaf",
+              "closed_years": [],
+              "ledger_sha256": "3847e20941d2dd5e502d7437da5bf120d63d81b59927c67e563480c187040ff5"
+            },
+            "version": 1,
+            "contract": "vat-action-review-v1",
+            "direction": null,
+            "information": null,
+            "total_debit": 250,
+            "journal_rows": [
+              {
+                "debit": 250,
+                "credit": 0,
+                "description": "Momsavslut 2025-01-01 - 2025-03-31",
+                "account_number": "2611"
+              },
+              {
+                "debit": 0,
+                "credit": 50,
+                "description": "Momsavslut 2025-01-01 - 2025-03-31",
+                "account_number": "2641"
+              },
+              {
+                "debit": 0,
+                "credit": 200,
+                "description": "Momsavslut 2025-01-01 - 2025-03-31",
+                "account_number": "2650"
+              }
+            ],
+            "payment_role": null,
+            "total_credit": 250,
+            "counter_account": null,
+            "transaction_created": true
+          }
+        }
+      },
+      "receipt": {
+        "status": "closed",
+        "ver_nr": 2,
+        "success": true,
+        "attempt_key": "2757ba7b-880c-45c8-a070-2506e03d1fbe",
+        "attempt_user": "3cf75555-913f-48b1-b115-085a2b185aaf",
+        "vat_period_id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8",
+        "already_closed": false,
+        "closing_amount": 200,
+        "attempt_request": {
+          "args": {
+            "p_vat_period_id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8"
+          },
+          "action": "close",
+          "review_version": 1,
+          "expected_review": {
+            "date": "2025-03-31",
+            "input": {
+              "p_vat_period_id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8"
+            },
+            "action": "close",
+            "amount": 200,
+            "period": {
+              "id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8",
+              "end": "2025-03-31",
+              "start": "2025-01-01",
+              "closing_amount": null
+            },
+            "context": {
+              "period": {
+                "id": "f43df2fd-721d-4124-a6cb-cda08fa8a3c8",
+                "source": "sololedger",
+                "status": "open",
+                "user_id": "3cf75555-913f-48b1-b115-085a2b185aaf",
+                "created_at": "2026-12-27T21:04:26.540068+00:00",
+                "period_end": "2025-03-31",
+                "updated_at": "2026-12-27T21:04:26.540068+00:00",
+                "declared_at": null,
+                "period_type": "quarter",
+                "period_start": "2025-01-01",
+                "closing_amount": null,
+                "skv_submitted_on": null,
+                "closing_transaction_id": null
+              },
+              "user_id": "3cf75555-913f-48b1-b115-085a2b185aaf",
+              "closed_years": [],
+              "ledger_sha256": "3847e20941d2dd5e502d7437da5bf120d63d81b59927c67e563480c187040ff5"
+            },
+            "version": 1,
+            "contract": "vat-action-review-v1",
+            "direction": null,
+            "information": null,
+            "total_debit": 250,
+            "journal_rows": [
+              {
+                "debit": 250,
+                "credit": 0,
+                "description": "Momsavslut 2025-01-01 - 2025-03-31",
+                "account_number": "2611"
+              },
+              {
+                "debit": 0,
+                "credit": 50,
+                "description": "Momsavslut 2025-01-01 - 2025-03-31",
+                "account_number": "2641"
+              },
+              {
+                "debit": 0,
+                "credit": 200,
+                "description": "Momsavslut 2025-01-01 - 2025-03-31",
+                "account_number": "2650"
+              }
+            ],
+            "payment_role": null,
+            "total_credit": 250,
+            "counter_account": null,
+            "transaction_created": true
+          }
+        },
+        "review_contract": "vat-action-review-v1",
+        "transaction_created": true,
+        "closing_transaction_id": "5fb73ea1-d1c5-426f-aaa3-13702a2093c3"
+      }
+    },
+    {
+      "attempt": {
+        "version": 1,
+        "owner": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+        "key": "828f475e-0cea-4240-adcb-63dc29666c1c",
+        "request": {
+          "args": {
+            "p_amount": 80,
+            "p_event_date": "2026-01-15",
+            "p_vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39"
+          },
+          "action": "settle",
+          "review_version": 1,
+          "expected_review": {
+            "date": "2026-01-15",
+            "input": {
+              "p_amount": 80,
+              "p_event_date": "2026-01-15",
+              "p_vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39"
+            },
+            "action": "settle",
+            "amount": 80,
+            "period": {
+              "id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+              "end": "2025-03-31",
+              "start": "2025-01-01",
+              "closing_amount": 200
+            },
+            "context": {
+              "period": {
+                "id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+                "source": "sololedger",
+                "status": "declared",
+                "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+                "period_end": "2025-03-31",
+                "period_start": "2025-01-01",
+                "closing_amount": 200,
+                "closing_transaction_id": "c32cbb4e-0a69-458b-a6e9-862cb93f97a1"
+              },
+              "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+              "closed_years": []
+            },
+            "version": 1,
+            "contract": "vat-action-review-v1",
+            "direction": "vat_debit",
+            "information": {
+              "total": 200,
+              "remaining": 200,
+              "registered": 0
+            },
+            "total_debit": 80,
+            "journal_rows": [
+              {
+                "debit": 80,
+                "credit": 0,
+                "description": "Skatteverket debiterade moms på skattekontot",
+                "account_number": "2650"
+              },
+              {
+                "debit": 0,
+                "credit": 80,
+                "description": "Skatteverket debiterade moms på skattekontot",
+                "account_number": "2012"
+              }
+            ],
+            "payment_role": null,
+            "total_credit": 80,
+            "counter_account": null,
+            "transaction_created": true
+          }
+        }
+      },
+      "receipt": {
+        "amount": 80,
+        "ver_nr": 3,
+        "success": true,
+        "event_id": "9ece78fd-ee11-4255-a8ce-9e323672ccd7",
+        "event_date": "2026-01-15",
+        "event_kind": "vat_debit",
+        "attempt_key": "828f475e-0cea-4240-adcb-63dc29666c1c",
+        "attempt_user": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+        "transaction_id": "adcc5bc5-0a9a-4392-9a9b-404fe5390537",
+        "attempt_request": {
+          "args": {
+            "p_amount": 80,
+            "p_event_date": "2026-01-15",
+            "p_vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39"
+          },
+          "action": "settle",
+          "review_version": 1,
+          "expected_review": {
+            "date": "2026-01-15",
+            "input": {
+              "p_amount": 80,
+              "p_event_date": "2026-01-15",
+              "p_vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39"
+            },
+            "action": "settle",
+            "amount": 80,
+            "period": {
+              "id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+              "end": "2025-03-31",
+              "start": "2025-01-01",
+              "closing_amount": 200
+            },
+            "context": {
+              "period": {
+                "id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+                "source": "sololedger",
+                "status": "declared",
+                "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+                "period_end": "2025-03-31",
+                "period_start": "2025-01-01",
+                "closing_amount": 200,
+                "closing_transaction_id": "c32cbb4e-0a69-458b-a6e9-862cb93f97a1"
+              },
+              "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+              "closed_years": []
+            },
+            "version": 1,
+            "contract": "vat-action-review-v1",
+            "direction": "vat_debit",
+            "information": {
+              "total": 200,
+              "remaining": 200,
+              "registered": 0
+            },
+            "total_debit": 80,
+            "journal_rows": [
+              {
+                "debit": 80,
+                "credit": 0,
+                "description": "Skatteverket debiterade moms på skattekontot",
+                "account_number": "2650"
+              },
+              {
+                "debit": 0,
+                "credit": 80,
+                "description": "Skatteverket debiterade moms på skattekontot",
+                "account_number": "2012"
+              }
+            ],
+            "payment_role": null,
+            "total_credit": 80,
+            "counter_account": null,
+            "transaction_created": true
+          }
+        },
+        "review_contract": "vat-action-review-v1",
+        "remaining_amount": 120,
+        "settlement_state": "partially_settled",
+        "idempotent_replay": false,
+        "cumulative_settled": 80
+      }
+    },
+    {
+      "attempt": {
+        "version": 1,
+        "owner": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+        "key": "f01c0671-20f9-4b11-bf59-a5495be3d380",
+        "request": {
+          "args": {
+            "p_amount": 80,
+            "p_movement_date": "2026-01-16",
+            "p_movement_kind": "business_to_tax_account",
+            "p_vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39"
+          },
+          "action": "move",
+          "review_version": 1,
+          "expected_review": {
+            "date": "2026-01-16",
+            "input": {
+              "p_amount": 80,
+              "p_movement_date": "2026-01-16",
+              "p_movement_kind": "business_to_tax_account",
+              "p_vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39"
+            },
+            "action": "move",
+            "amount": 80,
+            "period": {
+              "id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+              "end": "2025-03-31",
+              "start": "2025-01-01",
+              "closing_amount": 200
+            },
+            "context": {
+              "period": {
+                "id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+                "source": "sololedger",
+                "status": "declared",
+                "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+                "period_end": "2025-03-31",
+                "period_start": "2025-01-01",
+                "closing_amount": 200,
+                "closing_transaction_id": "c32cbb4e-0a69-458b-a6e9-862cb93f97a1"
+              },
+              "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+              "accounts": [
+                {
+                  "id": "5t-bank",
+                  "name": "Syntetiskt företagskonto",
+                  "comment": null,
+                  "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+                  "debit_account": "1930",
+                  "credit_account": "1930",
+                  "default_vat_rate": 0,
+                  "hidden_from_new_booking": false
+                }
+              ],
+              "closed_years": [],
+              "payment_role": {
+                "role": "business_payment_account",
+                "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+                "account_number": "1930"
+              }
+            },
+            "version": 1,
+            "contract": "vat-action-review-v1",
+            "direction": "business_to_tax_account",
+            "information": {
+              "total": 200,
+              "remaining": 200,
+              "registered": 0
+            },
+            "total_debit": 80,
+            "journal_rows": [
+              {
+                "debit": 80,
+                "credit": 0,
+                "description": "Överföring till skattekonto för moms 2025-01-01 - 2025-03-31",
+                "account_number": "2012"
+              },
+              {
+                "debit": 0,
+                "credit": 80,
+                "description": "Överföring till skattekonto för moms 2025-01-01 - 2025-03-31",
+                "account_number": "1930"
+              }
+            ],
+            "payment_role": "business_payment_account",
+            "total_credit": 80,
+            "counter_account": "1930",
+            "transaction_created": true
+          }
+        }
+      },
+      "receipt": {
+        "amount": 80,
+        "ver_nr": 4,
+        "success": true,
+        "attempt_key": "f01c0671-20f9-4b11-bf59-a5495be3d380",
+        "movement_id": "fe953960-1eab-4d63-ac7f-c21f3749ed71",
+        "attempt_user": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+        "movement_date": "2026-01-16",
+        "movement_kind": "business_to_tax_account",
+        "vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+        "movement_state": "partially_moved",
+        "transaction_id": "1dcdcc94-c999-4adb-b75f-38a497415134",
+        "attempt_request": {
+          "args": {
+            "p_amount": 80,
+            "p_movement_date": "2026-01-16",
+            "p_movement_kind": "business_to_tax_account",
+            "p_vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39"
+          },
+          "action": "move",
+          "review_version": 1,
+          "expected_review": {
+            "date": "2026-01-16",
+            "input": {
+              "p_amount": 80,
+              "p_movement_date": "2026-01-16",
+              "p_movement_kind": "business_to_tax_account",
+              "p_vat_period_id": "f7381dab-cdab-4056-aa50-19b8c4684d39"
+            },
+            "action": "move",
+            "amount": 80,
+            "period": {
+              "id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+              "end": "2025-03-31",
+              "start": "2025-01-01",
+              "closing_amount": 200
+            },
+            "context": {
+              "period": {
+                "id": "f7381dab-cdab-4056-aa50-19b8c4684d39",
+                "source": "sololedger",
+                "status": "declared",
+                "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+                "period_end": "2025-03-31",
+                "period_start": "2025-01-01",
+                "closing_amount": 200,
+                "closing_transaction_id": "c32cbb4e-0a69-458b-a6e9-862cb93f97a1"
+              },
+              "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+              "accounts": [
+                {
+                  "id": "5t-bank",
+                  "name": "Syntetiskt företagskonto",
+                  "comment": null,
+                  "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+                  "debit_account": "1930",
+                  "credit_account": "1930",
+                  "default_vat_rate": 0,
+                  "hidden_from_new_booking": false
+                }
+              ],
+              "closed_years": [],
+              "payment_role": {
+                "role": "business_payment_account",
+                "user_id": "5eb29ba2-94a7-4d8a-b28e-1700b129f48a",
+                "account_number": "1930"
+              }
+            },
+            "version": 1,
+            "contract": "vat-action-review-v1",
+            "direction": "business_to_tax_account",
+            "information": {
+              "total": 200,
+              "remaining": 200,
+              "registered": 0
+            },
+            "total_debit": 80,
+            "journal_rows": [
+              {
+                "debit": 80,
+                "credit": 0,
+                "description": "Överföring till skattekonto för moms 2025-01-01 - 2025-03-31",
+                "account_number": "2012"
+              },
+              {
+                "debit": 0,
+                "credit": 80,
+                "description": "Överföring till skattekonto för moms 2025-01-01 - 2025-03-31",
+                "account_number": "1930"
+              }
+            ],
+            "payment_role": "business_payment_account",
+            "total_credit": 80,
+            "counter_account": "1930",
+            "transaction_created": true
+          }
+        },
+        "review_contract": "vat-action-review-v1",
+        "remaining_amount": 120,
+        "idempotent_replay": false,
+        "cumulative_movement": 80,
+        "payment_account_role": "business_payment_account",
+        "counter_account_number": "1930"
+      }
+    }
+  ]
+}

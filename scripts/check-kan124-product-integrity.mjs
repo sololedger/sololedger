@@ -11,10 +11,10 @@ const readCandidateApprovals=()=>JSON.parse(readRegularFile(fs.realpathSync(proc
 
 // Historical export name retained for callers. This pins the explicitly
 // approved local product checkpoint; it does not assert a Production release.
-export const productionRevision='74af580db7f8367848c71a8c220d64c52e65fc0c'
-const productionTree='cf36e813d4daf649884e421e1551a21d632f18cb'
-const manifestHash='c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3'
-const protectedFileCount=358
+export const productionRevision='66e0434b2dd85959aafdb8e81ef739f6161da630'
+const productionTree='5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc'
+const manifestHash='eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f'
+const protectedFileCount=446
 const kan122='supabase/migrations/20261031133758_kan122_closed_year_boundary.sql'
 const kan122Hash='ccea0bda6cad36470d81a1dfcf8613933eaf2c123525240ec5970863b0cf01de'
 const migration='supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql'
@@ -45,6 +45,8 @@ const paths=b=>b.toString('utf8').split('\0').filter(Boolean)
 const configPaths=new Set(scopes.filter(p=>p!=='src'&&p!=='supabase'))
 const digestPattern=/^[a-f0-9]{64}$/
 const sourcePath=p=>/^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:ts|tsx|css)$/.test(p)
+const migrationPath=p=>/^supabase\/migrations\/\d{14}_[a-z0-9_]+\.sql$/.test(p)
+const edgePath=p=>/^supabase\/functions\/[a-z0-9][a-z0-9-]*\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.ts$/.test(p)
 const supportPath=p=>/^(?:scripts\/[A-Za-z0-9_-]+\.(?:mjs|json|ts|tsx)|tests\/fixtures\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:mjs|json|ts|tsx))$/.test(p)&&p!=='scripts/product-candidate-approvals.json'
 const assertUniquePaths=items=>{
  const seen=new Set()
@@ -82,6 +84,10 @@ export function loadIntegrityContext(){
  // Ignoring a new source in .gitignore must not hide it from product integrity.
  const sourcePaths=paths(execFileSync('git',['ls-files','-z','--cached','--others','--','src']))
  for(const p of sourcePaths)currentFiles.add(p)
+ // SQL/Edge sources must not disappear behind an ignore rule either. Generated
+ // CLI state outside these two source directories is not added to the scope.
+ const serverPaths=paths(execFileSync('git',['ls-files','-z','--cached','--others','--','supabase/migrations','supabase/functions']))
+ for(const p of serverPaths)currentFiles.add(p)
  return {baselineFiles,currentFiles,supportPaths,readWorkingFile:p=>readRegularFile(root,p),readSupportFile:p=>readRegularFile(root,p)}
 }
 
@@ -115,19 +121,30 @@ export function verifyCandidateIntegrity(context,manifestBytes){
  assert(utc(approval.approvedAt)&&utc(approval.expiresAt),'Approval requires exact UTC approvedAt and expiresAt')
  const now=Date.now(),start=Date.parse(approval.approvedAt),end=Date.parse(approval.expiresAt)
  assert(start<=now&&end>now&&end>start&&end-start<=24*60*60*1000,'Approval window must be current and at most 24 hours')
- assert(candidate.version===1||candidate.version===2,'Unsupported candidate manifest')
+ assert(candidate.version===1||candidate.version===2||candidate.version===3,'Unsupported candidate manifest')
  assert.equal(candidate.integrityRevision,productionRevision,'Candidate integrity reference changed')
  assert.match(candidate.baseRevision,/^[a-f0-9]{40}$/,'Exact candidate base required')
  const baseType=execFileSync('git',['cat-file','-t',candidate.baseRevision],{encoding:'utf8',stdio:'pipe',windowsHide:true}).trim()
  assert.equal(baseType,'commit','Candidate base is not an exact commit')
+ if(candidate.version===3){
+  assert.equal(candidate.integrityTree,productionTree,'Candidate integrity tree changed')
+  assert.equal(candidate.integrityManifestSha256,manifestHash,'Candidate integrity manifest changed')
+  assert.match(candidate.baseTree,/^[a-f0-9]{40}$/,'Exact candidate base tree required')
+  assert.equal(execFileSync('git',['rev-parse',candidate.baseRevision+'^{tree}'],{encoding:'utf8',windowsHide:true}).trim(),candidate.baseTree,'Candidate work base tree changed')
+ }
  assert(Array.isArray(candidate.files)&&candidate.files.length>0,'Candidate files required')
  assertUniquePaths(candidate.files.map(file=>file.path))
  const basePaths=new Set(paths(execFileSync('git',['ls-tree','-r','-z','--name-only',candidate.baseRevision,'--',...scopes])))
  const changes=new Map()
  for(const file of candidate.files){
   const legacy=candidate.version===1,operation=legacy?'modify':file.operation
-  assert(legacy?/^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx)$/.test(file.path):sourcePath(file.path)||configPaths.has(file.path),'Invalid candidate product path')
+  assert(legacy?/^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx)$/.test(file.path):sourcePath(file.path)||configPaths.has(file.path)||(candidate.version===3&&(migrationPath(file.path)||edgePath(file.path))),'Invalid candidate product path')
   assert(operation==='modify'||operation==='add','Unsupported candidate operation')
+  if(candidate.version===3)assert(context.currentFiles.has(file.path),'Candidate file missing from working inventory')
+  if(migrationPath(file.path)){
+   assert.equal(operation,'add','Existing migrations remain immutable')
+   assert(![kan122,migration,requiredMigration].includes(file.path),'Locked migration cannot be a candidate')
+  }
   assert.equal(typeof file.afterSha256,'string');assert.match(file.afterSha256,digestPattern)
   if(operation==='add'){
    assert.equal(file.beforeSha256,null,'Added file must have no before hash')
@@ -147,6 +164,20 @@ export function verifyCandidateIntegrity(context,manifestBytes){
  // One policy for both modes: unchanged files stay strict; every approved change
  // and addition is checked by exact raw bytes. No file is masked or ignored.
  const strict=verifyWorkingProduct(context,changes)
+ if(candidate.version===3){
+  // Full active migration inventory, not merely the new tail. Raw hashes bind
+  // even otherwise accepted baseline line endings; versions must be unique.
+  const migrationFiles=[...new Set([...context.baselineFiles.keys(),...context.currentFiles,requiredMigration])].filter(p=>p.startsWith('supabase/migrations/')).sort()
+  assert(migrationFiles.every(migrationPath),'Non-canonical migration pathname')
+  const versions=migrationFiles.map(p=>p.slice('supabase/migrations/'.length, 'supabase/migrations/'.length+14))
+  assert.equal(new Set(versions).size,versions.length,'Duplicate migration version')
+  const baseMigrations=[...new Set([...context.baselineFiles.keys(),...basePaths,requiredMigration])].filter(p=>p.startsWith('supabase/migrations/'))
+  assert(baseMigrations.every(migrationPath),'Non-canonical base migration pathname')
+  const lastBaseVersion=baseMigrations.map(p=>p.slice('supabase/migrations/'.length, 'supabase/migrations/'.length+14)).sort().at(-1)
+  for(const [p,change]of changes)if(migrationPath(p))assert(change.operation==='add'&&p.slice('supabase/migrations/'.length,'supabase/migrations/'.length+14)>lastBaseVersion,'Candidate migrations must append after both bases and locks')
+  assert(Array.isArray(candidate.migrationOrder),'Exact migration order required')
+  assert.deepEqual(candidate.migrationOrder,migrationFiles.map(p=>({path:p,sha256:hash(context.readWorkingFile(p))})),'Candidate migration order or raw bytes changed')
+ }
  assert(Array.isArray(candidate.supportFiles)&&candidate.supportFiles.length>0,'Reviewable control/test hashes required')
  assertUniquePaths(candidate.supportFiles.map(file=>file.path))
  const support=new Set()
@@ -157,11 +188,12 @@ export function verifyCandidateIntegrity(context,manifestBytes){
   assert.equal(hash((context.readSupportFile??(p=>readRegularFile(fs.realpathSync(process.cwd()),p)))(file.path)),file.sha256,'Candidate control/test bytes changed: '+file.path)
  }
  for(const file of ['scripts/check-kan124-product-integrity.mjs','scripts/test-ne-ux.mjs'])assert(support.has(file),'Required control/test hash missing: '+file)
- if(candidate.version===2){
+ if(candidate.version>=2){
   assert(context.supportPaths instanceof Set,'Complete support inventory required')
   assertUniquePaths(context.supportPaths)
   assert.deepEqual([...support].sort(),[...context.supportPaths].sort(),'Candidate support inventory incomplete or unknown')
   assert(support.has('scripts/test-product-candidate-integrity.mjs'),'Candidate mechanism test hash required')
+  if(candidate.version===3)assert(support.has('scripts/test-product-server-candidate-integrity.mjs'),'Server candidate mechanism test hash required')
  }
  return {...strict,mode:'candidate',issue:candidate.issue,manifestSha256:digest,expiresAt:approval.expiresAt,approvedChanges:[...changes.keys()]}
 }

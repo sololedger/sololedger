@@ -118,7 +118,7 @@ try {
      assert.equal(await page.locator('#baseline button').filter({hasText:'Lås räkenskapsår 2026'}).isDisabled(),Boolean(oldBlocked||expectedCase.external),'Historical baseline retains old 1 kr rule; candidate follows server öre limits')
     }
    }
-   if(expectedCase.external&&!locked)await expect(current.getByText(expectedCase.external,{exact:true})).toBeVisible()
+   if(expectedCase.external&&!locked)await expect(current.getByText(expectedCase.external,{exact:true}).filter({visible:true}).first()).toBeVisible()
    if(compareHead){
     assert((await amounts('#current')).length>15,'Report comparison must include real R/B amounts')
     assert.deepEqual(await amounts('#current'),await amounts('#baseline'),'All R/B amounts match accepted Staging 74c24b2')

@@ -6,3 +6,38 @@ supabase/migrations/20261021130000_inventory_prior_year_validation.sql text eol=
 supabase/migrations/20261023205734_kan100_declaration_archive.sql text eol=lf
 # Preserve the mandatory KAN-145 artifact's reviewed SHA-256 on every checkout.
 supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql text eol=lf
+
+# KAN-153 9E: preserve exact reviewed raw bytes, including approved mixed line endings.
+# Scoped paths only; all previous migration attributes and integrity locks remain intact.
+src/components/FixedAssetBookingReview.tsx -text
+src/components/ForeignBookingReview.tsx -text
+src/components/PeriodizedBookingReview.tsx -text
+src/lib/accountingService.ts -text
+src/lib/correctionYearService.ts -text
+src/lib/sieImport.ts -text
+src/lib/standardBookingAttempt.ts -text
+supabase/functions/delete-user/index.ts -text
+supabase/migrations/20261222144535_kan153_admin_delete_protocol.sql -text
+supabase/migrations/20261222194017_kan153_invoice_receipts_and_purchase_close.sql -text
+supabase/migrations/20261223072138_kan153_correction_year_receipts.sql -text
+supabase/migrations/20261223185830_kan153_ordinary_booking_review.sql -text
+supabase/migrations/20261224103112_kan153_periodized_booking_review.sql -text
+supabase/migrations/20261224110914_kan153_foreign_booking_review.sql -text
+supabase/migrations/20261224120220_kan153_fixed_asset_review.sql -text
+supabase/migrations/20261225000000_kan153_invoice_registration_lf_preimage.sql -text
+supabase/migrations/20261227070314_kan153_invoice_review.sql -text
+supabase/migrations/20261227075807_kan153_receivable_review.sql -text
+supabase/migrations/20261227173022_kan153_supplier_review.sql -text
+supabase/migrations/20261227175040_kan153_supplier_review_event_binding.sql -text
+supabase/migrations/20261227204232_kan153_vat_action_review.sql -text
+supabase/migrations/20261227204921_kan153_vat_review_native_receipt_guard.sql -text
+supabase/migrations/20261227223312_kan153_correction_review.sql -text
+supabase/migrations/20261227224243_kan153_correction_preview_source_guard.sql -text
+supabase/migrations/20261228082131_kan153_sie_undo_review.sql -text
+supabase/migrations/20261228082406_kan153_sie_undo_plan_aliases.sql -text
+supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql -text
+supabase/migrations/20261228230316_kan153_fixed_asset_status.sql -text
+supabase/migrations/20261228231525_kan153_asset_status_profile_context.sql -text
+
+# KAN-153 9F.5: exact LF-only compatibility migration; embedded CR uses chr(13).
+supabase/migrations/20261224110000_kan153_foreign_core_exact_preimage.sql text eol=lf

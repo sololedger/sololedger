@@ -1,4 +1,6 @@
 'use client'
+import { actionAvailability } from '@/lib/actionAvailability'
+import ActionReason from './ActionReason'
 import { useEffect, useRef, useState } from 'react'
 import DeclarationArchiveEditor from './DeclarationArchiveEditor'
 import DeclarationVersionView from './DeclarationVersionView'
@@ -40,6 +42,7 @@ function ArchiveContent({owner,year,start,onClose,onActivityChange}: {owner: str
   const [version,setVersion]=useState<DeclarationVersion|null>(null),[draft,setDraft]=useState<DeclarationCommand|null>(null)
   const [review,setReview]=useState<Review|null>(null),[pending,setPending]=useState<{id: string; command: DeclarationCommand}|null>(null)
   const [busy,setBusy]=useState(true),[error,setError]=useState(''),[notice,setNotice]=useState('')
+  const running=useRef(false)
   const alive=useRef(true),sequence=useRef(0)
   const printFrames=useRef(new Set<HTMLIFrameElement>())
   const heading=useRef<HTMLHeadingElement>(null),hasDraft=!!draft,hasReview=!!review
@@ -58,8 +61,10 @@ function ArchiveContent({owner,year,start,onClose,onActivityChange}: {owner: str
   },[owner,year,start])
   const valid=(n: number)=>alive.current&&n===sequence.current
   async function run(action: (current: ()=>boolean)=>Promise<void>) {
+    if (busy || running.current) return
+    running.current=true
     const n=++sequence.current;setBusy(true);setError('')
-    try{await action(()=>valid(n))}catch(e){if(valid(n))setError(message(e))}finally{if(valid(n))setBusy(false)}
+    try{await action(()=>valid(n))}catch(e){if(valid(n))setError(message(e))}finally{running.current=false;if(valid(n))setBusy(false)}
   }
   async function reload(preferred?: string) {
     const data=await (await transport()).loadDeclarationIndex(owner)
@@ -83,8 +88,9 @@ function ArchiveContent({owner,year,start,onClose,onActivityChange}: {owner: str
       if(current())setReview({command,version:reviewVersion(command,latest?.source??null,latest,submitted)})
     })
   }
+  const saveState=actionAvailability({busy,busyReason:'Sparar eller läser deklarationshistoriken…',validationReason:!review?'Granska en version innan du sparar.':review.command.expected_previous_id&&!review.command.reason.trim()?'Beskriv varför du sparar en ny version.':null})
   function save() {
-    if(!review) return
+    if(!review || running.current || saveState.disabled) return
     const unresolvedEarlierAttempt=pending!==null
     const attempt=pending??{id:crypto.randomUUID(),command:structuredClone(review.command)}
     setPending(attempt)
@@ -145,12 +151,13 @@ function ArchiveContent({owner,year,start,onClose,onActivityChange}: {owner: str
       {version&&versions.find(v=>v.income_year===selectedYear)?.id!==version.id&&<p className="ne-notice">Du läser en äldre version. Nya uppgifter utgår alltid från den senaste versionen.</p>}
       {version&&<><p className="text-sm">Exporten gäller version {version.revision_no} för {selectedYear}. PDF väljs i webbläsarens utskriftsruta. Detta är inte ett inlämningskvitto.</p><div className="flex flex-wrap gap-3"><button type="button" className={button} disabled={busy} onClick={()=>exportVersion(true)}>Skriv ut / spara som PDF</button><button type="button" className={button} disabled={busy} onClick={()=>exportVersion(false)}>Ladda ner som HTML</button></div><DeclarationVersionView version={version}/></>}
     </>}
-    {draft&&!review&&<fieldset disabled={busy}><DeclarationArchiveEditor initial={draft} versions={versions??[]} onReview={previewEdit} onCancel={()=>setDraft(null)}/></fieldset>}
+    {draft&&!review&&<fieldset disabled={busy}><DeclarationArchiveEditor busy={busy} initial={draft} versions={versions??[]} onReview={previewEdit} onCancel={()=>setDraft(null)}/></fieldset>}
     {review&&<div className="space-y-4"><DeclarationVersionView version={{...review.version,reason:review.command.reason}} preview/>
       {review.command.expected_previous_id&&review.command.source.mode==='capture'&&<label className="block">Varför sparar du ett nytt underlag?<textarea className="mt-1 w-full rounded-lg border p-2" maxLength={4000} disabled={busy||!!pending} value={review.command.reason} onChange={e=>setReview(old=>old?{...old,command:{...old.command,reason:e.target.value}}:old)}/></label>}
       <p className="font-semibold">Den här versionen bevaras. Senare ändringar skapar en ny version.</p>
-      <div className="flex flex-wrap gap-3"><button className="ne-primary" type="button" disabled={busy || (!!review.command.expected_previous_id&&!review.command.reason.trim())} onClick={save}>{pending?'Försök spara samma uppgifter igen':'Spara version'}</button>
+      <div className="flex flex-wrap gap-3"><button className="sl-action ne-primary" type="button" disabled={saveState.disabled} aria-busy={saveState.busy} aria-describedby="ne-save-reason" onClick={save}>{busy?'Sparar…':pending?'Försök spara samma uppgifter igen':'Spara version'}</button>
         <button className={button} type="button" disabled={busy||!!pending} onClick={()=>{setReview(null);setError('')}}>{draft?'Tillbaka till egna uppgifter':'Avbryt förhandsgranskning'}</button></div>
+      <ActionReason state={saveState} id="ne-save-reason" />
     </div>}
   </section>
 }
@@ -160,13 +167,14 @@ export default function NEDeclarationArchive({owner,year,locked,ready=true,error
  const container=useRef<HTMLDetailsElement>(null),lastAction=useRef<HTMLButtonElement|null>(null)
  useEffect(()=>{if(activity.pending&&container.current)container.current.open=true},[activity.pending])
  const state=error?'Årsstatus kunde inte hämtas':!ready?'Årsstatus läses…':locked?'Bokföringsåret är låst':'Bokföringsåret är öppet'
- function begin(next:'history'|'capture'|'document',button:HTMLButtonElement){lastAction.current=button;setVisit(value=>value+1);setStart(next)}
+ const captureState=actionAvailability({busy:activity.blocked,busyReason:activity.pending?'Ett sparförsök hanteras. Vänta tills det är avslutat.':'Avsluta den pågående granskningen först.',blockedReason:error?'Årets underlag kunde inte läsas. Försök läsa in det igen.':!ready?'Invänta läsningen av årsstatus.':!locked?'Förbered årsavslutet och lås bokföringsåret först.':null})
+ function begin(next:'history'|'capture'|'document',button:HTMLButtonElement){if(activity.blocked || (next==='capture'&&captureState.disabled))return;lastAction.current=button;setVisit(value=>value+1);setStart(next)}
  function close(){setStart(null);setActivity({pending:false,blocked:false});requestAnimationFrame(()=>lastAction.current?.focus())}
  return <details ref={container} id="ne-documentation" className="sl-ne ne-disclosure my-4" onToggle={e=>{if(activity.pending&&!e.currentTarget.open){e.currentTarget.open=true;return}setOpen(e.currentTarget.open)}}>
  <summary className="ne-disclosure-summary" aria-expanded={open} aria-controls="ne-documentation-body" aria-disabled={activity.pending} onClick={e=>{if(activity.pending)e.preventDefault()}}><span><strong>Spara och historik</strong><span className="ne-summary-meta">{activity.pending?'Sparutfallet hanteras – samma sparbegäran bevaras':year+' · '+state}</span></span><span className="ne-disclosure-action" aria-hidden="true">{open?'Stäng −':'Öppna +'}</span></summary>
  <div id="ne-documentation-body" className="ne-disclosure-body"><div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-lg font-bold">Spara och historik · {year}</h3><details><summary className="ne-link">Så fungerar det</summary><div className="space-y-3 py-3"><p>NE-underlag bevarar en kopia av SoloLedgers beräknade bokföringsvärden. Du granskar före sparandet. Ett låst år krävs.</p><p>Egna anteckningar, belopp och uppgifter om inlämning kan dokumenteras även utan låst år eller sparat NE-underlag. De ändrar inte bokföringen eller NE-beräkningen.</p><p>Tidigare versioner bevaras. Nya egna uppgifter utgår alltid från senaste versionen för sidans år. Historikens årsval ändrar bara vad du läser.</p><p>Förbered i Årsavslut. Låsknappen finns under resultat- och balansrutorna. Sparat underlag, årslås och inlämning är olika saker.</p><a className="ne-link" href="?help=deklarationshistorik" target="_blank" rel="noopener noreferrer">Läs mer i Hjälp &amp; FAQ (ny flik)</a></div></details></div>
  <p className="my-4 text-sm text-slate-600">Spara underlag här. Du lämnar och skriver under deklarationen hos Skatteverket.</p>
- <div className="grid gap-5 md:grid-cols-2"><div><button type="button" className="ne-primary" disabled={!ready||!locked||activity.blocked} aria-describedby="ne-capture-reason" onClick={e=>begin('capture',e.currentTarget)}>Spara NE-underlag</button><p id="ne-capture-reason" className="mt-2 text-sm">{error?'Sparande är inte tillgängligt eftersom årets underlag inte kunde läsas.':!ready?'Invänta läsningen av årsstatus.':locked?'Du granskar en kopia innan du sparar. Sparandet kontrolleras på nytt.':'Inte tillgängligt: bokföringsåret är öppet. Förbered årsavslutet och lås året först.'}</p>{ready&&!locked&&<div className="mt-2 flex flex-wrap gap-3">{onOpenYearEnd&&<button className="ne-link" type="button" disabled={activity.blocked} onClick={onOpenYearEnd}>Förbered i Årsavslut</button>}<button className="ne-link" type="button" disabled={activity.blocked} onClick={()=>{const lock=document.getElementById('ne-year-lock');lock?.focus({preventScroll:true});lock?.scrollIntoView({block:'start'})}}>Till årslåset i NE-bilagan</button></div>}</div>
+ <div className="grid gap-5 md:grid-cols-2"><div><button type="button" className="sl-action ne-primary" disabled={captureState.disabled} aria-busy={captureState.busy} aria-describedby="ne-capture-reason" onClick={e=>begin('capture',e.currentTarget)}>Spara NE-underlag</button><p id="ne-capture-reason" className="mt-2 text-sm">{captureState.reason || 'Du granskar en kopia innan du sparar. Sparandet kontrolleras på nytt.'}</p>{ready&&!locked&&<div className="mt-2 flex flex-wrap gap-3">{onOpenYearEnd&&<button className="ne-link" type="button" disabled={activity.blocked} onClick={onOpenYearEnd}>Förbered i Årsavslut</button>}<button className="ne-link" type="button" disabled={activity.blocked} onClick={()=>{const lock=document.getElementById('ne-year-lock');lock?.focus({preventScroll:true});lock?.scrollIntoView({block:'start'})}}>Till årslåset i NE-bilagan</button></div>}</div>
  <div><button type="button" className="ne-secondary" disabled={activity.blocked} onClick={e=>begin('document',e.currentTarget)}>Dokumentera egna uppgifter</button><p className="mt-2 text-sm">Skriv egna anteckningar och belopp, eller dokumentera det du har lämnat in. Fungerar även utan låst år och utan sparat NE-underlag.</p></div></div>
  <div className="my-5 border-t border-slate-200 pt-5"><button type="button" className="ne-secondary" disabled={activity.blocked} onClick={e=>begin('history',e.currentTarget)}>Visa sparade versioner</button><p className="mt-2 text-sm">Läs tidigare underlag och egna uppgifter eller skriv ut en vald version som PDF. Historiken läses separat från dagens rapport.</p></div>
  {activity.blocked&&!activity.pending&&start&&<p className="text-sm">Avsluta eller avbryt den pågående granskningen innan du väljer en annan åtgärd. Hopfällning sparar inget.</p>}

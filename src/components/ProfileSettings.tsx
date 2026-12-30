@@ -1,4 +1,11 @@
 'use client'
+import { actionAvailability, passwordActionReason } from '@/lib/actionAvailability'
+import { useActionForm } from '@/hooks/useActionForms'
+import ActionReason from './ActionReason'
+import { useSieUndoReview } from '@/hooks/useSieUndoReview'
+import SieUndoReviewFeedback from './SieUndoReviewFeedback'
+import type { SieUndoPlan } from '@/lib/sieUndoReview'
+import { requireProfileContext, isCurrentProfileContext } from '@/lib/profileContext'
 import { useState, useEffect, useRef, type Dispatch, type SetStateAction, type ReactNode } from 'react'
 import { supabase } from '@/lib/supabaseClient'
 import { validateCompanyVatNumber } from '@/lib/companyProfile'
@@ -17,6 +24,9 @@ import {
   paymentAccountRoleSetupSummary,
   type PaymentAccountRoleAccountLike,
 } from '@/lib/paymentAccountRoleStatus'
+import ConfirmationDialog from './ConfirmationDialog'
+import { useConfirmation } from '@/hooks/useConfirmation'
+import ResultNotice from './ResultNotice'
 import { changeProfileDraft, clearSavedDraftFields, type ProfileDraftFields, type ProfileSettingsDraft } from '@/lib/profileSettingsDraft'
 import SwedishDateInput from './SwedishDateInput'
 import SieImportUndoAction from './SieImportUndoAction'
@@ -98,14 +108,14 @@ export default function ProfileSettings({
   const [domesticSalesVatTreatment, setDomesticSalesVatTreatment] = draftField('domesticSalesVatTreatment', profile?.domestic_sales_vat_treatment || 'unknown')
   const [foreignPurchaseReporting, setForeignPurchaseReporting] = draftField('foreignPurchaseReporting', profile?.foreign_purchase_reporting || 'unknown')
   const [defaultDeductionEntitlement, setDefaultDeductionEntitlement] = draftField('defaultDeductionEntitlement', profile?.default_deduction_entitlement || 'unknown')
-  const vatStartField = useRef<HTMLDivElement>(null)
   const [saving, setSaving] = useState(false)
-  const [saved, setSaved] = useState(false)
+  const [profileNotice, setProfileNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const [portalNotice, setPortalNotice] = useState<string | null>(null)
   const [portalLoading, setPortalLoading] = useState(false)
   const [sieImports, setSieImports] = useState<SieImportBatch[]>([])
   const [sieImportsLoading, setSieImportsLoading] = useState(true)
   const [sieImportsError, setSieImportsError] = useState<string | null>(null)
-  const [undoingImportId, setUndoingImportId] = useState<string | null>(null)
+  const sieUndo = useSieUndoReview(user?.id)
   const [sieUndoNotice, setSieUndoNotice] = useState<{ type: 'error' | 'success'; text: string } | null>(null)
   const sieUndoNoticeRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -156,6 +166,7 @@ export default function ProfileSettings({
   const [privateRole, setPrivateRole] = draftField('owner_private_payment', savedRole('owner_private_payment'))
   const paymentRoleDrafts = { business_payment_account: businessRole, owner_private_payment: privateRole }
   const paymentRolesChanged = businessRole !== savedRole('business_payment_account') || privateRole !== savedRole('owner_private_payment')
+  const confirmation = useConfirmation(JSON.stringify([user?.id, profile, paymentAccountRoles, kontoplan, paymentRoleDrafts, paymentAccountRolesLoading, paymentAccountRolesError, kontoplanLoading, kontoplanError, saving]))
   const setPaymentRoleDraft = (role: PaymentAccountRole, value: string) => role === 'business_payment_account' ? setBusinessRole(value) : setPrivateRole(value)
 
   useEffect(() => {
@@ -198,64 +209,43 @@ export default function ProfileSettings({
 
 
   async function handleUndoSieImport(item: SieImportBatch) {
-    if (item.status !== 'completed' || undoingImportId !== null) return
-
-    setUndoingImportId(item.id)
+    if (item.status === 'completed') await sieUndo.start(item.id)
+  }
+  async function finishSieUndo(plan?: SieUndoPlan) {
+    const ticket = requireProfileContext()
+    const result = await sieUndo.run(plan)
+    try { requireProfileContext(ticket) } catch { return }
+    if (!result || result.outcome.kind !== 'succeeded') return
+    setSieImports(current => current.map(batch => batch.id === result.plan.import_batch_id ? { ...batch, status: 'undone', undone_at: result.outcome.undoneAt ?? batch.undone_at } : batch))
     setSieUndoNotice(null)
-
-    try {
-      const { data, error } = await supabase.rpc('undo_sie_import_atomic', {
-        p_import_batch_id: item.id,
-      })
-
-      if (error) throw error
-      if (!data?.success) throw new Error('Ångringen misslyckades av okänd anledning.')
-
-      setSieImports((current) =>
-        current.map((batch) =>
-          batch.id === item.id
-            ? { ...batch, status: 'undone', undone_at: data.undone_at ?? new Date().toISOString() }
-            : batch
-        )
-      )
-
-      // Uppdatera även bokföringsdata/NE/dashboard direkt så användaren
-      // slipper göra en hard refresh efter en lyckad SIE-ångring.
-      await onBookkeepingChanged?.()
-
-      setSieUndoNotice({
-        type: 'success',
-        text: `✓ Importen "${item.filename}" är ångrad. ${data.correction_count ?? 0} ${data.correction_count === 1 ? 'rättelseverifikation skapades' : 'rättelseverifikationer skapades'} automatiskt.`,
-      })
-    } catch (err: any) {
-      setSieUndoNotice({
-        type: 'error',
-        text: err?.message || 'Kunde inte ångra SIE-importen.',
-      })
-    } finally {
-      setUndoingImportId(null)
-    }
+    try { await onBookkeepingChanged?.() }
+    catch { try { requireProfileContext(ticket); setSieUndoNotice({ type: 'success', text: 'Ångringen är bekräftad. Rapportvyn kunde inte uppdateras; läs in sidan igen. Skicka inte ångringen på nytt.' }) } catch { /* changed owner */ } }
   }
 
-  async function handleSave(e: React.SubmitEvent<HTMLFormElement>) {
-    e.preventDefault()
-    if (!user?.id || profile?.id !== user.id) return
-    const visibleDate = vatStartField.current?.querySelector<HTMLInputElement>('input[type="text"]')
+  function profileReason(visibleDate?: HTMLInputElement | null) {
+    if (!user?.id || profile?.id !== user.id) return 'Dina profiluppgifter kunde inte bekräftas för den här inloggningen. Läs in sidan igen innan du sparar.'
     if (vatStatus === 'registered' && (!vatPeriodType || !vatManagementFrom ||
-      !visibleDate?.checkValidity() || parseSvDateToIso(visibleDate.value) !== vatManagementFrom)) {
-      alert('Välj hur ofta företaget redovisar moms och från vilket datum SoloLedger ska hantera momsen.')
-      return
+      (visibleDate && (!visibleDate.validity.valid || parseSvDateToIso(visibleDate.value) !== vatManagementFrom)))) {
+      return 'Välj hur ofta företaget redovisar moms och från vilket datum SoloLedger ska hantera momsen.'
     }
     if (vatStatus !== 'registered' && foreignPurchaseReporting === 'required') {
-      alert('Utländska inköp kan bara markeras som deklarationspliktiga när företaget är momsregistrerat.')
-      return
+      return 'Utländska inköp kan bara markeras som deklarationspliktiga när företaget är momsregistrerat.'
     }
     const vatNumberValidation = validateCompanyVatNumber(vatNumber)
     if (!vatNumberValidation.valid) {
-      alert('VAT-numret ska anges i svenskt format: SE följt av 12 siffror.')
-      return
+      return 'VAT-numret ska anges i svenskt format: SE följt av 12 siffror.'
     }
 
+    return null
+  }
+  const profileAction = useActionForm('profile', { busy: saving, busyReason: 'Sparar profilen…', blockedReason: !hasChanges ? 'Det finns inga ändringar att spara.' : null, validationReason: profileReason(), formValidationReason: form => profileReason(form.querySelector<HTMLInputElement>('[data-vat-start] input[type="text"]')) })
+  const passwordAction = useActionForm('profile-password', { busy: passwordSaving, busyReason: 'Uppdaterar lösenordet…', validationReason: passwordActionReason(newPassword, confirmPassword) })
+
+  async function handleSave(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!profileAction.begin(e.currentTarget)) return
+    const vatNumberValidation = validateCompanyVatNumber(vatNumber)
+    if (!vatNumberValidation.valid) { profileAction.end(); return }
     const submittedFields = draft && draft.ownerId === user.id ? { ...draft.fields } : {}
     const submittedProfile = { ...submittedFields }
     delete submittedProfile.business_payment_account
@@ -263,7 +253,7 @@ export default function ProfileSettings({
     delete submittedProfile.newPassword
     delete submittedProfile.confirmPassword
     setSaving(true)
-    setSaved(false)
+    setProfileNotice(null)
 
     const vatSettings = vatStatus === 'registered'
       ? {
@@ -312,16 +302,27 @@ export default function ProfileSettings({
         ...vatV2ProfileSettings,
       })
       setDraft(current => clearSavedDraftFields(current, user.id, submittedProfile))
-      setSaved(true)
-      setTimeout(() => setSaved(false), 3000)
+      setProfileNotice({ type: 'success', text: 'Profilen är sparad.' })
     } catch (err: any) {
-      alert('Kunde inte spara: ' + err.message)
+      setProfileNotice({ type: 'error', text: 'Kunde inte spara: ' + err.message })
     } finally {
       setSaving(false)
+      profileAction.end()
     }
   }
 
+  const rolePending = useRef(false)
+  function roleAvailability(role: PaymentAccountRole, clear = false) {
+    const setup = paymentRoleSetups.find(candidate => candidate.role === role)
+    const selected = paymentRoleDrafts[role]
+    return actionAvailability({ busy: paymentRoleSaving !== null, busyReason: 'Sparar betalningskontot…',
+      blockedReason: profile?.id !== user?.id ? 'Dina profiluppgifter kunde inte bekräftas för den här inloggningen. Läs in sidan igen innan du sparar.' : paymentAccountRolesLoading || kontoplanLoading ? 'Invänta läsningen av betalningskonton och kontoplan.' : paymentAccountRolesError || kontoplanError ? 'Betalningskonton eller kontoplan kunde inte läsas. Läs in dem igen.' : null,
+      validationReason: clear ? !setup || setup.status === 'unconfigured' ? 'Inget betalningskonto är valt.' : null
+        : !setup?.options.some(option => option.accountNumber === selected) ? 'Välj ett giltigt konto från kontoplanen.' : selected === (setup.accountNumber ?? '') ? 'Det valda kontot är redan sparat.' : null })
+  }
   async function handleSavePaymentRole(role: PaymentAccountRole) {
+    if (rolePending.current || roleAvailability(role).disabled) return
+    rolePending.current = true
     const setup = paymentRoleSetups.find(candidate => candidate.role === role)
     const accountNumber = paymentRoleDrafts[role]
     const option = setup?.options.find(
@@ -329,6 +330,7 @@ export default function ProfileSettings({
     )
 
     if (!setup || !option) {
+      rolePending.current = false
       setPaymentRoleNotice({
         type: 'error',
         text: 'Välj ett giltigt konto från kontoplanen innan du sparar.',
@@ -351,17 +353,21 @@ export default function ProfileSettings({
         text: err?.message || 'Kunde inte spara betalningskontot.',
       })
     } finally {
+      rolePending.current = false
       setPaymentRoleSaving(null)
     }
   }
 
   async function handleClearPaymentRole(role: PaymentAccountRole) {
+    if (rolePending.current || roleAvailability(role, true).disabled) return
     const setup = paymentRoleSetups.find(candidate => candidate.role === role)
-    const ok = window.confirm(
-      `Rensa ${setup?.label.toLowerCase() ?? 'betalningskontot'}?\n\n` +
-      'Flöden som behöver kontot kommer att stoppas tills du väljer ett nytt.'
-    )
-    if (!ok) return
+    let ticket
+    try { ticket = requireProfileContext() } catch { setPaymentRoleNotice({ type: 'error', text: 'Företagsprofilen behöver verifieras innan betalningskontot kan rensas.' }); return }
+    const ok = await confirmation.ask({ title: `Rensa ${setup?.label.toLowerCase() ?? 'betalningskontot'}`,
+      description: 'Flöden som behöver kontot kommer att stoppas tills du väljer ett nytt. Befintlig bokföring ändras inte.',
+      details: `Nuvarande konto: ${setup?.accountNumber ?? 'saknas'}`, confirmLabel: 'Rensa betalningskontot' })
+    if (!ok || !confirmation.isCurrent() || !isCurrentProfileContext(ticket) || ticket.userId !== user.id || rolePending.current || roleAvailability(role, true).disabled) return
+    rolePending.current = true
 
     setPaymentRoleSaving(role)
     setPaymentRoleNotice(null)
@@ -378,22 +384,15 @@ export default function ProfileSettings({
         text: err?.message || 'Kunde inte rensa betalningskontot.',
       })
     } finally {
+      rolePending.current = false
       setPaymentRoleSaving(null)
     }
   }
 
   async function handleUpdatePassword(e: React.FormEvent) {
     e.preventDefault()
+    if (!passwordAction.begin(e.currentTarget as HTMLFormElement)) return
     setPasswordNotice(null)
-
-    if (newPassword.length < 6) {
-      setPasswordNotice({ type: 'error', text: 'Lösenordet måste vara minst 6 tecken.' })
-      return
-    }
-    if (newPassword !== confirmPassword) {
-      setPasswordNotice({ type: 'error', text: 'Lösenorden matchar inte.' })
-      return
-    }
 
     setPasswordSaving(true)
     try {
@@ -406,17 +405,19 @@ export default function ProfileSettings({
       }
     } finally {
       setPasswordSaving(false)
+      passwordAction.end()
     }
   }
 
   async function handlePortal() {
+    setPortalNotice(null)
     setPortalLoading(true)
     try {
       // Skickar inte längre userId i body - servern hämtar och verifierar
       // identiteten själv ur access-token (se /api/portal).
       const { data: { session } } = await supabase.auth.getSession()
       if (!session?.access_token) {
-        alert('Din session har gått ut. Ladda om sidan och försök igen.')
+        setPortalNotice('Din session har gått ut. Ladda om sidan och försök igen.')
         setPortalLoading(false)
         return
       }
@@ -432,10 +433,10 @@ export default function ProfileSettings({
       if (data.url) {
         window.location.href = data.url
       } else {
-        alert('Kunde inte öppna kundportalen: ' + (data.error || 'Okänt fel'))
+        setPortalNotice('Kunde inte öppna kundportalen: ' + (data.error || 'Okänt fel'))
       }
     } catch (err: any) {
-      alert('Fel: ' + err.message)
+      setPortalNotice('Fel: ' + err.message)
     } finally {
       setPortalLoading(false)
     }
@@ -465,7 +466,7 @@ export default function ProfileSettings({
   const profileGroupCardClass = 'rounded-2xl border border-gray-200 bg-gray-50/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5'
 
   return (
-    <div className="profile-proposal max-w-7xl mx-auto space-y-6">
+    <><ConfirmationDialog controller={confirmation} /><div className="profile-proposal max-w-7xl mx-auto space-y-6">
       {(hasChanges || paymentRolesChanged || newPassword || confirmPassword) && <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-bold text-amber-900">Osparade ändringar i Profil. De finns kvar när du byter sida under den här inloggningen. Bokföringen använder bara sparade inställningar.</p>}
 
       {/* Kontoinformation */}
@@ -501,7 +502,7 @@ export default function ProfileSettings({
           </p>
         </div>
 
-        <form onSubmit={handleSave} className="space-y-5">
+        <form {...profileAction.formProps} onSubmit={handleSave} className="space-y-5">
           <section className={`${profileGroupCardClass} space-y-4`}>
             <h3 className={profileSectionHeadingClass}>Företagsuppgifter</h3>
 
@@ -595,7 +596,7 @@ export default function ProfileSettings({
                     </select>
                   </div>
 
-                  <div ref={vatStartField} className={profileFieldClass}>
+                  <div data-vat-start className={profileFieldClass}>
                     <label htmlFor="vat-management-from" className={profileLabelClass}>SoloLedger hanterar momsperioder från</label>
                     <p className={profileHelpClass}>Från detta datum får SoloLedger skapa och guida nya momsperioder. Importerad historik ändras inte.</p>
                     <SwedishDateInput
@@ -681,8 +682,8 @@ export default function ProfileSettings({
 
           <button
             type="submit"
-            disabled={saving || !hasChanges}
-            className={`w-full rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all shadow-sm disabled:cursor-not-allowed ${
+            disabled={profileAction.state.disabled} aria-busy={profileAction.state.busy} aria-describedby="profile-reason"
+            className={`sl-action w-full rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all shadow-sm disabled:cursor-not-allowed ${
               hasChanges
                 ? 'bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50'
                 : 'bg-gray-100 text-gray-400 shadow-none'
@@ -690,12 +691,12 @@ export default function ProfileSettings({
           >
             {saving
               ? 'Sparar...'
-              : saved
-                ? '✓ Sparat!'
-                : hasChanges
+              : hasChanges
                   ? 'Spara ändringar'
                   : 'Inga ändringar att spara'}
           </button>
+          <ActionReason state={profileAction.state} id="profile-reason" />
+          {profileNotice && <ResultNotice kind={profileNotice.type} message={profileNotice.text} eventKey={profileNotice} />}
         </form>
       </div>
 
@@ -719,15 +720,7 @@ export default function ProfileSettings({
           </button>
         </div>
 
-        {paymentRoleNotice && (
-          <div className={`mb-4 rounded-xl px-4 py-3 text-[11px] font-bold ${
-            paymentRoleNotice.type === 'error'
-              ? 'border border-red-200 bg-red-50 text-red-600'
-              : 'border border-emerald-200 bg-emerald-50 text-emerald-700'
-          }`}>
-            {paymentRoleNotice.text}
-          </div>
-        )}
+        {paymentRoleNotice && <ResultNotice kind={paymentRoleNotice.type} message={paymentRoleNotice.text} eventKey={paymentRoleNotice} />}
 
         {paymentAccountRolesError && (
           <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[11px] font-bold text-red-600">
@@ -752,13 +745,9 @@ export default function ProfileSettings({
             {paymentRoleSetups.map(setup => {
               const savingThisRole = paymentRoleSaving === setup.role
               const selected = paymentRoleDrafts[setup.role]
-              const selectedIsValid = setup.options.some(
-                option => option.accountNumber === selected
-              )
-              const canSave =
-                selectedIsValid &&
-                !savingThisRole &&
-                selected !== (setup.accountNumber ?? '')
+              const saveRoleState = roleAvailability(setup.role)
+              const clearRoleState = roleAvailability(setup.role, true)
+              const sharedRoleReason = clearRoleState.reason === saveRoleState.reason
 
               return (
                 <div key={setup.role} className="payment-role-card rounded-2xl border border-gray-100 bg-gray-50 px-4 py-4">
@@ -819,23 +808,27 @@ export default function ProfileSettings({
                       </select>
                     </div>
 
-                    <div className="payment-role-actions flex flex-col gap-2 sm:flex-row">
+                    <div className="payment-role-actions space-y-2">
+                    <div className="flex flex-col gap-2 sm:flex-row">
                       <button
                         type="button"
                         onClick={() => void handleSavePaymentRole(setup.role)}
-                        disabled={!canSave}
-                        className="h-10 flex-1 rounded-xl bg-emerald-600 px-4 text-[10px] font-black uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:bg-gray-200 disabled:text-gray-400"
+                        disabled={saveRoleState.disabled} aria-busy={saveRoleState.busy} aria-describedby={setup.role+'-save-reason'}
+                        className="sl-action h-10 flex-1 rounded-xl bg-emerald-600 px-4 text-[10px] font-black uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:bg-gray-200 disabled:text-gray-400"
                       >
                         {savingThisRole ? 'Sparar...' : 'Spara valt konto'}
                       </button>
                       <button
                         type="button"
                         onClick={() => void handleClearPaymentRole(setup.role)}
-                        disabled={savingThisRole || setup.status === 'unconfigured'}
-                        className="h-10 rounded-xl border border-gray-200 bg-white px-4 text-[10px] font-black uppercase tracking-wider text-gray-500 transition-colors hover:bg-gray-100 disabled:opacity-40"
+                        disabled={clearRoleState.disabled} aria-busy={clearRoleState.busy} aria-describedby={setup.role+(sharedRoleReason ? '-save-reason' : '-clear-reason')}
+                        className="sl-action h-10 rounded-xl border border-gray-200 bg-white px-4 text-[10px] font-black uppercase tracking-wider text-gray-500 transition-colors hover:bg-gray-100 disabled:opacity-40"
                       >
                         Rensa
                       </button>
+                    </div>
+                    <ActionReason state={saveRoleState} id={setup.role+'-save-reason'} />
+                    {!sharedRoleReason && <ActionReason state={clearRoleState} id={setup.role+'-clear-reason'} />}
                     </div>
                   </div>
                 </div>
@@ -861,15 +854,8 @@ export default function ProfileSettings({
           )}
         </div>
 
-        {sieUndoNotice && (
-          <div ref={sieUndoNoticeRef} tabIndex={-1} role={sieUndoNotice.type === 'error' ? 'alert' : 'status'} className={`mb-4 rounded-xl px-4 py-3 text-[11px] font-bold ${
-            sieUndoNotice.type === 'error'
-              ? 'bg-red-50 text-red-600 border border-red-200'
-              : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-          }`}>
-            {sieUndoNotice.text}
-          </div>
-        )}
+        <SieUndoReviewFeedback controller={sieUndo} onRun={finishSieUndo} />
+        {sieUndoNotice && <div ref={sieUndoNoticeRef} tabIndex={-1}><ResultNotice kind="warning" message={sieUndoNotice.text} /></div>}
 
         {sieImportsLoading ? (
           <p className="text-[11px] text-gray-400 font-bold">Laddar importhistorik...</p>
@@ -917,9 +903,8 @@ export default function ProfileSettings({
                       <SieImportUndoAction
                         key={user.id + ':' + item.id}
                         filename={item.filename || 'SIE-fil'}
-                        verificationCount={item.imported_count ?? item.verification_count ?? 0}
-                        disabled={undoingImportId !== null}
-                        onConfirm={() => handleUndoSieImport(item)}
+                        disabled={sieUndo.busy || sieUndo.blocked}
+                        onReview={() => handleUndoSieImport(item)}
                       />
                     )}
                   </div>
@@ -938,17 +923,9 @@ export default function ProfileSettings({
       <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-5 sm:p-8">
         <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-6">Byt lösenord</h2>
 
-        {passwordNotice && (
-          <div className={`mb-4 rounded-xl px-4 py-3 text-[11px] font-bold ${
-            passwordNotice.type === 'error'
-              ? 'bg-red-50 text-red-600 border border-red-200'
-              : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-          }`}>
-            {passwordNotice.text}
-          </div>
-        )}
+        {passwordNotice && <ResultNotice kind={passwordNotice.type} message={passwordNotice.text} eventKey={passwordNotice} />}
 
-        <form onSubmit={handleUpdatePassword} className="space-y-4">
+        <form {...passwordAction.formProps} onSubmit={handleUpdatePassword} className="space-y-4">
           <div>
             <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 mb-1" htmlFor="profile-new-password">Nytt lösenord</label>
             <input
@@ -973,11 +950,12 @@ export default function ProfileSettings({
 
           <button
             type="submit"
-            disabled={passwordSaving || !newPassword || !confirmPassword}
-            className="w-full bg-gray-800 hover:bg-gray-900 text-white rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all shadow-sm disabled:opacity-50"
+            disabled={passwordAction.state.disabled} aria-busy={passwordAction.state.busy} aria-describedby="profile-password-reason"
+            className="sl-action w-full bg-gray-800 hover:bg-gray-900 text-white rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all shadow-sm disabled:opacity-50"
           >
             {passwordSaving ? 'Uppdaterar...' : 'Byt lösenord'}
           </button>
+          <ActionReason state={passwordAction.state} id="profile-password-reason" />
         </form>
       </div>
 
@@ -994,9 +972,10 @@ export default function ProfileSettings({
           >
             {portalLoading ? 'Öppnar...' : 'Hantera prenumeration →'}
           </button>
+          {portalNotice && <ResultNotice kind="error" message={portalNotice} />}
         </div>
       )}
 
-    </div>
+    </div></>
   )
 }

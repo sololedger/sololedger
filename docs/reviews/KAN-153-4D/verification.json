@@ -1,0 +1,378 @@
+{
+  "status": "PASS within targeted local synthetic scope; product-owner visual acceptance remains",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "uncommitted": true,
+  "productGoal": "AGENTS.md and PROJECT_STATE.md: reliable understandable bookkeeping and annual declaration figures for Jessika, without guessing uncertain treatment.",
+  "sourceReferences": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "Architecture.md",
+    "docs/reviews/KAN-153-4B/README.md",
+    "docs/reviews/KAN-153-4C/README.md",
+    "docs/reviews/KAN-153-4C1/README.md",
+    "node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md"
+  ],
+  "changedProductFiles": [
+    "src/components/CustomerInvoicesPanel.tsx",
+    "src/components/FixedAssetsPanel.tsx",
+    "src/components/AdminPanel.tsx",
+    "src/components/AccountingAttachmentHistory.tsx",
+    "src/components/FavoriteChips.tsx",
+    "src/components/TransactionForm.tsx",
+    "src/components/PurchaseBookingRecovery.tsx",
+    "src/components/CorrectionYearRecovery.tsx",
+    "src/components/SubscribeButton.tsx"
+  ],
+  "scope": [
+    {
+      "module": "Fakturor",
+      "change": "Existing 4B actionAvailability + multi-form native observer; same availability at submit/Enter and display. Existing edit VAT comparison factored into one pure reason helper. Shared in-progress/attempt notice appears once. Original payload builders, attempt keys and RPC arguments preserved."
+    },
+    {
+      "module": "Momsrapport",
+      "change": "No product changes: existing state/guard/reason/style consistent. Prior proofs reused; added focused synthetic uncomputed/computed check."
+    },
+    {
+      "module": "Inventarier",
+      "change": "Native field reason replaces alert-generating validity observation. Existing purchase conditions and annual-confirmation/known-year-lock conditions reused at activation and display. Existing financial decision and payload preserved."
+    },
+    {
+      "module": "SIE-import",
+      "change": "No product changes: strict parser errors, visible error summary, disabled button, generation/import-pending guards and waiting step preserved. New focused synthetic valid/invalid tests."
+    },
+    {
+      "module": "Admin",
+      "change": "Single pending metadata/status read, visible shared status and guarded preview action. Protected administrators and existing confirm/nonce/expiry/identity/uncertain-state checks retained. No actual confirmation in new tests; mock confirmation server explicitly disabled."
+    },
+    {
+      "module": "Bilagor",
+      "change": "Existing file/note/lock/in-flight predicates provide common state, waiting and concrete reason. Existing add RPC arguments preserved."
+    },
+    {
+      "module": "Favoriter",
+      "change": "Select uses one category assessment; save name and synchronous pending guard; delete waiting state and error retention. Selection is guarded through direct activation too."
+    },
+    {
+      "module": "Återhämtning",
+      "change": "Existing parent/controller ready/busy conditions repeated in handlers and rendered as shared state; synchronous in-component exclusion for correction status. No attempt keys, clearing policy or RPC logic changed."
+    },
+    {
+      "module": "Övriga identifierade knappar",
+      "change": "Subscription checkout synchronous double-activation guard and aria-busy; already functional read-only navigation/filter/confirmation/checklist/period-creation flows preserved."
+    }
+  ],
+  "accountingIntegration": {
+    "journalSourcesRpc": "No new sources, financial writes, RPC arguments or server changes.",
+    "vatNeResultDashboard": "No aggregation, VAT/NE/result/balance, safe-withdrawal or dashboard calculation changes.",
+    "receivablesPaymentsCrossYear": "Existing accounting classifications and cross-year predicates retained; UI consults them before activation.",
+    "correctionUndoSieLocks": "Existing protected write/replay/recovery and locked-year boundaries retained. No saved attempts reset.",
+    "verification": "New component-level synthetic tests + payload/protocol comparisons; no new DB/hosted parity claimed. Accounting end-to-end checklist not applicable to unchanged economic behavior."
+  },
+  "tests": {
+    "command": "npm run test:action-remaining",
+    "totalGroups": 24,
+    "primary": {
+      "path": "coverage/kan153-4D/browser-2026-12-23T13-17-12.387Z/result.json",
+      "status": "PASS",
+      "checks": [
+        "1440:invoice-native-invalid-valid-enter-lock-direct-submit-pending-payment-reasons",
+        "1440:asset-native-and-existing-domain-guard-locked-pending",
+        "1440:favorites-disabled-pending-delete-attachments-empty-valid-pending-recovery-busy-not-ready",
+        "1440:admin-protected-metadata-preview-cancel-no-delete",
+        "390:invoice-native-invalid-valid-enter-lock-direct-submit-pending-payment-reasons",
+        "390:asset-native-and-existing-domain-guard-locked-pending",
+        "390:favorites-disabled-pending-delete-attachments-empty-valid-pending-recovery-busy-not-ready",
+        "390:admin-protected-metadata-preview-cancel-no-delete",
+        "320:invoice-native-invalid-valid-enter-lock-direct-submit-pending-payment-reasons",
+        "320:asset-native-and-existing-domain-guard-locked-pending",
+        "320:favorites-disabled-pending-delete-attachments-empty-valid-pending-recovery-busy-not-ready",
+        "320:admin-protected-metadata-preview-cancel-no-delete"
+      ],
+      "errors": [],
+      "external": []
+    },
+    "guards": {
+      "path": "coverage/kan153-4D/guards-2026-12-23T13-17-54.638Z/result.json",
+      "status": "PASS",
+      "checks": [
+        "1440:invoice-edit-incomplete-valid-native-enter-pending",
+        "1440:sie-existing-parser-invalid-valid-import-enter-pending",
+        "1440:vat-existing-preconditions-reason-and-native-block-preserved",
+        "1440:admin-preview-pending-no-duplicate-no-confirm",
+        "1440:favorite-save-name-required-enter-pending-no-repeat",
+        "1440:correction-recovery-and-checkout-wait-guards-synthetic-only",
+        "390:invoice-edit-incomplete-valid-native-enter-pending",
+        "390:sie-existing-parser-invalid-valid-import-enter-pending",
+        "390:vat-existing-preconditions-reason-and-native-block-preserved",
+        "390:admin-preview-pending-no-duplicate-no-confirm",
+        "390:favorite-save-name-required-enter-pending-no-repeat",
+        "390:correction-recovery-and-checkout-wait-guards-synthetic-only"
+      ],
+      "errors": [],
+      "external": []
+    },
+    "typecheck": "PASS",
+    "lintComparison": [
+      {
+        "file": "src/components/CustomerInvoicesPanel.tsx",
+        "before": {
+          "react-hooks/set-state-in-effect:2": 2
+        },
+        "after": {
+          "react-hooks/set-state-in-effect:2": 2
+        },
+        "newMessages": []
+      },
+      {
+        "file": "src/components/FixedAssetsPanel.tsx",
+        "before": {},
+        "after": {},
+        "newMessages": []
+      },
+      {
+        "file": "src/components/AdminPanel.tsx",
+        "before": {},
+        "after": {},
+        "newMessages": []
+      },
+      {
+        "file": "src/components/AccountingAttachmentHistory.tsx",
+        "before": {},
+        "after": {},
+        "newMessages": []
+      },
+      {
+        "file": "src/components/FavoriteChips.tsx",
+        "before": {
+          "react-hooks/immutability:2": 1
+        },
+        "after": {
+          "react-hooks/immutability:2": 1
+        },
+        "newMessages": []
+      },
+      {
+        "file": "src/components/TransactionForm.tsx",
+        "before": {},
+        "after": {},
+        "newMessages": []
+      },
+      {
+        "file": "src/components/PurchaseBookingRecovery.tsx",
+        "before": {},
+        "after": {},
+        "newMessages": []
+      },
+      {
+        "file": "src/components/CorrectionYearRecovery.tsx",
+        "before": {},
+        "after": {},
+        "newMessages": []
+      },
+      {
+        "file": "src/components/SubscribeButton.tsx",
+        "before": {
+          "@typescript-eslint/no-explicit-any:2": 1,
+          "@typescript-eslint/no-unused-vars:1": 1
+        },
+        "after": {
+          "@typescript-eslint/no-explicit-any:2": 1,
+          "@typescript-eslint/no-unused-vars:1": 1
+        },
+        "newMessages": []
+      }
+    ],
+    "preservation": {
+      "status": "PASS",
+      "preserved": [
+        {
+          "file": "CustomerInvoicesPanel",
+          "kind": "call",
+          "names": [
+            "runInvoiceWrite",
+            "buildCustomerInvoicePayload",
+            "makeInvoiceBookingAttempt"
+          ]
+        },
+        {
+          "file": "FixedAssetsPanel",
+          "kind": "variable",
+          "names": [
+            "acquisitionInput",
+            "purchaseBlockReason"
+          ]
+        },
+        {
+          "file": "FixedAssetsPanel",
+          "kind": "call",
+          "names": [
+            "bookFixedAssetDepreciation",
+            "retireFixedAsset",
+            "makePurchaseBookingAttempt"
+          ]
+        },
+        {
+          "file": "AdminPanel",
+          "kind": "function",
+          "names": [
+            "handleDelete",
+            "fetchPreview",
+            "callServer"
+          ]
+        },
+        {
+          "file": "AccountingAttachmentHistory",
+          "kind": "call",
+          "names": [
+            "supabase.rpc"
+          ]
+        },
+        {
+          "file": "Momsrapport.tsx",
+          "unchanged": true
+        },
+        {
+          "file": "SieImportModal.tsx",
+          "unchanged": true
+        }
+      ],
+      "previousStatusPaths": 355,
+      "missing": []
+    },
+    "syntaxChecks": "PASS",
+    "diffCheck": "PASS",
+    "registeredInFutureRegression": true,
+    "legacyHandlerTestAdapter": "Updated only to supply explicitly valid UI preconditions to existing economic-outcome handler tests; actual new availability is tested with product components. Earlier broader tests not rerun or counted as new."
+  },
+  "preview": {
+    "path": "coverage/kan153-4D/live-2026-12-23T13-23-56.377Z/result.json",
+    "status": "PASS",
+    "url": "http://127.0.0.1:3170/",
+    "responses": [
+      {
+        "route": "",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "aac83be2ca3c71388f363b3d71b23adb12ae31a914b9122c227fd5b42a7e09bf"
+      },
+      {
+        "route": "invoices",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "c76dba80a2ecba7e7fe9186ece608c66c6d81449c42d124bf17edf5bcb816cf5"
+      },
+      {
+        "route": "vat",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "0a5a59cc7d026397d9a2d76e14da6b56dcda1d4bc4f14ef2b2589d1ac709e262"
+      },
+      {
+        "route": "assets",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "0fd7365bcfdf19e942faa12fccd2acb8ca20d81296fd3f5c47de4aa702f19c76"
+      },
+      {
+        "route": "sie",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "baf129ea04fbcf530b7a2c5132eb70642f4fb857144a617dd4e5637ab8e0c8ee"
+      },
+      {
+        "route": "admin",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "da79620e1b17a1362bddde31a56727035451a53aabda5a315ee9fb6bb7202b98"
+      },
+      {
+        "route": "utilities",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "ca01daf812c7af3a62ee3016a2ae74e1cb1f3af66a08b25ee5a9868b125a5cdd"
+      },
+      {
+        "route": "favorites",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "78880e089fc4e3b90d410faa94e750305bf568f5353553cd6d1c42d6279ebeff"
+      },
+      {
+        "route": "valid.sie",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "5f025e4d41b5d2099afe9c200c157a0c515b7474d33138c6a3faa380671bf202"
+      },
+      {
+        "route": "invalid.sie",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "69ed7fcfbd11fe37f5b7a6d11ae6b62a9db61091eb4fe5d9cdf92575ac01cc78"
+      },
+      {
+        "route": "synthetic.pdf",
+        "httpStatus": 200,
+        "exactSavedSource": true,
+        "sha256": "a87bae771a58dd677f3fbcd963512a6258ac210a3cddb1e21727ad65936d0181"
+      }
+    ],
+    "desktopMobile": [
+      1440,
+      390
+    ],
+    "external": [],
+    "errors": []
+  },
+  "clearFormRecommendations": {
+    "invoices": "Potential benefit for a new unsaved invoice draft; no reset of registered invoices.",
+    "assets": "Potential benefit for a new purchase draft; preserve saved attempts and register.",
+    "sie": "Existing choose another file sufficient.",
+    "admin": "Keep explicit cancel/review lifecycle; no generic reset.",
+    "attachments": "Small form; existing close/file choice sufficient for now; never erase saved references.",
+    "favorites": "Single name field; extra clear action unnecessary.",
+    "recovery": "No generic clear; original attempts and receipts must remain protected."
+  },
+  "stage4": [
+    {
+      "stage": "4A",
+      "status": "Approved within previous read-only scope; no broad reinventory repeated."
+    },
+    {
+      "stage": "4B–4B.3",
+      "status": "Approved within previously verified implementation and clear-form scope; evidence preserved."
+    },
+    {
+      "stage": "4C–4C.1",
+      "status": "Accepted PASS in 4D GO within verified local scope."
+    },
+    {
+      "stage": "4D",
+      "status": "Locally implemented and targeted synthetic checks PASS; visual acceptance remains."
+    },
+    {
+      "stage": "Whole stage 4",
+      "status": "Local harmonization complete within identified scope; full regression/build, final acceptance and separate publication decisions remain."
+    }
+  ],
+  "limitations": [
+    "Synthetic service boundaries only; no real bookkeeping, authentication, payment or deletion.",
+    "No full regression/build/hosted Auth/RPC/RLS parity.",
+    "Pre-existing lint findings unchanged; no full product lint PASS claimed.",
+    "Development failures and intermediate artifacts retained; only listed final PASS runs counted."
+  ],
+  "boundaries": {
+    "serverDatabaseChanges": false,
+    "financialRuleChanges": false,
+    "realBookkeeping": false,
+    "adminFlagActivated": false,
+    "kan127": "paused",
+    "fullRegression": false,
+    "commit": false,
+    "push": false,
+    "deployment": false,
+    "jiraMutation": false,
+    "candidateActivation": false,
+    "manualApprovalRequests": 0
+  }
+}

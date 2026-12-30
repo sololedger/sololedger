@@ -1,0 +1,1 @@
+bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee  candidate-manifest.json

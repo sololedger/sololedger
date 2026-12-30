@@ -1,0 +1,1166 @@
+[
+  {
+    "order": 1,
+    "command": "node scripts/test-ne-navigation.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/001.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/001.json"
+  },
+  {
+    "order": 2,
+    "command": "node scripts/test-ne-ux.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/002.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/002.json"
+  },
+  {
+    "order": 3,
+    "command": "tsx scripts/test-help-center.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "docs/reviews/KAN-153-9D2-REGRESSION/verification.json",
+    "reusedReceipt": "docs/reviews/KAN-153-9D2-REGRESSION/verification.json"
+  },
+  {
+    "order": 4,
+    "command": "node scripts/test-help-center-browser.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/004.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/004.json"
+  },
+  {
+    "order": 5,
+    "command": "node scripts/test-vat-period-creation-browser.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v4.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-005-v4.json"
+  },
+  {
+    "order": 6,
+    "command": "node scripts/test-vat-presentation.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_COMBINED_LAYOUT_REUSE_AND_CURRENT_DATES",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-dates.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-006-dates.json"
+  },
+  {
+    "order": 7,
+    "command": "node scripts/test-declaration-archive-client.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/007.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/007.json"
+  },
+  {
+    "order": 8,
+    "command": "node scripts/test-kan128-attachment-ui-v2.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/008.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/008.json"
+  },
+  {
+    "order": 9,
+    "command": "node scripts/test-kan124-correction-ui.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-009.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-009.json"
+  },
+  {
+    "order": 10,
+    "command": "node scripts/test-kan122-year-lock-message.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-010.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-010.json"
+  },
+  {
+    "order": 11,
+    "command": "node scripts/test-annual-tax.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/011.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/011.json"
+  },
+  {
+    "order": 12,
+    "command": "node scripts/test-withdrawal.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/012.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/012.json"
+  },
+  {
+    "order": 13,
+    "command": "node --test scripts/test-withdrawal-regressions.ts scripts/test-withdrawal-invoices.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/013.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/013.json"
+  },
+  {
+    "order": 14,
+    "command": "node scripts/test-withdrawal-conflicts.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/014.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/014.json"
+  },
+  {
+    "order": 15,
+    "command": "node scripts/test-withdrawal-transport.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/015.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/015.json"
+  },
+  {
+    "order": 16,
+    "command": "node scripts/check-withdrawal-migration.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-016.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-016.json"
+  },
+  {
+    "order": 17,
+    "command": "node scripts/test-withdrawal-browser.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/017.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/017.json"
+  },
+  {
+    "order": 18,
+    "command": "node scripts/test-withdrawal-presentation.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/018.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/018.json"
+  },
+  {
+    "order": 19,
+    "command": "node scripts/test-withdrawal-guidance.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/019.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/019.json"
+  },
+  {
+    "order": 20,
+    "command": "node scripts/test-auth-focus.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/020.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/020.json"
+  },
+  {
+    "order": 21,
+    "command": "node scripts/test-profile-context.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/021.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/021.json"
+  },
+  {
+    "order": 22,
+    "command": "node scripts/test-profile-draft-domain.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/022.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/022.json"
+  },
+  {
+    "order": 23,
+    "command": "node scripts/test-profile-drafts.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/023.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/023.json"
+  },
+  {
+    "order": 24,
+    "command": "node scripts/test-profile-sie-presentation.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v4.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-024-v4.json"
+  },
+  {
+    "order": 25,
+    "command": "node scripts/test-admin-presentation.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-025.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-025.json"
+  },
+  {
+    "order": 26,
+    "command": "node scripts/test-accounting-load-ui.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-026.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-026.json"
+  },
+  {
+    "order": 27,
+    "command": "node scripts/test-accounting-panel-loads.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-027.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-027.json"
+  },
+  {
+    "order": 28,
+    "command": "node scripts/test-standard-booking-attempt.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-final.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-028-final.json"
+  },
+  {
+    "order": 29,
+    "command": "node scripts/test-standard-booking-page.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v3.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-029-v3.json"
+  },
+  {
+    "order": 30,
+    "command": "node scripts/test-standard-booking-amount.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v4.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-030-v4.json"
+  },
+  {
+    "order": 31,
+    "command": "node scripts/test-result-engine.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/031.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/031.json"
+  },
+  {
+    "order": 32,
+    "command": "node scripts/test-ne-warnings.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/032.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/032.json"
+  },
+  {
+    "order": 33,
+    "command": "node scripts/test-ne-tax-adjustments.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/033.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/033.json"
+  },
+  {
+    "order": 34,
+    "command": "node scripts/test-ne-account-coverage.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/034.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/034.json"
+  },
+  {
+    "order": 35,
+    "command": "node scripts/test-ne-chart-review.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/035.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/035.json"
+  },
+  {
+    "order": 36,
+    "command": "node scripts/test-ne-sales-classification.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/036.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/036.json"
+  },
+  {
+    "order": 37,
+    "command": "node scripts/test-ne-equity.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/037.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/037.json"
+  },
+  {
+    "order": 38,
+    "command": "node scripts/test-ne-review.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/038.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/038.json"
+  },
+  {
+    "order": 39,
+    "command": "node scripts/test-kan96-safety.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/039.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/039.json"
+  },
+  {
+    "order": 40,
+    "command": "node scripts/test-ne-declaration-guide.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/040.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/040.json"
+  },
+  {
+    "order": 41,
+    "command": "node scripts/test-ne-balance.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/041.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/041.json"
+  },
+  {
+    "order": 42,
+    "command": "node scripts/test-ne-b14-ui.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042-v2.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-042-v2.json"
+  },
+  {
+    "order": 43,
+    "command": "node scripts/test-accounting-knowledge.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/043.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/043.json"
+  },
+  {
+    "order": 44,
+    "command": "node scripts/test-account-category-ui.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/044.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/044.json"
+  },
+  {
+    "order": 45,
+    "command": "node scripts/test-domestic-sales-vat-policy.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/045.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/045.json"
+  },
+  {
+    "order": 46,
+    "command": "node scripts/test-vat-domain.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/046.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/046.json"
+  },
+  {
+    "order": 47,
+    "command": "node scripts/test-company-profile.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/047.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/047.json"
+  },
+  {
+    "order": 48,
+    "command": "node scripts/test-vat-profile-adapter.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/048.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/048.json"
+  },
+  {
+    "order": 49,
+    "command": "node scripts/test-vat-treatment-decision.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/049.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/049.json"
+  },
+  {
+    "order": 50,
+    "command": "node scripts/test-vat-journal-plan.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/050.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/050.json"
+  },
+  {
+    "order": 51,
+    "command": "node scripts/test-vat-audit-snapshot.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/051.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/051.json"
+  },
+  {
+    "order": 52,
+    "command": "node scripts/test-supabase-fetch-all.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/052.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/052.json"
+  },
+  {
+    "order": 53,
+    "command": "node scripts/test-transaction-history-loader.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/053.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/053.json"
+  },
+  {
+    "order": 54,
+    "command": "node scripts/test-transaction-history-state.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/054.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/054.json"
+  },
+  {
+    "order": 55,
+    "command": "node scripts/test-transaction-history-filters.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/055.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/055.json"
+  },
+  {
+    "order": 56,
+    "command": "node scripts/test-customer-invoice-filters.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/056.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/056.json"
+  },
+  {
+    "order": 57,
+    "command": "node scripts/test-customer-invoice-vat-policy.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-057.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-057.json"
+  },
+  {
+    "order": 58,
+    "command": "node scripts/test-bank-account-history.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/058.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/058.json"
+  },
+  {
+    "order": 59,
+    "command": "node scripts/test-stripe-server-config.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/059.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/059.json"
+  },
+  {
+    "order": 60,
+    "command": "node scripts/test-sie-export-completeness.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/060.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/060.json"
+  },
+  {
+    "order": 61,
+    "command": "node scripts/test-sie-export-balances.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/061.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/061.json"
+  },
+  {
+    "order": 62,
+    "command": "node scripts/test-vat-report-aggregation.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/062.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/062.json"
+  },
+  {
+    "order": 63,
+    "command": "node scripts/test-vat-report-service.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/063.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/063.json"
+  },
+  {
+    "order": 64,
+    "command": "node scripts/test-inventory-reports.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/064.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/064.json"
+  },
+  {
+    "order": 65,
+    "command": "node scripts/test-vat-report-presentation.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/065.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/065.json"
+  },
+  {
+    "order": 66,
+    "command": "node scripts/test-vat-transaction-preflight.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/066.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/066.json"
+  },
+  {
+    "order": 67,
+    "command": "node scripts/test-payment-account-roles.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/067.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/067.json"
+  },
+  {
+    "order": 68,
+    "command": "node scripts/test-payment-account-role-status.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/068.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/068.json"
+  },
+  {
+    "order": 69,
+    "command": "node scripts/test-vat-payment-source.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/069.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/069.json"
+  },
+  {
+    "order": 70,
+    "command": "node scripts/test-vat-runtime-booking.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/070.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/070.json"
+  },
+  {
+    "order": 71,
+    "command": "node scripts/test-fixed-assets.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/071.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/071.json"
+  },
+  {
+    "order": 72,
+    "command": "node scripts/test-fixed-asset-rule-contract.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/072.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/072.json"
+  },
+  {
+    "order": 73,
+    "command": "node scripts/test-fixed-asset-service.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/073.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/073.json"
+  },
+  {
+    "order": 74,
+    "command": "node scripts/test-fixed-asset-panel.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/074.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/074.json"
+  },
+  {
+    "order": 75,
+    "command": "node scripts/test-fixed-asset-presentation.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "docs/reviews/KAN-153-9D6/verification.json",
+    "reusedReceipt": "docs/reviews/KAN-153-9D6/verification.json"
+  },
+  {
+    "order": 76,
+    "command": "node scripts/test-inventory-trace-ui.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/076.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/076.json"
+  },
+  {
+    "order": 77,
+    "command": "node scripts/test-transaction-form-ui.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077-v2.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-077-v2.json"
+  },
+  {
+    "order": 78,
+    "command": "node scripts/test-transaction-vat-presentation.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/078.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/078.json"
+  },
+  {
+    "order": 79,
+    "command": "node scripts/test-ordinary-purchase-vat-ui.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/079.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/079.json"
+  },
+  {
+    "order": 80,
+    "command": "node scripts/test-vat-lifecycle-ui.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/080.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/080.json"
+  },
+  {
+    "order": 81,
+    "command": "node scripts/test-vat-settlement-ui.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/081.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/081.json"
+  },
+  {
+    "order": 82,
+    "command": "node scripts/test-tax-account-movement-ui.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/082.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/082.json"
+  },
+  {
+    "order": 83,
+    "command": "node scripts/test-vat-action-review.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/083.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/083.json"
+  },
+  {
+    "order": 84,
+    "command": "node scripts/test-dashboard-calculations.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/084.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/084.json"
+  },
+  {
+    "order": 85,
+    "command": "tsx scripts/test-safe-withdrawal-presentation.tsx",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/085.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/085.json"
+  },
+  {
+    "order": 86,
+    "command": "node scripts/test-dashboard-vat.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/086.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/086.json"
+  },
+  {
+    "order": 87,
+    "command": "node scripts/test-vat-net-presentation.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/087.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/087.json"
+  },
+  {
+    "order": 88,
+    "command": "node scripts/test-sie-vat-periods.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/088.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/088.json"
+  },
+  {
+    "order": 89,
+    "command": "node --experimental-vm-modules scripts/test-sie-import.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/089.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/089.json"
+  },
+  {
+    "order": 90,
+    "command": "node scripts/test-sie-review.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/090.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/090.json"
+  },
+  {
+    "order": 91,
+    "command": "node scripts/test-kan153-5v3-presentation.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091-v2.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-091-v2.json"
+  },
+  {
+    "order": 92,
+    "command": "node scripts/test-booking-category-visibility.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/092.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/092.json"
+  },
+  {
+    "order": 93,
+    "command": "node scripts/test-supplier-year-end-reports.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/093.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/093.json"
+  },
+  {
+    "order": 94,
+    "command": "node scripts/test-supplier-year-end-service.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-supplier-service.json",
+    "sourceSha256": "5614ba682a3416dbe7d4b6f4c4f2ecc77e6f0f2473ea2746a1f6c13151349236",
+    "previousStatus": "PASS",
+    "reason": "Berört tidigare PASS verifierat efter testverktygs-/gemensam fixturändring."
+  },
+  {
+    "order": 95,
+    "command": "node scripts/test-supplier-year-end-panel.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/095.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/095.json"
+  },
+  {
+    "order": 96,
+    "command": "node --test scripts/test-withdrawal-suppliers.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/096.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/096.json"
+  },
+  {
+    "order": 97,
+    "command": "node scripts/test-withdrawal-supplier-transport.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/097.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/097.json"
+  },
+  {
+    "order": 98,
+    "command": "node scripts/test-year-close-date.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/098.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/098.json"
+  },
+  {
+    "order": 99,
+    "command": "node scripts/test-year-end-checklist.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/099.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/099.json"
+  },
+  {
+    "order": 100,
+    "command": "node scripts/test-year-end-checklist-client.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/100.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/100.json"
+  },
+  {
+    "order": 101,
+    "command": "node scripts/test-year-end-auth.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/101.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/101.json"
+  },
+  {
+    "order": 102,
+    "command": "node scripts/test-year-end-guide.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/102.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/102.json"
+  },
+  {
+    "order": 103,
+    "command": "node scripts/test-kontoplan-presentation.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/103.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/103.json"
+  },
+  {
+    "order": 104,
+    "command": "node scripts/test-transaction-attachment-groups.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/104.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/104.json"
+  },
+  {
+    "order": 105,
+    "command": "node scripts/test-transaction-history-presentation.ts",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/105.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/105.json"
+  },
+  {
+    "order": 106,
+    "command": "node scripts/test-transaction-attachment-ui.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-106.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-106.json"
+  },
+  {
+    "order": 107,
+    "command": "node scripts/test-kan129-correction-history.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/107.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/107.json"
+  },
+  {
+    "order": 108,
+    "command": "node scripts/test-transaction-presentation-ui.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "coverage": "PASS_FULL_COMMAND",
+    "receipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-108.json",
+    "reusedReceipt": "coverage/kan153-9D8/a503e164-42fd-43bb-a4d7-26e75e458a45/d8-108.json"
+  },
+  {
+    "order": 109,
+    "command": "node scripts/test-ui-round.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/109.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/109.json"
+  },
+  {
+    "order": 110,
+    "command": "node scripts/run-playwright-e2e.mjs tests/e2e/public-auth.spec.ts --project=chromium",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/110.json",
+    "reusedReceipt": "coverage/kan153-9D7/8398bba1-cc74-4b39-b88b-0b3f4fe1d340/110.json"
+  },
+  {
+    "order": 111,
+    "command": "node scripts/test-category-visibility-ui.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-111c.json",
+    "sourceSha256": "75102a155a0df886af2394f4e51fd0bc860bbaaa48fc5395fa4d7f3c920ff9af",
+    "previousStatus": "FAIL",
+    "reason": "Förankrad favoritlokator; typad fixtur och aktuellt navigeringsinterface. Samma dolda kategori-, stale state-, fel-/återställnings- och användargränskontroller."
+  },
+  {
+    "order": 112,
+    "command": "node scripts/test-standard-booking-browser.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "docs/reviews/KAN-153-9D6/verification.json",
+    "reusedReceipt": "docs/reviews/KAN-153-9D6/verification.json"
+  },
+  {
+    "order": 113,
+    "command": "node scripts/test-kontoplan-ux.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-113d.json",
+    "sourceSha256": "439cf643a843968716feb3d385d1836bc3747da022681adc45085db701a72c62",
+    "previousStatus": "FAIL",
+    "reason": "Inline-resultat ersätter alert-förväntan. Ogiltigt konto spärras, direkt submit och noll skrivningar kontrolleras; verifierad syntetisk profil krävs inför historikskyddet."
+  },
+  {
+    "order": 114,
+    "command": "node scripts/test-economic-action.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/114.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/114.json"
+  },
+  {
+    "order": 115,
+    "command": "node scripts/test-economic-action-browser.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/115.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/115.json"
+  },
+  {
+    "order": 116,
+    "command": "node scripts/test-economic-action-invoice-browser.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/116.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/116.json"
+  },
+  {
+    "order": 117,
+    "command": "node scripts/test-purchase-booking-attempt.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/117.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/117.json"
+  },
+  {
+    "order": 118,
+    "command": "node scripts/test-purchase-booking-browser.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/118.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/118.json"
+  },
+  {
+    "order": 119,
+    "command": "node scripts/test-invoice-booking-attempt.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/119.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/119.json"
+  },
+  {
+    "order": 120,
+    "command": "node scripts/test-invoice-booking-browser.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "docs/reviews/KAN-153-9D5/verification.json",
+    "reusedReceipt": "docs/reviews/KAN-153-9D5/verification.json"
+  },
+  {
+    "order": 121,
+    "command": "node scripts/test-correction-review.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/121.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/121.json"
+  },
+  {
+    "order": 122,
+    "command": "node scripts/test-correction-year-attempt.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/122.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/122.json"
+  },
+  {
+    "order": 123,
+    "command": "node scripts/test-correction-year-browser.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-123.json",
+    "sourceSha256": "66b4bb92fcdc50dc49426d2115056be7f19d8aa2f5419742b61ed0c73535ced2",
+    "previousStatus": "FAIL",
+    "reason": "Extraherad handler har nu aktuell resultatfunktion och riktig bekräftelsedialog. Årslås bekräftas; dubblerings-, lagrings-, återspelnings- och ägarprov behålls."
+  },
+  {
+    "order": 124,
+    "command": "node scripts/test-action-availability-model.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/124.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/124.json"
+  },
+  {
+    "order": 125,
+    "command": "node scripts/test-action-availability.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-125d.json",
+    "sourceSha256": "a045004b30dc7395f36ed841e0a85945c590ba8495c462be7c1d893f153c9ac6",
+    "previousStatus": "FAIL",
+    "reason": "Saknad granskningsfunktion/profil-/review-state i fixturen, planerad bilagesökväg och aktuell bekräftelse. Oförändrade skrivantal med extra nollskrivningskontroll före bekräftelse."
+  },
+  {
+    "order": 126,
+    "command": "node scripts/test-clear-booking-form.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-126d.json",
+    "sourceSha256": "eb1f55fae2f8d8d547baa93fcea9cc71ceea4f85eba0b9cadedd7a6628cf4e87",
+    "previousStatus": "FAIL",
+    "reason": "Delad historikfixtur saknade review-state; syntetisk förälder skickar nu produktens generationssignal efter avslutat utlandssvar. Rensa-/utkast-/spärrassertions oförändrade."
+  },
+  {
+    "order": 127,
+    "command": "node scripts/test-action-settings.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-127b.json",
+    "sourceSha256": "ae5baf820e08077e3fc599f6e34992d6b1df26f0bab9f7062898285d6c6b8eda",
+    "previousStatus": "FAIL",
+    "reason": "Auth-fixturen saknade ResultNotice-import när lyckat svar visades. Samma riktiga auth-ytor, formulärvalidering, vänteläge och dubbelanropskontroller."
+  },
+  {
+    "order": 128,
+    "command": "node scripts/test-action-settings-guards.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-128b.json",
+    "sourceSha256": "449f594dc915641454f35be549022a3c5290575a89d6e18901d19f68ac75eab8",
+    "previousStatus": "PASS",
+    "reason": "Berört tidigare PASS verifierat efter testverktygs-/gemensam fixturändring."
+  },
+  {
+    "order": 129,
+    "command": "node scripts/test-action-settings-acceptance.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-129b.json",
+    "sourceSha256": "feeed12ed66a353f077872af0e5c759a16b129e6d941b54ae782ac9edbce598a",
+    "previousStatus": "FAIL",
+    "reason": "Exakt meddelande läses från resultatets textstycke, separat från ikon och kvittorubrik. Samma meddelandetext."
+  },
+  {
+    "order": 130,
+    "command": "node scripts/test-action-remaining.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-130c.json",
+    "sourceSha256": "bb8fa9e0b75f0eccb3913f27f8f0dda1e0875ad113136b96eb338dfafaaa9e7d",
+    "previousStatus": "FAIL",
+    "reason": "Gemensam fixtur använder aktuella inventarie-/momsinterface och SDK-signaturer. Registrering/betalning/köp går genom riktig granskning och bekräftelse; samma anropsantal. Inventariesvaret binder exakt granskad begäran; lyckad VER-43 och borttaget sparat försök verifieras uttryckligen."
+  },
+  {
+    "order": 131,
+    "command": "node scripts/test-action-remaining-guards.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-131c.json",
+    "sourceSha256": "d30176c1e110315d18a897b4e35c3ffad8b2af8676cf69cd3500dfa493decb0f",
+    "previousStatus": "FAIL",
+    "reason": "Fakturaändringens befintliga bekräftelse inväntas; momsavslut använder godkänd granskningsetikett. SIE, Admin, favoriter och återhämtning behåller spärr-/dubbleringsassertions."
+  },
+  {
+    "order": 132,
+    "command": "node scripts/test-clear-drafts.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-132c.json",
+    "sourceSha256": "ab06fb29ffe73d49b65f07934486406433d97ffae8f68784a5e98b943b26806a",
+    "previousStatus": "FAIL",
+    "reason": "Riktiga granskningsdialoger bekräftas innan syntetiskt svar släpps. Okänt resultat, fryst utkast, lagring och oförändrade skrivantal kontrolleras fortsatt."
+  },
+  {
+    "order": 133,
+    "command": "node scripts/test-invoice-result-copy.mjs",
+    "status": "PASS",
+    "source": "TARGETED_9D11",
+    "receipt": "coverage/kan153-9D11/fd2ae646-48e4-4f5b-bb52-1eb8826e269f/d11-133.json",
+    "sourceSha256": "a0abd3ded268d8132eee924eeaa905e2cd7345aed919d2541628f04fd9fb9252",
+    "previousStatus": "PASS",
+    "reason": "Berört tidigare PASS verifierat efter testverktygs-/gemensam fixturändring."
+  },
+  {
+    "order": 134,
+    "command": "node scripts/test-annual-depreciation-review.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/134.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/134.json"
+  },
+  {
+    "order": 135,
+    "command": "node scripts/test-kan153-8c-model.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/135.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/135.json"
+  },
+  {
+    "order": 136,
+    "command": "node scripts/test-result-notice-handlers.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/136.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/136.json"
+  },
+  {
+    "order": 137,
+    "command": "node scripts/test-result-notices.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/137.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/137.json"
+  },
+  {
+    "order": 138,
+    "command": "node scripts/test-confirmations.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/138.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/138.json"
+  },
+  {
+    "order": 139,
+    "command": "node scripts/check-native-dialogs.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/139.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/139.json"
+  },
+  {
+    "order": 140,
+    "command": "node scripts/test-overview-details.mjs",
+    "status": "PASS",
+    "source": "REUSED_VALID_PRIOR_PASS_9D11",
+    "receipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/140.json",
+    "reusedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/140.json"
+  }
+]

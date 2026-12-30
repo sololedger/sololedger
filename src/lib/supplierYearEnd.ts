@@ -1,6 +1,8 @@
 import { supabase } from './supabaseClient'
 import { verifiedProfileRpc } from './profileWriteGuard'
 import { fetchAllRows } from './supabaseFetchAll'
+import { parseSupplierYearEndReview } from './supplierYearEndReview'
+import { sameBookingJson } from './purchaseBookingAttempt'
 
 export const supplierExpenseChoices = [
   ['6110', 'Kontorsmaterial'], ['6212', 'Mobiltelefon'], ['6310', 'Företagsförsäkring'],
@@ -14,7 +16,7 @@ export interface SupplierYearEndInvoice {
   attachment_path: string
   events?: {kind: string; event_date: string; ver_nr: number}[]
 }
-export type SupplierCommand = Record<string, string | number | boolean>
+export type SupplierCommand = Record<string, unknown> & { action: string; request_key: string }
 export interface SupplierReceipt { success: true; invoice_id: string; transaction_id: string; ver_nr: number; idempotent_replay: boolean }
 export class SupplierRejectedError extends Error {}
 
@@ -58,13 +60,33 @@ export async function openSupplierAttachment(owner: string,path: string) {
   window.open(data.signedUrl,'_blank','noopener,noreferrer')
 }
 
-export async function submitSupplierCommand(owner: string, command: SupplierCommand): Promise<SupplierReceipt> {
+export async function previewSupplierYearEndReview(owner: string, input: Record<string, unknown>) {
+  const { userId, rpc } = await verifiedProfileRpc()
+  if (userId !== owner) throw new Error('Inloggningen har ändrats. Granska igen.')
+  const { data, error } = await rpc('preview_supplier_year_end_review',{p_payload:input})
+  if (error) throw new Error(error.message || 'Granskningen kunde inte hämtas.')
+  return parseSupplierYearEndReview(data,owner,input)
+}
+
+export async function submitSupplierCommand(owner: string, command: SupplierCommand, recover = false): Promise<SupplierReceipt> {
+  const reviewed = 'review_version' in command || 'expected_review' in command
+  if (!recover && !reviewed) throw new Error('Granska skulden innan du bekräftar ett nytt försök.')
+  if (reviewed) {
+    if (command.review_version !== 1) throw new Error('Granskningsversionen stöds inte.')
+    const { request_key, review_version, expected_review, ...input } = command
+    void request_key; void review_version
+    parseSupplierYearEndReview(expected_review,owner,input)
+  }
   const { userId, rpc } = await verifiedProfileRpc()
   if (userId !== owner) throw new Error('Inloggningen har ändrats. Försöket tillhör ett annat konto.')
   const {data,error} = await rpc('manage_supplier_year_end_invoice',{p_payload:command})
   if (error) {
-    if (['23514','23505','22023','22P02','22007','22008','42501'].includes(error.code)) throw new SupplierRejectedError(error.message)
+    if (!reviewed && ['23514','23505','22023','22P02','22007','22008','42501'].includes(error.code)) throw new SupplierRejectedError(error.message)
     throw new Error('Försöket kunde inte bekräftas. Behåll samma försök och försök igen.')
+  }
+  if (reviewed) {
+    if (data?.review_contract !== 'supplier-year-end-review-v1' || data.attempt_user !== owner || data.attempt_key !== command.request_key || !sameBookingJson(data.attempt_request,command)) throw new Error('Försökskvittots underlag kunde inte verifieras. Behåll samma försök.')
+    if (data.success === false && data.outcome === 'rejected' && data.attempt_closed === true && typeof data.message === 'string') throw new SupplierRejectedError(data.message)
   }
   if (!data?.success || !data.transaction_id || !data.invoice_id || !Number.isInteger(data.ver_nr)) {
     throw new Error('Bokningskvittot kunde inte verifieras. Återuppta samma försök.')

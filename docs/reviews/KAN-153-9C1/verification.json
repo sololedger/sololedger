@@ -1,0 +1,157 @@
+{
+  "status": "PASS_READ_ONLY_ANALYSIS",
+  "capturedAt": "2026-12-29T09:02:08.121Z",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "database": {
+    "name": "sololedger_kan153_9c_20261229_0c4b6c76",
+    "oid": "116922",
+    "address": "127.0.0.1",
+    "port": 5432,
+    "marker": "KAN153 9C disposable synthetic only 0c4b6c76-9953-4c27-9ca8-383453fa177f",
+    "readOnlyConnectionAndTransaction": true,
+    "catalogRowsLedgerFlagUnchanged": true,
+    "adminEnabled": false,
+    "ledgerVersions": [
+      "20261222144535",
+      "20261222194017",
+      "20261223072138",
+      "20261223185830",
+      "20261224103112",
+      "20261224110914",
+      "20261224120220"
+    ]
+  },
+  "findings": {
+    "root": "Only 131 nonliteral CR before LF; exact same function/ACL otherwise; expected hash captured from different older local LF-shaped development definition",
+    "migration8Preconditions": 10,
+    "matchingCurrent": 9,
+    "blocked": 1,
+    "allFunctionPreconditions": 47,
+    "laterFunctionPreconditions": 23,
+    "laterDirectMatches": 17,
+    "laterStaticMatches": 6,
+    "additionalMismatchFound": false,
+    "firstCrReintroductionEventUnproven": true
+  },
+  "preservation": {
+    "checked": 789,
+    "unchanged": 788,
+    "onlyExpectedChange": "PROJECT_STATE.md",
+    "prior9CReportAndEvidenceUnchanged": true
+  },
+  "boundaries": {
+    "productChanges": false,
+    "migrationChanges": false,
+    "databaseWrites": false,
+    "testAdaptation": false,
+    "fullRegression": false,
+    "stagingProductionConnection": false,
+    "jiraMutation": false,
+    "candidateActivation": false,
+    "commit": false,
+    "push": false,
+    "publication": false,
+    "kan127": "paused"
+  },
+  "proposal": "New exact guarded pre-8 LF-restoration migration, preserving all 20 existing SQL raw hashes and existing hash requirements; separate GO required",
+  "limits": [
+    "Later static comparisons do not replace real full-chain installation or other preconditions",
+    "No SQL fix generated or applied",
+    "9C remains PARTIAL and handler adaptation remains unresolved"
+  ],
+  "bindings": [
+    {
+      "path": "docs/reviews/KAN-153-9C1/analysis.json",
+      "sha256": "b1901e79a604f75f0e423fb3d80c75d62d1d25ba2f6afd557e6fbfe10af17593"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/analyze-initial.mjs",
+      "sha256": "4f5b7c3f201f2719b4cc1e859bb89aeda82aefa893b8601ba4735e74a6fbbb5e"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/analyze.mjs",
+      "sha256": "135a62811f9e61004d1038c447eb0ad16d3262468fcb2c481820807e4c2e3287"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/complete/analysis.json",
+      "sha256": "b1901e79a604f75f0e423fb3d80c75d62d1d25ba2f6afd557e6fbfe10af17593"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/complete/database-after.json",
+      "sha256": "fc1ca53c3d6f629e96d6f73f76d7f22020c273ec6c3ed4efa7c6450c7274aab8"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/complete/database-before.json",
+      "sha256": "fc1ca53c3d6f629e96d6f73f76d7f22020c273ec6c3ed4efa7c6450c7274aab8"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/complete/historical-inputs.json",
+      "sha256": "0f19a6c22da8b93f0a6eb1e3a925e495e1b41c89229b15b1c8fe9dc5bfa65634"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/complete/migration-inventory.json",
+      "sha256": "4c461ec50d505430300805728345b2bc501dcce1861c41a68767c1d07e895230"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/complete/preconditions.json",
+      "sha256": "f49a6cd3d914c4c9565a712e99cf77227da7abb418fcc80ebeb3d1d27d0d7466"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/complete/three-way-comparison.json",
+      "sha256": "3a2e4b2d2470d04a7742bdcca6052c6592d47cdb80c4e0d0a8e2daf756be4dd4"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/conclusion.json",
+      "sha256": "60d5500f25535bd9cc692781b65f6e64508b2184c9c97fd0257668b69e432158"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/cr-contexts.json",
+      "sha256": "d5a3e7890357e93cf43490844cc259ec82ada6a5377eba1372aa5b4f37e7fdd2"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/database-after.json",
+      "sha256": "fc1ca53c3d6f629e96d6f73f76d7f22020c273ec6c3ed4efa7c6450c7274aab8"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/database-before.json",
+      "sha256": "fc1ca53c3d6f629e96d6f73f76d7f22020c273ec6c3ed4efa7c6450c7274aab8"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/explain.mjs",
+      "sha256": "224526e5664cc4a2a6f7e24e860b926c3815c15bc38baaa91019e892b8338060"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/historical-inputs.json",
+      "sha256": "c7d803a813c69504e7c1460d9f4217d65ca36ac62585bc92de8ec35fc2b87957"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/migration-inventory.json",
+      "sha256": "4c461ec50d505430300805728345b2bc501dcce1861c41a68767c1d07e895230"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/preconditions.json",
+      "sha256": "4f039472383a4d440a6739fe976423b4917918d0400ebe399ff3160d3b2829a7"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/preservation-after.json",
+      "sha256": "c2673b9b57e2f963be26c4c96c0e090f48182a7e4e327688b12da68a98e8639f"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/preservation-before.json",
+      "sha256": "4d72fedcebc255dd8bb0d95cbc5e6e885c39caafbff03a61dd350e57598b9a1c"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/README.md",
+      "sha256": "d80bb4acaad4acc27a00e464ac5b5b682f8af9330532ddaf7a94def8ea4693e2"
+    },
+    {
+      "path": "docs/reviews/KAN-153-9C1/three-way-comparison.json",
+      "sha256": "3a2e4b2d2470d04a7742bdcca6052c6592d47cdb80c4e0d0a8e2daf756be4dd4"
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "bb2197adaccf3e7fae06c88f0d4698be25351f963d85756ce0db98c8be707675"
+    }
+  ]
+}

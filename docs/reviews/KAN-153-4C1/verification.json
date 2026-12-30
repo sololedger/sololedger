@@ -1,0 +1,1744 @@
+{
+  "status": "PASS within targeted local synthetic and presentation scope",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "uncommitted": true,
+  "productGoal": "AGENTS.md and PROJECT_STATE.md: reliable understandable annual bookkeeping for Jessika; uncertainty must not be guessed",
+  "findings": {
+    "paymentCards": {
+      "cause": "Desktop four-row subgrid received six direct content items after 4C added two explanations; implicit rows escaped the shared four-row area.",
+      "fix": "Both explanations now belong to the existing action row below a nested button group. Still four content rows. Same reason for both buttons is displayed once with shared aria-describedby. No CSS or action conditions changed."
+    },
+    "profileCopy": {
+      "condition": "Existing user/profile identity checks unchanged.",
+      "before": "Invänta rätt användarprofil.",
+      "after": "Dina profiluppgifter kunde inte bekräftas för den här inloggningen. Läs in sidan igen innan du sparar."
+    },
+    "yearLock": {
+      "cause": "The 4C synthetic callback only awaited the generic mock; it never updated isYearLocked or a dedicated receipt.",
+      "productionInspected": [
+        "src/app/page.tsx:handleLockYear/runCorrectionYear",
+        "src/components/NEBilaga.tsx:lockYear/isYearLocked",
+        "src/hooks/useCorrectionYearAttempt.ts:directResult/persisted result",
+        "src/components/CorrectionYearRecovery.tsx:EconomicActionNotice"
+      ],
+      "productionFinding": "Existing product flow refreshes data after succeeded receipt and presents the attempt outcome; unchanged. No new hosted/runtime production verification claimed.",
+      "fix": "SyntheticNE owns local pending/locked/result state and uses ordinary NEBilaga, EconomicActionNotice, NEDeclarationArchive. Success updates NE and archive only after mock resolution; receipt is brought into view; repeated completion performs no new action; new example resets only synthetic state."
+    }
+  },
+  "changedFiles": [
+    "src/components/ProfileSettings.tsx",
+    "tests/fixtures/actionSettings.mjs",
+    "scripts/action-settings-harness.mjs",
+    "scripts/preview-action-settings.mjs",
+    "scripts/test-action-settings-acceptance.mjs",
+    "scripts/test-action-settings.mjs",
+    "package.json",
+    "PROJECT_STATE.md",
+    "docs/reviews/KAN-153-4C1/README.md",
+    "docs/reviews/KAN-153-4C1/verification.json"
+  ],
+  "tests": {
+    "newCommand": "node scripts/test-action-settings-acceptance.mjs",
+    "registeredForFutureRegression": true,
+    "sourceComparison": {
+      "status": "PASS",
+      "preserved": [
+        "src/app/page.tsx",
+        "src/components/NEBilaga.tsx",
+        "src/hooks/useCorrectionYearAttempt.ts",
+        "src/components/CorrectionYearRecovery.tsx"
+      ],
+      "lint": {
+        "before": {
+          "@typescript-eslint/no-explicit-any:2": 7,
+          "react-hooks/set-state-in-effect:2": 1
+        },
+        "after": {
+          "@typescript-eslint/no-explicit-any:2": 7,
+          "react-hooks/set-state-in-effect:2": 1
+        }
+      },
+      "previousPathsPresent": 352
+    },
+    "typecheck": "PASS",
+    "syntaxChecks": "PASS",
+    "diffCheck": "PASS",
+    "beforeReproduction": {
+      "path": "coverage/kan153-4C1/before-2026-12-23T12-36-13.724Z/failure.json",
+      "expectedFailure": "initial: explanation below buttons",
+      "meaning": "The new geometry assertion detects the original 4C layout defect; not a current-product failure."
+    },
+    "browser": {
+      "path": "coverage/kan153-4C1/browser-2026-12-23T12-38-27.048Z/result.json",
+      "status": "PASS",
+      "checks": [
+        {
+          "width": 1440,
+          "state": "initial",
+          "rects": [
+            {
+              "card": {
+                "x": 173.5,
+                "y": 1535.34375,
+                "right": 704.5,
+                "bottom": 1900.34375,
+                "width": 531,
+                "height": 365
+              },
+              "actions": {
+                "x": 190.5,
+                "y": 1783.34375,
+                "right": 687.5,
+                "bottom": 1883.34375,
+                "width": 497,
+                "height": 100
+              },
+              "buttons": [
+                {
+                  "x": 190.5,
+                  "y": 1783.34375,
+                  "right": 606.46875,
+                  "bottom": 1825.34375,
+                  "width": 415.96875,
+                  "height": 42
+                },
+                {
+                  "x": 614.46875,
+                  "y": 1783.34375,
+                  "right": 687.5,
+                  "bottom": 1825.34375,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 190.5,
+                  "y": 1833.34375,
+                  "right": 687.5,
+                  "bottom": 1854.34375,
+                  "width": 497,
+                  "height": 21
+                },
+                {
+                  "x": 190.5,
+                  "y": 1862.34375,
+                  "right": 687.5,
+                  "bottom": 1883.34375,
+                  "width": 497,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 720.5,
+                "y": 1535.34375,
+                "right": 1251.5,
+                "bottom": 1900.34375,
+                "width": 531,
+                "height": 365
+              },
+              "actions": {
+                "x": 737.5,
+                "y": 1783.34375,
+                "right": 1234.5,
+                "bottom": 1883.34375,
+                "width": 497,
+                "height": 100
+              },
+              "buttons": [
+                {
+                  "x": 737.5,
+                  "y": 1783.34375,
+                  "right": 1153.46875,
+                  "bottom": 1825.34375,
+                  "width": 415.96875,
+                  "height": 42
+                },
+                {
+                  "x": 1161.46875,
+                  "y": 1783.34375,
+                  "right": 1234.5,
+                  "bottom": 1825.34375,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 737.5,
+                  "y": 1833.34375,
+                  "right": 1234.5,
+                  "bottom": 1854.34375,
+                  "width": 497,
+                  "height": 21
+                },
+                {
+                  "x": 737.5,
+                  "y": 1862.34375,
+                  "right": 1234.5,
+                  "bottom": 1883.34375,
+                  "width": 497,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "state": "pending",
+          "rects": [
+            {
+              "card": {
+                "x": 173.5,
+                "y": 286.34375,
+                "right": 704.5,
+                "bottom": 622.34375,
+                "width": 531,
+                "height": 336
+              },
+              "actions": {
+                "x": 190.5,
+                "y": 534.34375,
+                "right": 687.5,
+                "bottom": 605.34375,
+                "width": 497,
+                "height": 71
+              },
+              "buttons": [
+                {
+                  "x": 190.5,
+                  "y": 534.34375,
+                  "right": 606.46875,
+                  "bottom": 576.34375,
+                  "width": 415.96875,
+                  "height": 42
+                },
+                {
+                  "x": 614.46875,
+                  "y": 534.34375,
+                  "right": 687.5,
+                  "bottom": 576.34375,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 190.5,
+                  "y": 584.34375,
+                  "right": 687.5,
+                  "bottom": 605.34375,
+                  "width": 497,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 720.5,
+                "y": 286.34375,
+                "right": 1251.5,
+                "bottom": 622.34375,
+                "width": 531,
+                "height": 336
+              },
+              "actions": {
+                "x": 737.5,
+                "y": 534.34375,
+                "right": 1234.5,
+                "bottom": 605.34375,
+                "width": 497,
+                "height": 71
+              },
+              "buttons": [
+                {
+                  "x": 737.5,
+                  "y": 534.34375,
+                  "right": 1153.46875,
+                  "bottom": 576.34375,
+                  "width": 415.96875,
+                  "height": 42
+                },
+                {
+                  "x": 1161.46875,
+                  "y": 534.34375,
+                  "right": 1234.5,
+                  "bottom": 576.34375,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 737.5,
+                  "y": 584.34375,
+                  "right": 1234.5,
+                  "bottom": 605.34375,
+                  "width": 497,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "state": "unconfirmed-profile",
+          "rects": [
+            {
+              "card": {
+                "x": 173.5,
+                "y": 1687.84375,
+                "right": 704.5,
+                "bottom": 2044.84375,
+                "width": 531,
+                "height": 357
+              },
+              "actions": {
+                "x": 190.5,
+                "y": 1935.84375,
+                "right": 687.5,
+                "bottom": 2027.84375,
+                "width": 497,
+                "height": 92
+              },
+              "buttons": [
+                {
+                  "x": 190.5,
+                  "y": 1935.84375,
+                  "right": 606.46875,
+                  "bottom": 1977.84375,
+                  "width": 415.96875,
+                  "height": 42
+                },
+                {
+                  "x": 614.46875,
+                  "y": 1935.84375,
+                  "right": 687.5,
+                  "bottom": 1977.84375,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 190.5,
+                  "y": 1985.84375,
+                  "right": 687.5,
+                  "bottom": 2027.84375,
+                  "width": 497,
+                  "height": 42
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 720.5,
+                "y": 1687.84375,
+                "right": 1251.5,
+                "bottom": 2044.84375,
+                "width": 531,
+                "height": 357
+              },
+              "actions": {
+                "x": 737.5,
+                "y": 1935.84375,
+                "right": 1234.5,
+                "bottom": 2027.84375,
+                "width": 497,
+                "height": 92
+              },
+              "buttons": [
+                {
+                  "x": 737.5,
+                  "y": 1935.84375,
+                  "right": 1153.46875,
+                  "bottom": 1977.84375,
+                  "width": 415.96875,
+                  "height": 42
+                },
+                {
+                  "x": 1161.46875,
+                  "y": 1935.84375,
+                  "right": 1234.5,
+                  "bottom": 1977.84375,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 737.5,
+                  "y": 1985.84375,
+                  "right": 1234.5,
+                  "bottom": 2027.84375,
+                  "width": 497,
+                  "height": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "checks": [
+            "Tab/Enter",
+            "role-pending-no-duplicates",
+            "profile-owner-block-and-copy",
+            "year-lock-read-error-guard",
+            "year-lock-pending-no-premature-success",
+            "year-lock-success-updates-NE-and-archive",
+            "receipt-persists-no-repeat",
+            "reset-local-example"
+          ]
+        },
+        {
+          "width": 1024,
+          "state": "initial",
+          "rects": [
+            {
+              "card": {
+                "x": 37,
+                "y": 1556.46875,
+                "right": 496.5,
+                "bottom": 1921.46875,
+                "width": 459.5,
+                "height": 365
+              },
+              "actions": {
+                "x": 54,
+                "y": 1804.46875,
+                "right": 479.5,
+                "bottom": 1904.46875,
+                "width": 425.5,
+                "height": 100
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 1804.46875,
+                  "right": 398.46875,
+                  "bottom": 1846.46875,
+                  "width": 344.46875,
+                  "height": 42
+                },
+                {
+                  "x": 406.46875,
+                  "y": 1804.46875,
+                  "right": 479.5,
+                  "bottom": 1846.46875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 1854.46875,
+                  "right": 479.5,
+                  "bottom": 1875.46875,
+                  "width": 425.5,
+                  "height": 21
+                },
+                {
+                  "x": 54,
+                  "y": 1883.46875,
+                  "right": 479.5,
+                  "bottom": 1904.46875,
+                  "width": 425.5,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 512.5,
+                "y": 1556.46875,
+                "right": 972,
+                "bottom": 1921.46875,
+                "width": 459.5,
+                "height": 365
+              },
+              "actions": {
+                "x": 529.5,
+                "y": 1804.46875,
+                "right": 955,
+                "bottom": 1904.46875,
+                "width": 425.5,
+                "height": 100
+              },
+              "buttons": [
+                {
+                  "x": 529.5,
+                  "y": 1804.46875,
+                  "right": 873.96875,
+                  "bottom": 1846.46875,
+                  "width": 344.46875,
+                  "height": 42
+                },
+                {
+                  "x": 881.96875,
+                  "y": 1804.46875,
+                  "right": 955,
+                  "bottom": 1846.46875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 529.5,
+                  "y": 1854.46875,
+                  "right": 955,
+                  "bottom": 1875.46875,
+                  "width": 425.5,
+                  "height": 21
+                },
+                {
+                  "x": 529.5,
+                  "y": 1883.46875,
+                  "right": 955,
+                  "bottom": 1904.46875,
+                  "width": 425.5,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 1024,
+          "state": "pending",
+          "rects": [
+            {
+              "card": {
+                "x": 37,
+                "y": 286.46875,
+                "right": 496.5,
+                "bottom": 622.46875,
+                "width": 459.5,
+                "height": 336
+              },
+              "actions": {
+                "x": 54,
+                "y": 534.46875,
+                "right": 479.5,
+                "bottom": 605.46875,
+                "width": 425.5,
+                "height": 71
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 534.46875,
+                  "right": 398.46875,
+                  "bottom": 576.46875,
+                  "width": 344.46875,
+                  "height": 42
+                },
+                {
+                  "x": 406.46875,
+                  "y": 534.46875,
+                  "right": 479.5,
+                  "bottom": 576.46875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 584.46875,
+                  "right": 479.5,
+                  "bottom": 605.46875,
+                  "width": 425.5,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 512.5,
+                "y": 286.46875,
+                "right": 972,
+                "bottom": 622.46875,
+                "width": 459.5,
+                "height": 336
+              },
+              "actions": {
+                "x": 529.5,
+                "y": 534.46875,
+                "right": 955,
+                "bottom": 605.46875,
+                "width": 425.5,
+                "height": 71
+              },
+              "buttons": [
+                {
+                  "x": 529.5,
+                  "y": 534.46875,
+                  "right": 873.96875,
+                  "bottom": 576.46875,
+                  "width": 344.46875,
+                  "height": 42
+                },
+                {
+                  "x": 881.96875,
+                  "y": 534.46875,
+                  "right": 955,
+                  "bottom": 576.46875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 529.5,
+                  "y": 584.46875,
+                  "right": 955,
+                  "bottom": 605.46875,
+                  "width": 425.5,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 1024,
+          "state": "unconfirmed-profile",
+          "rects": [
+            {
+              "card": {
+                "x": 37,
+                "y": 1708.96875,
+                "right": 496.5,
+                "bottom": 2065.96875,
+                "width": 459.5,
+                "height": 357
+              },
+              "actions": {
+                "x": 54,
+                "y": 1956.96875,
+                "right": 479.5,
+                "bottom": 2048.96875,
+                "width": 425.5,
+                "height": 92
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 1956.96875,
+                  "right": 398.46875,
+                  "bottom": 1998.96875,
+                  "width": 344.46875,
+                  "height": 42
+                },
+                {
+                  "x": 406.46875,
+                  "y": 1956.96875,
+                  "right": 479.5,
+                  "bottom": 1998.96875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 2006.96875,
+                  "right": 479.5,
+                  "bottom": 2048.96875,
+                  "width": 425.5,
+                  "height": 42
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 512.5,
+                "y": 1708.96875,
+                "right": 972,
+                "bottom": 2065.96875,
+                "width": 459.5,
+                "height": 357
+              },
+              "actions": {
+                "x": 529.5,
+                "y": 1956.96875,
+                "right": 955,
+                "bottom": 2048.96875,
+                "width": 425.5,
+                "height": 92
+              },
+              "buttons": [
+                {
+                  "x": 529.5,
+                  "y": 1956.96875,
+                  "right": 873.96875,
+                  "bottom": 1998.96875,
+                  "width": 344.46875,
+                  "height": 42
+                },
+                {
+                  "x": 881.96875,
+                  "y": 1956.96875,
+                  "right": 955,
+                  "bottom": 1998.96875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 529.5,
+                  "y": 2006.96875,
+                  "right": 955,
+                  "bottom": 2048.96875,
+                  "width": 425.5,
+                  "height": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 1024,
+          "status": "PASS",
+          "checks": [
+            "Tab/Enter",
+            "role-pending-no-duplicates",
+            "profile-owner-block-and-copy",
+            "year-lock-read-error-guard",
+            "year-lock-pending-no-premature-success",
+            "year-lock-success-updates-NE-and-archive",
+            "receipt-persists-no-repeat",
+            "reset-local-example"
+          ]
+        },
+        {
+          "width": 768,
+          "state": "initial",
+          "rects": [
+            {
+              "card": {
+                "x": 37,
+                "y": 1910.21875,
+                "right": 716,
+                "bottom": 2255.71875,
+                "width": 679,
+                "height": 345.5
+              },
+              "actions": {
+                "x": 54,
+                "y": 2138.71875,
+                "right": 699,
+                "bottom": 2238.71875,
+                "width": 645,
+                "height": 100
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 2138.71875,
+                  "right": 617.96875,
+                  "bottom": 2180.71875,
+                  "width": 563.96875,
+                  "height": 42
+                },
+                {
+                  "x": 625.96875,
+                  "y": 2138.71875,
+                  "right": 699,
+                  "bottom": 2180.71875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 2188.71875,
+                  "right": 699,
+                  "bottom": 2209.71875,
+                  "width": 645,
+                  "height": 21
+                },
+                {
+                  "x": 54,
+                  "y": 2217.71875,
+                  "right": 699,
+                  "bottom": 2238.71875,
+                  "width": 645,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 37,
+                "y": 2271.71875,
+                "right": 716,
+                "bottom": 2617.21875,
+                "width": 679,
+                "height": 345.5
+              },
+              "actions": {
+                "x": 54,
+                "y": 2500.21875,
+                "right": 699,
+                "bottom": 2600.21875,
+                "width": 645,
+                "height": 100
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 2500.21875,
+                  "right": 617.96875,
+                  "bottom": 2542.21875,
+                  "width": 563.96875,
+                  "height": 42
+                },
+                {
+                  "x": 625.96875,
+                  "y": 2500.21875,
+                  "right": 699,
+                  "bottom": 2542.21875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 2550.21875,
+                  "right": 699,
+                  "bottom": 2571.21875,
+                  "width": 645,
+                  "height": 21
+                },
+                {
+                  "x": 54,
+                  "y": 2579.21875,
+                  "right": 699,
+                  "bottom": 2600.21875,
+                  "width": 645,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "state": "pending",
+          "rects": [
+            {
+              "card": {
+                "x": 37,
+                "y": 305.21875,
+                "right": 716,
+                "bottom": 621.71875,
+                "width": 679,
+                "height": 316.5
+              },
+              "actions": {
+                "x": 54,
+                "y": 533.71875,
+                "right": 699,
+                "bottom": 604.71875,
+                "width": 645,
+                "height": 71
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 533.71875,
+                  "right": 617.96875,
+                  "bottom": 575.71875,
+                  "width": 563.96875,
+                  "height": 42
+                },
+                {
+                  "x": 625.96875,
+                  "y": 533.71875,
+                  "right": 699,
+                  "bottom": 575.71875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 583.71875,
+                  "right": 699,
+                  "bottom": 604.71875,
+                  "width": 645,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 37,
+                "y": 637.71875,
+                "right": 716,
+                "bottom": 954.21875,
+                "width": 679,
+                "height": 316.5
+              },
+              "actions": {
+                "x": 54,
+                "y": 866.21875,
+                "right": 699,
+                "bottom": 937.21875,
+                "width": 645,
+                "height": 71
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 866.21875,
+                  "right": 617.96875,
+                  "bottom": 908.21875,
+                  "width": 563.96875,
+                  "height": 42
+                },
+                {
+                  "x": 625.96875,
+                  "y": 866.21875,
+                  "right": 699,
+                  "bottom": 908.21875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 916.21875,
+                  "right": 699,
+                  "bottom": 937.21875,
+                  "width": 645,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "state": "unconfirmed-profile",
+          "rects": [
+            {
+              "card": {
+                "x": 37,
+                "y": 2082.71875,
+                "right": 716,
+                "bottom": 2399.21875,
+                "width": 679,
+                "height": 316.5
+              },
+              "actions": {
+                "x": 54,
+                "y": 2311.21875,
+                "right": 699,
+                "bottom": 2382.21875,
+                "width": 645,
+                "height": 71
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 2311.21875,
+                  "right": 617.96875,
+                  "bottom": 2353.21875,
+                  "width": 563.96875,
+                  "height": 42
+                },
+                {
+                  "x": 625.96875,
+                  "y": 2311.21875,
+                  "right": 699,
+                  "bottom": 2353.21875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 2361.21875,
+                  "right": 699,
+                  "bottom": 2382.21875,
+                  "width": 645,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 37,
+                "y": 2415.21875,
+                "right": 716,
+                "bottom": 2731.71875,
+                "width": 679,
+                "height": 316.5
+              },
+              "actions": {
+                "x": 54,
+                "y": 2643.71875,
+                "right": 699,
+                "bottom": 2714.71875,
+                "width": 645,
+                "height": 71
+              },
+              "buttons": [
+                {
+                  "x": 54,
+                  "y": 2643.71875,
+                  "right": 617.96875,
+                  "bottom": 2685.71875,
+                  "width": 563.96875,
+                  "height": 42
+                },
+                {
+                  "x": 625.96875,
+                  "y": 2643.71875,
+                  "right": 699,
+                  "bottom": 2685.71875,
+                  "width": 73.03125,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 54,
+                  "y": 2693.71875,
+                  "right": 699,
+                  "bottom": 2714.71875,
+                  "width": 645,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "status": "PASS",
+          "checks": [
+            "Tab/Enter",
+            "role-pending-no-duplicates",
+            "profile-owner-block-and-copy",
+            "year-lock-read-error-guard",
+            "year-lock-pending-no-premature-success",
+            "year-lock-success-updates-NE-and-archive",
+            "receipt-persists-no-repeat",
+            "reset-local-example"
+          ]
+        },
+        {
+          "width": 390,
+          "state": "initial",
+          "rects": [
+            {
+              "card": {
+                "x": 33,
+                "y": 2484.34375,
+                "right": 342,
+                "bottom": 2918.84375,
+                "width": 309,
+                "height": 434.5
+              },
+              "actions": {
+                "x": 50,
+                "y": 2751.84375,
+                "right": 325,
+                "bottom": 2901.84375,
+                "width": 275,
+                "height": 150
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 2751.84375,
+                  "right": 325,
+                  "bottom": 2793.84375,
+                  "width": 275,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 2801.84375,
+                  "right": 325,
+                  "bottom": 2843.84375,
+                  "width": 275,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 2851.84375,
+                  "right": 325,
+                  "bottom": 2872.84375,
+                  "width": 275,
+                  "height": 21
+                },
+                {
+                  "x": 50,
+                  "y": 2880.84375,
+                  "right": 325,
+                  "bottom": 2901.84375,
+                  "width": 275,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 33,
+                "y": 2934.84375,
+                "right": 342,
+                "bottom": 3369.34375,
+                "width": 309,
+                "height": 434.5
+              },
+              "actions": {
+                "x": 50,
+                "y": 3202.34375,
+                "right": 325,
+                "bottom": 3352.34375,
+                "width": 275,
+                "height": 150
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 3202.34375,
+                  "right": 325,
+                  "bottom": 3244.34375,
+                  "width": 275,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3252.34375,
+                  "right": 325,
+                  "bottom": 3294.34375,
+                  "width": 275,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 3302.34375,
+                  "right": 325,
+                  "bottom": 3323.34375,
+                  "width": 275,
+                  "height": 21
+                },
+                {
+                  "x": 50,
+                  "y": 3331.34375,
+                  "right": 325,
+                  "bottom": 3352.34375,
+                  "width": 275,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "state": "pending",
+          "rects": [
+            {
+              "card": {
+                "x": 33,
+                "y": 266.34375,
+                "right": 342,
+                "bottom": 671.84375,
+                "width": 309,
+                "height": 405.5
+              },
+              "actions": {
+                "x": 50,
+                "y": 533.84375,
+                "right": 325,
+                "bottom": 654.84375,
+                "width": 275,
+                "height": 121
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 533.84375,
+                  "right": 325,
+                  "bottom": 575.84375,
+                  "width": 275,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 583.84375,
+                  "right": 325,
+                  "bottom": 625.84375,
+                  "width": 275,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 633.84375,
+                  "right": 325,
+                  "bottom": 654.84375,
+                  "width": 275,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 33,
+                "y": 687.84375,
+                "right": 342,
+                "bottom": 1093.34375,
+                "width": 309,
+                "height": 405.5
+              },
+              "actions": {
+                "x": 50,
+                "y": 955.34375,
+                "right": 325,
+                "bottom": 1076.34375,
+                "width": 275,
+                "height": 121
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 955.34375,
+                  "right": 325,
+                  "bottom": 997.34375,
+                  "width": 275,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 1005.34375,
+                  "right": 325,
+                  "bottom": 1047.34375,
+                  "width": 275,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 1055.34375,
+                  "right": 325,
+                  "bottom": 1076.34375,
+                  "width": 275,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "state": "unconfirmed-profile",
+          "rects": [
+            {
+              "card": {
+                "x": 33,
+                "y": 2779.34375,
+                "right": 342,
+                "bottom": 3226.84375,
+                "width": 309,
+                "height": 447.5
+              },
+              "actions": {
+                "x": 50,
+                "y": 3046.84375,
+                "right": 325,
+                "bottom": 3209.84375,
+                "width": 275,
+                "height": 163
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 3046.84375,
+                  "right": 325,
+                  "bottom": 3088.84375,
+                  "width": 275,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3096.84375,
+                  "right": 325,
+                  "bottom": 3138.84375,
+                  "width": 275,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 3146.84375,
+                  "right": 325,
+                  "bottom": 3209.84375,
+                  "width": 275,
+                  "height": 63
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 33,
+                "y": 3242.84375,
+                "right": 342,
+                "bottom": 3690.34375,
+                "width": 309,
+                "height": 447.5
+              },
+              "actions": {
+                "x": 50,
+                "y": 3510.34375,
+                "right": 325,
+                "bottom": 3673.34375,
+                "width": 275,
+                "height": 163
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 3510.34375,
+                  "right": 325,
+                  "bottom": 3552.34375,
+                  "width": 275,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3560.34375,
+                  "right": 325,
+                  "bottom": 3602.34375,
+                  "width": 275,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 3610.34375,
+                  "right": 325,
+                  "bottom": 3673.34375,
+                  "width": 275,
+                  "height": 63
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "status": "PASS",
+          "checks": [
+            "Tab/Enter",
+            "role-pending-no-duplicates",
+            "profile-owner-block-and-copy",
+            "year-lock-read-error-guard",
+            "year-lock-pending-no-premature-success",
+            "year-lock-success-updates-NE-and-archive",
+            "receipt-persists-no-repeat",
+            "reset-local-example"
+          ]
+        },
+        {
+          "width": 320,
+          "state": "initial",
+          "rects": [
+            {
+              "card": {
+                "x": 33,
+                "y": 2759.21875,
+                "right": 272,
+                "bottom": 3273.21875,
+                "width": 239,
+                "height": 514
+              },
+              "actions": {
+                "x": 50,
+                "y": 3085.21875,
+                "right": 255,
+                "bottom": 3256.21875,
+                "width": 205,
+                "height": 171
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 3085.21875,
+                  "right": 255,
+                  "bottom": 3127.21875,
+                  "width": 205,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3135.21875,
+                  "right": 255,
+                  "bottom": 3177.21875,
+                  "width": 205,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 3185.21875,
+                  "right": 255,
+                  "bottom": 3227.21875,
+                  "width": 205,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3235.21875,
+                  "right": 255,
+                  "bottom": 3256.21875,
+                  "width": 205,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 33,
+                "y": 3289.21875,
+                "right": 272,
+                "bottom": 3803.21875,
+                "width": 239,
+                "height": 514
+              },
+              "actions": {
+                "x": 50,
+                "y": 3615.21875,
+                "right": 255,
+                "bottom": 3786.21875,
+                "width": 205,
+                "height": 171
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 3615.21875,
+                  "right": 255,
+                  "bottom": 3657.21875,
+                  "width": 205,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3665.21875,
+                  "right": 255,
+                  "bottom": 3707.21875,
+                  "width": 205,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 3715.21875,
+                  "right": 255,
+                  "bottom": 3757.21875,
+                  "width": 205,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3765.21875,
+                  "right": 255,
+                  "bottom": 3786.21875,
+                  "width": 205,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "state": "pending",
+          "rects": [
+            {
+              "card": {
+                "x": 33,
+                "y": 208.21875,
+                "right": 272,
+                "bottom": 672.21875,
+                "width": 239,
+                "height": 464
+              },
+              "actions": {
+                "x": 50,
+                "y": 534.21875,
+                "right": 255,
+                "bottom": 655.21875,
+                "width": 205,
+                "height": 121
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 534.21875,
+                  "right": 255,
+                  "bottom": 576.21875,
+                  "width": 205,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 584.21875,
+                  "right": 255,
+                  "bottom": 626.21875,
+                  "width": 205,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 634.21875,
+                  "right": 255,
+                  "bottom": 655.21875,
+                  "width": 205,
+                  "height": 21
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 33,
+                "y": 688.21875,
+                "right": 272,
+                "bottom": 1152.21875,
+                "width": 239,
+                "height": 464
+              },
+              "actions": {
+                "x": 50,
+                "y": 1014.21875,
+                "right": 255,
+                "bottom": 1135.21875,
+                "width": 205,
+                "height": 121
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 1014.21875,
+                  "right": 255,
+                  "bottom": 1056.21875,
+                  "width": 205,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 1064.21875,
+                  "right": 255,
+                  "bottom": 1106.21875,
+                  "width": 205,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 1114.21875,
+                  "right": 255,
+                  "bottom": 1135.21875,
+                  "width": 205,
+                  "height": 21
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "state": "unconfirmed-profile",
+          "rects": [
+            {
+              "card": {
+                "x": 33,
+                "y": 3029.21875,
+                "right": 272,
+                "bottom": 3556.21875,
+                "width": 239,
+                "height": 527
+              },
+              "actions": {
+                "x": 50,
+                "y": 3355.21875,
+                "right": 255,
+                "bottom": 3539.21875,
+                "width": 205,
+                "height": 184
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 3355.21875,
+                  "right": 255,
+                  "bottom": 3397.21875,
+                  "width": 205,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3405.21875,
+                  "right": 255,
+                  "bottom": 3447.21875,
+                  "width": 205,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 3455.21875,
+                  "right": 255,
+                  "bottom": 3539.21875,
+                  "width": 205,
+                  "height": 84
+                }
+              ]
+            },
+            {
+              "card": {
+                "x": 33,
+                "y": 3572.21875,
+                "right": 272,
+                "bottom": 4099.21875,
+                "width": 239,
+                "height": 527
+              },
+              "actions": {
+                "x": 50,
+                "y": 3898.21875,
+                "right": 255,
+                "bottom": 4082.21875,
+                "width": 205,
+                "height": 184
+              },
+              "buttons": [
+                {
+                  "x": 50,
+                  "y": 3898.21875,
+                  "right": 255,
+                  "bottom": 3940.21875,
+                  "width": 205,
+                  "height": 42
+                },
+                {
+                  "x": 50,
+                  "y": 3948.21875,
+                  "right": 255,
+                  "bottom": 3990.21875,
+                  "width": 205,
+                  "height": 42
+                }
+              ],
+              "reasons": [
+                {
+                  "x": 50,
+                  "y": 3998.21875,
+                  "right": 255,
+                  "bottom": 4082.21875,
+                  "width": 205,
+                  "height": 84
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "status": "PASS",
+          "checks": [
+            "Tab/Enter",
+            "role-pending-no-duplicates",
+            "profile-owner-block-and-copy",
+            "year-lock-read-error-guard",
+            "year-lock-pending-no-premature-success",
+            "year-lock-success-updates-NE-and-archive",
+            "receipt-persists-no-repeat",
+            "reset-local-example"
+          ]
+        }
+      ],
+      "errors": [],
+      "external": []
+    },
+    "live": {
+      "path": "coverage/kan153-4C1/live-2026-12-23T12-39-44.577Z/result.json",
+      "status": "PASS",
+      "url": "http://127.0.0.1:3169/",
+      "httpStatus": 200,
+      "exactSavedHtml": true,
+      "sha256": "4f8e12b306e52d34ab2353f919328f0625cc410645a43e178bd15229f4821e89",
+      "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'",
+      "widths": [
+        1440,
+        390
+      ],
+      "external": [],
+      "errors": []
+    },
+    "visualInspection": [
+      "1440-payment-cards.png",
+      "390-payment-cards.png",
+      "390-lock-success-viewport.png"
+    ]
+  },
+  "boundaries": {
+    "serverDatabaseChanges": false,
+    "economicRuleChanges": false,
+    "realBookkeeping": false,
+    "passwordOrEmailActions": false,
+    "fullRegression": false,
+    "build": false,
+    "commit": false,
+    "push": false,
+    "deployment": false,
+    "jira": false,
+    "candidateActivation": false,
+    "adminFlagActivated": false,
+    "kan127": "paused",
+    "manualApprovalRequests": 0
+  },
+  "limitations": [
+    "Product-owner acceptance remains",
+    "Earlier 4C checks reused, no full suite rerun",
+    "Eight pre-existing ProfileSettings lint findings unchanged",
+    "Synthetic success does not prove hosted or Production year locking"
+  ],
+  "preview": "http://127.0.0.1:3169/"
+}

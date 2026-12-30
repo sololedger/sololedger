@@ -1,0 +1,94 @@
+{
+  "status": "PASS_STAGING_PUBLISHED_PRACTICAL_ACCEPTANCE_PENDING",
+  "productCheckpoint": "ba24113c5e5794f3b42de317cd828a0383221d50",
+  "controlCheckpoint": "c3e995fbf96189b1d66af5b00adc71c4bbdbfb8d",
+  "stagingCommit": "9b297ebbb7089396745d2f58b35de7f4ea137501",
+  "deployment": "dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e",
+  "deploymentState": "READY",
+  "stagingUrl": "https://sololedger-git-staging-sololedger1.vercel.app/",
+  "uniquePreview": "https://sololedger-mto4t47rr-sololedger1.vercel.app",
+  "environment": "preview",
+  "supabaseRef": "fzxqiqenqjzhlyxxpvhg",
+  "clientAndAliasVerifiedByExistingHelper": true,
+  "alias": {
+    "changed": true,
+    "previous": "dpl_9y5Tz6ncJa463sntbLWPCxuT4kBe",
+    "deployment": "dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e",
+    "sha": "9b297ebbb7089396745d2f58b35de7f4ea137501",
+    "production": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN"
+  },
+  "publicSmoke": {
+    "passed": 3,
+    "total": 3,
+    "originalAssertionsUnchanged": true,
+    "recordings": false,
+    "network": [
+      {
+        "allowedReads": 26,
+        "blockedMethods": 0,
+        "blockedOrigins": 2,
+        "blockedWebSockets": 0
+      },
+      {
+        "allowedReads": 13,
+        "blockedMethods": 0,
+        "blockedOrigins": 1,
+        "blockedWebSockets": 0
+      },
+      {
+        "allowedReads": 13,
+        "blockedMethods": 0,
+        "blockedOrigins": 1,
+        "blockedWebSockets": 0
+      }
+    ]
+  },
+  "permanentIntegrity": {
+    "revision": "ba24113c5e5794f3b42de317cd828a0383221d50",
+    "tree": "fb4561636fa5d8d8b2b097bb0d0dc8555726f30c",
+    "manifestHash": "8da59e72941c7954d901faa3e494dbe4d1ce51bfea704d3acb716873d89df31e",
+    "protectedFiles": 352,
+    "previousReference": "96c32748acf0136a47f7201566b87919c6812397",
+    "protectedPathSetPreserved": true,
+    "changedProductFiles": [
+      "src/app/page.tsx",
+      "src/components/AttachmentTransactionGroup.tsx",
+      "src/components/DashboardOverview.tsx",
+      "src/components/OverviewCards.tsx",
+      "src/components/ProfileSettings.tsx",
+      "src/components/PurchaseCategoryGuide.tsx",
+      "src/components/TransactionForm.tsx",
+      "src/components/TransactionTable.tsx",
+      "src/components/WithdrawalPanel.tsx"
+    ],
+    "validatorChanges": "Only three immutable pin values changed after separate GO; all comparisons, deny paths and migration locks unchanged",
+    "normalizationReceipt": "checkpoint-normalization.json",
+    "status": "PASS",
+    "candidateMechanismChecks": 37,
+    "registryEmpty": true
+  },
+  "reusedLocalVerification": {
+    "preparedSteps": 112,
+    "regressionSteps": 106,
+    "typeScript": "PASS",
+    "build": "PASS",
+    "lint": "Existing 31 errors and 2 warnings accepted by project manager"
+  },
+  "productionUnchanged": {
+    "commit": "2294a4cc29df9ef642266e43cde1c33bb6b5a476",
+    "deployment": "dpl_CMQ8QP9FqHAWNWGeDSm3p838eXVN",
+    "gitMainAndProjectMetadataVerified": true
+  },
+  "manualTaskApprovals": 2,
+  "extraExecutionApprovalQuestions": 0,
+  "scopeNotes": [
+    "Two previously approved KAN-70 test files explicitly included after scope clarification.",
+    "Production-only workflows and unrelated base tree differences excluded; old branches and commits preserved.",
+    "Vercel connector required an unavailable link_id; established CLI fallback used."
+  ],
+  "limitations": [
+    "Practical authenticated Staging acceptance remains.",
+    "Server secret values not inspected; public client configuration and environment-variable names verified.",
+    "No hosted DB/RPC write tests, DB changes, migrations, Jira changes or Production publication."
+  ]
+}

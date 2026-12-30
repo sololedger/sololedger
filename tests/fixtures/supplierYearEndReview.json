@@ -1,0 +1,745 @@
+[
+  {
+    "u": "a8d1e3f2-f8ed-4ff3-a7c3-e3cf6adcce8b",
+    "p": {
+      "action": "book",
+      "country": "SE",
+      "currency": "SEK",
+      "invoice_kind": "ordinary_expense",
+      "wholly_unpaid": true,
+      "delivered_in_year": true,
+      "not_previously_booked": true,
+      "not_credit_or_partial": true,
+      "fiscal_year": 2026,
+      "supplier_name": "Syntetisk leverantör",
+      "supplier_identity": "5561234567",
+      "invoice_number": "SYN-1eb0634a",
+      "invoice_date": "2026-12-10",
+      "received_date": "2026-12-15",
+      "gross_amount": 1250,
+      "vat_rate": 25,
+      "invoice_vat": 250,
+      "deduction": "full",
+      "expense_account": "6110",
+      "attachment_path": "a8d1e3f2-f8ed-4ff3-a7c3-e3cf6adcce8b/synthetic.pdf"
+    },
+    "plan": {
+      "date": "2026-12-31",
+      "input": {
+        "action": "book",
+        "country": "SE",
+        "currency": "SEK",
+        "vat_rate": 25,
+        "deduction": "full",
+        "fiscal_year": 2026,
+        "invoice_vat": 250,
+        "gross_amount": 1250,
+        "invoice_date": "2026-12-10",
+        "invoice_kind": "ordinary_expense",
+        "received_date": "2026-12-15",
+        "supplier_name": "Syntetisk leverantör",
+        "wholly_unpaid": true,
+        "invoice_number": "SYN-1eb0634a",
+        "attachment_path": "a8d1e3f2-f8ed-4ff3-a7c3-e3cf6adcce8b/synthetic.pdf",
+        "expense_account": "6110",
+        "delivered_in_year": true,
+        "supplier_identity": "5561234567",
+        "not_credit_or_partial": true,
+        "not_previously_booked": true
+      },
+      "action": "book",
+      "context": {
+        "events": [],
+        "journal": [],
+        "profile": {
+          "vat_status": "registered",
+          "vat_period_type": "year",
+          "vat_management_from": "2025-01-01",
+          "domestic_sales_vat_treatment": "taxable",
+          "default_deduction_entitlement": "full"
+        },
+        "user_id": "a8d1e3f2-f8ed-4ff3-a7c3-e3cf6adcce8b",
+        "vat_periods": [],
+        "closed_years": [],
+        "transactions": [],
+        "payment_account": {
+          "role": "business_payment_account",
+          "user_id": "a8d1e3f2-f8ed-4ff3-a7c3-e3cf6adcce8b",
+          "account_number": "1930"
+        },
+        "attachment_history": []
+      },
+      "invoice": {
+        "vat_rate": 25,
+        "deduction": "full",
+        "fiscal_year": 2026,
+        "invoice_vat": 250,
+        "gross_amount": 1250,
+        "invoice_date": "2026-12-10",
+        "received_date": "2026-12-15",
+        "supplier_name": "Syntetisk leverantör",
+        "deductible_vat": 250,
+        "invoice_number": "SYN-1eb0634a",
+        "attachment_path": "a8d1e3f2-f8ed-4ff3-a7c3-e3cf6adcce8b/synthetic.pdf",
+        "expense_account": "6110",
+        "supplier_identity": "5561234567"
+      },
+      "version": 1,
+      "contract": "supplier-year-end-review-v1",
+      "total_debit": 1250,
+      "journal_rows": [
+        {
+          "debit": 1000,
+          "credit": 0,
+          "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-1eb0634a",
+          "account_name": "Kontorsmaterial",
+          "account_number": "6110"
+        },
+        {
+          "debit": 0,
+          "credit": 1250,
+          "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-1eb0634a",
+          "account_name": "Leverantörsskulder",
+          "account_number": "2440"
+        },
+        {
+          "debit": 250,
+          "credit": 0,
+          "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-1eb0634a",
+          "account_name": "Debiterad ingående moms",
+          "account_number": "2641"
+        }
+      ],
+      "total_credit": 1250,
+      "original_ver_nr": null
+    }
+  },
+  {
+    "u": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+    "p": {
+      "action": "pay",
+      "invoice_id": "1258fe34-0176-4c87-8139-2f54a885bb73",
+      "payment_date": "2027-01-15",
+      "paid_amount": 1250
+    },
+    "plan": {
+      "date": "2027-01-15",
+      "input": {
+        "action": "pay",
+        "invoice_id": "1258fe34-0176-4c87-8139-2f54a885bb73",
+        "paid_amount": 1250,
+        "payment_date": "2027-01-15"
+      },
+      "action": "pay",
+      "context": {
+        "events": [
+          {
+            "id": "6b550193-6288-4c1c-bf91-9ea2def432f9",
+            "kind": "year_end",
+            "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+            "created_at": "2026-12-27T17:32:12.09391+00:00",
+            "event_date": "2026-12-31",
+            "invoice_id": "1258fe34-0176-4c87-8139-2f54a885bb73",
+            "request_key": "03fb2f9e-b847-486c-a4c9-c59dae368d57",
+            "transaction_id": "8e2e5b10-fc71-48cd-9670-851be701b3ad",
+            "request_payload": {
+              "action": "book",
+              "country": "SE",
+              "currency": "SEK",
+              "vat_rate": 25,
+              "deduction": "full",
+              "fiscal_year": 2026,
+              "invoice_vat": 250,
+              "request_key": "03fb2f9e-b847-486c-a4c9-c59dae368d57",
+              "gross_amount": 1250,
+              "invoice_date": "2026-12-10",
+              "invoice_kind": "ordinary_expense",
+              "received_date": "2026-12-15",
+              "supplier_name": "Syntetisk leverantör",
+              "wholly_unpaid": true,
+              "invoice_number": "SYN-765532b9",
+              "attachment_path": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7/synthetic.pdf",
+              "expense_account": "6110",
+              "delivered_in_year": true,
+              "supplier_identity": "5561234567",
+              "not_credit_or_partial": true,
+              "not_previously_booked": true
+            },
+            "reverses_event_id": null
+          }
+        ],
+        "journal": [
+          {
+            "id": "0d3fb2c9-ab9a-4352-bc0f-71eafc76ae46",
+            "date": "2026-12-31",
+            "debit": 250,
+            "credit": 0,
+            "ver_nr": 1,
+            "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-765532b9",
+            "account_number": "2641",
+            "transaction_id": "8e2e5b10-fc71-48cd-9670-851be701b3ad"
+          },
+          {
+            "id": "3bb75293-c10e-4058-9416-a48dc6596f62",
+            "date": "2026-12-31",
+            "debit": 1000,
+            "credit": 0,
+            "ver_nr": 1,
+            "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-765532b9",
+            "account_number": "6110",
+            "transaction_id": "8e2e5b10-fc71-48cd-9670-851be701b3ad"
+          },
+          {
+            "id": "d1aba637-7320-4684-83fa-6e334f7441f6",
+            "date": "2026-12-31",
+            "debit": 0,
+            "credit": 1250,
+            "ver_nr": 1,
+            "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-765532b9",
+            "account_number": "2440",
+            "transaction_id": "8e2e5b10-fc71-48cd-9670-851be701b3ad"
+          }
+        ],
+        "profile": {
+          "vat_status": "registered",
+          "vat_period_type": "year",
+          "vat_management_from": "2025-01-01",
+          "domestic_sales_vat_treatment": "taxable",
+          "default_deduction_entitlement": "full"
+        },
+        "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+        "vat_periods": [],
+        "closed_years": [],
+        "transactions": [
+          {
+            "id": "8e2e5b10-fc71-48cd-9670-851be701b3ad",
+            "date": "2026-12-31",
+            "type": "supplier_invoice",
+            "amount": 1250,
+            "booked": true,
+            "source": "supplier_invoice",
+            "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+            "file_url": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7/synthetic.pdf",
+            "vat_rate": 25,
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-765532b9",
+            "is_correction": false,
+            "is_periodized": false,
+            "corrects_ver_nr": null,
+            "import_batch_id": null,
+            "source_ver_number": null,
+            "source_ver_series": null,
+            "is_periodized_reversal": false,
+            "periodization_group_id": null,
+            "periodized_future_date": null
+          }
+        ],
+        "payment_account": {
+          "role": "business_payment_account",
+          "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+          "account_number": "1930"
+        },
+        "attachment_history": [
+          {
+            "id": 565,
+            "note": "Första bilagereferens registrerad.",
+            "path": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7/synthetic.pdf",
+            "action": "initial",
+            "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+            "actor_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+            "recorded_at": "2026-12-27T17:32:12.145396+00:00",
+            "original_path": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7/synthetic.pdf",
+            "previous_path": null,
+            "transaction_id": null,
+            "customer_invoice_id": null,
+            "supplier_invoice_id": "1258fe34-0176-4c87-8139-2f54a885bb73"
+          }
+        ]
+      },
+      "invoice": {
+        "id": "1258fe34-0176-4c87-8139-2f54a885bb73",
+        "status": "booked",
+        "user_id": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7",
+        "vat_rate": 25,
+        "deduction": "full",
+        "created_at": "2026-12-27T17:32:12.09391+00:00",
+        "fiscal_year": 2026,
+        "invoice_key": "syn-765532b9",
+        "invoice_vat": 250,
+        "gross_amount": 1250,
+        "invoice_date": "2026-12-10",
+        "received_date": "2026-12-15",
+        "supplier_name": "Syntetisk leverantör",
+        "deductible_vat": 250,
+        "invoice_number": "SYN-765532b9",
+        "attachment_path": "709a66c3-2935-4f5b-8ace-1d9dd5d2b7f7/synthetic.pdf",
+        "expense_account": "6110",
+        "supplier_identity": "5561234567",
+        "year_end_transaction_id": "8e2e5b10-fc71-48cd-9670-851be701b3ad"
+      },
+      "version": 1,
+      "contract": "supplier-year-end-review-v1",
+      "total_debit": 1250,
+      "journal_rows": [
+        {
+          "debit": 1250,
+          "credit": 0,
+          "description": "Betald bokslutsskuld: Syntetisk leverantör SYN-765532b9",
+          "account_name": "Leverantörsskulder",
+          "account_number": "2440"
+        },
+        {
+          "debit": 0,
+          "credit": 1250,
+          "description": "Betald bokslutsskuld: Syntetisk leverantör SYN-765532b9",
+          "account_name": "Företagskonto",
+          "account_number": "1930"
+        }
+      ],
+      "total_credit": 1250,
+      "original_ver_nr": null
+    }
+  },
+  {
+    "u": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+    "p": {
+      "action": "undo_payment",
+      "invoice_id": "3254f773-0235-4786-8fdd-e1dac1fd48b3",
+      "reason": "Syntetisk rättelse"
+    },
+    "plan": {
+      "date": "2027-01-15",
+      "input": {
+        "action": "undo_payment",
+        "reason": "Syntetisk rättelse",
+        "invoice_id": "3254f773-0235-4786-8fdd-e1dac1fd48b3"
+      },
+      "action": "undo_payment",
+      "context": {
+        "events": [
+          {
+            "id": "73a3dfc5-5462-421b-b518-27192bd54b76",
+            "kind": "payment",
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "created_at": "2026-12-27T17:32:17.093056+00:00",
+            "event_date": "2027-01-15",
+            "invoice_id": "3254f773-0235-4786-8fdd-e1dac1fd48b3",
+            "request_key": "dcbf0f0c-76ab-4a7b-b3bc-0922c4137fd7",
+            "transaction_id": "aec2c5ee-337d-4253-aaaf-a5b47b6f2255",
+            "request_payload": {
+              "action": "pay",
+              "invoice_id": "3254f773-0235-4786-8fdd-e1dac1fd48b3",
+              "paid_amount": 1250,
+              "request_key": "dcbf0f0c-76ab-4a7b-b3bc-0922c4137fd7",
+              "payment_date": "2027-01-15"
+            },
+            "reverses_event_id": null
+          },
+          {
+            "id": "8dd801ff-f964-4e2a-91bb-e72857de5d49",
+            "kind": "year_end",
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "created_at": "2026-12-27T17:32:16.907262+00:00",
+            "event_date": "2026-12-31",
+            "invoice_id": "3254f773-0235-4786-8fdd-e1dac1fd48b3",
+            "request_key": "f3b8dca3-95f8-460f-aa95-c82bb23a25f4",
+            "transaction_id": "57d12039-ed46-423c-8756-3b52ed48e0f9",
+            "request_payload": {
+              "action": "book",
+              "country": "SE",
+              "currency": "SEK",
+              "vat_rate": 25,
+              "deduction": "full",
+              "fiscal_year": 2026,
+              "invoice_vat": 250,
+              "request_key": "f3b8dca3-95f8-460f-aa95-c82bb23a25f4",
+              "gross_amount": 1250,
+              "invoice_date": "2026-12-10",
+              "invoice_kind": "ordinary_expense",
+              "received_date": "2026-12-15",
+              "supplier_name": "Syntetisk leverantör",
+              "wholly_unpaid": true,
+              "invoice_number": "SYN-e9ccc97c",
+              "attachment_path": "3a56665a-f2be-4b8f-a646-29f28ad10f7c/synthetic.pdf",
+              "expense_account": "6110",
+              "delivered_in_year": true,
+              "supplier_identity": "5561234567",
+              "not_credit_or_partial": true,
+              "not_previously_booked": true
+            },
+            "reverses_event_id": null
+          }
+        ],
+        "journal": [
+          {
+            "id": "20fa438e-645e-4f92-a071-208c3e899241",
+            "date": "2027-01-15",
+            "debit": 0,
+            "credit": 1250,
+            "ver_nr": 2,
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "description": "Betald bokslutsskuld: Syntetisk leverantör SYN-e9ccc97c",
+            "account_number": "1930",
+            "transaction_id": "aec2c5ee-337d-4253-aaaf-a5b47b6f2255"
+          },
+          {
+            "id": "5013e0a3-54c5-4b83-811c-991a6e981b16",
+            "date": "2027-01-15",
+            "debit": 1250,
+            "credit": 0,
+            "ver_nr": 2,
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "description": "Betald bokslutsskuld: Syntetisk leverantör SYN-e9ccc97c",
+            "account_number": "2440",
+            "transaction_id": "aec2c5ee-337d-4253-aaaf-a5b47b6f2255"
+          },
+          {
+            "id": "7cd1be2d-9172-4bfb-bd62-dc4abc2ec92c",
+            "date": "2026-12-31",
+            "debit": 0,
+            "credit": 1250,
+            "ver_nr": 1,
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-e9ccc97c",
+            "account_number": "2440",
+            "transaction_id": "57d12039-ed46-423c-8756-3b52ed48e0f9"
+          },
+          {
+            "id": "a8759d20-5e93-43de-9a9b-46753dc92f20",
+            "date": "2026-12-31",
+            "debit": 250,
+            "credit": 0,
+            "ver_nr": 1,
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-e9ccc97c",
+            "account_number": "2641",
+            "transaction_id": "57d12039-ed46-423c-8756-3b52ed48e0f9"
+          },
+          {
+            "id": "b8b10c80-e03b-40d4-990d-5f8a8247e975",
+            "date": "2026-12-31",
+            "debit": 1000,
+            "credit": 0,
+            "ver_nr": 1,
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-e9ccc97c",
+            "account_number": "6110",
+            "transaction_id": "57d12039-ed46-423c-8756-3b52ed48e0f9"
+          }
+        ],
+        "profile": {
+          "vat_status": "registered",
+          "vat_period_type": "year",
+          "vat_management_from": "2025-01-01",
+          "domestic_sales_vat_treatment": "taxable",
+          "default_deduction_entitlement": "full"
+        },
+        "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+        "vat_periods": [],
+        "closed_years": [],
+        "transactions": [
+          {
+            "id": "57d12039-ed46-423c-8756-3b52ed48e0f9",
+            "date": "2026-12-31",
+            "type": "supplier_invoice",
+            "amount": 1250,
+            "booked": true,
+            "source": "supplier_invoice",
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "file_url": "3a56665a-f2be-4b8f-a646-29f28ad10f7c/synthetic.pdf",
+            "vat_rate": 25,
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-e9ccc97c",
+            "is_correction": false,
+            "is_periodized": false,
+            "corrects_ver_nr": null,
+            "import_batch_id": null,
+            "source_ver_number": null,
+            "source_ver_series": null,
+            "is_periodized_reversal": false,
+            "periodization_group_id": null,
+            "periodized_future_date": null
+          },
+          {
+            "id": "aec2c5ee-337d-4253-aaaf-a5b47b6f2255",
+            "date": "2027-01-15",
+            "type": "supplier_invoice",
+            "amount": 1250,
+            "booked": true,
+            "source": "supplier_invoice",
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "file_url": "3a56665a-f2be-4b8f-a646-29f28ad10f7c/synthetic.pdf",
+            "vat_rate": 0,
+            "description": "Betald bokslutsskuld: Syntetisk leverantör SYN-e9ccc97c",
+            "is_correction": false,
+            "is_periodized": false,
+            "corrects_ver_nr": null,
+            "import_batch_id": null,
+            "source_ver_number": null,
+            "source_ver_series": null,
+            "is_periodized_reversal": false,
+            "periodization_group_id": null,
+            "periodized_future_date": null
+          }
+        ],
+        "payment_account": {
+          "role": "business_payment_account",
+          "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+          "account_number": "1930"
+        },
+        "attachment_history": [
+          {
+            "id": 574,
+            "note": "Första bilagereferens registrerad.",
+            "path": "3a56665a-f2be-4b8f-a646-29f28ad10f7c/synthetic.pdf",
+            "action": "initial",
+            "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "actor_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+            "recorded_at": "2026-12-27T17:32:16.96333+00:00",
+            "original_path": "3a56665a-f2be-4b8f-a646-29f28ad10f7c/synthetic.pdf",
+            "previous_path": null,
+            "transaction_id": null,
+            "customer_invoice_id": null,
+            "supplier_invoice_id": "3254f773-0235-4786-8fdd-e1dac1fd48b3"
+          }
+        ]
+      },
+      "invoice": {
+        "id": "3254f773-0235-4786-8fdd-e1dac1fd48b3",
+        "status": "paid",
+        "user_id": "3a56665a-f2be-4b8f-a646-29f28ad10f7c",
+        "vat_rate": 25,
+        "deduction": "full",
+        "created_at": "2026-12-27T17:32:16.907262+00:00",
+        "fiscal_year": 2026,
+        "invoice_key": "syn-e9ccc97c",
+        "invoice_vat": 250,
+        "gross_amount": 1250,
+        "invoice_date": "2026-12-10",
+        "received_date": "2026-12-15",
+        "supplier_name": "Syntetisk leverantör",
+        "deductible_vat": 250,
+        "invoice_number": "SYN-e9ccc97c",
+        "attachment_path": "3a56665a-f2be-4b8f-a646-29f28ad10f7c/synthetic.pdf",
+        "expense_account": "6110",
+        "supplier_identity": "5561234567",
+        "year_end_transaction_id": "57d12039-ed46-423c-8756-3b52ed48e0f9"
+      },
+      "version": 1,
+      "contract": "supplier-year-end-review-v1",
+      "total_debit": 1250,
+      "journal_rows": [
+        {
+          "debit": 1250,
+          "credit": 0,
+          "description": "Rättelse SYN-e9ccc97c: Syntetisk rättelse",
+          "account_name": "Företagskonto",
+          "account_number": "1930"
+        },
+        {
+          "debit": 0,
+          "credit": 1250,
+          "description": "Rättelse SYN-e9ccc97c: Syntetisk rättelse",
+          "account_name": "Leverantörsskulder",
+          "account_number": "2440"
+        }
+      ],
+      "total_credit": 1250,
+      "original_ver_nr": 2
+    }
+  },
+  {
+    "u": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+    "p": {
+      "action": "cancel",
+      "invoice_id": "1fdedc37-9367-4633-8dae-58ab0aa515e2",
+      "reason": "Syntetisk rättelse"
+    },
+    "plan": {
+      "date": "2026-12-31",
+      "input": {
+        "action": "cancel",
+        "reason": "Syntetisk rättelse",
+        "invoice_id": "1fdedc37-9367-4633-8dae-58ab0aa515e2"
+      },
+      "action": "cancel",
+      "context": {
+        "events": [
+          {
+            "id": "f917a152-dbab-4bea-a82a-82c6b90f871d",
+            "kind": "year_end",
+            "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+            "created_at": "2026-12-27T17:32:22.587947+00:00",
+            "event_date": "2026-12-31",
+            "invoice_id": "1fdedc37-9367-4633-8dae-58ab0aa515e2",
+            "request_key": "c3aebe57-366a-4b3b-80f4-a98eccbfea2b",
+            "transaction_id": "8148b69f-3c46-42a4-a57d-bd87bc0a2c69",
+            "request_payload": {
+              "action": "book",
+              "country": "SE",
+              "currency": "SEK",
+              "vat_rate": 25,
+              "deduction": "full",
+              "fiscal_year": 2026,
+              "invoice_vat": 250,
+              "request_key": "c3aebe57-366a-4b3b-80f4-a98eccbfea2b",
+              "gross_amount": 1250,
+              "invoice_date": "2026-12-10",
+              "invoice_kind": "ordinary_expense",
+              "received_date": "2026-12-15",
+              "supplier_name": "Syntetisk leverantör",
+              "wholly_unpaid": true,
+              "invoice_number": "SYN-b8104d38",
+              "attachment_path": "abd55cfa-de38-4e56-b522-a65b4f2461f8/synthetic.pdf",
+              "expense_account": "6110",
+              "delivered_in_year": true,
+              "supplier_identity": "5561234567",
+              "not_credit_or_partial": true,
+              "not_previously_booked": true
+            },
+            "reverses_event_id": null
+          }
+        ],
+        "journal": [
+          {
+            "id": "2a13c383-7164-4f27-9876-c4b9ccda6c10",
+            "date": "2026-12-31",
+            "debit": 1000,
+            "credit": 0,
+            "ver_nr": 1,
+            "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-b8104d38",
+            "account_number": "6110",
+            "transaction_id": "8148b69f-3c46-42a4-a57d-bd87bc0a2c69"
+          },
+          {
+            "id": "2fe9091f-9c4a-4af2-8f2a-987344563b07",
+            "date": "2026-12-31",
+            "debit": 250,
+            "credit": 0,
+            "ver_nr": 1,
+            "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-b8104d38",
+            "account_number": "2641",
+            "transaction_id": "8148b69f-3c46-42a4-a57d-bd87bc0a2c69"
+          },
+          {
+            "id": "aa80c649-eb82-4029-af1a-1ecac11da0ea",
+            "date": "2026-12-31",
+            "debit": 0,
+            "credit": 1250,
+            "ver_nr": 1,
+            "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-b8104d38",
+            "account_number": "2440",
+            "transaction_id": "8148b69f-3c46-42a4-a57d-bd87bc0a2c69"
+          }
+        ],
+        "profile": {
+          "vat_status": "registered",
+          "vat_period_type": "year",
+          "vat_management_from": "2025-01-01",
+          "domestic_sales_vat_treatment": "taxable",
+          "default_deduction_entitlement": "full"
+        },
+        "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+        "vat_periods": [],
+        "closed_years": [],
+        "transactions": [
+          {
+            "id": "8148b69f-3c46-42a4-a57d-bd87bc0a2c69",
+            "date": "2026-12-31",
+            "type": "supplier_invoice",
+            "amount": 1250,
+            "booked": true,
+            "source": "supplier_invoice",
+            "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+            "file_url": "abd55cfa-de38-4e56-b522-a65b4f2461f8/synthetic.pdf",
+            "vat_rate": 25,
+            "description": "Leverantörsskuld vid bokslut: Syntetisk leverantör SYN-b8104d38",
+            "is_correction": false,
+            "is_periodized": false,
+            "corrects_ver_nr": null,
+            "import_batch_id": null,
+            "source_ver_number": null,
+            "source_ver_series": null,
+            "is_periodized_reversal": false,
+            "periodization_group_id": null,
+            "periodized_future_date": null
+          }
+        ],
+        "payment_account": {
+          "role": "business_payment_account",
+          "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+          "account_number": "1930"
+        },
+        "attachment_history": [
+          {
+            "id": 586,
+            "note": "Första bilagereferens registrerad.",
+            "path": "abd55cfa-de38-4e56-b522-a65b4f2461f8/synthetic.pdf",
+            "action": "initial",
+            "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+            "actor_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+            "recorded_at": "2026-12-27T17:32:22.641041+00:00",
+            "original_path": "abd55cfa-de38-4e56-b522-a65b4f2461f8/synthetic.pdf",
+            "previous_path": null,
+            "transaction_id": null,
+            "customer_invoice_id": null,
+            "supplier_invoice_id": "1fdedc37-9367-4633-8dae-58ab0aa515e2"
+          }
+        ]
+      },
+      "invoice": {
+        "id": "1fdedc37-9367-4633-8dae-58ab0aa515e2",
+        "status": "booked",
+        "user_id": "abd55cfa-de38-4e56-b522-a65b4f2461f8",
+        "vat_rate": 25,
+        "deduction": "full",
+        "created_at": "2026-12-27T17:32:22.587947+00:00",
+        "fiscal_year": 2026,
+        "invoice_key": "syn-b8104d38",
+        "invoice_vat": 250,
+        "gross_amount": 1250,
+        "invoice_date": "2026-12-10",
+        "received_date": "2026-12-15",
+        "supplier_name": "Syntetisk leverantör",
+        "deductible_vat": 250,
+        "invoice_number": "SYN-b8104d38",
+        "attachment_path": "abd55cfa-de38-4e56-b522-a65b4f2461f8/synthetic.pdf",
+        "expense_account": "6110",
+        "supplier_identity": "5561234567",
+        "year_end_transaction_id": "8148b69f-3c46-42a4-a57d-bd87bc0a2c69"
+      },
+      "version": 1,
+      "contract": "supplier-year-end-review-v1",
+      "total_debit": 1250,
+      "journal_rows": [
+        {
+          "debit": 0,
+          "credit": 1000,
+          "description": "Rättelse SYN-b8104d38: Syntetisk rättelse",
+          "account_name": "Kontorsmaterial",
+          "account_number": "6110"
+        },
+        {
+          "debit": 0,
+          "credit": 250,
+          "description": "Rättelse SYN-b8104d38: Syntetisk rättelse",
+          "account_name": "Debiterad ingående moms",
+          "account_number": "2641"
+        },
+        {
+          "debit": 1250,
+          "credit": 0,
+          "description": "Rättelse SYN-b8104d38: Syntetisk rättelse",
+          "account_name": "Leverantörsskulder",
+          "account_number": "2440"
+        }
+      ],
+      "total_credit": 1250,
+      "original_ver_nr": 1
+    }
+  }
+]

@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {yearCloseDateBlockReason} from '../src/lib/yearCloseDate.ts'
-// Bind the actual page handler, preserving its error rendering without network.
-const page=readFileSync('src/app/page.tsx','utf8')
-const body=page.slice(page.indexOf('  async function handleLockYear()'),page.indexOf('  async function handleFavorite(')).replace('catch (err: any)','catch (err)')
-assert(body.includes('await closeYear(selectedYear)'))
+import ts from 'typescript'
+import {build} from 'esbuild'
+import {chromium,expect} from '@playwright/test'
+import {correctionYearClient} from '../tests/fixtures/correctionYear.mjs'
+// Current approved year-lock path: confirmation -> durable server receipt -> recovery notice.
+const source=readFileSync('src/app/page.tsx','utf8'),tree=ts.createSourceFile('page.tsx',source,99,true,4),handlers=[]
+function visit(n){if(ts.isFunctionDeclaration(n)&&['handleLockYear','runCorrectionYear'].includes(n.name?.text))handlers.push(n.getText(tree));ts.forEachChild(n,visit)}visit(tree);assert.equal(handlers.length,2)
 const message='Du behöver låsa 2024 först. Bokföringsåret 2024 är fortfarande öppet och behöver avslutas innan du kan låsa 2025.'
-const alerts=[];let changed=false
-const run=new Function('selectedYear','yearCloseDateBlockReason','confirm','closeYear','setIsYearLocked','refreshData','alert',body+'; return handleLockYear;')
-await run(2025,yearCloseDateBlockReason,()=>true,async()=>{throw Error(message)},()=>{changed=true},async()=>{changed=true},m=>alerts.push(m))()
-assert.deepEqual(alerts,['Fel vid låsning: '+message]);assert.equal(changed,false)
-console.log('PASS KAN122: actual year-close handler displays chronological server rejection without marking the year locked')
+const owner='00000000-0122-4000-8000-000000000001',calls=[],external=[],errors=[]
+const app=`import React,{useState}from'react';import{createRoot}from'react-dom/client';import{useCorrectionYearAttempt}from'./src/hooks/useCorrectionYearAttempt';import{beginProfileContext,acceptProfileContext,requireProfileContext}from'./src/lib/profileContext';import{useConfirmation}from'./src/hooks/useConfirmation';import ConfirmationDialog from'./src/components/ConfirmationDialog';import Recovery from'./src/components/CorrectionYearRecovery';import{yearCloseDateBlockReason}from'./src/lib/yearCloseDate';
+window.fx={owner:'${owner}',refreshes:0};function App(){useState(()=>acceptProfileContext(beginProfileContext('${owner}'),'${owner}'));const correctionYear=useCorrectionYearAttempt('${owner}',true),confirmation=useConfirmation('${owner}'),selectedYear=2025,economicAction={current:{busy:false}};const[pageResult,setPageResult]=useState(null),[locked,setIsYearLocked]=useState(false);const showResult=(message)=>setPageResult(message);const refreshDataWithStatus=async()=>{window.fx.refreshes++;return{ok:true}};
+${handlers.join('\n')}
+return <><button disabled={correctionYear.blocked||correctionYear.busy} onClick={handleLockYear}>Lås år</button><output data-locked>{String(locked)}</output>{pageResult&&<p role="alert">{pageResult}</p>}<Recovery controller={correctionYear}/><ConfirmationDialog controller={confirmation}/></>};createRoot(document.getElementById('root')).render(<App/>);`
+const bundle=await build({stdin:{contents:app,loader:'tsx',resolveDir:process.cwd()},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',plugins:[{name:'synthetic-year-lock',setup(b){b.onResolve({filter:/supabaseClient$/},()=>({path:'sdk',namespace:'offline'}));b.onLoad({filter:/.*/,namespace:'offline'},()=>({contents:correctionYearClient,loader:'js'}))}}]})
+const browser=await chromium.launch()
+try{const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));await page.exposeBinding('synthetic3fRead',()=>{throw Error('Unexpected read')});await page.exposeBinding('synthetic3fRpc',(_,{name,args,owner:actor})=>{assert.equal(actor,owner);if(name==='get_correction_year_protocol_kan153')return{data:'kan153-correction-year-v2',error:null};assert.equal(name,'perform_correction_year_attempt_kan153');assert.deepEqual(args.p_target,{kind:'yearLock',year:2025});calls.push({name,args});return{data:{success:false,outcome:'rejected',message,attempt_protocol:'kan153-correction-year-v2',attempt_user:actor,attempt_key:args.p_key,attempt_action:'yearLock',attempt_target:args.p_target,attempt_closed:true,attempt_legacy:false},error:null}});await page.route('**/*',r=>{if(r.request().url()==='https://kan122.synthetic.invalid/')return r.fulfill({contentType:'text/html',body:'<div id="root"></div><script>'+bundle.outputFiles[0].text.replaceAll('</script','<\\/script')+'</script>'});external.push(r.request().url());return r.abort()});await page.goto('https://kan122.synthetic.invalid/');await page.getByRole('button',{name:'Lås år',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Lås bokföringsår 2025'});await expect(dialog).toBeVisible();assert.equal(calls.length,0);await dialog.getByRole('button',{name:'Lås bokföringsår 2025',exact:true}).click();await expect(page.getByRole('region',{name:'Rättelser och årslås'})).toContainText(message);await expect(page.locator('[data-locked]')).toHaveText('false');assert.equal(await page.evaluate(()=>window.fx.refreshes),0);assert.equal(calls.length,1);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS KAN122: actual confirmation, page handler, durable year-lock service/receipt and recovery notice preserve chronological rejection; no locked state or success refresh')}
+finally{await browser.close()}

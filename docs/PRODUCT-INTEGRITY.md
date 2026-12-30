@@ -1,23 +1,30 @@
+# Aktuell permanent integritetsreferens – KAN-153 9F.6
+
+Exakt övergångsförslag 3adc659ace6107ad166361979067193bb6d45f79f77387ed7a0dbafa6887aaaf uttryckligen godkänt av projektledaren. Ny produktcheckpoint `66e0434b2dd85959aafdb8e81ef739f6161da630`, träd `5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc`, manifest `eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f`, **446 skyddade filer och 99 aktiva migrationer**. Samtliga tidigare 445 skyddade sökvägar och KAN-122/124/145-lås bevaras. Enbart godkänd exakt CR-komplettering har tillkommit; V3:s append-regel och validerings-/godkännandelogik är oförändrade. Inget kandidatgodkännande har skapats; register ska förbli exakt tomt. [9F.6-underlag](reviews/KAN-153-9F6/README.md).
+
+Följande tidigare fasta referens och underlag bevaras som historik.
+
 # Produktintegritet – godkänd referens och tillfälliga kandidater
 
-## Permanent referens
+## Historisk permanent referens – KAN-153 9E
 
-Projektledaren godkände KAN-152:s hela lokala slutverifiering (113/113 plansteg och tidigare visuella acceptanser) och gav separat GO i 9C för lokal produktcheckpoint och permanent referensövergång. Referensen nedan är den godkända lokala produktcheckpointen. Ingen Staging-/Production-publicering ingår i 9C.
+Projektledaren slutgodkände hela 9D (140/140 ordinarie prov, hela KAN-141, TypeScript, full produktionsbuild och skrivskyddsprov) och gav uttryckligt GO för lokal produktcheckpoint och separat permanent referensövergång. Lint kvarstår som accepterad FAIL: 43 historiska fel/118 varningar. Detta är en lokal referens, ingen publicering.
 
-- Produktcheckpoint: `74af580db7f8367848c71a8c220d64c52e65fc0c`.
-- Git-träd: `cf36e813d4daf649884e421e1551a21d632f18cb`.
-- Manifest-SHA-256: `c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3`.
-- 358 basfiler. Alla tidigare 352 sökvägar och sex godkända nya produktfiler ingår; ändrad CSS och paketkonfiguration omfattas. KAN-122/124/145:s migrationslås bevaras.
+- Produktcheckpoint: `08976d7ebecb11ab983defe2b76c6b046ddb9d22`.
+- Git-träd: `ad2551b049692707eb4184a3522892683de4ba64`.
+- Manifest-SHA-256: `2aad455ddd0b6207768815e97ad821c77e66a0739f3de2aa771a6b02ac47a81e`.
+- **445 skyddade filer**: samtliga tidigare 358 sökvägar plus exakt 87 godkända nya filer. 98 aktiva migrationer, inklusive samtliga 21 KAN-153 i godkänd ordning.
+- Kandidat före checkpoint: `bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee`. Detta historiska godkännande är återkallat och gäller inte den nya referensen. Registret ska förbli exakt tomt.
 
-Föregående fasta referens `ba24113c5e5794f3b42de317cd828a0383221d50` redovisas i [KAN-114/KAN-106 2A](reviews/KAN-114-106-2A/README.md). Den äldre referensen `96c32748acf0136a47f7201566b87919c6812397` bevaras i [KAN-141 C](reviews/KAN-141-C/README.md). [KAN-152 9C](reviews/KAN-152-9C/README.md) redovisar den nya övergången och Staging-beredningen.
+Alla produkt-/SQL-/Edge-arbetsbytes är bevarade; 29 exakta Git-attribut bevarar 21 migrationers och åtta ytterligare filers granskade råbytes. Andra CRLF→LF-normaliseringar verifieras mot råkopior och identiskt exekverbart program. Alla KAN-122/124/145-lås är oförändrade. Fasta fyra referensvärden och motsvarande syntetiska testpinnar uppdateras efter verifierad produktcommit; ingen godkännande-/valideringslogik ändras. [Checkpoint, prov och begränsningar](reviews/KAN-153-9E/README.md).
 
-Godkänt kandidatmanifest före checkpoint var `9e43cf7018b5e661a2c95a1ff5bb394eccb280263b5372e2d800456f8b459fa2`. Befintlig Git-normalisering av radslut och rent kosmetiska EOF-/Markdown-fynd hanterades med bevarade råkopior och innehålls-/testprogramjämförelse. Historiska kandidathashar beskriver dåvarande arbetsbytes och får inte användas som nya godkännanden efter övergången. Gamla godkännanden nekas både med tomt register och, i isolerade prov, efter simulerad återinföring mot den nya referensen. Inget riktigt kandidatgodkännande sparades i 9C.
+Tidigare fast referens `74af580db7f8367848c71a8c220d64c52e65fc0c`, träd `cf36e813d4daf649884e421e1551a21d632f18cb`, manifest `c192babd42a35797a7b71821e2589502d408e113906349340a1ff41de094f3d3` och 358 filer bevaras i [KAN-152 9C](reviews/KAN-152-9C/README.md). Äldre referenser/övergångar finns i [KAN-114/KAN-106 2A](reviews/KAN-114-106-2A/README.md) och [KAN-141 C](reviews/KAN-141-C/README.md). Historiska kandidatfiler förnyas inte och är inga aktuella godkännanden.
 
 Sökvägsomfattningen är oförändrad: `src`, `supabase`, `package.json`,
 `package-lock.json`, `next.config.ts/js/mjs`, `tsconfig.json`,
 `eslint.config.mjs`, `.gitignore`. Ändrat/saknat innehåll och okända skyddade
 sökvägar nekas. Kända rena LF→CRLF-varianter av basfiler accepteras fortfarande;
-blandade radslut och ensamt CR nekas. KAN-145-migrationen kräver alltid exakta
+avvikande blandade radslut och ensamt CR nekas. Exakta Git-bytes accepteras även när den uttryckligen godkända basfilen har blandade radslut. KAN-145-migrationen kräver alltid exakta
 LF-bytes. KAN-122/124:s separata hashskydd och KAN-145:s obligatoriska
 sökväg/hash kvarstår. Ingen migration har ändrats eller körts i steg C.
 
@@ -142,6 +149,61 @@ Granskad kontrollkod och projektledarens separata beslut är fortfarande
 förtroendegrunden. En lokal hashkontroll är ingen extern signaturtjänst eller
 kontinuerlig filövervakning. Kontrollera samma bundna bytes före och efter körning;
 en ny kontroll-/test-/produktändring kräver nytt manifest och nytt godkännande.
+
+## Manifestversion 3 – KAN-153 9B, lokal mekanism
+
+V3 utökar samma kontroll, uttryckliga `--candidate`-ingång och godkännanderegister.
+Ingen verklig kandidat har godkänts i 9B. V1/V2 behåller sina tidigare
+sökvägsgränser; SQL/Edge kan bara anges i V3. Fasta revisioner, träd,
+manifesthash, basfilantal och KAN-122/124/145-lås är oförändrade. Ordinarie
+kontroll ska fortfarande neka den ändrade KAN-153-arbetskopian.
+
+V3 behåller V2:s `files` (operation/path/beforeSha256/afterSha256), hela
+`supportFiles`-inventeringen och samma godkännandefönster på högst 24 timmar.
+Den lägger till följande obligatoriska fält:
+
+- `integrityTree`: den fasta referensens exakta Git-träd.
+- `integrityManifestSha256`: den fasta referensens manifesthash.
+- `baseTree`: exakt träd för `baseRevision`, kontrollerat via Git. Basrevisionen
+  måste fortfarande vara ett fullständigt commit-ID, aldrig HEAD/tagg/träd/blob.
+- `migrationOrder`: **hela aktiva migrationsinventeringen**, inklusive fasta
+  basfiler och obligatorisk KAN-145-fil, i stigande filnamns-/versionsordning.
+  Varje post är exakt `{ "path": "supabase/migrations/<version>_<namn>.sql",
+  "sha256": "rå SHA-256" }`. Även oförändrade migrationers radslut binds här.
+
+SQL stöds endast som nya filer med `operation:add` under `supabase/migrations`,
+14-siffrig unik version och namn med gemener/siffror/understreck. Alla nya
+versioner måste ligga efter sista migrationsversionen i både den fasta basen,
+arbetsbasen och obligatoriska migrationslåset. Befintliga migrationer får inte
+listas som ändringar eller ersättas. Historiska arkiv/baselines, SQL utanför
+den aktiva migrationskatalogen och Supabase-konfiguration får ingen ny rätt.
+
+Edge stöds som uttryckliga `modify`/`add` av `.ts`-filer under en namngiven
+`supabase/functions/<funktion>/` med kanonisk sökväg. Ändringsförehash ska matcha
+båda Git-baserna; tillägg ska saknas i båda. Efterhashar är alltid råbytes.
+Alla listade V3-filer måste finnas i arbetsinventeringen. Borttagning/omdöpning
+stöds inte. Olistade ändringar och tillägg nekas med samma strikta filkontroll.
+Migrations-/Edge-källor inventeras nu även när Git-ignore skulle dölja dem;
+genererat CLI-tillstånd under `supabase/.temp/` omfattas inte av det tillägget.
+
+V3 kräver dessutom bindning till
+`scripts/test-product-server-candidate-integrity.mjs`. Samma regelbundna
+filläsning nekar länkar/junctions, skiftlägesalias och alternativa dataströmmar.
+Kontrollen skriver inget register och skapar inga godkännanden. Manipulation,
+saknade filer, ändrade radslut, fel ordning, utgångna och återkallade
+godkännanden provas med syntetiska manifest:
+
+```text
+node scripts/test-product-candidate-integrity.mjs
+node scripts/test-product-server-candidate-integrity.mjs
+```
+
+Kontrollera bundna bytes före och efter en framtida godkänd körning. Det finns
+ingen kontinuerlig övervakning eller extern signaturtjänst. Hashbindning är
+aldrig granskning av SQL/Edge-beteende, migrationsinstallation, distributions-
+kompatibilitet eller tillstånd att köra stödskript. Dessa kräver separata GO.
+9B ger ingen permanent referensövergång, kandidatfrysning eller slutregression.
+[9B:s bevis och avgränsningar](reviews/KAN-153-9B/README.md).
 
 ## KAN-141:s verifieringsgräns
 

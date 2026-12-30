@@ -128,7 +128,7 @@ try {
     await page.screenshot({ path: `test-results/history-presentation/${viewport.width}-group.png`, fullPage: true })
     await search.fill('Adobe')
     await expect(group).toHaveCount(0)
-    await expect(page.getByRole('status')).toContainText('sökning och filtrering')
+    await expect(page.getByRole('status').filter({hasText:'Gruppering pausad'})).toContainText('sökning och filtrering')
     assert.equal(await page.evaluate(() => window.verifyOriginal()), true)
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true)
     assert.deepEqual(errors, [])

@@ -172,7 +172,7 @@ function reportGuards(dateValid = true) {
     reportPeriodId: vat.state.setReportPeriodId, reportContextKey: vat.state.setReportContextKey,
     lifecycleCanCloseSelectedPeriod: true, lifecycleCanDeclareSelectedPeriod: true,
     reportNeedsReview: false, declarationSubmittedOnIsValid: true, declarationDateField: { valid: dateValid },
-    closing: false, declaring: false, periodsLoading: false,
+    vatReview: {blocked:false}, closing: false, declaring: false, periodsLoading: false,
   })
   return JSON.parse(JSON.stringify(result))
 }

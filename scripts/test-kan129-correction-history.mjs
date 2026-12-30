@@ -13,7 +13,7 @@ window.mount=(owner='owner-a',mode='cross',locked=true)=>{
  window.mode=mode;window.owner=owner;window.reads=[];window.calls=[];
  const original={id:owner+'-original',user_id:owner,date:'2025-04-15',description:'Syntetiskt original',booked:true,source:'manual',type:'cost',amount:1000,vat_rate:0,file_url:owner+'/original.pdf'};
  const correction={id:owner+'-correction',user_id:owner,date:mode==='same'?'2025-11-02':'2026-11-02',description:'Syntetisk rättelse',is_correction:true,corrects_ver_nr:3,booked:true,source:'manual',amount:1000};
- const txs=mode==='same'?[original,correction]:[original];
+ const txs=mode==='same'?[original,correction]:mode==='group'?[original,{...original,id:owner+'-peer',description:'Annat original med samma bilaga'}]:[original];
  const journalMap=Object.fromEntries(txs.map((t,i)=>[t.id,[{id:t.id+'-journal',user_id:owner,transaction_id:t.id,ver_nr:i===0?3:4,account_number:'1930',debit:1000,credit:0}]]));
  const snapshot=JSON.stringify({txs,journalMap});txs.forEach(Object.freeze);Object.values(journalMap).forEach(rows=>{rows.forEach(Object.freeze);Object.freeze(rows)});Object.freeze(txs);Object.freeze(journalMap);
  window.unchanged=()=>snapshot===JSON.stringify({txs,journalMap});
@@ -56,7 +56,7 @@ try {
         await expect(originalRow().getByRole('alert')).toContainText('Rättelsehistoriken kunde inte verifieras')
         await expect(visible(link)).toHaveCount(0)
       } else if (mode === 'none') {
-        await expect(originalRow().getByRole('status')).toHaveCount(0)
+        await expect(originalRow().getByText('Kontrollerar rättelsehistorik…', { exact: true })).toHaveCount(0)
         await expect(originalRow().getByTestId('correction-history')).toHaveCount(0)
         await expect(originalRow().getByRole('alert')).toHaveCount(0)
       } else {
@@ -106,20 +106,47 @@ try {
     // Owner/year-scope change hides stale metadata immediately and ignores late replies.
     await page.evaluate(() => window.mount('owner-a', 'delay', true))
     await expect.poll(() => page.evaluate(() => !!window.release)).toBe(true)
-    await expect(originalRow().getByRole('status')).toContainText('Kontrollerar rättelsehistorik')
+    await expect(originalRow().getByText('Kontrollerar rättelsehistorik…', { exact: true })).toContainText('Kontrollerar rättelsehistorik')
     await page.evaluate(() => window.mount('owner-b', 'none', true))
-    await expect(originalRow().getByRole('status')).toHaveCount(0)
+    await expect(originalRow().getByText('Kontrollerar rättelsehistorik…', { exact: true })).toHaveCount(0)
     await page.evaluate(() => window.release())
     await expect(visible(link)).toHaveCount(0)
     await expect(originalRow().getByRole('alert')).toHaveCount(0)
     checks++
-    // Metadata must not alter the existing action policy even for an unlocked original.
+    // 5U.3: verified cross-year correction narrows only the correction UI action.
     await page.evaluate(() => window.mount('owner-a', 'cross', false))
     await expect(visible(link)).toBeVisible()
-    await expect(originalRow().getByRole('button', { name: /^✎/ })).toBeVisible()
+    await expect(originalRow().getByRole('button', { name: 'Hantera bilaga', exact: true })).toBeVisible()
+    await expect(originalRow().getByRole('button', { name: 'Korrigera', exact: true })).toBeDisabled()
+    await expect(originalRow()).toContainText('Redan rättad genom VER-4')
     await expect(visible('Syntetiskt original')).toHaveClass(/line-through/)
     assert.equal(await page.evaluate(() => window.unchanged()), true)
     await page.screenshot({ path: path.join(dir, `cross-year-${width}.png`), fullPage: true })
+    for (const mode of ['none', 'fail', 'journal-fail', 'foreign']) {
+      await page.evaluate(mode => window.mount('owner-a', mode, false), mode)
+      const button = originalRow().getByRole('button', { name: 'Korrigera', exact: true })
+      if (mode === 'none') await expect(button).toBeEnabled()
+      else { await expect(button).toBeDisabled(); await expect(originalRow()).toContainText('Rättelsehistoriken kunde inte verifieras') }
+      assert(!(await page.evaluate(() => window.calls)).includes('correct'))
+      checks++
+    }
+    await page.evaluate(() => { window.release = null; window.mount('owner-a', 'delay', false) })
+    await expect.poll(() => page.evaluate(() => typeof window.release)).toBe('function')
+    await expect(originalRow().getByRole('button', { name: 'Korrigera', exact: true })).toBeDisabled()
+    await expect(originalRow()).toContainText('Vänta tills kontrollen är klar')
+    await page.evaluate(() => window.release())
+    await expect(originalRow()).toContainText('Redan rättad genom VER-4')
+    checks++
+    await page.evaluate(() => window.mount('owner-a', 'group', false))
+    const grouping = page.getByRole('switch', { name: 'Gruppera gemensamma underlag', exact: true })
+    if (await grouping.getAttribute('aria-checked') === 'false') await grouping.click()
+    await page.getByRole('button', { name: 'Visa verifikationer', exact: true }).filter({ visible: true }).click()
+    const grouped = page.getByRole('article', { name: 'VER-3', exact: true }).filter({ visible: true })
+    await expect(grouped.getByRole('button', { name: 'Korrigera', exact: true })).toBeDisabled()
+    await expect(grouped).toContainText('Redan rättad genom VER-4')
+    await expect(page.getByRole('article', { name: 'VER-4', exact: true }).filter({ visible: true }).getByRole('button', { name: 'Korrigera', exact: true })).toBeEnabled()
+    assert.equal(await page.evaluate(() => window.unchanged()), true)
+    checks++
     assert.deepEqual(errors, []); checks++; await page.close()
   }
   console.log(JSON.stringify({ status: 'PASS', checks, network: 'blocked', evidence: dir }))

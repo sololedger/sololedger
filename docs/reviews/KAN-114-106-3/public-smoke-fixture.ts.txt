@@ -1,0 +1,20 @@
+import { test as base, expect } from '@playwright/test'
+import fs from 'node:fs'
+const origin='https://sololedger.vercel.app'
+export { expect }
+export const test=base.extend({context:async({browser},use)=>{
+ const context=await browser.newContext({baseURL:origin})
+ const audit={allowedReads:0,blockedMethods:0,blockedOrigins:0,blockedWebSockets:0}
+ await context.routeWebSocket('**/*',socket=>{audit.blockedWebSockets++;socket.close()})
+ await context.route('**/*',async route=>{
+  const request=route.request()
+  if(new URL(request.url()).origin!==origin){audit.blockedOrigins++;return route.abort()}
+  if(!['GET','HEAD'].includes(request.method())){audit.blockedMethods++;return route.abort()}
+  audit.allowedReads++
+  return route.continue()
+ })
+ try{await use(context)}finally{
+  await context.close()
+  fs.appendFileSync('docs/reviews/KAN-114-106-3/public-smoke-network.jsonl',JSON.stringify(audit)+'\n')
+ }
+}})

@@ -1,0 +1,53 @@
+{
+  "status": "PASS within local targeted scope; awaiting owner visual acceptance",
+  "identity": {
+    "oid": "111848",
+    "port": 5432,
+    "user": "postgres",
+    "major": 17,
+    "marker": "KAN153 5D disposable synthetic only 9eb8acbc-97ac-4832-bf56-fbae9ad00e6d",
+    "address": "127.0.0.1",
+    "database": "sololedger_kan153_5d_20261223_9eb8acbc",
+    "subscriptions": 0,
+    "foreignServers": 0,
+    "url": "http://127.0.0.1:3200/",
+    "initialOwner": "54a5e2d2-7b61-4b25-af96-bfabca1bf175",
+    "htmlSha256": "cbc24acd462b8f0ad841a76140b965d290178c03c9f788f85c8b9ae60dacb881",
+    "real": "Product panel, status component/confirmation/storage/profile and actual isolated SQL",
+    "simulated": "Auth, SDK transport and shell; other write flows unavailable",
+    "adminActivation": false
+  },
+  "refs": {
+    "server": "coverage/kan153-8C/server-9ca486f9-915a-4d18-b101-52a0e754eb40/result.json",
+    "concurrency": "coverage/kan153-8C/concurrency-b68ec113-375f-4997-9843-21fb1e183aa5/result.json",
+    "integration": "coverage/kan153-8C/integration-1f3187db-96e4-41eb-af50-120ad1dfe310/result.json",
+    "model": "coverage/kan153-8C/model-569e418b-ca5a-4d48-bb09-3b5ab77da751/result.json",
+    "browser": "coverage/kan153-8C/browser-cad4833e-e5bc-40ae-87d4-3584191f1169/result.json",
+    "recovery": "coverage/kan153-8C/recovery-browser-effef20a-fe2b-41b6-84d7-291fa2c161ed/result.json",
+    "static": "coverage/kan153-8C/static-76228003-a5cf-42a9-b5a6-c161e84f76f7/result.json",
+    "preservation": "coverage/kan153-8C/preservation-849fc116-5b10-447f-99de-632cedc809cb/result.json"
+  },
+  "fileBindings": {
+    "supabase/migrations/20261228230316_kan153_fixed_asset_status.sql": "f0d269db76827b740143a11e0811dcf559990102eb32b8008a0cf29cb6d79a2d",
+    "supabase/migrations/20261228231525_kan153_asset_status_profile_context.sql": "f80961394433c5ad078e6597b47b2d708fb46c0d850f0f527256660e38e0ddcb",
+    "src/lib/fixedAssetStatus.ts": "f0616f7137253cdf539417caeee88c61d87f89d87ec42190fafc19e306ddc0ff",
+    "src/lib/fixedAssetStatusService.ts": "076e9bd10e1ebdbc017e5ea8c839a9a694d3a9ddc64bec02342a139c9c080b59",
+    "src/hooks/useFixedAssetStatus.ts": "aaa6ab59907785dc6902d2de0818d617c5407b2513cc8e6c195d431f285dc147",
+    "src/components/FixedAssetStatusPanel.tsx": "27f652b05aa8a87bd5262ad7e3a0054b41b3cfe1a51711f855ba7b18767f4bdf",
+    "src/components/FixedAssetsPanel.tsx": "49bb961d97508e42d7cc41f3e3198b2e69e92defb4ca8f7bbcb99c851bf838d1",
+    "package.json": "b7dfd64f8b15c727e4bbef868f2c5c488b90d476d53ab5a8600305a29242127a"
+  },
+  "previewSourceBindingsMatch": true,
+  "servedHTMLMatches": true,
+  "typecheck": "PASS",
+  "existingTests": [
+    "test-fixed-assets.ts PASS",
+    "test-inventory-reports.ts PASS"
+  ],
+  "fullRegression": false,
+  "build": false,
+  "hosted": false,
+  "adminActivation": false,
+  "jiraChanged": false,
+  "committed": false
+}

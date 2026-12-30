@@ -129,7 +129,11 @@ try {
   assert(owner?.initializer && ts.isJsxExpression(owner.initializer))
   assert.equal(owner.initializer.expression?.getText(tree), 'user.id')
   for (const component of ['CustomerInvoicesPanel', 'FixedAssetsPanel', 'NEBilaga']) {
-    assert.match(source, new RegExp(`<${component}\\s+key=\\{\x60\\$\\{user.id\\}:\\$\\{selectedYear\\}\x60\\}`))
+    const nodes=[]
+    const find=n=>{if((ts.isJsxOpeningElement(n)||ts.isJsxSelfClosingElement(n))&&n.tagName.getText(tree)===component)nodes.push(n);ts.forEachChild(n,find)}
+    find(tree);assert.equal(nodes.length,1,component+' mounted once')
+    const key=nodes[0].attributes.properties.find(p=>ts.isJsxAttribute(p)&&p.name.getText(tree)==='key')
+    assert.equal(key?.initializer?.expression?.getText(tree),'`${user.id}:${selectedYear}`',component+' retains exact owner/year key')
   }
   console.log('PASS application coverage: dashboard/NE boundary and owner/year keys')
   }

@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 test-results\kan114-production-public-1797798147211\public-auth.spec.ts:4:7 › public authentication UI › keeps a question link through reload and the signed-out reset form (4.4s)
+  ok 2 test-results\kan114-production-public-1797798147211\public-auth.spec.ts:16:7 › public authentication UI › renders the login screen without an existing session (700ms)
+  ok 3 test-results\kan114-production-public-1797798147211\public-auth.spec.ts:26:7 › public authentication UI › can switch between login, registration, and password reset views (1.5s)
+
+  3 passed (7.6s)

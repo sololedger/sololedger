@@ -1,4 +1,7 @@
 'use client'
+import { actionAvailability, type ActionAvailability } from '@/lib/actionAvailability'
+import HistoryActions from './HistoryActions'
+import { correctionHistoryAvailability } from '@/lib/correctionActionAvailability'
 
 import { BAS_ACCOUNT_HELP } from '@/lib/accountingKnowledge'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type Ref } from 'react'
@@ -41,6 +44,8 @@ interface Props {
   isYearLocked: boolean
   onEdit: (tx: AttachmentGroupMember['tx']) => void
   onDelete: (tx: AttachmentGroupMember['tx']) => void
+  getCorrectionAvailability?: (tx: AttachmentGroupMember['tx']) => ActionAvailability
+  getEditAvailability?: (tx: AttachmentGroupMember['tx']) => ActionAvailability
 }
 
 function money(value: number | string | null | undefined) {
@@ -169,6 +174,8 @@ export function AccountPostingCard({ row, className = '', neutralized = false, s
 // The same content is used in desktop table cells and mobile cards.
 export default function AttachmentTransactionGroup({
   group, expanded, focusTargetRef, onToggle, onOpenAttachment, isYearLocked, onEdit, onDelete,
+  getCorrectionAvailability = () => actionAvailability({ blockedReason: isYearLocked ? 'Räkenskapsåret är låst för ändringar.' : null }),
+  getEditAvailability = () => actionAvailability({ blockedReason: isYearLocked ? 'Räkenskapsåret är låst för ändringar.' : null }),
 }: Props) {
   const detailsId = useId()
   const dateLabel = group.startDate === group.endDate
@@ -218,14 +225,9 @@ export default function AttachmentTransactionGroup({
                 ))}
               </div>
               <p className="mt-2 text-xs text-gray-600">Bilaga: gemensamt underlag, öppnas ovan.</p>
-              {!isYearLocked && !member.isCorrection && !member.isNeutralized && (
-                <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold">
-                  {member.offerGenericEdit && <button type="button" onClick={() => onEdit(member.tx)} className="text-emerald-700 underline">
-                    {member.tx.booked ? 'Hantera bilaga' : 'Redigera'}
-                  </button>}
-                  {member.offerGenericCorrection && <button type="button" onClick={() => onDelete(member.tx)} className="text-red-700 underline">Korrigera</button>}
-                </div>
-              )}
+              {!member.isCorrection && !member.isNeutralized && <HistoryActions variant="link" booked={member.tx.booked === true}
+                edit={member.offerGenericEdit ? getEditAvailability(member.tx) : undefined} correction={member.offerGenericCorrection ? correctionHistoryAvailability(getCorrectionAvailability(member.tx), member.correctionHistory) : undefined}
+                onEdit={() => onEdit(member.tx)} onCorrect={() => onDelete(member.tx)} />}
             </article>
           ))}
         </div>

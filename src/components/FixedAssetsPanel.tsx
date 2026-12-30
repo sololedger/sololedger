@@ -1,10 +1,30 @@
 'use client'
 
+import FixedAssetStatusPanel from './FixedAssetStatusPanel'
+import { useAnnualDepreciationReview } from '@/hooks/useAnnualDepreciationReview'
+import { annualDepreciationOutcome, type AnnualDepreciationPlan } from '@/lib/annualDepreciationReview'
+import AnnualDepreciationReview from './AnnualDepreciationReview'
+import AnnualDepreciationFeedback from './AnnualDepreciationFeedback'
+import { useFixedAssetBookingReview } from '@/hooks/useFixedAssetBookingReview'
+import { fixedAssetReviewInput, type ReviewedFixedAssetDraft } from '@/lib/fixedAssetBookingReview'
+import { ordinaryReviewKey } from '@/lib/ordinaryBookingReview'
+import { requireProfileContext } from '@/lib/profileContext'
+import FixedAssetBookingReview from './FixedAssetBookingReview'
+import { usePurchaseBookingAttempt } from '@/hooks/usePurchaseBookingAttempt'
+import PurchaseBookingRecovery from './PurchaseBookingRecovery'
+import { makePurchaseBookingAttempt, PurchaseBookingUncertainError, PurchaseBookingRejectedError, type PurchaseBookingAttempt } from '@/lib/purchaseBookingAttempt'
+import { actionAvailability, formActionReason } from '@/lib/actionAvailability'
+import ActionReason from './ActionReason'
+import ClearDraftAction from './ClearDraftAction'
+import { economicActionMessages } from '@/lib/economicAction'
+import { useEconomicAction } from '@/hooks/useEconomicAction'
+import ResultNotice from './ResultNotice'
+import EconomicActionNotice from './EconomicActionNotice'
+
 import FixedAssetRetirementAction from './FixedAssetRetirementAction'
 import { useCallback, useEffect, useMemo, useRef, useState, useId, type FormEvent } from 'react'
 import {
-  bookFixedAssetAcquisition,
-  bookFixedAssetDepreciation,
+  buildFixedAssetAcquisitionPayload,
   getFixedAssetDepreciationRuns,
   getFixedAssetDepreciationPreview,
   getFixedAssets,
@@ -32,6 +52,8 @@ import type { CompanyVatProfileAdapterResult } from '@/lib/vatProfileAdapter'
 type PaymentSourceChoice = 'business_account' | 'owner_private'
 
 interface FixedAssetsPanelProps {
+  owner: string
+  onOpenForeignPurchase: () => void
   verifyProfile: () => Promise<string>
   selectedYear: number
   isYearLocked: boolean
@@ -130,6 +152,7 @@ function HelpHint({ text }: { text: string }) {
 }
 
 export default function FixedAssetsPanel({
+  owner, onOpenForeignPurchase,
   verifyProfile,
   selectedYear,
   isYearLocked,
@@ -144,25 +167,33 @@ export default function FixedAssetsPanel({
 }: FixedAssetsPanelProps) {
 
   // Native field readiness only; original financial gates remain.
+  const [purchaseResetGeneration, setPurchaseResetGeneration] = useState(0)
+  const [purchaseNativeDraft, setPurchaseNativeDraft] = useState(false)
   const purchaseFormRef = useRef<HTMLFormElement | null>(null)
-  const [purchaseFormValid, setPurchaseFormValid] = useState(false)
+  const [purchaseFormReason, setPurchaseFormReason] = useState<string | null>('Kontrollerar uppgifterna…')
   const refreshPurchaseValidity = useCallback(() => {
     const form = purchaseFormRef.current
-    requestAnimationFrame(() => { if (form?.isConnected) setPurchaseFormValid(form.checkValidity()) })
-  }, [])
+    requestAnimationFrame(() => { if (form?.isConnected) { setPurchaseFormReason(formActionReason(form)); const date = form.querySelector<HTMLInputElement>('input[type="date"]'); setPurchaseNativeDraft(!!date && (date.validity.badInput || date.value !== dateInYear(selectedYear))) } })
+  }, [selectedYear])
   const observePurchaseForm = useCallback((form: HTMLFormElement | null) => {
     purchaseFormRef.current = form
-    if (form) requestAnimationFrame(() => setPurchaseFormValid(form.checkValidity()))
+    if (form) requestAnimationFrame(() => setPurchaseFormReason(formActionReason(form)))
   }, [])
 
   const panelLoadSequence = useRef(0)
   const [panelLoadError, setPanelLoadError] = useState<string | null>(null)
   const [taxRules, setTaxRules] = useState<FixedAssetTaxRuleParameters | null>(null)
   const [assets, setAssets] = useState<FixedAsset[]>([])
+  const [statusAssetId, setStatusAssetId] = useState<string | null>(null)
   const [depreciationRuns, setDepreciationRuns] = useState<FixedAssetDepreciationRun[]>([])
   const [depreciationPreview, setDepreciationPreview] = useState<FixedAssetDepreciationPreview | null>(null)
   const [normalYearConfirmed, setNormalYearConfirmed] = useState(false)
+  const annualScope = JSON.stringify([owner, selectedYear, isYearLocked, normalYearConfirmed, depreciationPreview?.signature, assets.map(a => [a.id, a.description, a.capitalizedAmount, a.assetStatus])])
+  const annualReview = useAnnualDepreciationReview(owner, selectedYear, annualScope)
+  const [annualRefreshError, setAnnualRefreshError] = useState<{ owner: string; sequence: number; text: string } | null>(null)
   const [loading, setLoading] = useState(true)
+  const { action, state: actionState } = useEconomicAction()
+  const purchaseBooking = usePurchaseBookingAttempt(owner)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -185,7 +216,6 @@ export default function FixedAssetsPanel({
   const [connectedAssetIds, setConnectedAssetIds] = useState<string[]>([])
   const [usefulLifeAnswer, setUsefulLifeAnswer] =
     useState<FixedAssetUsefulLifeAnswer | ''>('')
-  const acquisitionSubmissionRef = useRef<{ signature: string; key: string } | null>(null)
 
   useEffect(() => {
     const handle = window.setTimeout(() => {
@@ -216,6 +246,7 @@ export default function FixedAssetsPanel({
       setDepreciationRuns(runRows)
       setDepreciationPreview(preview)
       setNormalYearConfirmed(false)
+      return true
     } catch (err) {
       if (!isCurrent()) return
       setPanelLoadError(`Kunde inte hämta inventarieuppgifter för ${selectedYear}. Inga belopp visas. Försök igen.`)
@@ -223,6 +254,7 @@ export default function FixedAssetsPanel({
       setUnsupportedYear(
         err instanceof Error ? err.message : 'Skatteregeln för året saknas.'
       )
+      return false
     } finally {
       if (isCurrent()) setLoading(false)
     }
@@ -367,8 +399,33 @@ export default function FixedAssetsPanel({
   )
   const collectiveBookValue = depreciationPreview?.book_value ?? null
 
+  const defaultPurchaseDeduction = defaultFixedAssetVatDeduction(companyVatProfileResult.profile)
+  const assetReviewScope = ordinaryReviewKey({ owner, selectedYear, isYearLocked, companyVatProfileResult,
+    paymentAccountRoles, paymentAccountRolesLoading, paymentAccountRolesLoaded, paymentAccountRolesError,
+    description, acquisitionDate, supplierCountry, grossAmount, vatRate, vatDeductionEntitlement,
+    paymentSource, connectionAssessment, plannedGroupBasisAmount, acquisitionGroupName, connectedAssetIds,
+    usefulLifeAnswer, assets, depreciationRuns, taxRules })
+  const assetReview = useFixedAssetBookingReview(owner, assetReviewScope)
+  const hasPurchaseDraft = purchaseNativeDraft || description !== '' || acquisitionDate !== dateInYear(selectedYear) || supplierCountry !== 'SE' || grossAmount !== '' || vatRate !== 25 || vatDeductionEntitlement !== defaultPurchaseDeduction || paymentSource !== 'business_account' || connectionAssessment !== '' || plannedGroupBasisAmount !== '' || acquisitionGroupName !== '' || connectedAssetIds.length > 0 || usefulLifeAnswer !== ''
+  const clearPurchaseBlock = !purchaseBooking.ready ? 'Kontrollera sparade köpförsök innan du rensar.' : purchaseBooking.pending || actionState.kind === 'unknown' ? 'Kontrollera och avsluta det sparade köpförsöket innan du rensar.' : null
+  const clearPurchaseState = actionAvailability({ busy: saving || actionState.busy || assetReview.loading, busyReason: 'En inventarieåtgärd pågår. Vänta tills den är klar.', blockedReason: clearPurchaseBlock, validationReason: hasPurchaseDraft ? null : 'Formuläret är redan rensat.' })
+  function clearPurchaseDraft(event: React.MouseEvent<HTMLButtonElement>) {
+    if (clearPurchaseState.disabled || action.current.busy || action.current.kind === 'unknown' || !purchaseBooking.isCurrent() || event.currentTarget.matches(':disabled')) return
+    setDescription(''); setAcquisitionDate(dateInYear(selectedYear)); setSupplierCountry('SE'); setGrossAmount(''); setVatRate(25)
+    setVatDeductionEntitlement(defaultFixedAssetVatDeduction(companyVatProfileResult.profile)); setPaymentSource('business_account')
+    setConnectionAssessment(''); setPlannedGroupBasisAmount(''); setAcquisitionGroupName(''); setConnectedAssetIds([]); setUsefulLifeAnswer('')
+    setPurchaseNativeDraft(false); setPurchaseResetGeneration(value => value + 1)
+  }
+  function purchaseAvailability(nativeReason = purchaseFormReason) {
+    return actionAvailability({ busy: saving || assetReview.loading, busyReason: assetReview.loading ? 'Hämtar granskningen. Ingen bokning skickas.' : 'En inventarieåtgärd pågår. Vänta tills den är klar.',
+      blockedReason: !purchaseBooking.ready ? 'Sparade köpförsök behöver kontrolleras innan du bokför.' : purchaseBooking.pending ? 'Återuppta samma sparade köpförsök först.' : paymentAccountRolesLoading || !paymentAccountRolesLoaded ? 'Betalningskontona läses in. Vänta tills kontrollen är klar.' : paymentAccountRolesError ? 'Betalningskontona kunde inte läsas. Välj Uppdatera konton innan du fortsätter.' : purchaseBlockReason,
+      validationReason: nativeReason })
+  }
+  const depreciationState = actionAvailability({ busy: saving || annualReview.busy, busyReason: 'En inventarieåtgärd pågår. Vänta tills den är klar.', blockedReason: isYearLocked ? 'Året är låst. Kontrollera årslåset innan du går vidare.' : annualReview.blocked ? 'Kontrollera sparat avskrivningsunderlag innan du fortsätter.' : null, validationReason: !normalYearConfirmed ? 'Bekräfta först att året är tolv månader och att årets inventarieköp är färdiga.' : depreciationPreview?.status !== 'ready' ? 'Inget nytt verifierat avskrivningsunderlag finns.' : null })
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (purchaseAvailability(formActionReason(event.currentTarget)).disabled) return
     setError(null)
     setMessage(null)
 
@@ -427,8 +484,7 @@ export default function FixedAssetsPanel({
       return
     }
 
-    setSaving(true)
-    try {
+    await assetReview.start(async () => {
       const acquisitionInput = {
         date: acquisitionDate,
         description,
@@ -455,24 +511,45 @@ export default function FixedAssetsPanel({
             : null,
         usefulLifeAnswer: usefulLifeAnswer || null,
       }
-      const signature = JSON.stringify(acquisitionInput)
-      if (acquisitionSubmissionRef.current?.signature !== signature) {
-        acquisitionSubmissionRef.current = {
-          signature,
-          key: crypto.randomUUID(),
-        }
-      }
-
       await verifyProfile()
-      const result = await bookFixedAssetAcquisition({
-        ...acquisitionInput,
-        idempotencyKey: acquisitionSubmissionRef.current.key,
-      })
+      return fixedAssetReviewInput(buildFixedAssetAcquisitionPayload({ ...acquisitionInput, idempotencyKey: '' }))
+    })
+  }
 
-      setMessage(
-        `${result.idempotentReplay ? 'Inventariet var redan bokfört' : 'Bokfört'} som ${decisionLabel(result.decisionType)}. Verifikation ${result.verNr}.${result.reclassificationAmount > 0 ? ` Tidigare kostnadsförda delar omklassades med ${formatMoney(result.reclassificationAmount)} kr i en separat verifikation.` : ''}`
-      )
-      acquisitionSubmissionRef.current = null
+  async function confirmAssetReview(draft: ReviewedFixedAssetDraft) {
+    if (saving || action.current.busy || action.current.kind === 'unknown') return
+    try {
+      assetReview.assertCurrent(draft)
+      if (purchaseAvailability().disabled || !purchaseBooking.isCurrent()) throw new Error('Underlaget behöver kontrolleras. Granska inventarieköpet igen.')
+      await runAssetPurchase(false, async () => {
+        assetReview.assertCurrent(draft)
+        await verifyProfile()
+        assetReview.assertCurrent(draft)
+        requireProfileContext(draft.ticket)
+        return makePurchaseBookingAttempt(owner, 'asset', { ...draft.input, idempotency_key: crypto.randomUUID(), review_version: 1, expected_review: draft.server })
+      })
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Granska inventarieköpet igen.')
+    } finally { assetReview.close() }
+  }
+
+  async function runAssetPurchase(recover: boolean, create?: () => Promise<PurchaseBookingAttempt>, close = false) {
+    if (!action.begin(economicActionMessages.assetPurchase)) return
+    setError(null)
+    setMessage(null)
+    setSaving(true)
+    try {
+      const result = await purchaseBooking.run('asset', recover, async () => {
+        if (!create) throw new Error('Bokningsunderlaget saknas.')
+        return create()
+      }, () => action.sent(), close)
+      if (!purchaseBooking.isCurrent()) return
+      const receipt = result.receipt
+      if (receipt.kind !== 'asset') throw new Error('Inventarieköpets kvitto kunde inte bekräftas.')
+      let notice = (receipt.idempotentReplay ? 'Inventarieköpet var redan bokfört.' : 'Inventarieköpet är bokfört.') + ' VER-' + receipt.verNr + '.'
+      if (result.cleanupError) notice += ' Det sparade försöket kunde inte avslutas. Ladda om och återuppta samma försök.'
+      action.confirm(notice)
+      setMessage(`Bokfört som ${decisionLabel(receipt.decisionType)}. Verifikation ${receipt.verNr}.${receipt.reclassificationAmount > 0 ? ` Tidigare kostnadsförda delar omklassades med ${formatMoney(receipt.reclassificationAmount)} kr i en separat verifikation.` : ''}`)
       setDescription('')
       setGrossAmount('')
       setConnectionAssessment('')
@@ -480,68 +557,87 @@ export default function FixedAssetsPanel({
       setAcquisitionGroupName('')
       setConnectedAssetIds([])
       setUsefulLifeAnswer('')
-      await loadPanel()
-      await onBookkeepingChanged()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Inventariet kunde inte bokföras.')
+      await action.refresh(async () => { const ok = await loadPanel(); await onBookkeepingChanged(); return ok })
+    } catch (error) {
+      if (purchaseBooking.isCurrent()) {
+        if (error instanceof PurchaseBookingUncertainError) action.sent()
+        action.fail(error instanceof PurchaseBookingRejectedError)
+        setError(error instanceof Error ? error.message : 'Återuppta samma sparade försök.')
+      }
     } finally {
+      action.end()
       setSaving(false)
     }
   }
 
   async function handleDepreciation() {
-    setError(null)
-    setMessage(null)
-    setSaving(true)
+    if (depreciationState.disabled) return
+    setError(null); setMessage(null); setAnnualRefreshError(null)
+    await annualReview.start()
+  }
 
+  async function runAnnualReview(plan?: AnnualDepreciationPlan, replay = false) {
+    if (saving || (plan && depreciationState.disabled)) return
+    const ticket = requireProfileContext()
+    setSaving(true); setAnnualRefreshError(null)
     try {
-      if (!depreciationPreview || !normalYearConfirmed) throw new Error('Bekräfta tolvmånadersåret och att inventarieköpen är färdiga.')
-      const result = await bookFixedAssetDepreciation(selectedYear, depreciationPreview, normalYearConfirmed)
-      setMessage(
-        result.idempotentReplay
-          ? `Avskrivningen för ${selectedYear} var redan bokförd.`
-          : `Avskrivning bokförd med ${formatMoney(result.depreciationAmount)} kr.`
-      )
-      await loadPanel()
-      await onBookkeepingChanged()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Avskrivningen kunde inte bokföras.')
-    } finally {
-      setSaving(false)
-    }
+      const attempt = await annualReview.run(plan, replay)
+      requireProfileContext(ticket)
+      if (attempt && annualDepreciationOutcome(attempt).kind === 'succeeded') {
+        try {
+          const ok = await loadPanel(); await onBookkeepingChanged(); requireProfileContext(ticket)
+          if (!ok) setAnnualRefreshError({ owner, sequence: ticket.sequence, text: 'Årsavskrivningen är bokförd, men visningen kunde inte uppdateras. Kvittot finns kvar; bokför inte igen.' })
+        } catch { try { requireProfileContext(ticket); setAnnualRefreshError({ owner, sequence: ticket.sequence, text: 'Årsavskrivningen är bokförd, men visningen kunde inte uppdateras. Kvittot finns kvar; bokför inte igen.' }) } catch { /* changed owner */ } }
+      }
+    } catch { /* The hook retains the exact request and masks results after profile change. */ }
+    finally { setSaving(false) }
   }
 
   async function handleRetire(asset: FixedAsset) {
+    if (saving || isYearLocked) return
     setError(null)
     setMessage(null)
+    if (!action.begin(economicActionMessages.assetRetire)) return
     setSaving(true)
 
     try {
+      action.sent()
       await retireFixedAsset(asset.id, `${selectedYear}-12-31`, 'Avslutad i inventarieregistret')
+      action.confirm('Utrustningen är markerad som inte längre i bruk. Bokföringen är oförändrad.')
       setMessage('Utrustningen markerades som inte längre i bruk. Bokföringen är oförändrad.')
-      await loadPanel()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Inventariet kunde inte avslutas.')
+      await action.refresh(loadPanel)
+    } catch {
+      action.fail()
     } finally {
+      action.end()
       setSaving(false)
     }
   }
+
+  let annualReadMessage: string | null = null
+  try { if (annualRefreshError?.owner === owner && annualRefreshError.sequence === requireProfileContext().sequence) annualReadMessage = annualRefreshError.text } catch { /* profile unavailable */ }
+  const recovery = <><AnnualDepreciationFeedback attempt={annualReview.attempt} warning={annualReadMessage} error={annualReview.error} busy={saving || annualReview.busy} onCheck={() => void runAnnualReview()} onReplay={() => void runAnnualReview(undefined, true)} onRefresh={annualReview.refresh} /><PurchaseBookingRecovery pending={purchaseBooking.pending} error={purchaseBooking.error}
+    ready={purchaseBooking.ready} busy={saving || actionState.busy} onRefresh={purchaseBooking.refresh}
+    onClose={purchaseBooking.pending?.kind === 'asset' ? () => { void runAssetPurchase(true, undefined, true) } : undefined}
+    onResume={() => { if (purchaseBooking.pending?.kind === 'foreign') onOpenForeignPurchase(); else void runAssetPurchase(true) }} /></>
 
   if (loading) {
     return (
       <div className="rounded-2xl border border-gray-200 bg-white p-6 text-sm font-bold text-gray-500 shadow-sm">
+        <EconomicActionNotice state={actionState} detail={(actionState.kind !== 'succeeded' ? error : null) || (message?.startsWith('Bokfört som ') ? message : undefined)} />{recovery}
         Hämtar inventarieregistret...
       </div>
     )
   }
 
   if (panelLoadError) {
-    return <div role="alert" className="rounded-2xl border bg-white p-6">{panelLoadError}<button type="button" onClick={() => void loadPanel()} className="ml-3 underline">Försök igen</button></div>
+    return <div role="alert" className="rounded-2xl border bg-white p-6"><EconomicActionNotice state={actionState} detail={(actionState.kind !== 'succeeded' ? error : null) || (message?.startsWith('Bokfört som ') ? message : undefined)} />{recovery}{panelLoadError}<button type="button" onClick={() => void loadPanel()} className="ml-3 underline">Försök igen</button></div>
   }
 
   if (unsupportedYear || !taxRules) {
     return (
       <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-6 shadow-sm">
+        {recovery}
         <p className="text-[11px] font-black uppercase tracking-widest text-amber-700">
           Året stöds inte än
         </p>
@@ -553,15 +649,13 @@ export default function FixedAssetsPanel({
   }
 
   return (
-    <div className="sl-assets">{message && (
-            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-800">
-              {message}
-            </div>
-          )}{error && (
-            <div className="mt-4 rounded-xl border-2 border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
-              {error}
-            </div>
-          )}{(isYearLocked || supplierCountry !== 'SE' || connectionAssessment === 'uncertain' || purchaseBlockReason?.includes('fastställt')) && <p className="asset-persistent-warning" role="status">{purchaseBlockReason}</p>}<div className="asset-alt-top"><section className="asset-alt-purchase asset-card"><details className="asset-acquisition"><summary><span>Registrera inköp</span><small>Uppgifter, samband och bedömning</small></summary><form ref={observePurchaseForm} onInputCapture={refreshPurchaseValidity} onChangeCapture={refreshPurchaseValidity} onBlurCapture={refreshPurchaseValidity}
+    <>
+      {annualReview.review && <AnnualDepreciationReview plan={annualReview.review.plan} returnFocus={annualReview.review.returnFocus} busy={saving || annualReview.busy} confirmDisabled={depreciationState.disabled} error={annualReview.error} onBack={annualReview.close} onConfirm={() => runAnnualReview(annualReview.review!.plan)} />}
+      {assetReview.review && <FixedAssetBookingReview draft={assetReview.review} busy={saving || actionState.busy} onBack={assetReview.close} onConfirm={() => confirmAssetReview(assetReview.review!)} />}
+    <div className="sl-assets"><EconomicActionNotice state={actionState} detail={(actionState.kind !== 'succeeded' ? error : null) || (message?.startsWith('Bokfört som ') ? message : undefined)} />{recovery}
+      <FixedAssetStatusPanel owner={owner} assetId={statusAssetId} year={selectedYear} disabled={saving || isYearLocked} onChanged={async () => { const ok = await loadPanel(); if (!ok) throw new Error('Visningen kunde inte uppdateras.'); await onBookkeepingChanged() }} />
+      {assetReview.error && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{assetReview.error}</p>}
+      {message && actionState.kind === 'idle' && <ResultNotice kind="success" message={message} receipt />} {error && (actionState.kind === 'idle' || actionState.kind === 'succeeded') && <ResultNotice kind="error" message={error} />} {(isYearLocked || supplierCountry !== 'SE' || connectionAssessment === 'uncertain' || purchaseBlockReason?.includes('fastställt')) && <p className="asset-persistent-warning" role="status">{purchaseBlockReason}</p>}<div className="asset-alt-top"><section className="asset-alt-purchase asset-card"><details className="asset-acquisition"><summary><span>Registrera inköp</span><small>Uppgifter, samband och bedömning</small></summary><form key={purchaseResetGeneration} ref={observePurchaseForm} onInputCapture={refreshPurchaseValidity} onChangeCapture={refreshPurchaseValidity} onBlurCapture={refreshPurchaseValidity}
           onSubmit={handleSubmit}
           className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
         >
@@ -865,7 +959,7 @@ export default function FixedAssetsPanel({
 
 
 
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="asset-purchase-actions mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-xs font-bold text-gray-500">
               {configuredPaymentRole
                 ? `Betalningskonto ${configuredPaymentRole.accountNumber}`
@@ -888,16 +982,11 @@ export default function FixedAssetsPanel({
               >
                 Uppdatera konton
               </button>
-              <div className="asset-action"><button aria-describedby={((saving || purchaseBlockReason !== null) || !purchaseFormValid || !paymentAccountRolesLoaded || paymentAccountRolesLoading || Boolean(paymentAccountRolesError)) ? 'asset-purchase-reason' : undefined}
-                type="submit"
-                disabled={(saving || purchaseBlockReason !== null) || !purchaseFormValid || !paymentAccountRolesLoaded || paymentAccountRolesLoading || Boolean(paymentAccountRolesError)}
-                className="h-10 rounded-xl bg-emerald-600 px-5 text-[10px] font-black uppercase tracking-wider text-white shadow-sm hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-gray-300"
-              >
-                Bokför
-              </button>{((saving || purchaseBlockReason !== null) || !purchaseFormValid || !paymentAccountRolesLoaded || paymentAccountRolesLoading || Boolean(paymentAccountRolesError)) && <p id={'asset-purchase-reason'} className="asset-disabled-reason" role="status">{isYearLocked ? 'Året är låst. Kontrollera årslåset innan du går vidare.' : saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : paymentAccountRolesLoading || !paymentAccountRolesLoaded ? 'Betalningskontona läses in. Vänta tills kontrollen är klar.' : paymentAccountRolesError ? 'Betalningskontona kunde inte läsas. Välj Uppdatera konton innan du fortsätter.' : purchaseBlockReason || 'Fyll i ett giltigt datum och en beskrivning av köpet.'}</p>}</div>
+              <div className="asset-action"><button aria-describedby="asset-purchase-reason" type="submit" disabled={purchaseAvailability().disabled} aria-busy={purchaseAvailability().busy} className="sl-action h-10 rounded-xl bg-emerald-600 px-5 text-[10px] font-black uppercase tracking-wider text-white shadow-sm hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-gray-300">{saving ? 'Bokför…' : assetReview.loading ? 'Hämtar granskning…' : 'Granska inventarieköp'}</button><ActionReason state={purchaseAvailability()} id="asset-purchase-reason" /></div>
             </div>
           </div>
-        </form></details><p className="asset-alt-closed-note" role="status">{isYearLocked ? 'Året är låst. Kontrollera årslåset innan du går vidare.' : saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : paymentAccountRolesLoading || !paymentAccountRolesLoaded ? 'Betalningskontona läses in. Vänta tills kontrollen är klar.' : paymentAccountRolesError ? 'Betalningskontona kunde inte läsas. Välj Uppdatera konton innan du fortsätter.' : !configuredPaymentRole ? 'Betalningskonto saknas. Öppna inköpet och gå vidare till Profil för att välja konto.' : purchaseBlockReason?.includes('fastställt') || supplierCountry !== 'SE' || connectionAssessment === 'uncertain' ? purchaseBlockReason : 'Öppna inköpet för uppgifter, samband och bedömning. Utkastet finns kvar när du fäller in.'}</p></section><section className="asset-alt-annual asset-card"><details className="asset-alt-annual-toggle"><summary><span>Årsavskrivning</span><span className="asset-alt-peek" aria-label="Sammanfattning av årsavskrivning">{depreciationPreview?.status === 'blocked' ? <span>Underlag kräver kontroll</span> : latestRun ? <span>Bokförd avskrivning <strong>{formatMoney(latestRun.depreciationAmount)} kr</strong></span> : estimatedDepreciation ? <span>Preliminär avskrivning <strong>{formatMoney(estimatedDepreciation.depreciationAmount)} kr</strong><small>Underlag {formatMoney(estimatedDepreciation.basis)} kr · {selectedYear}</small></span> : <span>Inget underlag att skriva av för {selectedYear}</span>}</span></summary><section className="asset-annual"><div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <ClearDraftAction state={clearPurchaseState} showReason={clearPurchaseState.busy || !!clearPurchaseBlock} onClear={clearPurchaseDraft} />
+        </form></details><p className="asset-alt-closed-note" role="status">{isYearLocked ? 'Året är låst. Kontrollera årslåset innan du går vidare.' : saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : !purchaseBooking.ready ? 'Sparade köpförsök behöver kontrolleras innan du bokför.' : purchaseBooking.pending ? 'Återuppta samma sparade köpförsök först.' : paymentAccountRolesLoading || !paymentAccountRolesLoaded ? 'Betalningskontona läses in. Vänta tills kontrollen är klar.' : paymentAccountRolesError ? 'Betalningskontona kunde inte läsas. Välj Uppdatera konton innan du fortsätter.' : !configuredPaymentRole ? 'Betalningskonto saknas. Öppna inköpet och gå vidare till Profil för att välja konto.' : purchaseBlockReason?.includes('fastställt') || supplierCountry !== 'SE' || connectionAssessment === 'uncertain' ? purchaseBlockReason : 'Öppna inköpet för uppgifter, samband och bedömning. Utkastet finns kvar när du fäller in.'}</p></section><section className="asset-alt-annual asset-card"><details className="asset-alt-annual-toggle"><summary><span>Årsavskrivning</span><span className="asset-alt-peek" aria-label="Sammanfattning av årsavskrivning">{depreciationPreview?.status === 'blocked' ? <span>Underlag kräver kontroll</span> : latestRun ? <span>Bokförd avskrivning <strong>{formatMoney(latestRun.depreciationAmount)} kr</strong></span> : estimatedDepreciation ? <span>Preliminär avskrivning <strong>{formatMoney(estimatedDepreciation.depreciationAmount)} kr</strong><small>Underlag {formatMoney(estimatedDepreciation.basis)} kr · {selectedYear}</small></span> : <span>Inget underlag att skriva av för {selectedYear}</span>}</span></summary><section className="asset-annual"><div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <p className="text-[11px] font-black uppercase tracking-widest text-gray-400">
             Årsavskrivning
           </p>
@@ -932,14 +1021,7 @@ export default function FixedAssetsPanel({
                 <input type="checkbox" checked={normalYearConfirmed} onChange={event => setNormalYearConfirmed(event.target.checked)} />
                 Jag bekräftar att räkenskapsåret är 1 januari–31 december, tolv månader, och att årets inventarieköp är färdiga. Beloppet ovan ska bokföras per 31 december. Senare aktivering och automatisk rättelse av årets avskrivning stöds inte.</label> <HelpHint text="Årtalet i registret bevisar inte årslängden. Bekräfta att året verkligen är tolv månader, 1 januari–31 december, och att alla årets inventarieköp är klara. Bokningen fastställer underlaget; senare aktiveringar eller omklassningar som påverkar det spärras. Automatisk rättelse stöds inte." />
               </div>
-<div className="asset-action"><button aria-describedby={(saving || isYearLocked || !normalYearConfirmed) ? 'asset-depreciation-reason' : undefined}
-                type="button"
-                onClick={handleDepreciation}
-                disabled={saving || isYearLocked || !normalYearConfirmed}
-                className="h-10 w-full rounded-xl bg-gray-900 px-4 text-[10px] font-black uppercase tracking-wider text-white hover:bg-black disabled:cursor-not-allowed disabled:bg-gray-300"
-              >
-                Bokför årsavskrivning
-              </button>{(saving || isYearLocked || !normalYearConfirmed) && <p id={'asset-depreciation-reason'} className="asset-disabled-reason" role="status">{saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : isYearLocked ? 'Året är låst. Kontrollera årslåset innan du går vidare.' : 'Bekräfta först att året är tolv månader och att årets inventarieköp är färdiga.'}</p>}</div>
+<div className="asset-action"><button aria-describedby="asset-depreciation-reason" type="button" onClick={handleDepreciation} disabled={depreciationState.disabled} aria-busy={depreciationState.busy} className="sl-action h-10 w-full rounded-xl bg-gray-900 px-4 text-[10px] font-black uppercase tracking-wider text-white hover:bg-black disabled:cursor-not-allowed disabled:bg-gray-300">{annualReview.busy ? 'Hämtar granskning…' : 'Granska årsavskrivning'}</button><ActionReason state={depreciationState} id="asset-depreciation-reason" /></div>
 
             </div>
           ) : (
@@ -1036,7 +1118,9 @@ export default function FixedAssetsPanel({
                           : 'Direkt kostnadsförd'}
                     </td>
                     <td data-label="Åtgärd" className="py-3 text-right">
-                      {asset.assetStatus === 'expensed' ? (
+                      {(asset.assetStatus === 'expensed' || asset.assetStatus === 'retired') && asset.connectionAssessment === 'standalone' && !asset.acquisitionGroupId && !asset.naturallyConnected && !asset.connectedAcquisitionKey ? (
+                        <button type="button" className="sl-action min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800" disabled={saving} onClick={() => { setStatusAssetId(asset.id); requestAnimationFrame(() => document.getElementById('fixed-asset-status')?.scrollIntoView({ block: 'start', behavior: 'smooth' })) }}>{asset.assetStatus === 'retired' ? 'Återaktivera / visa historik' : 'Avsluta / visa historik'}</button>
+                      ) : asset.assetStatus === 'expensed' ? (
                         <div className="asset-action"><FixedAssetRetirementAction key={selectedYear + ':' + asset.id} assetName={asset.description} retirementDate={`${selectedYear}-12-31`} disabled={saving || isYearLocked} disabledReasonId={'asset-retire-' + asset.id} onConfirm={() => handleRetire(asset)} />{(saving || isYearLocked) && <p id={'asset-retire-'+asset.id} className="asset-disabled-reason" role="status">{saving ? 'En inventarieåtgärd pågår. Vänta tills den är klar.' : 'Året är låst. Registerstatus kan inte ändras för det låsta året.'}</p>}</div>
                       ) : (
                         <span className="text-xs font-bold text-gray-400">
@@ -1052,5 +1136,6 @@ export default function FixedAssetsPanel({
           </>
         )}
       </div></section><details className="asset-alt-history asset-card"><summary><span>Avskrivningshistorik</span><small>{depreciationRuns.length} {depreciationRuns.length === 1 ? 'bokförd årsavskrivning' : 'bokförda årsavskrivningar'} · visa belopp och underlag</small></summary><section className="asset-history asset-card" aria-label="Avskrivningshistorik"><p className="asset-copy">Tidigare bokförda årsavskrivningar. Registrets anskaffningar visas separat.</p>{depreciationRuns.length === 0 ? <p className="asset-copy">Ingen årsavskrivning är registrerad.</p> : <ul>{depreciationRuns.map(run => <li key={run.id}><div><strong>{run.fiscalYear}</strong><span>{run.depreciationDate}</span></div><strong className="asset-money">{formatMoney(run.depreciationAmount)} kr</strong><p>{depreciationMethodLabel(run.method)}</p><details><summary>Visa underlag</summary><dl><div><dt>Underlag för avskrivning</dt><dd>{formatMoney(run.depreciationBasis)} kr</dd></div><div><dt>Regelår</dt><dd>{run.ruleYear}</dd></div></dl></details></li>)}</ul>}</section></details></div>
+    </>
   )
 }

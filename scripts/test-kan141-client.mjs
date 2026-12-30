@@ -31,25 +31,12 @@ if(technicalOnly){
  checkProductIntegrity({candidateManifestPath:process.argv[3]})
 }
 
-const forbid=`const deny=()=>{window.forbidden++;throw Error('Forbidden transport/write')};`
-const mock={
- Layout:`export default function Layout(p){return <><nav aria-label="Testnavigation"><button onClick={()=>p.setActiveTab('fakturor')}>Fakturor</button><button onClick={()=>p.setActiveTab('ne')}>NE-bilaga</button><button onClick={()=>p.setActiveTab('dashboard')}>Bokföring</button></nav>{p.children}</>}`,
- useAuth:forbid+`import{useSyncExternalStore}from'react';export function useAuth(){const f=useSyncExternalStore(cb=>{window.listeners.add(cb);return()=>window.listeners.delete(cb)},()=>window.fixture);return{user:{id:f.owner,email:f.owner+'@example.invalid'},profile:{id:f.owner,company_name:'Syntetiskt företag',subscription_type:'paid',role:'user',vat_status:'not_registered',domestic_sales_vat_treatment:'exempt'},profileContextKey:1,profileContextReady:true,profileError:null,authLoading:false,passwordRecoveryMode:false,authNotice:null,verifyProfile:async()=>f.owner,retryProfile:deny,setProfile:deny,handleAuth:deny,handleLogout:deny,resetPassword:deny,updatePassword:deny,dismissAuthNotice:deny,exitPasswordRecoveryMode:deny}}`,
- useAccountingData:forbid+`export const useAccountingData=()=>({accountingDataReady:true,accountingDataError:null,isYearLocked:false,setIsYearLocked:deny,transactions:[],balances:{},balanceSheetBalances:{},journalMap:{},neData:window.zeroReport,momsBreakdown:{},transactionHistoryComplete:true,transactionHistoryError:null,transactionHistoryLoading:false,kontoplan:[],kontoplanLoaded:true,kontoplanLoading:false,kontoplanError:null,loadKontoplanOptions:deny,refreshData:async()=>{},refreshDataWithStatus:async()=>({ok:true}),retryAccountingData:deny});`,
- usePaymentAccountRoleConfiguration:`export const usePaymentAccountRoleConfiguration=()=>({configuredRoles:[],loaded:true,loading:false,error:null});`,
- subscriptionLimits:`export const FREE_TRANSACTION_LIMIT=15;export const getFreeTransactionUsage=async()=>0;export const canCreateTransactions=()=>true;`,
- accountingService:forbid+`export const getCustomerInvoices=year=>new Promise((resolve,reject)=>window.reads.push({year,owner:window.fixture.owner,resolve,reject}));
- export const bookCustomerInvoiceYearEndReceivable=async(id,year)=>{window.syntheticBookings++;window.invoice={...window.invoice,bookings:[{id:'synthetic-booking',invoiceId:id,bookingKind:'year_end_receivable',fiscalYear:year,bookingDate:year+'-12-31',transactionId:'synthetic-tx',grossAmount:100,netAmount:100,vatAmount:0,reversesBookingId:null}]};};
- export const getNEData=deny,getUserId=deny;
- export const createCustomerInvoice=deny,updateCustomerInvoiceUnbooked=deny,recordCustomerInvoicePayment=deny,settleCustomerInvoiceReceivable=deny,undoCustomerInvoicePayment=deny;
- export const isYearClosed=async()=>false;export const closeYear=deny,bookStandardBookingAttempt=deny,bookVatV2EuServiceReverseChargeTransaction=deny,createCorrectionTransaction=deny,updateTransaction=deny;`,
- supabaseClient:forbid+`export const supabase={from:deny,rpc:deny,storage:{from:deny}};`,
-}
+import {mock} from '../tests/fixtures/kan141Client.mjs'
 const entry=`import React from'react';import{createRoot}from'react-dom/client';import{flushSync}from'react-dom';import Home from'./src/app/page';
  import{calculateNeBalanceRows,calculateNeBalanceDiff}from'./src/lib/neBalance';import{buildNeReview}from'./src/lib/neReview';import{neReviewSummary}from'./src/lib/nePresentation';
  const zero={...Object.fromEntries(Array.from({length:17},(_,i)=>['R'+(i+1),0])),...calculateNeBalanceRows({},0),IB_kapital:0,insattningar:0,uttag:0,bank:0,B13_forutbetalda:0,warnings:[],taxReviews:[],accountCoverage:[],reviewSources:{annual:{},cumulative:{}},neSalesClassification:{available:true,reviewRequired:false,r2Reallocation:0,unresolvedCount:0,unresolvedAmount:0}};
- window.zeroReport=zero;window.fixture={owner:'synthetic-a'};window.listeners=new Set();window.reads=[];window.forbidden=0;window.syntheticBookings=0;
- window.invoice={id:'synthetic-invoice',invoiceNumber:'SYN-141',customerName:'Syntetisk kund',invoiceDate:'2025-12-01',serviceDate:'2025-12-01',dueDate:'2025-12-31',grossAmount:100,netAmount:100,vatAmount:0,vatRate:0,vatTreatment:'exempt',paymentStatus:'unpaid',paidAt:null,attachmentUrl:null,bookings:[]};
+ window.zeroReport=zero;window.fixture={owner:'00000000-0141-4000-8000-000000000001'};window.listeners=new Set();window.reads=[];window.forbidden=0;window.syntheticBookings=0;
+ window.invoice={id:'00000000-0141-4000-8000-000000000003',invoiceNumber:'SYN-141',customerName:'Syntetisk kund',invoiceDate:'2025-12-01',serviceDate:'2025-12-01',dueDate:'2025-12-31',grossAmount:100,netAmount:100,vatAmount:0,vatRate:0,vatTreatment:'exempt',paymentStatus:'unpaid',paidAt:null,attachmentUrl:null,bookings:[]};
  window.setOwner=owner=>flushSync(()=>{window.fixture={owner};for(const cb of window.listeners)cb()});
  window.finish=(index,kind='current')=>{const r=window.reads[index];if(kind==='error')r.reject(Error('Syntetiskt läsfel'));else r.resolve(kind==='open'?[{...window.invoice,bookings:[]}]:kind==='empty'?[]:[structuredClone(window.invoice)]);};
  window.boundaryProof=()=>{const out=[];for(const amount of [0,.01,.02,.5,1,1.01,-.01,-.02,-.5,-1,-1.01]){const data={...zero,...calculateNeBalanceRows({'1930':100},100-amount)};out.push({amount,diff:calculateNeBalanceDiff(data),review:buildNeReview(data,[]).reviews.some(r=>r.account==='Balansräkningen'),summary:neReviewSummary(data).areas.includes('Balansräkningen')});}return out;};
@@ -95,15 +82,15 @@ try{
   await expect(page.locator('#ne-year-lock button')).toBeDisabled()
   const status=page.getByRole('status',{name:'Probe status'})
   await page.getByRole('button',{name:'Probe read',exact:true}).click();await expect.poll(()=>page.evaluate(()=>window.reads.length)).toBe(1)
-  await page.evaluate(()=>window.finish(0));await expect(status).toHaveText('synthetic-a:read-1:true')
+  await page.evaluate(()=>window.finish(0));await expect(status).toHaveText('00000000-0141-4000-8000-000000000001:read-1:true')
   await page.getByRole('button',{name:'Probe read',exact:true}).click();await expect.poll(()=>page.evaluate(()=>window.reads.length)).toBe(2)
-  await page.evaluate(()=>window.finish(1,'error'));await expect(status).toHaveText('synthetic-a:read-error:true')
-  await page.getByRole('button',{name:'Probe book',exact:true}).click();await expect(status).toHaveText('synthetic-a:booked:true')
+  await page.evaluate(()=>window.finish(1,'error'));await expect(status).toHaveText('00000000-0141-4000-8000-000000000001:read-error:true')
+  await page.getByRole('button',{name:'Probe book',exact:true}).click();await expect(status).toHaveText('00000000-0141-4000-8000-000000000001:booked:true')
   assert.equal(await page.evaluate(()=>window.syntheticBookings),1)
   assert.equal(await page.evaluate(()=>window.invoice.bookings[0].fiscalYear),2025)
-  await page.getByRole('button',{name:'Probe forbidden',exact:true}).click();await expect(status).toHaveText('synthetic-a:denied:true')
+  await page.getByRole('button',{name:'Probe forbidden',exact:true}).click();await expect(status).toHaveText('00000000-0141-4000-8000-000000000001:denied:true')
   assert.equal(await page.evaluate(()=>window.forbidden),3)
-  await page.evaluate(()=>window.setOwner('synthetic-b'));await expect(status).toHaveText('synthetic-b:denied:true')
+  await page.evaluate(()=>window.setOwner('00000000-0141-4000-8000-000000000002'));await expect(status).toHaveText('00000000-0141-4000-8000-000000000002:denied:true')
   assert.deepEqual(external,[]);assert.deepEqual(errors,[])
   assert.deepEqual(JSON.parse(fs.readFileSync('scripts/product-candidate-approvals.json','utf8')),{})
   console.log('PASS HARNESS ONLY: full module graph/bundle, browser/React startup, real synthetic modules, deferred success/failure, synthetic booking, deny-only exports and unambiguous probe selectors; no product components mounted or product assertions run; registry empty')
@@ -116,33 +103,33 @@ try{
  const reads=async n=>expect.poll(()=>page.evaluate(()=>window.reads.length)).toBe(n)
  const finish=(i,kind)=>page.evaluate(({i,kind})=>window.finish(i,kind),{i,kind})
  await expect(year).toHaveValue('2026');await year.selectOption('2025');await ne();await reads(1);await expect(lock).toBeDisabled()
- await finish(0,'open');await expect(lock).toBeDisabled();await expect(page.getByText(/SYN-141 är obetald/)).toBeVisible()
+ await finish(0,'open');await expect(lock).toBeDisabled();await expect(lock).toHaveAttribute('aria-describedby','ne-lock-reason');await expect(page.locator('#ne-lock-reason')).toHaveCount(1);await expect(page.locator('#ne-lock-reason')).toContainText(/SYN-141 är obetald/);await expect(page.locator('#ne-lock-reason')).toBeVisible()
  await invoices();await reads(2);await finish(1,'open')
  const card=page.getByTestId('customer-invoice-card').filter({hasText:'SYN-141'})
  await expect(card).toHaveCount(1)
- const disclosure=card.locator('button[aria-controls="invoice-details-synthetic-invoice"]')
+ const disclosure=card.locator('button[aria-controls="invoice-details-00000000-0141-4000-8000-000000000003"]')
  await expect(disclosure).toHaveAttribute('aria-expanded','false')
  await expect(card.locator('.invoice-details')).toBeHidden()
- await expect(page.getByRole('button',{name:'Bokför kundfordran',exact:true})).toHaveCount(0)
+ await expect(page.getByRole('button',{name:'Granska kundfordran',exact:true})).toHaveCount(0)
  await disclosure.press('Enter')
  await expect(disclosure).toHaveAttribute('aria-expanded','true')
  await expect(card.locator('.invoice-details')).toBeVisible()
- await expect(card.getByRole('button',{name:'Bokför kundfordran',exact:true})).toHaveCount(1)
+ await expect(card.getByRole('button',{name:'Granska kundfordran',exact:true})).toHaveCount(1)
  // Keep the disclosure check, but book through the original aggregate action.
  // Its count/year notice and the complete subsequent NE chain remain unchanged.
  await disclosure.press('Enter')
  await expect(disclosure).toHaveAttribute('aria-expanded','false')
  await expect(card.locator('.invoice-details')).toBeHidden()
- await expect(page.getByRole('button',{name:'Bokför kundfordran',exact:true})).toHaveCount(0)
+ await expect(page.getByRole('button',{name:'Granska kundfordran',exact:true})).toHaveCount(0)
  await expect.poll(()=>page.evaluate(()=>window.syntheticBookings)).toBe(0)
  const batch=page.locator('details.invoice-year-end')
  await expect(batch).toHaveCount(1)
  await expect(batch).not.toHaveAttribute('open','')
  await batch.locator(':scope > summary').press('Enter')
  await expect(batch).toHaveAttribute('open','')
- const book=batch.getByRole('button',{name:'Bokför kundfordran',exact:true});await expect(book).toHaveCount(1);await book.click();await reads(3);await finish(2)
+ const book=batch.getByRole('button',{name:'Granska kundfordringar',exact:true});await expect(book).toHaveCount(1);await book.click();const reviewDialog=page.getByRole('dialog',{name:'Granska kundfordringar',exact:true});await expect(reviewDialog).toBeVisible();assert.equal(await page.evaluate(()=>window.syntheticBookings),0,'Review does not book');await reviewDialog.getByRole('button',{name:'Bekräfta och bokför fakturorna',exact:true}).click();await reads(3);await finish(2)
  await expect.poll(()=>page.evaluate(()=>window.syntheticBookings)).toBe(1)
- await expect(page.getByText('1 obetalda fakturor är bokförda som kundfordran vid bokslut 2025.',{exact:true})).toBeVisible()
+ await expect(page.getByText('Samtliga granskade kundfordringar är bokförda individuellt. Se listans verifikationer nedan. VER-41.',{exact:true})).toBeVisible()
  await ne();await reads(4);await expect(lock).toBeDisabled();await finish(3);await expect(lock).toBeEnabled()
  // Leave a NE read unresolved, act in the invoice panel, then return. An old
  // read arriving after a newer confirmed result must not reintroduce a blocker.
@@ -153,8 +140,8 @@ try{
  await invoices();await reads(9);await finish(8);await ne();await reads(10);await finish(9,'error');await expect(lock).toBeDisabled()
  await page.getByRole('button',{name:'Kontrollera kundfakturor igen',exact:true}).click();await reads(11);await expect(lock).toBeDisabled();await finish(10);await expect(lock).toBeEnabled()
  // Changing owner or year invalidates even a previously successful clearance.
- await page.evaluate(()=>window.setOwner('synthetic-b'));await expect(year).toHaveValue('2026');await year.selectOption('2025');await ne();await reads(12);await expect(lock).toBeDisabled()
- await page.evaluate(()=>window.setOwner('synthetic-a'));await expect(year).toHaveValue('2026');await year.selectOption('2025');await ne();await reads(13);await expect(lock).toBeDisabled();await finish(12);await expect(lock).toBeEnabled()
+ await page.evaluate(()=>window.setOwner('00000000-0141-4000-8000-000000000002'));await expect(year).toHaveValue('2026');await year.selectOption('2025');await ne();await reads(12);await expect(lock).toBeDisabled()
+ await page.evaluate(()=>window.setOwner('00000000-0141-4000-8000-000000000001'));await expect(year).toHaveValue('2026');await year.selectOption('2025');await ne();await reads(13);await expect(lock).toBeDisabled();await finish(12);await expect(lock).toBeEnabled()
  await finish(11,'error');await expect(lock).toBeEnabled()
  await year.selectOption('2024');await reads(14);await expect(lock).toBeDisabled();await year.selectOption('2025');await reads(15);await finish(14);await expect(lock).toBeEnabled();await finish(13,'error');await expect(lock).toBeEnabled()
  for(const p of await page.evaluate(()=>window.boundaryProof())){assert.equal(p.review,Math.abs(p.amount)>.01);assert.equal(p.summary,Math.abs(p.amount)>.01)}

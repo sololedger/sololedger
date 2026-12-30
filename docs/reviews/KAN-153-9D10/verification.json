@@ -1,0 +1,769 @@
+{
+  "stage": "KAN-153 9D.10",
+  "status": "FAIL_REGRESSION_NOT_ACCEPTED",
+  "completedAt": "2026-12-30T09:17:04.260Z",
+  "manifestSha256": "cef0835b4929a54d4dad762d1371ee09dddcc9b2e5822b343376e6b6c1a6fd94",
+  "approval": {
+    "manifestSha256": "cef0835b4929a54d4dad762d1371ee09dddcc9b2e5822b343376e6b6c1a6fd94",
+    "approvedAt": "2026-12-30T08:47:00.000Z",
+    "expiresAt": "2026-12-31T08:47:00.000Z"
+  },
+  "results": {
+    "ordinaryTotal": 140,
+    "pass": 130,
+    "fail": 10,
+    "notRun": 0,
+    "reused": 112,
+    "newlyRun": 28,
+    "newPass": 18,
+    "newFail": 10,
+    "plannedExecution": 34,
+    "executed": 34,
+    "extras": [
+      {
+        "order": 141,
+        "label": "extra-kan141",
+        "original": "KAN-141 exact candidate",
+        "executed": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "scripts/test-kan141-client.mjs",
+          "--candidate",
+          "docs/reviews/KAN-153-9D9/candidate-manifest.json"
+        ],
+        "status": "FAIL",
+        "exitCode": 1,
+        "error": null,
+        "startedAt": "2026-12-30T09:09:25.961Z",
+        "endedAt": "2026-12-30T09:09:36.067Z",
+        "stdout": "extra-kan141.stdout.log",
+        "stderr": "extra-kan141.stderr.log",
+        "assessment": {
+          "action": "continue",
+          "reason": "KAN-141 synthetic accountingService fixture lacks current review/purchase exports (previewForeignBooking, previewPeriodizedBooking, book/closePurchaseBookingAttempt, previewOrdinaryBooking and others). esbuild fails before browser assertions; keep FAIL, no product/integrity/isolation fault observed. Continue independent safety/type/build/lint commands with frozen files."
+        }
+      },
+      {
+        "order": 142,
+        "label": "extra-safety",
+        "original": "npm run test:e2e:safety",
+        "executed": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+          "run",
+          "test:e2e:safety"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "error": null,
+        "startedAt": "2026-12-30T09:10:04.403Z",
+        "endedAt": "2026-12-30T09:10:10.306Z",
+        "stdout": "extra-safety.stdout.log",
+        "stderr": "extra-safety.stderr.log"
+      },
+      {
+        "order": 143,
+        "label": "extra-typecheck",
+        "original": "npm run typecheck -- --incremental false",
+        "executed": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+          "run",
+          "typecheck",
+          "--",
+          "--incremental",
+          "false"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "error": null,
+        "startedAt": "2026-12-30T09:10:13.907Z",
+        "endedAt": "2026-12-30T09:10:36.897Z",
+        "stdout": "extra-typecheck.stdout.log",
+        "stderr": "extra-typecheck.stderr.log"
+      },
+      {
+        "order": 144,
+        "label": "extra-build",
+        "original": "npm run build",
+        "executed": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+          "run",
+          "build"
+        ],
+        "status": "FAIL",
+        "exitCode": 1,
+        "error": null,
+        "startedAt": "2026-12-30T09:10:40.175Z",
+        "endedAt": "2026-12-30T09:11:36.363Z",
+        "stdout": "extra-build.stdout.log",
+        "stderr": "extra-build.stderr.log",
+        "assessment": {
+          "action": "continue",
+          "reason": "Next compiled successfully and completed TypeScript, then page/config collection failed evaluating /api/checkout because isolated build lacks SUPABASE_SERVICE_ROLE_KEY (supabaseKey is required). No secret read/request, placeholder substitution, network opening or rerun is authorized here. Retain build FAIL/environment configuration limitation; continue independent lint checks. Frozen bindings intact."
+        }
+      },
+      {
+        "order": 145,
+        "label": "extra-lint",
+        "original": "npm run lint -- src scripts tests supabase next.config.ts eslint.config.mjs playwright.config.ts --format json --output-file coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/lint-source.json",
+        "executed": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+          "run",
+          "lint",
+          "--",
+          "src",
+          "scripts",
+          "tests",
+          "supabase",
+          "next.config.ts",
+          "eslint.config.mjs",
+          "playwright.config.ts",
+          "--format",
+          "json",
+          "--output-file",
+          "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/lint-source.json"
+        ],
+        "status": "FAIL",
+        "exitCode": 1,
+        "error": null,
+        "startedAt": "2026-12-30T09:12:13.500Z",
+        "endedAt": "2026-12-30T09:13:08.721Z",
+        "stdout": "extra-lint.stdout.log",
+        "stderr": "extra-lint.stderr.log",
+        "assessment": {
+          "action": "continue",
+          "reason": "ESLint produced its source findings report with nonzero diagnostic exit code. This is the expected decision point before the separately authorized exact historical/base comparison, not a reason to fix frozen files or omit findings. No integrity/isolation loss observed; continue lint comparison to classify all findings."
+        }
+      },
+      {
+        "order": 146,
+        "label": "extra-lint-comparison",
+        "original": "Lint comparison against fixed HEAD and bound previous reports",
+        "executed": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY/coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/compare-lint.mjs"
+        ],
+        "status": "FAIL",
+        "exitCode": 1,
+        "error": null,
+        "startedAt": "2026-12-30T09:13:40.280Z",
+        "endedAt": "2026-12-30T09:14:05.374Z",
+        "stdout": "extra-lint-comparison.stdout.log",
+        "stderr": "extra-lint-comparison.stderr.log",
+        "assessment": {
+          "action": "continue",
+          "reason": "Exact baseline comparison completed with NEW_OR_UNCLASSIFIED lint findings. Preserve classification and all diagnostics as quality failures; no frozen-file fixes. No observed integrity/isolation issue; all requested execution is complete, proceed directly to full integrity and mandatory revocation."
+        }
+      }
+    ]
+  },
+  "regressionResults": "docs/reviews/KAN-153-9D10/regression-results.json",
+  "failures": "docs/reviews/KAN-153-9D10/failures.json",
+  "lint": {
+    "errors": 49,
+    "warnings": 118,
+    "known": 39,
+    "newOrUnclassified": 128,
+    "newOrUnclassifiedErrors": 13,
+    "newOrUnclassifiedWarnings": 115,
+    "comparisonStatus": "FAIL_NEW_OR_UNCLASSIFIED_FINDINGS",
+    "allDiagnostics": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/lint-source.json",
+    "classificationDetails": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/lint-comparison.json",
+    "interpretation": "39 exact matches; 128 new OR not covered by available exact prior source-context evidence, not 128 proven newly introduced defects. No exemptions or fixes."
+  },
+  "integrity": {
+    "direct": 711,
+    "chained": 2489,
+    "activeFinal": "PASS_REAL_GATE",
+    "rawFrozenFilesUnchangedBeforeDocumentation": true,
+    "fixedBasesAndMigrationLocks": "PRESERVED",
+    "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+    "actualDenial": "VERIFIED_BY_REAL_CHECKER",
+    "finalActiveReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/final-active-2.json",
+    "finalDeniedReceipt": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/final-denied-2.json"
+  },
+  "revocation": {
+    "capturedAt": "2026-12-30T09:15:05.768Z",
+    "approval": {
+      "manifestSha256": "cef0835b4929a54d4dad762d1371ee09dddcc9b2e5822b343376e6b6c1a6fd94",
+      "approvedAt": "2026-12-30T08:47:00.000Z",
+      "expiresAt": "2026-12-31T08:47:00.000Z"
+    },
+    "registry": "EMPTY",
+    "originalRawBytesRestored": true
+  },
+  "processes": {
+    "terminationPerformed": false,
+    "loopback3169Listeners": [],
+    "matchingOwnedProcesses": [],
+    "capturedAt": "2026-12-30T09:16:18.9095647Z",
+    "cliSessions": "All synchronous MXC jobs returned and closed their children; no permanent profile or firewall changes"
+  },
+  "technicalStops": {
+    "initial": "Old installed app path missing; current application path has identical required CLI 0.180.0-alpha.5.1. Only unbound runner path corrected; actual MXC/proxy/runtime checks repeated before activation.",
+    "beforeTests": "Derived run verifier incorrectly required historical empty registry during authorized activation. It was stopped/revoked, corrected only in unbound verifier to require exact owner-authorized live entry plus real gate, then fully rechecked. All frozen candidate bytes remained unchanged. No test command rerun."
+  },
+  "limits": [
+    "Ten ordinary FAIL and KAN-141 require separate decisions; later assertions of failed commands not passed",
+    "Build compiled and typechecked but config collection failed: SUPABASE_SERVICE_ROLE_KEY missing in isolated process; no secret read/substitution/retry",
+    "Lint comparison has new/unclassified findings; details preserved",
+    "Accepted separate UDPv6 packet-trace limit remains; same verified profile/runtime/version",
+    "Prior offline smoke 3/3, mechanism/migration/integration evidence reused within approved unchanged scope; no DB connection",
+    "Admin remains off per 9C.2 evidence; KAN-127 paused",
+    "Status documentation after revocation ends documentation freeze; no manifest renewal or activation follows"
+  ],
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/frozen-inputs.json",
+      "sha256": "76e50c01b149a1ec8f9d0945fe73d28ea936856cef3af9a5abc68af8ed322299"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/runtime.json",
+      "sha256": "1aed1ee989194186fce2e110cb99ce8006db676e9b272b73c87dfed0ae127dca"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/output-preflight.json",
+      "sha256": "60b0406d75e440dc98eae9e38fceea35d69399ba2d4724e6aa154ab242ed44a7"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/launcher-path-resolution.json",
+      "sha256": "7c8286a5e036e3b10651e165e82ee28195bb692533ebaa42337356be6e2d91be"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/activation-window.json",
+      "sha256": "1d7d28a756542580f6593b7333a9ffc70d928c096c05d3505bf886d3e33e2215"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/activation-1.json",
+      "sha256": "cf08889c1bea82be479ea47b71cdf638131933088616745f5015b1218187349e"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/activation-2.json",
+      "sha256": "e0517c19758d00a6e371189b8b600b615250b9c15f86d07b716b6534697f4b43"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/revocation-1.json",
+      "sha256": "1ab96563ad2268975e0928c08bca0ef6ead74d2f53e3e6f1a96fe59df1863198"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/revocation-2.json",
+      "sha256": "3be4b1d2d8ccb371546d64567145809070b3a9f39b65d9e1965af7ce184d9209"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/final-active-2.json",
+      "sha256": "465a2b0f7ae53e3c1d136ffd5ca441e9483d29eba2c19359f31fb1cb89b62b67"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/final-active-2.stdout.log",
+      "sha256": "2b269d9fd74eda437e29331d697e7144d412d26ddd61dc66d1ca765054989b4c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/final-denied-2.json",
+      "sha256": "61fbb3518fe29d5f775b83ae6efe7dc641577f778e62bba1795a0e69fb5356b9"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/final-denied-2.stdout.log",
+      "sha256": "9aefe594cd4653ffa02f7e739c1a4494b8ba77b96e9f2263874bcb4eac0aacd7"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/closure.json",
+      "sha256": "ad714beff09d72d963795706c2c6540ce4d10ad6b9534efb0ab9c5cee1175628"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/progress.json",
+      "sha256": "35cd0b24addc3d2c5165ba108d22790deb7527bc117acde33ee241d1ba750e33"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/process-closure.json",
+      "sha256": "dda0c025c3b7be979fdeaabe537e2471e5d4b88177efe1babf40f4a933347a7c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/lint-source.json",
+      "sha256": "686af75fe4c9c250cb7f771ca1de295c5dd1c44057f6bb4b84d6e9375d053e52"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/lint-comparison.json",
+      "sha256": "b5b20c94df16bad2e0562e0892ae829e9e985284749611dc9a352f1ada20466e"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/run-final.mjs",
+      "sha256": "01ce18eedd93e89698e684348d8974ad6de08802d187808ac6b7f17b130ea50c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/verify-candidate.mjs",
+      "sha256": "82364a220b7964b8f722402d4bba8a9d355b7158b7aac0f2cd45affe940cd2cb"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/111.json",
+      "sha256": "68fcb5179e28dc207fc72b52f9ba6b37576d05e3aa413c4d5aaa39bca72a5e5f"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/111.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/111.stderr.log",
+      "sha256": "5966d0b21a57d77efcb32925047eccae024c78210517799bca223ce7d5a0b573"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-111.json",
+      "sha256": "1bdc4e605c9360fd1a73d7e55d1657c5081e482644e040c03c010f7448d0913e"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/113.json",
+      "sha256": "73d3c535920f777fee7b981ab753a9889cb95373de4a9c0c0aa201c45b234ce9"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/113.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/113.stderr.log",
+      "sha256": "531a2f332407ef79d95fc491eae040eadbcaaa72cf5d83102b6882895a942297"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-113.json",
+      "sha256": "247c3454ceefd2376fe64df554ff1db3713b0c4b23de2b137d9f791b5d11aa44"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/114.json",
+      "sha256": "27f502e6459a815455ae278b8fd4fa737b7b7bfd4aba7bf2568ce5d3598a4c1b"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/114.stdout.log",
+      "sha256": "090a54c41de40f7febb4c3e23a41bb16af6d0b073015f890e4abf4157bedeaa1"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/114.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/115.json",
+      "sha256": "2951a7c11038f51b07fb84774dc1155fe958dcd9674fb40de8831add362fa209"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/115.stdout.log",
+      "sha256": "33b28a8748e6af38fe2da14240c0e1325ab60c3bf7a9e3f7dd92e5ea68ca5c78"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/115.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/116.json",
+      "sha256": "6269f722e19339bdef05bd0eca9d25a2aa2cba461ebf1952ca63b4fe931603e2"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/116.stdout.log",
+      "sha256": "2991d26e987be4dd306feaf38641dd73b2b822bfd9fb669b0d45f8c98ee24219"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/116.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/117.json",
+      "sha256": "b8b527185e445776486f8182503541a010e20c06fbe2e8f038aba635adde87f5"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/117.stdout.log",
+      "sha256": "62416112b92890b23419b37687d52dc874c797590b14d4a888926eb1de859392"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/117.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/118.json",
+      "sha256": "b70c08ad75308f0a7d86a6ca92395820d22b901fe19a1c43f0d4c2e4508b91f3"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/118.stdout.log",
+      "sha256": "afc3d5f45eca1e88a271a1168e5c4bdcafac7cd50e0c447ba8cce705933861ae"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/118.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/119.json",
+      "sha256": "655fff410ac61881530315f173de32d885c154b0e0d9f9c407c30f3b8d2bd01d"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/119.stdout.log",
+      "sha256": "1864d682bfd9c107e2fea2074911a35bb4fc985ee6d1620585e0953b3a5d027b"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/119.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/121.json",
+      "sha256": "0a68f58f55b6f438c0e0ff945cc1228e52b1e9c75fb8612919f6d4c8829084b8"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/121.stdout.log",
+      "sha256": "531a732030079312def4863aa14193b303d186b05dd79ec9274e7c8e1a3e49e0"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/121.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/122.json",
+      "sha256": "fb61b8c1d6dfa120efd1c59f8a194000b98ae1b8a254637e879233991cb3932c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/122.stdout.log",
+      "sha256": "7b2ab29f842852af8041f06abc5e0b56aae950a8c41f10c4e90ceaeb82de5851"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/122.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/123.json",
+      "sha256": "3ac75b3cd86b58dd20d1dfa249dc039cb8be29131a945b62aec119380074fc91"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/123.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/123.stderr.log",
+      "sha256": "d1785423997dcbe5c775fbaf2901b7a6c29ab52920dd1a5dd64a425910f466ec"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-123.json",
+      "sha256": "187bcf48462ec22d2cc051f4be82ae4824cc2f9b4422adb9ecc664b4f01b6b77"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/124.json",
+      "sha256": "9759f4b1436120b7ab39e21435c6c0549da6e2dfd65f65fad9770fb43db3087b"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/124.stdout.log",
+      "sha256": "2e9e316726a484da25c56b8c9b8340d34ce14707ab842b89c56a5521f4f06b9b"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/124.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/125.json",
+      "sha256": "d65f7fd18c20bc6f7953a86b88dad7aedb86368f8e5490d6e6eea3d233c37d0d"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/125.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/125.stderr.log",
+      "sha256": "c571881b89fe82b1a232d8cf3d0f7fe589f2cc71239f2d2bdb78d039931bdd17"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-125.json",
+      "sha256": "7c0e569252ad7dcaf0761b63334ae6175ec2831843bace5ed0ffe8253eef7523"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/126.json",
+      "sha256": "7e0bdc952b56f3721c8971b5527a4ca1b318d5401744cb477dd3a10866c8851c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/126.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/126.stderr.log",
+      "sha256": "c571881b89fe82b1a232d8cf3d0f7fe589f2cc71239f2d2bdb78d039931bdd17"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-126.json",
+      "sha256": "295dc0af61c5ba819d8ef32173fd946d7109c703282bc96b3b8b4a5cdd9fdb82"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/127.json",
+      "sha256": "884717f755b1d8861a525f95c40e02eda3012db964b5199a370860ff2f16d8be"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/127.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/127.stderr.log",
+      "sha256": "f025751bbc1c2e4923b43114cadda6b0a0b78febbbd16571f4fe864e81de2a97"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-127.json",
+      "sha256": "50424518daa1e2a4c5b0692258e9ac019b99f88f95bd5bf66354a5cd149defeb"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/128.json",
+      "sha256": "8a5f2ebe67f74acf1520269a2c8ff2d2ea90d935ff0d7fb9e416b8158dd5e14e"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/128.stdout.log",
+      "sha256": "d61e540d881800deca5b70176f21b4d9e9eacb46665e4dcc22bd69084fad469e"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/128.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/129.json",
+      "sha256": "efb812824094a453efeceff263c9163a356b628e2124d8db11e1bc62ad8490d5"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/129.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/129.stderr.log",
+      "sha256": "5a1f5d2ef8171756e6e850f82510296f0d5506a05b8d03f172af37246cade7ab"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-129.json",
+      "sha256": "af342078a9131e9786f9a2a9e2a4a19ae6ec0a7085648d41751038ccee1c85f4"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/130.json",
+      "sha256": "7343101a06d84dd40abc97109b7f8281f43266a17742fbf268d2c400e0877acb"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/130.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/130.stderr.log",
+      "sha256": "38d6857584d5650fe6f93eb4fcb6c27d2c55165ec7769572b9e1b6b330bd3208"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-130.json",
+      "sha256": "d2d777ba96f457c583db9c420d422232033e997a080a1eed232aeba8289a16fd"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/131.json",
+      "sha256": "ee0776fe29dc3b132222a719ff8243d885b201d34d37228936c30d3974bedcb1"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/131.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/131.stderr.log",
+      "sha256": "38d6857584d5650fe6f93eb4fcb6c27d2c55165ec7769572b9e1b6b330bd3208"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-131.json",
+      "sha256": "cebf5938a70d0481c427032b36177af20e5c3c61735ea510a948d73e9de8f4f7"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/132.json",
+      "sha256": "47aabdcccf3ce106c4e69f89751904aca96242b694fa878b5168411048b48c53"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/132.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/132.stderr.log",
+      "sha256": "38d6857584d5650fe6f93eb4fcb6c27d2c55165ec7769572b9e1b6b330bd3208"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-132.json",
+      "sha256": "63ed668757adbf060c3ef57111488c0c04cc6a00a18d6332bbb0c882792a91aa"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/133.json",
+      "sha256": "103bb32b95f531122f9029025c8bcd5484a260b90112846ab60d186093e328ac"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/133.stdout.log",
+      "sha256": "abd39650bbc4c1529c77a0a436fdfdd23961947131f7954d3ad7a049b10d7d4a"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/133.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/134.json",
+      "sha256": "1d61f2fc91266d72f1aca837a0d80e5a33666abdd29c33c6e211bb9600ec003c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/134.stdout.log",
+      "sha256": "fc819b04651dcd46911edc93e903495531ce23ae0f758b1be79a37256cd6766c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/134.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/135.json",
+      "sha256": "739db3c7d15ecf0dc5507dafe340b804a1a0bc18bb33c30e0ca85975d110d9ae"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/135.stdout.log",
+      "sha256": "6a77cba4203c4be042fdf5f041d23c975cf8e3c870cd5bcbe06f280158b84a16"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/135.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/136.json",
+      "sha256": "4725fc187a7097ad023a0dcabb81c274317b60d522d8de02b4fe8dcdf313b8ca"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/136.stdout.log",
+      "sha256": "f8342981b3ce82f422994055a93ca1f80cd99c80bb0f55e10f1ee0b9a12f036f"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/136.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/137.json",
+      "sha256": "43069f7c05a6a88b23c99a8a08a7d4305cdbf7751d307e867780098562b79fe8"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/137.stdout.log",
+      "sha256": "3d0f8798789390993bb6ad8c0eadc3a4c12b06856dbf5e615e54f4b11ac4af54"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/137.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/138.json",
+      "sha256": "f155c47727047355e438e2c7ffcb29b90ec66ce911655ca6c5a1187cf8730000"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/138.stdout.log",
+      "sha256": "5748cff99de4157b1358dda687edefdf845f61e3b8bd40f13221e1f63362ec92"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/138.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/139.json",
+      "sha256": "77b6454467bb7c3002efd7dbc02973ef2c33a4c21dd5ead99363afc0e98664ce"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/139.stdout.log",
+      "sha256": "012dd3a22d830bee9f208c52505f570d9f39b7bf1f1e3a0bb0bc277fb5d4dbdc"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/139.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/140.json",
+      "sha256": "b22fedfeb785e7dddc53043f948413a116519c9597a830e292ee183de33e7c6a"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/140.stdout.log",
+      "sha256": "bbebb49a8f9b4b921261836205997c84089ead7e627dbcb820b16b8232021630"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/140.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-kan141.json",
+      "sha256": "602f5159bc6940ca5992c04b7b9b3e7b826d50d1af60ee28253f96b84421368c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-kan141.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-kan141.stderr.log",
+      "sha256": "ebad42b2a809377374deee61807f9650533b8ed1414dc341fd5f0e11d4abfea5"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-extra-kan141.json",
+      "sha256": "a78f8c77e2c5e86aed2d205253eb37a26275a74ac544fb702f4dc8db334d8132"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-safety.json",
+      "sha256": "13f2679387bcb9733001588a5c70367a628554c214d9fd05461bfd95dd84f579"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-safety.stdout.log",
+      "sha256": "6a856405d7511b89d456daca0f700e56a3a81c53d1aa41345efe4b8e70544fe0"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-safety.stderr.log",
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-typecheck.json",
+      "sha256": "d6406f5bc3e716e2de76e7f72d9feb4b848256fe85aa4ece0ca225189d3b270e"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-typecheck.stdout.log",
+      "sha256": "d9188b448386bf73834ca46b3912573a4379395d8d716142c185dca5b04a0cea"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-typecheck.stderr.log",
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-build.json",
+      "sha256": "4fcac077010f2152847f0717375d9ae81495cb9f443e56186ce2c3e6f69b6a76"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-build.stdout.log",
+      "sha256": "4285c7b168c09189503c7d4eab4c8fa2b72ed462e727edb63820c344ff0a494f"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-build.stderr.log",
+      "sha256": "5570409a0cefda2c8b4d648316f01f9f7091f26ef3e96e3a0e0c3de815c72b60"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-extra-build.json",
+      "sha256": "d83f8d212ef37e0973bab8e7a76a572d6b88bfa4bbd901106054a15fb071fa82"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-lint.json",
+      "sha256": "a5f606958beabf692cf4f548af370eaa57ae5dde79b0cc4bf22448f307c98036"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-lint.stdout.log",
+      "sha256": "2f5ff2ed8cbbf799dd24b711a5125c3286a92bc11a7323bf2773f935e4982694"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-lint.stderr.log",
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-extra-lint.json",
+      "sha256": "726de9277bd97c09e528f15107bd0133b6c6ffe392d7e1392a5298ec199f582c"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-lint-comparison.json",
+      "sha256": "59bac0b4e43b3388de0773c508afc87b1fa0a404f177fe24842f979fa8b858b8"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-lint-comparison.stdout.log",
+      "sha256": "403e0e10ddba851ed936490fae2a7eaa59e321e736af7e4306983c5440f7742f"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/extra-lint-comparison.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coverage/kan153-9D10/be9ffc65-9405-450e-8fb6-dc697e4e523f/decision-extra-lint-comparison.json",
+      "sha256": "5eeccfa5337fb6132adbaa19505bf79c3940b8762142b9c649e56491af08b782"
+    }
+  ],
+  "postRevocationDocumentation": {
+    "expectedChangedBoundFile": "PROJECT_STATE.md",
+    "priorBytesPreserved": true,
+    "allOtherFrozenPathsUnchanged": 2488,
+    "noManifestRenewal": true
+  }
+}

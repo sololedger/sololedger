@@ -1,0 +1,203 @@
+{
+  "status": "PASS within targeted local synthetic scope",
+  "branch": "codex/KAN-153-admin-delete-safety",
+  "head": "e714b5bab647080ae79597deb29ac45347efef02",
+  "uncommitted": true,
+  "productGoal": "AGENTS.md: reliable understandable bookkeeping and annual declaration figures for Jessika; uncertainty must not be guessed",
+  "sources": [
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "Architecture.md",
+    "docs/reviews/KAN-153-4B/README.md",
+    "docs/reviews/KAN-153-4B1/README.md",
+    "docs/reviews/KAN-153-4B2/README.md",
+    "docs/reviews/KAN-153-4B3/README.md",
+    "node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md"
+  ],
+  "sourceLimitation": "No separate KAN-153 4A report found in this checkout; requested surfaces and 4B handoff used; no broad reinventory or old test reruns.",
+  "changedProductFiles": [
+    "src/components/Kontoplan.tsx",
+    "src/components/CategoryVisibilityControl.tsx",
+    "src/components/ProfileSettings.tsx",
+    "src/app/page.tsx",
+    "src/components/NEBilaga.tsx",
+    "src/components/NEDeclarationArchive.tsx",
+    "src/components/DeclarationArchiveEditor.tsx",
+    "src/components/WithdrawalControlForm.tsx",
+    "src/hooks/useActionForms.ts",
+    "src/lib/actionAvailability.ts"
+  ],
+  "model": "4B actionAvailability + ActionReason + useActionForms; focused single-form hook adds synchronous submit guard and native/custom validation observer. Existing validators reused. Active colours retained; inactive style already approved in 4B.",
+  "accountingImpact": {
+    "journalRpcSources": "unchanged",
+    "vatNeCalculationsYearEnd": "unchanged",
+    "paymentsReceivables": "unchanged",
+    "dashboardSafeWithdrawal": "existing control payloads and amount/review validators unchanged; availability only",
+    "correctionsSieLockedPeriods": "unchanged",
+    "declarationRequests": "same original request-key/payload and unknown-result semantics; synchronous re-entry guarded",
+    "highRiskAccountingE2E": "not applicable: no economic rules, service writes, server, schema or DB changes; source-preservation comparisons instead"
+  },
+  "newTests": {
+    "command": "npm run test:action-settings",
+    "registeredInFutureRegression": true,
+    "primary": "coverage/kan153-4C/browser-2026-12-23T12-23-56.283Z/result.json",
+    "guards": "coverage/kan153-4C/guards-2026-12-23T12-24-18.181Z/result.json",
+    "totalGroups": 23,
+    "checks": [
+      "1440:login-reset-recovery-empty-invalid-valid-enter-pending-no-duplicates",
+      "1440:profile-unchanged-vat-invalid-save-password-mismatch-pending",
+      "1440:account-empty-invalid-four-digits-valid-enter-pending",
+      "1440:six-withdrawal-controls-existing-validators-zero-signed-invalid-pending-stale-missing",
+      "1440:ne-year-lock-block-pending-editor-native-domain-parse-review-save",
+      "390:login-reset-recovery-empty-invalid-valid-enter-pending-no-duplicates",
+      "390:profile-unchanged-vat-invalid-save-password-mismatch-pending",
+      "390:account-empty-invalid-four-digits-valid-enter-pending",
+      "390:six-withdrawal-controls-existing-validators-zero-signed-invalid-pending-stale-missing",
+      "390:ne-year-lock-block-pending-editor-native-domain-parse-review-save",
+      "320:login-reset-recovery-empty-invalid-valid-enter-pending-no-duplicates",
+      "320:profile-unchanged-vat-invalid-save-password-mismatch-pending",
+      "320:account-empty-invalid-four-digits-valid-enter-pending",
+      "320:six-withdrawal-controls-existing-validators-zero-signed-invalid-pending-stale-missing",
+      "320:ne-year-lock-block-pending-editor-native-domain-parse-review-save",
+      "1440:preset-ready-uses-shared-save-state",
+      "1440:profile-vat-period-date-invalid-valid-owner-role-tab-enter-global-pending",
+      "1440:withdrawal-uncertain-review-and-direct-submit-guard",
+      "1440:ne-capture-error-duplicate-field-review-pending-save",
+      "390:preset-ready-uses-shared-save-state",
+      "390:profile-vat-period-date-invalid-valid-owner-role-tab-enter-global-pending",
+      "390:withdrawal-uncertain-review-and-direct-submit-guard",
+      "390:ne-capture-error-duplicate-field-review-pending-save"
+    ],
+    "errors": [],
+    "externalRequests": []
+  },
+  "typecheck": "PASS",
+  "lintComparison": {
+    "status": "PASS",
+    "results": [
+      {
+        "file": "src/components/Kontoplan.tsx",
+        "before": {},
+        "after": {},
+        "status": "PASS"
+      },
+      {
+        "file": "src/components/ProfileSettings.tsx",
+        "before": {
+          "@typescript-eslint/no-explicit-any:2": 7,
+          "react-hooks/set-state-in-effect:2": 1
+        },
+        "after": {
+          "@typescript-eslint/no-explicit-any:2": 7,
+          "react-hooks/set-state-in-effect:2": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "file": "src/components/NEBilaga.tsx",
+        "before": {},
+        "after": {},
+        "status": "PASS"
+      },
+      {
+        "file": "src/components/NEDeclarationArchive.tsx",
+        "before": {},
+        "after": {},
+        "status": "PASS"
+      },
+      {
+        "file": "src/components/DeclarationArchiveEditor.tsx",
+        "before": {},
+        "after": {},
+        "status": "PASS"
+      },
+      {
+        "file": "src/components/WithdrawalControlForm.tsx",
+        "before": {},
+        "after": {},
+        "status": "PASS"
+      },
+      {
+        "file": "src/app/page.tsx",
+        "before": {
+          "react-hooks/set-state-in-effect:2": 3,
+          "react-hooks/exhaustive-deps:1": 1,
+          "@typescript-eslint/no-explicit-any:2": 3
+        },
+        "after": {
+          "react-hooks/set-state-in-effect:2": 3,
+          "react-hooks/exhaustive-deps:1": 1,
+          "@typescript-eslint/no-explicit-any:2": 3
+        },
+        "status": "PASS"
+      },
+      {
+        "file": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\src\\hooks\\useActionForms.ts",
+        "status": "PASS",
+        "clean": true
+      },
+      {
+        "file": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\src\\lib\\actionAvailability.ts",
+        "status": "PASS",
+        "clean": true
+      },
+      {
+        "file": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\src\\components\\CategoryVisibilityControl.tsx",
+        "status": "PASS",
+        "clean": true
+      }
+    ]
+  },
+  "preservation": {
+    "status": "PASS",
+    "results": [
+      "Kontoplan:existing-payloads-and-economic-conditions-unchanged",
+      "ProfileSettings:existing-payloads-and-economic-conditions-unchanged",
+      "NEBilaga:existing-payloads-and-economic-conditions-unchanged",
+      "withdrawal:existing-validator-payload-facts-save-boundary-unchanged",
+      "NE:existing-request-key-and-payload-preserved",
+      "all-previous-status-paths-still-present:339"
+    ],
+    "missing": []
+  },
+  "preview": {
+    "status": "PASS",
+    "url": "http://127.0.0.1:3169/",
+    "httpStatus": 200,
+    "htmlMatchesSaved": true,
+    "sha256": "68e7e2c1d9a475555ab03b098a19fd086ecbcc0b432dbd58c0751b44f171b4db",
+    "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'",
+    "saved": "coverage/kan153-4C/preview-2026-12-23T12-24-29.798Z/index.html"
+  },
+  "visualInspection": [
+    "390-withdrawal-uncertain.png",
+    "390-ne-editor-ready.png"
+  ],
+  "newClearActions": 0,
+  "clearRecommendations": {
+    "account": "Useful for a new manually entered category; existing cancel sufficient while editing.",
+    "profile": "Consider explicit reset to saved values, not emptying persisted settings.",
+    "auth": "No additional clear action recommended.",
+    "ne": "Only optional discard/reset of a new local draft; keep existing cancel and immutable saved versions.",
+    "withdrawal": "Existing discard/restart sufficient; do not zero checked facts."
+  },
+  "limitations": [
+    "Product-owner visual acceptance remains",
+    "No full regression/build/hosted Auth/RPC/RLS parity",
+    "Synthetic service boundaries only; no real authentication, password changes, reset messages or bookkeeping",
+    "Earlier failed development runs retained beside final passing runs"
+  ],
+  "boundaries": {
+    "serverDbChanges": false,
+    "realDataChanges": false,
+    "fullRegression": false,
+    "commit": false,
+    "push": false,
+    "deployment": false,
+    "jiraMutation": false,
+    "candidateActivation": false,
+    "adminFlagActivated": false,
+    "kan127": "paused",
+    "manualApprovalRequests": 0
+  }
+}

@@ -1,4 +1,8 @@
 'use client'
+import { actionAvailability, type ActionAvailability } from '@/lib/actionAvailability'
+import ResultNotice from './ResultNotice'
+import HistoryActions from './HistoryActions'
+import { correctionHistoryAvailability } from '@/lib/correctionActionAvailability'
 
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { supabase } from '@/lib/supabaseClient'
@@ -42,6 +46,8 @@ interface TransactionTableProps {
   onDelete: (tx: any) => void
   onFavorite: (tx: any) => void
   onUploadAttachment?: (file: File) => Promise<string>
+  getCorrectionAvailability?: (tx: TransactionTableProps['transactions'][number]) => ActionAvailability
+  getEditAvailability?: (tx: TransactionTableProps['transactions'][number]) => ActionAvailability
 }
 
 type FixedAssetReclassificationTraceLink = {
@@ -70,11 +76,14 @@ export default function TransactionTable({
   onDelete,
   onFavorite,
   onUploadAttachment,
+  getCorrectionAvailability = () => actionAvailability({ blockedReason: isYearLocked ? 'Räkenskapsåret är låst för ändringar.' : null }),
+  getEditAvailability = () => actionAvailability({ blockedReason: isYearLocked ? 'Räkenskapsåret är låst för ändringar.' : null }),
 }: TransactionTableProps) {
   const hasAttachmentChanges = useAttachmentHistoryChanges(transactions)
   const correctionHistory = useTransactionCorrectionHistory(transactions, journalMap)
   // Paginering sker på VISUELLA rader. En ångrad SIE-import med t.ex.
   // 50 tekniska KORRVER räknas alltså som en rad tills den fälls ut.
+  const [attachmentError, setAttachmentError] = useState<string | null>(null)
   const [visibleCount, setVisibleCount] = useState(50)
   const [expandedUndoBatches, setExpandedUndoBatches] = useState<Set<string>>(new Set())
   const [groupAttachments, setGroupAttachments] = useState(false)
@@ -108,6 +117,7 @@ export default function TransactionTable({
   )
 
   async function handleOpenAttachment(fileUrl: string) {
+    setAttachmentError(null)
     try {
       const { data } = await supabase.storage
         .from('attachments')
@@ -116,10 +126,10 @@ export default function TransactionTable({
       if (data?.signedUrl) {
         window.open(data.signedUrl, '_blank')
       } else {
-        alert('Kunde inte hämta bilagan. Kontrollera att du har behörighet.')
+        setAttachmentError('Kunde inte hämta bilagan. Kontrollera att du har behörighet.')
       }
     } catch {
-      alert('Något gick fel vid hämtning av bilagan. Försök igen.')
+      setAttachmentError('Något gick fel vid hämtning av bilagan. Försök igen.')
     }
   }
 
@@ -497,11 +507,12 @@ export default function TransactionTable({
     <AttachmentTransactionGroup group={group} expanded={expandedAttachments.has(group.key)}
       focusTargetRef={group.key === firstAttachmentGroup?.key ? element => { firstGroupTargets.current[layout] = element } : undefined}
       onToggle={() => toggleAttachmentGroup(group.key)} onOpenAttachment={handleOpenAttachment}
-      isYearLocked={isYearLocked} onEdit={onEdit} onDelete={onDelete} />
+      isYearLocked={isYearLocked} onEdit={onEdit} onDelete={onDelete} getCorrectionAvailability={getCorrectionAvailability} getEditAvailability={getEditAvailability} />
   )
 
   return (
     <>
+      {attachmentError && <ResultNotice kind="error" message={attachmentError} />}
       <div className="mb-3 flex flex-col gap-2">
         <div className="flex items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-4">
           <div className="min-w-0">
@@ -943,26 +954,9 @@ export default function TransactionTable({
                   </td>
 
                   <td className="px-4 py-4 text-right pr-4">
-                    <div className="flex items-center justify-end gap-1">
-                      {!isCorrection && !isNeutralized && offerGenericEdit && !isYearLocked && (
-                        <button
-                          onClick={() => onEdit(tx)}
-                          className="w-11 h-11 inline-flex items-center justify-center rounded-lg text-emerald-800 hover:bg-emerald-50 hover:text-emerald-600 transition-all"
-                          title={tx.booked ? "Hantera bilaga" : "Redigera"}
-                        >
-                          ✎
-                        </button>
-                      )}
-                      {!isCorrection && !isNeutralized && offerGenericCorrection && !isYearLocked && (
-                        <button
-                          onClick={() => onDelete(tx)}
-                          className="w-11 h-11 inline-flex items-center justify-center rounded-lg text-red-700 hover:bg-red-50 hover:text-red-500 transition-all font-bold"
-                          title="Korrigera"
-                        >
-                          ✕
-                        </button>
-                      )}
-                    </div>
+                    {!isCorrection && !isNeutralized && <HistoryActions variant="icon" booked={tx.booked}
+                      edit={offerGenericEdit ? getEditAvailability(tx) : undefined} correction={offerGenericCorrection ? correctionHistoryAvailability(getCorrectionAvailability(tx), correctionHistory(tx.id)) : undefined}
+                      onEdit={() => onEdit(tx)} onCorrect={() => onDelete(tx)} />}
                   </td>
                 </tr>
               )
@@ -1234,26 +1228,9 @@ export default function TransactionTable({
                 })}
               </div>
 
-              {!isCorrection && !isNeutralized && (offerGenericEdit || offerGenericCorrection) && !isYearLocked && (
-                <div className="flex gap-2 pt-3 border-t border-gray-100">
-                  {offerGenericEdit && (
-                    <button
-                      onClick={() => onEdit(tx)}
-                      className="flex-1 h-10 rounded-xl bg-gray-50 text-gray-500 hover:bg-emerald-50 hover:text-emerald-600 font-black text-xs uppercase tracking-wide transition-colors"
-                    >
-                      ✎ {tx.booked ? "Hantera bilaga" : "Redigera"}
-                    </button>
-                  )}
-                  {offerGenericCorrection && (
-                    <button
-                      onClick={() => onDelete(tx)}
-                      className="flex-1 h-10 rounded-xl bg-gray-50 text-gray-500 hover:bg-red-50 hover:text-red-500 font-black text-xs uppercase tracking-wide transition-colors"
-                    >
-                      ✕ Korrigera
-                    </button>
-                  )}
-                </div>
-              )}
+              {!isCorrection && !isNeutralized && (offerGenericEdit || offerGenericCorrection) && <HistoryActions booked={tx.booked}
+                edit={offerGenericEdit ? getEditAvailability(tx) : undefined} correction={offerGenericCorrection ? correctionHistoryAvailability(getCorrectionAvailability(tx), correctionHistory(tx.id)) : undefined}
+                onEdit={() => onEdit(tx)} onCorrect={() => onDelete(tx)} />}
             </div>
           )
         })}

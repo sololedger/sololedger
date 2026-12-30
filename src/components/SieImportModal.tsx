@@ -1,5 +1,11 @@
 'use client'
+import { economicActionMessages } from '@/lib/economicAction'
+import { useEconomicAction } from '@/hooks/useEconomicAction'
+import ResultNotice from './ResultNotice'
+import EconomicActionNotice from './EconomicActionNotice'
 import { useState, useRef, useCallback, useEffect } from 'react'
+import SieOpeningBalanceReview from './SieOpeningBalanceReview'
+import SieVerificationReview from './SieVerificationReview'
 import SieImportDialogFrame from './SieImportDialogFrame'
 import { decodeSieBuffer, parseSieFile, MAX_SIE_FILE_BYTES } from '@/lib/sieParser'
 import type { SieParseResult } from '@/lib/sieParser'
@@ -33,6 +39,7 @@ export default function SieImportModal({
   onUsageChanged
 }: SieImportModalProps) {
   
+  const { action, state: actionState } = useEconomicAction()
   const [step, setStep] = useState<Step>('select')
   const [isDragging, setIsDragging] = useState(false)
   const [filename, setFilename] = useState<string>('')
@@ -104,7 +111,7 @@ export default function SieImportModal({
     e.target.value = ''
   }
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: React.DragEvent<HTMLButtonElement>) => {
     e.preventDefault()
     setIsDragging(false)
     const file = e.dataTransfer.files?.[0]
@@ -115,6 +122,7 @@ export default function SieImportModal({
     if (!active.current || !parseResult || !originalFile || parseResult.errors.length > 0) return
     const request = generation.current
     if (importPending.current) return
+    if (!action.begin(economicActionMessages.sieImport)) return
     importPending.current = true
     setStep('importing')
     setImportErrorMessage(null)
@@ -139,31 +147,40 @@ export default function SieImportModal({
         return
       }
 
-      const result = await importSieBatch(originalFile)
+      action.sent()
+      const result = await importSieBatch(originalFile, userId)
       if (!active.current || request !== generation.current) return
+      action.confirm(`Importen är klar. ${result.importedCount} verifikationer importerades.`)
       setImportResult(result)
-      await refreshData()
+      await action.refresh(refreshData)
       if (!active.current || request !== generation.current) return
-      await onUsageChanged()
+      await action.refresh(async () => { await onUsageChanged() })
       if (!active.current || request !== generation.current) return
       setStep('done')
     } catch (err) {
       if (!active.current || request !== generation.current) return
+      action.fail(err instanceof SieImportError && ['VALIDATION_FAILED', 'ALREADY_IMPORTED', 'OPENING_BALANCE_EXISTS', 'OPENING_BALANCE_CONFLICT'].includes(err.code))
       if (err instanceof SieImportError) {
-        setImportErrorMessage(err.message)
+        setImportErrorMessage(action.current.kind === 'rejected' ? err.message : action.current.message)
         setImportErrorIsInfo(err.code === 'ALREADY_IMPORTED')
       } else {
         setImportErrorMessage(
-          'Importen misslyckades: ' + (err instanceof Error ? err.message : 'okänt fel.')
+          action.current.message
         )
         setImportErrorIsInfo(false)
       }
       setStep('preview')
-    } finally { importPending.current = false }
+    } finally { importPending.current = false; action.end() }
   }
 
   const hasBlockingErrors = (parseResult?.errors.length ?? 0) > 0
   const neChartReviews = parseResult ? collectSieNeChartReviews(parseResult) : []
+  const hasPersonnelAccounts = !!parseResult && [...parseResult.openingBalances, ...parseResult.verifications.flatMap(v => v.transactions)].some(r => /^7[0-6]\d{2}$/.test(r.accountNumber))
+  const receiptWarnings = [
+    ...decodeWarnings, ...(parseResult?.warnings ?? []),
+    ...neChartReviews.map(row => `NE-fördelningen behöver granskas: konto ${row.accountNumber}. ${row.reason}`),
+    ...(hasPersonnelAccounts ? ['Underlaget innehåller personalrelaterade konton. Historiken bevaras, men SoloLedger bedömer inte deras skattebehandling. Deklarationsunderlaget behöver granskas separat.'] : []),
+  ]
 
   if (!isOpen) return null
 
@@ -171,6 +188,7 @@ export default function SieImportModal({
     <SieImportDialogFrame busy={step === 'importing'} onCancel={handleClose}>
       <div className="w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[85vh] overflow-y-auto bg-white rounded-t-[2rem] sm:rounded-[2rem] shadow-xl border border-gray-100">
 
+        {!importResult && actionState.kind !== 'succeeded' && (step === 'importing' || (step === 'preview' && importErrorMessage)) && <EconomicActionNotice state={actionState} />}
         {/* ── HEADER ── */}
         <div className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-gray-100 p-6 sm:p-8 flex items-center justify-between">
           <div>
@@ -192,17 +210,7 @@ export default function SieImportModal({
 
           {/* ── STEG 1: VÄLJ FIL ── */}
           {step === 'select' && (
-            <div
-              onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
-              onDragLeave={() => setIsDragging(false)}
-              onDrop={handleDrop}
-
-              className={`rounded-2xl border-2 border-dashed p-10 sm:p-14 text-center cursor-pointer transition-colors ${
-                isDragging
-                  ? 'border-sky-400 bg-sky-50'
-                  : 'border-gray-200 hover:border-sky-300 hover:bg-gray-50'
-              }`}
-            >
+            <>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -210,14 +218,28 @@ export default function SieImportModal({
                 onChange={handleFileInputChange}
                 className="hidden"
               />
-              <p className="text-3xl mb-3" aria-hidden="true">📄</p><button type="button" className="choose-file" onClick={() => fileInputRef.current?.click()}>Välj SIE-fil</button>
-              <p className="font-bold text-gray-700 mb-1">
+            <button
+              type="button"
+              aria-label="Välj SIE-fil"
+              onClick={() => fileInputRef.current?.click()}
+              onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={handleDrop}
+              className={`w-full rounded-2xl border-2 border-dashed p-10 sm:p-14 text-center cursor-pointer transition-colors ${
+                isDragging
+                  ? 'border-sky-400 bg-sky-50'
+                  : 'border-gray-200 hover:border-sky-300 hover:bg-gray-50'
+              }`}
+            >
+              <span className="block text-3xl mb-3" aria-hidden="true">📄</span><span className="choose-file block font-semibold">Välj SIE-fil</span>
+              <span className="block font-bold text-gray-700 mb-1">
                 Släpp din SIE-fil här eller använd Välj SIE-fil
-              </p>
-              <p className="text-sm text-gray-400">
+              </span>
+              <span className="block text-sm text-gray-400">
                 Stöder .se och .sie-filer (SIE Typ 4)
-              </p>
-            </div>
+              </span>
+            </button>
+            </>
           )}
 
           {/* ── PARSAR ── */}
@@ -246,6 +268,9 @@ export default function SieImportModal({
                 <StatCard label="Kodning" value={encoding.toUpperCase()} />
               </div>
 
+              {parseResult.errors.length === 0 && <SieOpeningBalanceReview parsed={parseResult} />}
+              {parseResult.errors.length === 0 && <SieVerificationReview parsed={parseResult} />}
+              {hasPersonnelAccounts && <p role="note" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Underlaget innehåller personalrelaterade konton. Historiken bevaras, men SoloLedger bedömer inte deras skattebehandling. Deklarationsunderlaget behöver granskas separat.</p>}
               {/* Fel (blockerande) */}
               {parseResult.errors.length > 0 && (
                 <MessageList
@@ -275,7 +300,7 @@ export default function SieImportModal({
                 </div>
               )}
 
-              {parseResult.errors.length === 0 && parseResult.warnings.length === 0 && decodeWarnings.length === 0 && neChartReviews.length === 0 && (
+              {parseResult.errors.length === 0 && parseResult.warnings.length === 0 && decodeWarnings.length === 0 && neChartReviews.length === 0 && !hasPersonnelAccounts && (
                 <p className="text-sm text-emerald-600 font-bold">
                   ✓ Filen ser bra ut — inga fel eller varningar.
                 </p>
@@ -291,7 +316,7 @@ export default function SieImportModal({
               )}
 
               {importErrorMessage && !importErrorIsInfo && <p className="text-sm text-slate-700" role="status">Vid oklart importutfall: kontrollera importhistoriken i Profil innan ett nytt försök. Använd samma oförändrade originalfil. Importera inte en ändrad kopia för att försöka igen.</p>}
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <div className="sticky bottom-0 z-10 flex flex-col gap-3 border-t border-slate-100 bg-white py-3 sm:flex-row">
                 <button
                   onClick={reset}
                   className="flex-1 h-12 rounded-2xl bg-gray-50 hover:bg-gray-100 text-gray-500 font-black text-sm transition-colors"
@@ -328,13 +353,11 @@ export default function SieImportModal({
             <div className="space-y-6">
               {importResult ? (
                 <>
-                  <div className="text-center py-4">
-                    <p className="text-3xl mb-2">✓</p>
-                    <p className="font-black text-lg text-gray-800">Importen lyckades</p>
-                    <p className="text-sm text-gray-400 mt-1">
-                      {importResult.importedCount} av {importResult.verificationCount} {importResult.verificationCount === 1 ? 'verifikation' : 'verifikationer'} {importResult.importedCount === 1 ? 'importerad' : 'importerade'}
-                    </p>
+                  <div data-sie-import-receipt>
+                    <ResultNotice kind={actionState.kind === 'refresh_failed' ? 'warning' : receiptWarnings.length ? 'info' : 'success'} receipt busy={actionState.busy}
+                      message={`Importen är klar. ${importResult.importedCount} av ${importResult.verificationCount} verifikationer importerade.${importResult.openingBalanceImported ? ' Dessutom skapades en extra teknisk verifikation för ingående balans (IB).' : ''}${actionState.kind === 'refresh_failed' ? ' Visningen kunde inte uppdateras. Läs in uppgifterna igen. Du behöver inte importera filen igen.' : ''}`} />
                   </div>
+                  {receiptWarnings.length > 0 && <MessageList tone="warning" title="Kontroller efter import" items={receiptWarnings} />}
                   <button
                     onClick={handleClose}
                     className="w-full h-12 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm transition-colors"

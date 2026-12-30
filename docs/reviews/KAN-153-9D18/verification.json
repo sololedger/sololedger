@@ -1,0 +1,313 @@
+{
+  "stage": "KAN-153 9D.18",
+  "status": "PASS_LOCAL_9D_WITH_ACCEPTED_LINT",
+  "completedAt": "2026-12-30T14:24:28.864Z",
+  "manifestSha256": "bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee",
+  "approval": {
+    "registeredBeforeRegistryWriteAt": "2026-12-30T14:21:09.746Z",
+    "source": "Explicit project-owner GO KAN-153 9D.18 for this exact digest; actual activation, no extension",
+    "approval": {
+      "manifestSha256": "bc332b9f07d800f33cac6751c697d12400eddfcca4ec76b71d6e6d3aeaf050ee",
+      "approvedAt": "2026-12-30T14:21:09.746Z",
+      "expiresAt": "2026-12-31T14:21:09.746Z"
+    },
+    "maxHours": 24,
+    "registryWriteCompletedAt": "2026-12-30T14:21:09.747Z",
+    "revokedAt": "2026-12-30T14:22:28.059Z",
+    "autoExtended": false,
+    "originalRegistryBytesRestored": true,
+    "registry": "EMPTY"
+  },
+  "aggregate9D": {
+    "ordinary": {
+      "pass": 140,
+      "fail": 0,
+      "reused": 140,
+      "rerun": 0,
+      "evidence": "docs/reviews/KAN-153-9D17/reuse-results.json"
+    },
+    "wholeKan141": {
+      "status": "PASS",
+      "attempts": 1,
+      "fullCandidateCommandInvoked": true,
+      "completedProductFlow": true,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/test-kan141-client.mjs",
+        "--candidate",
+        "docs/reviews/KAN-153-9D17/candidate-manifest.json"
+      ],
+      "startedAt": "2026-12-30T14:21:41.322Z",
+      "endedAt": "2026-12-30T14:21:53.564Z",
+      "receipt": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/kan141.json",
+      "coverage": [
+        "real Home/invoice/NE components with synthetic service boundaries",
+        "review creates no booking before explicit confirmation",
+        "one confirmed synthetic receivable and NE lock clearance",
+        "loading and delayed response ordering",
+        "read failure and explicit retry",
+        "owner/year scope isolation",
+        "review/summary one-öre boundaries",
+        "zero forbidden transport/write calls and external requests"
+      ]
+    },
+    "typeScript": "REUSED_PASS",
+    "productionBuild": "REUSED_FULL_PASS",
+    "writeProtection": "REUSED_PASS",
+    "offlineSmoke": "REUSED_PASS_3_OF_3",
+    "lint": {
+      "status": "FAIL",
+      "errors": 43,
+      "warnings": 118,
+      "acceptedWithinKAN153ByProjectOwner": true,
+      "rerun": false,
+      "furtherActionsRequired": false
+    },
+    "mechanismMigrationIntegration": "PRIOR_ACCEPTED_EVIDENCE_REUSED"
+  },
+  "integrity": {
+    "before": "PASS_FULL_CHAIN_EMPTY_REGISTRY",
+    "activated": "PASS_REAL_OWNER_APPROVED_GATE",
+    "afterWhileActive": "PASS_FULL_CHAIN_AND_REAL_GATE",
+    "afterRevocation": "PASS_FULL_CHAIN_AND_REAL_DENIAL",
+    "direct": 713,
+    "chained": 2977,
+    "frozenPinsChecked": 2980,
+    "changedFrozenFiles": [],
+    "fixedBasesAndMigrationLocks": "PRESERVED",
+    "kan153Migrations": 21,
+    "actualDenial": "Candidate has no project-owner approval"
+  },
+  "isolation": {
+    "sameOfficialMxcProfile": true,
+    "profileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+    "managedProxyPresent": true,
+    "previousVerifiedNetworkEvidenceReused": true,
+    "newNetworkProbes": false,
+    "acceptedUdpV6PacketTraceLimitRetained": true,
+    "allOwnJobsExited": true,
+    "processes": {
+      "capturedAt": "2026-12-30T14:24:26.1129476Z",
+      "ownMarkers": [],
+      "loopback3169": [],
+      "scope": "Read-only task/profile process markers and loopback listener; no process terminated",
+      "jobs": "All own official per-command MXC jobs have exited"
+    }
+  },
+  "scope": {
+    "testsRun": "Only whole KAN141 once",
+    "otherRegressionBuildTypecheckLintSafetyReruns": 0,
+    "candidateBoundFilesChanged": 0,
+    "projectState": "PRESERVED_FROZEN; actual final status recorded in this new unbound report",
+    "manifestRenewed": false,
+    "databaseConnections": 0,
+    "commitPushDeployJira": false,
+    "admin": "OFF_PRIOR_EVIDENCE_UNCHANGED",
+    "kan127": "PAUSED",
+    "stage9E": "SEPARATE_GO_REQUIRED",
+    "publication": "NOT_AUTHORIZED",
+    "limitations": [
+      "Verified local synthetic client workflow; no new live/DB/Staging/Production verification",
+      "Historical lint FAIL remains accepted within KAN153 only",
+      "Previously accepted separate UDPv6 packet-trace limit retained"
+    ],
+    "next": "Wait for separate GO for 9E"
+  },
+  "evidence": [
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/prepare-run.mjs",
+      "sha256": "51004d1bf935011309e9f5626e8b26af5efb2834dcd8519aea5d97147f56be23",
+      "bytes": 1004
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/setup.mjs",
+      "sha256": "a283f51736aa70edd2128bbdbae90ccd6ba24b5c4ced4b0fa1e266f351e56c57",
+      "bytes": 2975
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/run-final.mjs",
+      "sha256": "a1d98ecfb714d4663a3bf80fb8dddda4e1524a29876890877915f89de550581d",
+      "bytes": 9895
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/inner-runtime.mjs",
+      "sha256": "fe56e067750c7f5e986606daa6395583cb8792c31785cd93bdd2042dfebd1184",
+      "bytes": 849
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/frozen-inputs.json",
+      "sha256": "b480cabf2dddda945451d046b723023c8ae0d9b8ca6871f7d1f4091a2768977d",
+      "bytes": 507803
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/authority.json",
+      "sha256": "c7712333b94f9c1499cf31e0a4082798f5c2efbd6b7aced1bcc40a7fab8646da",
+      "bytes": 627
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/runtime.json",
+      "sha256": "ade178afe398dbc46c42940d586c49056731a673c8bde7cc76ac0d824ef8bcb7",
+      "bytes": 371
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/activation-window.json",
+      "sha256": "345f88b535bbc3ac404cc385b8dd16b425324e458bd092a80423b1c8b035f011",
+      "bytes": 397
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/activation.json",
+      "sha256": "1eb44d7d0c07de752090388629abd619a6ec6f41f2b78cbdcf604c15ccd8d18d",
+      "bytes": 361
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/revocation.json",
+      "sha256": "4e7af20c96ddbdbf15354980f25b8b4ccfb62c016d01a19707f337f4ffb987ff",
+      "bytes": 307
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/closure.json",
+      "sha256": "e44e61aee89c236e40fbe41b7cefb444bff74d6dc41586cfc63bbd75a9d77a9a",
+      "bytes": 5191
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/progress.json",
+      "sha256": "95b92e6794369d3f435d6f4fe69786b52742227bb0dcd6d95eb3cc5881287150",
+      "bytes": 5040
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/session.json",
+      "sha256": "d0ce16dbce2a407064483ab85a8ceed7a40450fc05b8745d547dabdd79f6764d",
+      "bytes": 185
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/process-before.json",
+      "sha256": "16bcbea7270778b87bfd091dee2feb4b75c726802d9d79bac53a543056a63632",
+      "bytes": 197
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/process-closure.json",
+      "sha256": "941892be0464bc26640a8702adf12c95778d56b1be9a64f33480cb6e5647b2fc",
+      "bytes": 261
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/approval-registry.before.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "bytes": 3
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/cli-version.stdout.log",
+      "sha256": "8817e7860733ed84720ddaac4332b0753fd71915bbe00c4809655a0783e18adc",
+      "bytes": 28
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/cli-version.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/isolated-runtime.json",
+      "sha256": "79fb8fdd62746055f78ffed9eeb6ac3ffc223c5afcd905934e22d27a32328c10",
+      "bytes": 584
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/isolated-runtime.stdout.log",
+      "sha256": "9ea5e2878610d7adfdc004d684a975f989318a74e7f9ee1b09408f68f4523b21",
+      "bytes": 235
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/isolated-runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/preflight-empty.json",
+      "sha256": "1fef38ea6f69b703e519d596ef94fdc6d7ac11fda6f2fc58c05bba33bfc9eae0",
+      "bytes": 511
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/preflight-empty.stdout.log",
+      "sha256": "0cbb262d07a8d6efd7c95904bd07dd436e5fd416057547f50bb6002c7530fb4c",
+      "bytes": 609
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/preflight-empty.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/activated-integrity.json",
+      "sha256": "53101da89a98788de9a937c860781b8b9100e1c041e8af64c0ad58abf3688321",
+      "bytes": 530
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/activated-integrity.stdout.log",
+      "sha256": "e0cc9aa1876bd41e6f3bcde0ef24562bcceee35eb67cfccbccc78a00fda9eb79",
+      "bytes": 623
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/activated-integrity.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/kan141.json",
+      "sha256": "e551ddcf8d4ab7b0a4e6030829de0ec8975a3913f215e070454127ea47499aba",
+      "bytes": 527
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/kan141.stdout.log",
+      "sha256": "9c29a9468f170c9f5aeed8cc1384cd191db668692c10d1a0d263da68475a131f",
+      "bytes": 173
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/kan141.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/final-active.json",
+      "sha256": "d5fbf8a4a697e0c68ba4cb8188ad20d3f43781f569f888b5d91af18cab109cda",
+      "bytes": 509
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/final-active.stdout.log",
+      "sha256": "e0cc9aa1876bd41e6f3bcde0ef24562bcceee35eb67cfccbccc78a00fda9eb79",
+      "bytes": 623
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/final-active.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/final-empty.json",
+      "sha256": "18a662157bf0b24ed22e9fea46df12805aa6e91257a8a0e52221f35f631df3d6",
+      "bytes": 499
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/final-empty.stdout.log",
+      "sha256": "0cbb262d07a8d6efd7c95904bd07dd436e5fd416057547f50bb6002c7530fb4c",
+      "bytes": 609
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/final-empty.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/real-denial.json",
+      "sha256": "be89353765da50cc6e5cde1ff02b94fe3f32144b576ef62b718842e4b44b8e07",
+      "bytes": 554
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/real-denial.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "coverage/kan153-9D14-final/e6fff643-fcfc-48d2-a736-ad415805608f/real-denial.stderr.log",
+      "sha256": "456f56a98d8b4f585218220f560c9a6eeed1dde806c6be6469b4d49c9e967ff5",
+      "bytes": 887
+    }
+  ]
+}

@@ -1,3 +1,10 @@
+import { isCustomerInvoiceReviewedRequest, parseCustomerInvoiceReview, parseCustomerInvoiceReceivablesReview, type CustomerInvoiceReviewInput } from './customerInvoiceReview'
+import { parseFixedAssetBookingReview, type FixedAssetReviewInput } from './fixedAssetBookingReview'
+import { parseForeignBookingReview, type ForeignReviewInput } from './foreignBookingReview'
+import { parsePeriodizedBookingReview, type PeriodizedReviewInput } from './periodizedBookingReview'
+import type { PurchaseBookingAttempt } from './purchaseBookingAttempt'
+import { parseOrdinaryBookingReview, type OrdinaryReviewInput } from './ordinaryBookingReview'
+import { requireProfileContext } from './profileContext'
 import { calculateCumulativeNeResult, calculateNeReport } from './neCalculation'
 import { parseResultClosingReview } from './resultClosingReview'
 import { verifiedProfileRpc } from './profileWriteGuard'
@@ -141,6 +148,46 @@ function normalizeAccountBalanceRows(
   }
 
   return balances
+}
+
+export async function previewOrdinaryBooking(input: OrdinaryReviewInput, expectedOwner: string) {
+  const ticket = requireProfileContext()
+  const { userId, rpc } = await verifiedProfileRpc()
+  if (userId !== expectedOwner) throw new Error('Inloggningen har ändrats. Granska bokföringen igen.')
+  const { data, error } = await rpc('preview_ordinary_booking', { p_payload: input })
+  requireProfileContext(ticket)
+  if (error) throw new Error('Granskningen kunde inte hämtas. Ingen bokning skickades. ' + (error.message ?? 'Försök igen senare.'))
+  return parseOrdinaryBookingReview(data, userId, input)
+}
+
+export async function previewPeriodizedBooking(input: PeriodizedReviewInput, expectedOwner: string) {
+  const ticket = requireProfileContext()
+  const { userId, rpc } = await verifiedProfileRpc()
+  if (userId !== expectedOwner) throw new Error('Inloggningen har ändrats. Granska bokföringen igen.')
+  const { data, error } = await rpc('preview_periodized_booking', { p_payload: input })
+  requireProfileContext(ticket)
+  if (error) throw new Error('Granskningen kunde inte hämtas. Ingen bokning skickades. ' + (error.message ?? 'Försök igen senare.'))
+  return parsePeriodizedBookingReview(data, userId, input)
+}
+
+export async function previewForeignBooking(input: ForeignReviewInput, expectedOwner: string) {
+  const ticket = requireProfileContext()
+  const { userId, rpc } = await verifiedProfileRpc()
+  if (userId !== expectedOwner) throw new Error('Inloggningen har ändrats. Granska bokföringen igen.')
+  const { data, error } = await rpc('preview_foreign_booking', { p_payload: input })
+  requireProfileContext(ticket)
+  if (error) throw new Error('Granskningen kunde inte hämtas. Ingen bokning skickades. ' + (error.message ?? 'Försök igen senare.'))
+  return parseForeignBookingReview(data, userId, input)
+}
+
+export async function previewFixedAssetAcquisition(input: FixedAssetReviewInput, expectedOwner: string) {
+  const ticket = requireProfileContext()
+  const { userId, rpc } = await verifiedProfileRpc()
+  if (userId !== expectedOwner) throw new Error('Inloggningen har ändrats. Granska inventarieköpet igen.')
+  const { data, error } = await rpc('preview_fixed_asset_acquisition', { p_payload: input })
+  requireProfileContext(ticket)
+  if (error) throw new Error('Granskningen kunde inte hämtas. Ingen bokning skickades. ' + (error.message ?? 'Försök igen senare.'))
+  return parseFixedAssetBookingReview(data, userId, input)
 }
 
 export async function bookStandardBookingAttempt(attempt: StandardBookingAttempt) {
@@ -460,6 +507,67 @@ export async function createCustomerInvoice(
   return mapCustomerInvoiceRpcResult(data)
 }
 
+export function buildCustomerInvoicePayload(input: CreateCustomerInvoiceInput) {
+  return {
+    invoice_number: input.invoiceNumber, customer_name: input.customerName, customer_country: 'SE', currency: 'SEK',
+    invoice_date: input.invoiceDate, service_date: input.serviceDate, due_date: input.dueDate,
+    gross_amount: input.grossAmount, vat_treatment: input.vatTreatment, vat_rate: input.vatRate ?? null,
+    attachment_url: input.attachmentUrl ?? null,
+  }
+}
+
+export async function previewCustomerInvoiceReceivables(ids:string[],year:number,expectedOwner:string) {
+ const ticket=requireProfileContext(),{userId,rpc}=await verifiedProfileRpc()
+ if(userId!==expectedOwner)throw new Error('Inloggningen har ändrats. Granska igen.')
+ const{data,error}=await rpc('preview_customer_invoice_receivables',{p_invoice_ids:ids,p_fiscal_year:year})
+ requireProfileContext(ticket)
+ if(error)throw new Error('Kundfordringarna kunde inte granskas. '+error.message)
+ return parseCustomerInvoiceReceivablesReview(data,userId,ids,year)
+}
+export async function getCustomerInvoiceReviewReceipt(args:Record<string,unknown>) {
+ const ticket=requireProfileContext(),{rpc}=await verifiedProfileRpc()
+ const{data,error}=await rpc('get_customer_invoice_review_receipt',{p_action:'book_customer_invoice_year_end_receivable_atomic',p_args:args})
+ requireProfileContext(ticket)
+ if(error)throw new Error('Kvittot kunde inte kontrolleras. Det osäkra försöket behålls.')
+ return data as unknown
+}
+
+export async function previewCustomerInvoiceReview(input: CustomerInvoiceReviewInput, expectedOwner: string) {
+ const ticket = requireProfileContext()
+ const { userId, rpc } = await verifiedProfileRpc()
+ if (userId !== expectedOwner) throw new Error('Inloggningen har ändrats. Granska igen.')
+ const { data, error } = await rpc('preview_customer_invoice_review', { p_action: input.action, p_args: input.args })
+ requireProfileContext(ticket)
+ if (error) throw new Error('Granskningen kunde inte hämtas. Ingen åtgärd skickades. ' + error.message)
+ return parseCustomerInvoiceReview(data, userId, input)
+}
+
+export async function submitInvoiceBookingAttempt(attempt: import('./invoiceBookingAttempt').InvoiceBookingAttempt, assertOwner: () => void): Promise<unknown> {
+  const { userId, rpc } = await verifiedProfileRpc()
+  assertOwner()
+  if (userId !== attempt.userId) throw new Error('Inloggningen har ändrats. Läs in profilen igen.')
+  const protocol = await rpc('get_kan153_attempt_protocol')
+  assertOwner()
+  if (protocol.error || protocol.data !== 'kan153-3e-v1') throw new Error('Fakturaförsöket kan inte återupptas ännu. Försöket är sparat och spärrat. Kontakta support.')
+  const reviewed = isCustomerInvoiceReviewedRequest(attempt.request.action, attempt.request.args)
+  const { data, error } = await (reviewed
+    ? rpc('confirm_customer_invoice_review', { p_action: attempt.request.action, p_args: attempt.request.args })
+    : rpc(attempt.request.action, attempt.request.args))
+  if (error) throw new Error(error.message.startsWith('Ett äldre fakturaförsök')
+    ? 'Ett äldre fakturaförsök behöver granskas. Försöket är spärrat. Kontakta support innan du försöker igen.'
+    : 'Fakturaförsökets resultat kunde inte bekräftas. Återuppta samma sparade försök.')
+  return data
+}
+
+export async function closePurchaseBookingAttempt(attempt: PurchaseBookingAttempt, assertOwner: () => void): Promise<unknown> {
+  const { userId, rpc } = await verifiedProfileRpc()
+  assertOwner()
+  if (userId !== attempt.userId) throw new Error('Inloggningen har ändrats. Läs in profilen igen.')
+  const { data, error } = await rpc('close_purchase_attempt_kan153', { p_kind: attempt.kind, p_payload: attempt.payload })
+  if (error) throw new Error('Köpförsökets resultat kunde inte bekräftas. Återuppta samma sparade försök.')
+  return data
+}
+
 export async function updateCustomerInvoiceUnbooked(
   input: UpdateCustomerInvoiceInput
 ): Promise<CustomerInvoiceRpcResult> {
@@ -702,13 +810,8 @@ export async function getFixedAssetDepreciationRuns(
   )
 }
 
-export async function bookFixedAssetAcquisition(
-  input: FixedAssetAcquisitionInput
-): Promise<FixedAssetAcquisitionResult> {
-  const { rpc } = await verifiedProfileRpc()
-
-  const { data, error } = await rpc('book_fixed_asset_acquisition_atomic', {
-    p_payload: {
+export function buildFixedAssetAcquisitionPayload(input: FixedAssetAcquisitionInput) {
+  return {
       date: input.date,
       description: input.description,
       supplier_country: input.supplierCountry,
@@ -727,7 +830,16 @@ export async function bookFixedAssetAcquisition(
       connected_asset_ids: input.connectedAssetIds ?? [],
       planned_group_basis_amount: input.plannedGroupBasisAmount ?? null,
       useful_life_answer: input.usefulLifeAnswer ?? null,
-    },
+    }
+}
+
+export async function bookFixedAssetAcquisition(
+  input: FixedAssetAcquisitionInput
+): Promise<FixedAssetAcquisitionResult> {
+  const { rpc } = await verifiedProfileRpc()
+
+  const { data, error } = await rpc('book_fixed_asset_acquisition_atomic', {
+    p_payload: buildFixedAssetAcquisitionPayload(input),
   })
 
   if (error) {
@@ -932,11 +1044,7 @@ export async function settleCustomerInvoiceReceivable(
   return mapCustomerInvoiceRpcResult(data)
 }
 
-export async function bookVatV2EuServiceReverseChargeTransaction(
-  input: BookVatV2EuServiceReverseChargeInput
-): Promise<BookVatV2EuServiceReverseChargeResult> {
-  const { rpc } = await verifiedProfileRpc()
-
+export function buildForeignPurchasePayload(input: BookVatV2EuServiceReverseChargeInput) {
   const journalPlanResult = buildVatJournalPlan({
     treatment: input.treatment,
     paymentAccountNumber: input.paymentAccountNumber,
@@ -966,7 +1074,7 @@ export async function bookVatV2EuServiceReverseChargeTransaction(
     })
   }
 
-  const payload = {
+  return {
     date: input.date,
     description: input.description,
     treatment_code: input.treatment.code,
@@ -986,6 +1094,15 @@ export async function bookVatV2EuServiceReverseChargeTransaction(
     idempotency_key: input.idempotencyKey,
     file_url: input.fileUrl ?? null,
   }
+
+}
+
+export async function bookVatV2EuServiceReverseChargeTransaction(
+  input: BookVatV2EuServiceReverseChargeInput
+): Promise<BookVatV2EuServiceReverseChargeResult> {
+  const { rpc } = await verifiedProfileRpc()
+
+  const payload = buildForeignPurchasePayload(input)
 
   let response: Awaited<ReturnType<typeof supabase.rpc>>
   try {
@@ -1892,4 +2009,14 @@ export async function getNEData(year: number, includeReviewSources = false) {
   const resultClosingReview = parseResultClosingReview(salesData?.result_closing_review, year)
   if (resultClosingReview.through_date !== `${year}-12-31`) throw new Error('Kontrollen av bokslutsposter täcker inte hela året.')
   return { ...calculateNeReport({ annualBalances: balances, balanceSheetBalances, cumulativeBalances, neSalesClassification }, includeReviewSources), ...(resultClosingReview.blocked ? { resultClosingReview } : {}) }
+}
+
+/** Exact saved request only; bearer is pinned by the existing profile guard. */
+export async function bookPurchaseBookingAttempt(attempt: PurchaseBookingAttempt, assertOwner: () => void): Promise<unknown> {
+  const { userId, rpc } = await verifiedProfileRpc()
+  assertOwner()
+  if (userId !== attempt.userId) throw new Error('Inloggningen har ändrats. Köpförsöket skickades inte.')
+  const { data, error } = await rpc(attempt.kind === 'foreign' ? 'book_vat_v2_eu_service_reverse_charge_atomic' : 'book_fixed_asset_acquisition_atomic', { p_payload: attempt.payload })
+  if (error) throw new Error('Köpets resultat kunde inte bekräftas.')
+  return data
 }

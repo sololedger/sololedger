@@ -104,7 +104,7 @@ assertIncludes(
 )
 assertMatches(
   customerInvoicesPanelSource,
-  /async function handleEditInvoice[\s\S]*vatRelevantChanged && editForm\.vatTreatment === 'taxable' && !vatPolicy\.taxableAllowed[\s\S]*catch \(error\) \{[\s\S]*type: 'error'[\s\S]*Fakturan kunde inte uppdateras\./,
+  /async function handleEditInvoice[\s\S]*const policyReason = editPolicyReason\(invoice, attachmentUrl\)[\s\S]*if \(policyReason\) throw new Error\(policyReason\)[\s\S]*await runInvoiceWrite[\s\S]*catch \(error\) \{[\s\S]*invoiceFailure\(error\)/,
   'denied VAT-relevant customer invoice edit shows an edit error'
 )
 assertMatches(
@@ -128,3 +128,5 @@ if (customerInvoicesPanelSource.includes('coerceCustomerInvoiceVatTreatmentForPo
 console.log('PASS: existing invoice VAT treatment is not silently coerced')
 
 console.log('\nAll customer invoice VAT policy tests passed.\n')
+
+assertMatches(customerInvoicesPanelSource,/function invoiceFailure\(error: unknown\)[\s\S]*setNotice\(error instanceof Error \? \{ type: 'error', text: error.message \}/,'edit errors preserve their actual reason in the visible notice')

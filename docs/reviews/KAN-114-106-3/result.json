@@ -1,0 +1,119 @@
+{
+  "status": "PASS_PRODUCTION_PUBLISHED_FINAL_PRACTICAL_CHECK_PENDING",
+  "productionCommit": "6cfd34f9f6cfe3cfc2a40f1816181a4e1907558e",
+  "deployment": "dpl_Ao7t4xtP4Dfxzek9sUmSxjVAmUkF",
+  "deploymentState": "READY",
+  "productionUrl": "https://sololedger.vercel.app/",
+  "uniqueUrl": "https://sololedger-et59ypsqp-sololedger1.vercel.app",
+  "environment": "production",
+  "productionSupabaseRef": "wbaxmuvudpnkvuliicuy",
+  "aliases": [
+    {
+      "host": "sololedger.vercel.app",
+      "alias": "sololedger.vercel.app",
+      "id": "6e365d0fec6088c81d8723513d70df67afcf1d510a6ec913237d127a06926c1b9b7430866dc37d06c2ab6ca3b092842d557e3b3bec66c7347cb8ba72e67e8b76",
+      "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+      "deploymentId": "dpl_Ao7t4xtP4Dfxzek9sUmSxjVAmUkF",
+      "deploymentUrl": "sololedger-et59ypsqp-sololedger1.vercel.app"
+    },
+    {
+      "host": "sololedger-sololedger1.vercel.app",
+      "alias": "sololedger-sololedger1.vercel.app",
+      "id": "8c7f362ec4fd505ff09c33eac673247e26bae0279f968e60e1fcafdbbe31319dc3c5c1b6665a4e0f2376004cd20ba9013f5b875ecfeb46b1fd4cf868e15702b6",
+      "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+      "deploymentId": "dpl_Ao7t4xtP4Dfxzek9sUmSxjVAmUkF",
+      "deploymentUrl": "sololedger-et59ypsqp-sololedger1.vercel.app"
+    },
+    {
+      "host": "sololedger-git-main-sololedger1.vercel.app",
+      "alias": "sololedger-git-main-sololedger1.vercel.app",
+      "id": "a707d91e14ab81b121a2001502dccabd5d407b9ef5372e183c6b4c77c729f09fb6d42fe66d336184778550d3a4a971f161ad57c079fd05279899505bb56a26b4",
+      "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+      "deploymentId": "dpl_Ao7t4xtP4Dfxzek9sUmSxjVAmUkF",
+      "deploymentUrl": "sololedger-et59ypsqp-sololedger1.vercel.app"
+    },
+    {
+      "host": "sololedger-git-staging-sololedger1.vercel.app",
+      "alias": "sololedger-git-staging-sololedger1.vercel.app",
+      "id": "f862434058ab85f9573810b3fbb5ae0ef810ff170fe65a8e0d0517870a0e8b1f10e1ee1dd51bf9177e73187e35a380e007edbf73bc1137d24a575c051448ef0c",
+      "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+      "deploymentId": "dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e",
+      "deploymentUrl": "sololedger-mto4t47rr-sololedger1.vercel.app"
+    }
+  ],
+  "client": {
+    "status": "PASS",
+    "phase": "after",
+    "origin": "https://sololedger.vercel.app",
+    "assets": 10,
+    "supabaseRef": "wbaxmuvudpnkvuliicuy",
+    "stagingRefAbsent": true,
+    "serverSecretsInspected": false,
+    "publicClientDigest": "4daa81891fd0f2047bb5dec8f01588216eb80c2242fd68ce9908df0f9e461dba"
+  },
+  "integrity": {
+    "productionRevision": "ba24113c5e5794f3b42de317cd828a0383221d50",
+    "productionTree": "fb4561636fa5d8d8b2b097bb0d0dc8555726f30c",
+    "manifestHash": "8da59e72941c7954d901faa3e494dbe4d1ce51bfea704d3acb716873d89df31e",
+    "protectedFiles": 352,
+    "approvedChanges": [],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    }
+  },
+  "registryEmpty": true,
+  "staging": {
+    "commit": "9b297ebbb7089396745d2f58b35de7f4ea137501",
+    "deployment": "dpl_3kUYgEuQEBY9fCeVA5Ly6Td2N58e",
+    "projectTargetUnchanged": true,
+    "aliasUnchanged": true,
+    "gitRefVerifiedUnchanged": true
+  },
+  "publicSmoke": {
+    "passed": 3,
+    "total": 3,
+    "originalAssertionsUnchanged": true,
+    "credentialsUsed": false,
+    "recordings": false,
+    "network": [
+      {
+        "allowedReads": 26,
+        "blockedMethods": 0,
+        "blockedOrigins": 0,
+        "blockedWebSockets": 0
+      },
+      {
+        "allowedReads": 13,
+        "blockedMethods": 0,
+        "blockedOrigins": 0,
+        "blockedWebSockets": 0
+      },
+      {
+        "allowedReads": 13,
+        "blockedMethods": 0,
+        "blockedOrigins": 0,
+        "blockedWebSockets": 0
+      }
+    ]
+  },
+  "reusedLocalVerification": {
+    "preparedSteps": 112,
+    "regressionSteps": 106,
+    "typeScript": "PASS",
+    "build": "PASS",
+    "lint": "Accepted pre-existing 31 errors and 2 warnings"
+  },
+  "kan70TestsIncluded": true,
+  "productionWorkflowsUnchanged": true,
+  "manualApprovalsThisStage": 1,
+  "additionalManualApprovals": 0,
+  "noDatabaseMigrationsCustomerDataOrJiraChanges": true,
+  "limitations": [
+    "Only public read-only smoke in Production; final practical owner check remains.",
+    "Server secret values not inspected; environment names and delivered public client configuration verified.",
+    "No authenticated Production bookkeeping/RPC write tests."
+  ]
+}

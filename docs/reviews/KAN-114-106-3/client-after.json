@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "phase": "after",
+  "origin": "https://sololedger.vercel.app",
+  "assets": 10,
+  "supabaseRef": "wbaxmuvudpnkvuliicuy",
+  "stagingRefAbsent": true,
+  "serverSecretsInspected": false,
+  "publicClientDigest": "4daa81891fd0f2047bb5dec8f01588216eb80c2242fd68ce9908df0f9e461dba"
+}
