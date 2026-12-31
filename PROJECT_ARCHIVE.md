@@ -8,6 +8,14 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 Historiska lägen, versionsantal och instruktioner gäller angiven tidpunkt och dåvarande branch. De är inte aktuell driftstatus eller tillstånd att köra återställning, migration eller publicering. Aktuellt arbetsläge finns i [PROJECT_STATE.md](PROJECT_STATE.md). Historiska KAN-137-fixtures/kvitton ligger kvar på bevarad branch. Fyra verifieringsskript och körinstruktionen överfördes senare i steg D enligt nedan.
 
+## KAN-156 – slutgodkänd och avslutad
+
+Projektledaren har godkänt **PASS inom lokalt verifierad omfattning**, accepterat dokumenterade begränsningar och beslutat att de nya arbetsreglerna gäller framöver. [Jira KAN-156](https://sololedger.atlassian.net/browse/KAN-156) är verifierat **Done**. [Slutgodkännande och leverans](docs/reviews/KAN-156/README.md), [verifieringskvitto](docs/reviews/KAN-156/verification.json). Godkänd lokal implementation: **9cea57ad2ae6ee84a30bcef61492e409b4c52987**.
+
+Levererat: tre riskbaserade testvägar, samlat exakt kosmetiskt integritets-/referensbeslut, direkt bindning av beslutsunderlag med enbart administrativ PROJECT_STATE-handoff undantagen, självständiga logiska/fysiska mekanismprov och privata syntetiska klockor samt CLI först och tydligare rollfördelning. 266 redovisade mekanismprov och strikt skydd för 448 filer/migrationslås PASS; riktad lint/syntax PASS. Testförsök och begränsningar bevaras. Mänsklig granskning av beslutsinventering/statusinnehåll krävs fortsatt; ingen hosted-paritet eller uppmätt tidsvinst påstås.
+
+Avslutet återanvänder verifieringen och omfattar endast dokumentation, Jira Done och opublicerad lokal checkpoint. Ingen ny implementation, testkörning, push, deployment, DB-/miljö- eller Kontrollcenterändring. Produktreferens och kritiska skydd bevarade; 252 äldre ospårade filer och ignorerat material lämnas kvar. Inget arbete återstår inom ärendet. Produktmålet och arbetsprinciperna i AGENTS.md gäller; nästa uppdrag och chattval inväntar projektledaren.
+
 ## KAN-155 – slutgodkänd och avslutad 2026-12-31
 
 Projektledaren har godkänt Production och hela KAN-155 med **PASS**; produktägarens praktiska slutacceptans är godkänd. [Jira KAN-155](https://sololedger.atlassian.net/browse/KAN-155) har genom verifierad övergång fått **Done / resolution Done**. [Slutacceptanskvitto](docs/reviews/KAN-155-G/final-acceptance.json). Inget återstår inom ärendet.

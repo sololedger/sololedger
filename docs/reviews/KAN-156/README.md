@@ -2,6 +2,12 @@
 
 Projektledaren har godkänt inventeringens fem förbättringar och lokal implementation inklusive normala rättningar. Ingen push, deployment, databasändring eller ändring av Kontrollcenter ingår. Produktmålet i [AGENTS.md](../../../AGENTS.md) gäller: en enkel och tillförlitlig bokföringsprodukt för Jessika, med korrekt ekonomi, spårbarhet och användarisolering först. KAN-155 är avslutat och dess Production-leverans kvarstår.
 
+## Slutgodkännande
+
+Projektledaren har slutgodkänt KAN-156 med **PASS inom lokalt verifierad omfattning** och accepterat de dokumenterade begränsningarna. De nya arbetsreglerna gäller framöver. [Jira KAN-156](https://sololedger.atlassian.net/browse/KAN-156) har genom verifierad övergång fått **Done** (transition 41). Inget återstår inom ärendet.
+
+Godkänd implementationscheckpoint: `9cea57ad2ae6ee84a30bcef61492e409b4c52987`. Detta avslut ändrar endast projektdokumentation och Jira-status samt skapar en opublicerad lokal dokumentationscheckpoint. Tidigare verifiering återanvänds; inga nya tester, kodändringar, publiceringar eller drift-/databasåtgärder har utförts. Kontrollcenter är orört. Exakt avslutscommit framgår av Git och slutrapporten.
+
 ## Infört
 
 - Tre riskvägar i befintliga projektregler: kosmetik, funktion och kritisk påverkan. Beroendena avgör; små klientändringar i auth/ekonomi förblir kritiska. Giltiga resultat återanvänds och full regression motiveras av faktisk påverkan.
@@ -38,6 +44,6 @@ Kontrollen kan kontrollera exakta bytes och obligatoriska regelvägar, men inte 
 
 Tidigare accepterad lintskuld och projektets övriga begränsningar i [PROJECT_STATE.md](../../../PROJECT_STATE.md) kvarstår. Ingen ny global lint-PASS eller produkt-/driftverifiering påstås. Tids-/kvotvinsten är inte mätt; verifieringen visar färre nödvändiga steg och separat körbara testgrupper.
 
-Nästa kontrollpunkt är projektledarens granskning av den samlade lokala leveransen, i samma chatt. Jira förblir In Progress enligt senaste verifierade status; inget nytt Jira-skrivsteg ingår i detta GO.
+KAN-156 är avslutat. Nästa avgränsade uppdrag och val av samma eller ny chatt inväntar projektledarens besked; inget nytt arbete startas genom avslutet.
 
 Lokal checkpoint omfattar endast AGENTS.md, PROJECT_STATE.md, PRODUCT-INTEGRITY.md, de tre berörda integritetsskripten och detta review-underlag med verifieringskvitto. Den är opublicerad på `codex/KAN-156-simpler-development`; exakt commit framgår av Git och slutrapporten. Main/staging, produkt-/databasfiler, gamla kandidater, godkännanderegistret och allt tidigare lokalt material bevaras.

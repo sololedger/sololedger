@@ -1,12 +1,12 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-156 lokal processförenkling
+## Aktuellt – KAN-156 slutgodkänd och avslutad
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller: en enkel och tillförlitlig bokföringsprodukt för Jessika, med korrekt ekonomi, spårbarhet och användarisolering först. Återanvänd giltiga bevis och prioritera bekräftade behov.
 
 **Projektledaren har slutgodkänt Production och hela KAN-155 med PASS. Produktägarens praktiska slutacceptans är godkänd. Jira Done / resolution Done är verifierat genom genomförd övergång.** [Slutacceptans](docs/reviews/KAN-155-G/final-acceptance.json), [leverans och tidigare verifieringsgränser](docs/reviews/KAN-155-G/README.md), [kompakt arkiv](PROJECT_ARCHIVE.md#kan-155--slutgodkänd-och-avslutad-2026-12-31). Inget arbete återstår inom KAN-155.
 
-KAN-156 är lokalt implementerat och riktat verifierat efter projektledarens GO för samtliga fem förenklingar. Jira sattes till In Progress i inventeringen; inga senare Jira-ändringar ingår i detta lokala steg. [Implementation och verifiering](docs/reviews/KAN-156/README.md) är beslutsunderlag; denna fil är enbart administrativ handoff. 266 redovisade mekanismprov, strikt fil-/migrationslåskontroll, syntax/riktad lint och bevarande av äldre material PASS. Tidigare testförsök och begränsningar finns i kvittot.
+**KAN-156 är slutgodkänt med PASS inom lokalt verifierad omfattning. Dokumenterade begränsningar är accepterade och Jira Done är verifierat genom genomförd övergång.** [Slutgodkännande, implementation och verifiering](docs/reviews/KAN-156/README.md) är beslutsunderlag; denna fil är enbart administrativ handoff. De nya arbetsreglerna gäller framöver. 266 tidigare redovisade mekanismprov samt strikt fil-/migrationslåskontroll, syntax/riktad lint och bevarande av äldre material återanvänds utan nya testkörningar. Inget återstår inom KAN-156.
 
 ## Senast verifierad leverans
 
@@ -27,8 +27,8 @@ Detta avslut återanvänder releasebevisen; ingen ny drift-, databas- eller test
 
 ## Lokal checkpoint och nästa steg
 
-Endast aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch codex/KAN-156-simpler-development. Bas för KAN-156: 03d414c89bbf439b35e9966fa1f194dbd012f4b2. Lokal checkpoint redovisas i Git/slutrapport. Main/staging och KAN-155-branchen bevaras.
+Endast aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch codex/KAN-156-simpler-development. Godkänd implementationscheckpoint: 9cea57ad2ae6ee84a30bcef61492e409b4c52987. Avslutscheckpointen är den opublicerade dokumentationscommit som innehåller denna status; exakt SHA redovisas i Git/slutrapport. Main/staging och KAN-155-branchen bevaras.
 
 252 äldre ospårade filer och ignorerat material bevaras; metadata sparad i coverage/kan156/preserved-untracked.json. Ingen worktree skapas, raderas eller arkiveras; inget verifierat skydd mot appens automatiska rensning finns. Ingen produkt-, DB-/miljö- eller Kontrollcenterändring, push eller deployment ingår.
 
-Nästa steg i samma chatt: projektledaren granskar den samlade lokala KAN-156-leveransen och beslutar om eventuell fortsättning. Lokal checkpoint är opublicerad; ingen ny uppgift, publicering eller Jira-övergång startas automatiskt.
+Nästa steg: invänta nytt separat avgränsat uppdrag. Projektledaren väljer samma eller ny chatt vid nästa uppdrag; valet är tills vidare öppet. Lokal checkpoint räcker för eventuell chattövergång. Ingen ny uppgift, publicering eller Jira-övergång startas automatiskt.
