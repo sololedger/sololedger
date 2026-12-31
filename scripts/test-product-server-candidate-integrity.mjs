@@ -26,7 +26,7 @@ const support=new Map(['scripts/check-kan124-product-integrity.mjs','scripts/tes
 const baseTree=execFileSync('git',['rev-parse',productionRevision+'^{tree}'],{encoding:'utf8'}).trim()
 const order=bytes=>[...bytes].filter(([p])=>p.startsWith('supabase/migrations/')).sort(([a],[b])=>a.localeCompare(b)).map(([path,b])=>({path,sha256:hash(b)}))
 const candidate={version:3,issue:'SYNTHETIC-153-9B',baseRevision:productionRevision,baseTree,integrityRevision:productionRevision,integrityTree:baseTree,
- integrityManifestSha256:'67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d',
+ integrityManifestSha256:'7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3',
  files:[edge,'src/app/page.tsx','package.json',extraEdge,sqlA,sqlB].map(path=>({path,operation:baseBytes.has(path)?'modify':'add',beforeSha256:baseBytes.has(path)?hash(baseBytes.get(path)):null,afterSha256:hash(workBytes.get(path))})),
  migrationOrder:order(workBytes),supportFiles:[...support].map(([path,b])=>({path,sha256:hash(b)}))}
 const context={...original,currentFiles:new Set(workBytes.keys()),supportPaths:new Set(support.keys()),readWorkingFile:p=>{assert(workBytes.has(p),'Missing synthetic file');return workBytes.get(p)},readSupportFile:p=>{assert(support.has(p),'Missing synthetic support');return support.get(p)}}
@@ -116,7 +116,7 @@ await reject('registry cannot bind itself',c=>{c.supportFiles.push({path:'script
 for(const [label,extra]of [
  ['expired',{approvedAt:new Date(now-7200000).toISOString(),expiresAt:new Date(now-3600000).toISOString()}],
  ['longer than 24h',{expiresAt:new Date(Date.parse(approvedAt)+86400001).toISOString()}],
- ['future start',{approvedAt:new Date(now+60000).toISOString()}],['missing start',{approvedAt:undefined}],['missing expiry',{expiresAt:undefined}],
+ ['future start',{approvedAt:new Date(Date.now()+60000).toISOString()}],['missing start',{approvedAt:undefined}],['missing expiry',{expiresAt:undefined}],
  ['non UTC',{approvedAt:approvedAt.replace('Z','+00:00')}],['invalid date',{approvedAt:'2026-02-30T00:00:00.000Z'}],
  ['wrong approved digest',{manifestSha256:'0'.repeat(64)}]
 ]){

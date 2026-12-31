@@ -26,8 +26,8 @@ Programmet ska vara tillförlitligt och kunna användas av andra företagare på
 
 ## Arbets- och prioriteringsprinciper
 
-1. Prioritera verkliga användarbehov, bekräftade fel och konkreta risker för bokföring, moms och deklaration.
-2. Återanvänd tidigare granskningar, tester, beslut och Jira-historik. Gör inte om redan genomförda kontroller utan tydlig anledning.
+1. Prioritera enkelhet, Jessikas verkliga användarbehov, bekräftade fel och konkreta risker för bokföring, moms och deklaration framför hypotetiska framtida behov.
+2. Återanvänd giltiga granskningar, tester, beslut och Jira-historik. Vid tekniska problem, fortsätt från senaste verifierade läge och kör bara om berörda eller ogiltiga delar; börja inte om utan konkret skäl.
 3. Skilj bekräftade fel från misstankar, syntetiska testfall och teoretiska begränsningar.
 4. Föreslå inte omfattande granskningar utan ett konkret beslut de ska möjliggöra, tydlig avgränsning och proportionerlig arbetsinsats.
 5. Förklara tekniska frågor på begriplig svenska: vad problemet är, om det påverkar Jessika, vilken risk som finns och vad som behöver göras.
@@ -35,6 +35,7 @@ Programmet ska vara tillförlitligt och kunna användas av andra företagare på
 7. Behåll höga kvalitetskrav på bokföring, moms och deklaration. Konkreta allvarliga risker får aldrig ignoreras för att spara tid.
 8. Vid varje sessionshandoff ska produktmålet, dessa prioriteringsprinciper och aktuell faktisk leveransstatus framgå eller hänvisas till tydligt.
 9. Respektera att produktägaren inte är programmerare. Presentera beslut och resultat på en nivå som gör att han förstår vad som görs och varför.
+10. Projektledaren ska avgränsa små uppdrag till ett begripligt användarresultat, tydliga gränser, stoppvillkor och acceptanssteg. Begränsa aktivt dubbelarbete, rapportlängd, onödiga delgodkännanden och kvotförbrukning; ange alltid om Codex ska fortsätta i samma chatt eller starta en ny vid nästa kontrollpunkt.
 
 ## Communication With Pontus
 
@@ -61,7 +62,7 @@ Programmet ska vara tillförlitligt och kunna användas av andra företagare på
 
 - Staging/Production database writes, migrations and Supabase configuration changes require explicit approval. Local database work is allowed only within the explicitly approved isolated environment and operation scope below.
 - Do not deploy without explicit user approval.
-- Local checkpoints/commits are authorized within an explicitly approved Jira assignment. Push always requires explicit approval; never include unrelated user changes.
+- Local checkpoints/commits are authorized within an explicitly approved Jira assignment or when explicitly requested, including documentation-only work. Push always requires explicit approval; never include unrelated user changes.
 - Make small, focused changes. Do not combine broad refactoring with changes to bookkeeping, VAT, SIE, reports, subscriptions, RLS, or RPC behavior.
 - Do not change working bookkeeping, VAT, result, NE, SIE, year-closing, or correction logic without a concrete reason and targeted verification.
 - Never delete or modify real user data as test data.
@@ -80,15 +81,15 @@ Programmet ska vara tillförlitligt och kunna användas av andra företagare på
 
 Use **LOCAL → STAGING → PRODUCTION** unless the user narrows the assignment.
 
-1. LOCAL: within an explicitly approved Jira assignment, analyze the relevant code, docs, migration history and deployed definitions; implement, correct normal in-scope defects, retest and create scoped local checkpoints/commits autonomously. Explain the small change and risk-based verification plan; do not ask for a new decision for each normal local step.
+1. LOCAL: within an explicitly approved assignment, carry relevant analysis, implementation, normal in-scope corrections to code/tests/fixtures/references, focused verification and the authorized local checkpoint through as one continuous GO. Update test dependencies alongside implementation, not after candidate freeze. Explain the bounded change and risk-based plan; do not request new approval for routine covered steps. Exact integrity approvals and protected-reference changes still follow [PRODUCT-INTEGRITY.md](docs/PRODUCT-INTEGRITY.md); local GO never bypasses them.
 2. Reuse verified isolated local test environments. Non-destructive local tests and synthetic writes in an explicitly approved, identified disposable database may be repeated within that assignment. Verify exact database name, localhost address/port, identity and unique marker before writes. Preserve existing fixtures and evidence; isolate new cohorts rather than resetting old data. Creating another database or installing migrations outside the approved scope still needs approval.
-3. Verify according to risk. Small UI fixes normally need focused local/static checks and visual acceptance; bookkeeping, VAT, RPC, RLS and data-integrity changes require relevant journal, report, isolation, replay, correction, locking and concurrency checks. Do not weaken high-risk verification.
+3. Use the impact-based verification rules in Testing And Regression, including valid reused evidence. Full regression is not the default.
 4. STAGING: report local results, exact commits/migrations, compatibility and limitations. Stop for explicit approval before Staging publication or migration execution. After approval, verify the exact deployed candidate and let Pontus accept it.
 5. PRODUCTION: require explicit approval for the exact release, Production push, migrations and deployment; publish only the approved candidate and verify it.
 
 Stop and ask when scope must expand, accounting rules remain genuinely unclear after verification, real user data would change, existing data must be deleted/reset, or other databases/shared roles/passwords/server settings could be affected. Local autonomy never authorizes those operations, external publication, or Jira mutations. User instructions limiting an individual step always take precedence.
 
-For an approved local assignment, carry analysis, implementation, focused tests, in-scope fixes, and the local checkpoint through as one workflow. Group already authorized operations when safe. Fix routine failures within scope and verify the result before continuing with dependent steps. Avoid repeating project-owner approval for routine steps already covered by the assignment. Honor any execution approvals the environment requires and any narrower conditions for the task. Publication and database approval boundaries below still apply.
+Honor environment execution approvals and any narrower task conditions. Resolve routine in-scope failures before dependent steps, resuming from the latest verified state. A continuous local GO does not authorize candidate activation, permanent integrity transitions, publication, live database writes or Jira mutations.
 
 ## Local Workspace And Git Execution
 
@@ -99,6 +100,8 @@ For an approved local assignment, carry analysis, implementation, focused tests,
 - Keep local development bound to `127.0.0.1` and verify the Staging target with the project's preflight. If the sandbox blocks Playwright's loopback access, the verified setup runs both the local server and Playwright outside the sandbox with the required approvals. Use the existing public smoke spec for signed-out checks. Authenticated Staging tests and writes remain subject to the existing test and approval rules.
 
 ## Permanent Git, Staging, And Production Workflow
+
+Publication verification follows actual impact, not file extension. Pure presentation changes use focused checks and visual acceptance; client authentication/session/owner changes require targeted lifecycle and isolation checks; accounting, RPC, RLS, SQL or Edge behavior requires relevant integration and security verification. A client-only release does not automatically require broad database checks: establish compatibility and reuse valid DB/Edge evidence when the relevant contracts and prerequisites are unchanged. Every publication still verifies the exact approved commit, project/team, branch/environment, alias, delivered client and intended Supabase target under the steps below.
 
 - `main` is Production. A push to GitHub `main` deploys Production and always
   requires explicit Pontus approval for that exact release.
@@ -326,10 +329,14 @@ applicable instead of running unnecessary E2E.
 ## Testing And Regression
 
 - Playwright is the E2E/regression tool for browser-level verification. Keep tests deterministic and focused on user-observable behavior.
-- Use risk-based verification and the lightest checks that give sufficient confidence. Low-risk additive UI/profile/schema changes do not automatically require new browser E2E; UI text, layout, spacing, and presentation changes should normally use focused local/static/type checks plus human visual acceptance. Prefer existing focused tests over creating new E2E infrastructure. Use staging/write E2E when a change materially affects accounting behavior, DB integrity, RPC behavior, security/RLS, migrations with meaningful side effects, or other high-risk flows. If a non-essential E2E fails from timeout, environment, selector, or infrastructure rather than a product assertion, make at most one bounded diagnostic attempt, then stop and report it instead of spending substantial session budget debugging unrelated test infrastructure. Do not weaken verification for high-risk accounting, tax, or integrity changes merely to save tokens.
+- Motivate test scope from actual impact, dependencies and risk. Full regression is not standard; use it for broad/cross-cutting impact or when dependencies cannot be bounded with sufficient confidence. Low-risk text/layout/presentation changes normally need focused local/static/type checks plus visual acceptance. Authentication, profile identity, sessions, accounting, DB integrity, RPC/RLS and meaningful migration side effects require the relevant security/integration checks even when only client files change. Preserve journal, report, isolation, replay, correction, locking and concurrency verification where affected. Prefer existing focused tests over new infrastructure.
+- Reuse a PASS only when its relevant product/test/fixture/dependency/configuration/runtime and environment prerequisites remain valid. Record the evidence reference, scope, why it remains valid and what must rerun; compare exact bound bytes where required by integrity rules. Earlier FAIL, partial runs and accepted limitations remain explicit. Synthetic/local results do not establish hosted parity. A new task does not inherit an old task's waiver automatically.
+- Update affected tests, fixtures, extracted helpers, test dependencies and frozen references during implementation. Preserve independent behavioral expectations, assertions and safety guards; do not merely copy new output into expectations. Before manifest approval, complete and verify the final bound bytes under PRODUCT-INTEGRITY.md.
+- Test real user behavior early in affected functions: tab switching, session refresh, reload, profile saving, dialogs (cancel/focus/scroll/keyboard) and error/retry recovery. For identity/session changes include owner changes, stale/concurrent responses and blocked writes; test tokens distinct from owner ids. Verify extracted test components include their actual helper dependencies.
+- If a non-essential E2E fails from timeout, environment, selector or infrastructure, make at most one bounded diagnostic attempt, then report the blocker and continue unaffected work from valid results. Never report incomplete verification as PASS or weaken required high-risk checks to save time.
 - Every real bugfix must be assessed for an automated regression test. If the bug can be reproduced safely and deterministically, normally add a test that would have caught it and keep that test in the regression suite.
 - If a bug is not suitable for automation, document why and give Pontus a concrete manual test step.
-- Before Jira work is moved to `In Review`, relevant checks must be green, relevant tests for the changed surface must be green, and the safe regression suite for the current environment must be green.
+- Before Jira work is moved to `In Review`, the justified risk-based verification scope must be complete and green through relevant new checks and valid reused evidence; full regression is required only when justified above. Report any expressly accepted limitation as such, never as PASS. Jira writes still require authorization.
 - `In Review` means Codex implementation and automated verification are complete; Pontus IRL testing remains. Pontus normally sets `Done` after final testing.
 - Destructive or write E2E tests may run only against an explicitly verified isolated test/staging environment and dedicated test user.
 - Never run automated destructive/write E2E against ordinary/live Supabase or real user data.
@@ -381,42 +388,16 @@ applicable instead of running unnecessary E2E.
 - Do not write secrets or real sensitive user data in `PROJECT_STATE.md` or `PROJECT_ARCHIVE.md`.
 - If project documentation, `PROJECT_STATE.md`, migrations, live DB state, and implementation disagree, report the discrepancy and verify the relevant source of truth before acting.
 
-Planned handoff rule: when Pontus asks to make the project handoff-ready, verify that important work is committed or clearly identified, `PROJECT_STATE.md` is current, `AGENTS.md` only changed for new permanent rules, Git status and HEAD/origin state are understood, Jira status is reasonably current, the next step is explicit, and remaining untracked/generated files are explained. Report `HANDOFF READY` only when those checks are actually true.
+Unexpected-session recovery: if a session dies or context is missing, start read-only with durable docs, Git status/diffs and relevant commits. Identify incomplete work and the latest verified checkpoint, then resume there using still-valid evidence. Reinspect only missing, changed or decision-critical facts; do not assume completion or restart all inventories/tests.
 
-Unexpected-session recovery: if a prior session died mid-task or context is missing, start read-only. Read durable docs, check Git status, unstaged/staged diffs, recent relevant commits, Jira/current state, and identify any uncommitted work before writing anything. Do not assume `main` is clean or that the previous task finished.
+## Local Checkpoint, Handoff And Retention
 
-## Retention
+Use this single workflow for `Prepare handoff`, `Finalize checkpoint` and planned chat changes at natural checkpoints (bounded analysis complete, local verification complete, or before a publication decision). These commands do not start new product work.
 
-- Check retention during `Prepare handoff` and `Finalize checkpoint`.
-- Move or compress information into `PROJECT_ARCHIVE.md` when it belongs to completed verified/checkpointed work, is a resolved blocker or finding that no longer affects the next step, has been replaced by a later verified decision, or is no longer needed for the Current Objective or Next Step.
-- Do not archive raw prompts, large diffs, or unnecessary reasoning.
-- Do not remove still-relevant information solely to meet the line guideline.
+1. Verify checkout, branch, HEAD, staged/unstaged diff and intended commit contents. Identify unrelated, untracked and ignored local material without reading secrets; preserve it under Worktree Preservation. Use existing relevant evidence and Jira status unless a pending decision requires a fresh read; do not rediscover external environments for a local-only handoff.
+2. Keep PROJECT_STATE.md current with product-goal/rule links, actual delivery status, branch/checkpoint, incomplete work, evidence/limitations and exact next step. Archive only compact completed/superseded history in PROJECT_ARCHIVE.md; retain active blockers and needed facts. Do not archive raw prompts, large diffs or unnecessary reasoning. Change AGENTS.md only for permanent rules.
+3. Review and summarize the scoped documentation diff. Run only justified checks; documentation-only work normally needs consistency/diff review, not product regression. Create the local checkpoint when authorized by the assignment or explicit instruction; exclude unrelated files. State files and commit message before committing.
+4. Verify the resulting commit and Git status. A local checkpoint with accurate handoff documentation is sufficient for a chat change: report `LOCAL HANDOFF READY` when verified, identifying any preserved unrelated/incomplete material. Push, matching remote HEAD and deployment are not prerequisites. State whether the checkpoint is unpublished; any published handoff requires separate explicit publication approval and verification.
+5. Report briefly what changed, new/reused/not-run checks, Git status, commit and any external actions. The project leader must explicitly choose same chat or new chat and give the bounded next instruction; if not specified, record that choice as pending without starting new work. Keep reports short and link existing evidence instead of repeating inventories.
 
-## Prepare Handoff
-
-When Pontus says `Prepare handoff`, or clearly asks for the same action:
-
-- Do not implement new functionality.
-- Verify repo, branch, git status, diff, and latest commit.
-- Check the current Jira issue when relevant.
-- Verify the actual current state before changing handoff files.
-- Run retention.
-- Update `PROJECT_STATE.md`.
-- Update `PROJECT_ARCHIVE.md` only when relevant.
-- Mark uncommitted or incomplete work clearly.
-- State the exact Next Step.
-- Show or summarize the handoff diff.
-- Commit only the handoff documentation locally when covered by the approved assignment; otherwise request commit authorization.
-- Push only after explicit approval for the intended branch/release; a local checkpoint is not a published handoff.
-- Verify the local branch and remote point to the same commit and the working tree is clean.
-- The handoff is complete only after the handoff documentation is committed, pushed, and verified clean.
-
-## Checkpoints And Finalization
-
-- Before a checkpoint commit, verify exactly which files are included and ensure unrelated user changes are not included.
-- A checkpoint commit is local unless the user explicitly approves a push.
-- At the end of a meaningful task, report changed files, checks run, checks not run, current git status, and whether any Jira, Supabase, migration, deploy, commit, or push action was performed.
-- When Pontus says `Finalize checkpoint`, do not start new implementation. Verify the current diff, run relevant checks, verify current Jira/state status, run retention, update `PROJECT_STATE.md` and when needed `PROJECT_ARCHIVE.md` to the verified state, present exactly which files are included and the commit message, and create the local checkpoint when covered by the approved assignment. Stop before any unapproved push.
-- Local commits within an explicitly approved Jira assignment need no separate approval; unrelated work remains excluded.
-- Push requires explicit approval unless Pontus explicitly approves commit and push together in the same instruction.
-- Deploys and live Supabase writes continue to require explicit approval under the existing rules.
+Exact candidate approvals, permanent integrity reference changes, push/deployment, live DB writes and Jira mutations retain their separate authorization boundaries. Bound documentation must not be changed under a frozen candidate; follow [PRODUCT-INTEGRITY.md](docs/PRODUCT-INTEGRITY.md).

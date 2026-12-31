@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+/* Interactive semantics cover navigation, icon buttons, cards, rows and tabs.
+   Do not infer interactivity from hover styles, containers or text fields. */
+:where(button, a[href], area[href], select, summary,
+  input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+  [role="button"], [role="link"], [role="tab"], [role="menuitem"],
+  label:has(input:is([type="checkbox"], [type="radio"], [type="file"]))) {
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button { cursor: pointer; }
+/* :disabled includes controls disabled by an enclosing fieldset. */
+:is(button, input, select, textarea):disabled,
+[aria-disabled="true"],
+label:has(input:is([type="checkbox"], [type="radio"], [type="file"]):disabled),
+input[type="file"]:disabled::file-selector-button {
+  cursor: not-allowed !important;
+}
+[inert], [inert] * { cursor: default !important; }
+
 /* Native modal dialogs share the document lock; nested dialogs keep it until
    the last modal closes. CSS restores prior overflow/scroll styles unchanged. */
 html:has(dialog:modal) {

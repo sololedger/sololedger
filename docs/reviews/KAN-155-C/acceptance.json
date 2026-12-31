@@ -1,0 +1,18 @@
+{
+  "issue": "KAN-155",
+  "implementationRevision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+  "source": "Projektledarens uttryckliga GO för KAN-155 steg C i denna chatt",
+  "leaderReview": {
+    "steps": ["A", "B"],
+    "status": "PASS inom verifierad omfattning"
+  },
+  "productOwnerAcceptance": {
+    "environment": "Lokal skrivfri provvy",
+    "reportedResult": "6/6 PASS",
+    "designApproved": true,
+    "checklist": "docs/reviews/KAN-155/README.md – Praktisk lokal acceptans",
+    "detail": "Samlat resultat rapporterat av produktägaren; inga enskilda provutfall har konstruerats i detta kvitto."
+  },
+  "candidateHashApprovalGranted": false,
+  "publicationApproved": false
+}

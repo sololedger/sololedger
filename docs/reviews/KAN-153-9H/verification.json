@@ -1,0 +1,36 @@
+{
+  "stage": "KAN-153 9H",
+  "status": "PASS_CLOSED_WITHIN_VERIFIED_SCOPE",
+  "jira": {
+    "key": "KAN-153",
+    "id": "11265",
+    "status": "Done",
+    "statusId": "10007",
+    "resolution": "Done",
+    "updated": "2026-12-31T01:31:34.352+0100",
+    "commentId": "11810",
+    "commentUrl": "https://sololedger.atlassian.net/browse/KAN-153?focusedCommentId=11810",
+    "transitionId": "41",
+    "readBackVerified": true
+  },
+  "initialDocumentationCommit": "1fddff9f1006d8126b0b81735dcaa71683bb3754",
+  "productionCommit": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+  "deployment": "dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1",
+  "permanentReference": "53e2f9afddc348dc1ea12208f42d40629529e17c",
+  "protectedFiles": 448,
+  "ownerAcceptance": {
+    "staging": "6/6 PASS",
+    "production": "6/6 PASS",
+    "source": "Explicit project leader 9H instruction"
+  },
+  "admin": "OFF; prior verified false evidence reused, no new flag read",
+  "activationAndRetention": "SEPARATE_EXPLICIT_GO_REQUIRED",
+  "KAN127": "PAUSED",
+  "testsRun": 0,
+  "pushes": 0,
+  "deployments": 0,
+  "databaseChanges": 0,
+  "edgeChanges": 0,
+  "newJiraIssues": 0,
+  "previousUntrackedFilesPreserved": 252
+}

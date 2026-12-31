@@ -1,4 +1,12 @@
-# Aktuell permanent integritetsreferens – KAN-153 9G.3.2
+# Aktuell permanent integritetsreferens – KAN-155
+
+Projektledaren har uttryckligen godkänt permanent referensövergång enligt punkt 7 för accepterade produktbytes från `2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`, med utgångspunkt `73caea68ad06322c571a50a68c32c81e7df4e0bf`. Ingen tillfällig kandidataktivering ingår. Produktägarens lokala acceptans är 6/6 PASS; tidigare giltiga funktionella verifieringar återanvänds.
+
+Ny produktreferens **`2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`**, träd **`fda59ad500f1bd76a88e95577e13c37ec2303a25`**, manifest **`7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3`**, fortsatt **448 skyddade filer och 99 aktiva migrationer**. Endast `src/app/globals.css` och `src/components/Layout.tsx` skiljer från föregående produktreferens. Kontrollkodens enda ändringar är tre fasta referensvärden. Motsvarande testvärden uppdateras; ett tidsberoende V3-testfall beräknar sin syntetiska framtidstid när fallet skapas, med samma assertion och oförändrad verklig tidskontroll. KAN-122/124/145, alla andra skyddade sökvägar och V3:s append-regel bevaras. Registret förblir exakt tomt; historiska kandidater förnyas inte. [Referens-/låsprov och releaseförberedelse](reviews/KAN-155-D/README.md).
+
+Följande referenser och kandidatunderlag är historik. Ingen publicering följer av referensövergången.
+
+# Historisk permanent integritetsreferens – KAN-153 9G.3.2
 
 Exakt kandidat 8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e godkänd av projektledaren och bekräftelseprovet PASS. Ny produktreferens `53e2f9afddc348dc1ea12208f42d40629529e17c`, träd `a4db5c7767a40e423eed6f192357953a09d0ef80`, manifest `67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d`, **448 skyddade filer och 99 aktiva migrationer (22 KAN-153)**. Kandidat återkallad; register exakt tomt. Kontrollkodens enda ändringar är fasta referens-/antalspinnar; V3:s append-regel och alla migrationslås bevarade. SQL, Edge och ekonomisk beräkning är oförändrade. [9G.3.2](reviews/KAN-153-9G32/README.md).
 
@@ -55,8 +63,13 @@ det monterar endast en syntetisk provvy och ger ingen produktregressions-PASS.
 
 1. Projektledaren ger ett avgränsat implementations-GO. Ordinarie kontroll ska
    fortsatt avvisa ändringar tills exakt kandidat godkänts. Kontrollkod och
-   teständringar måste granskas tillsammans med produktdiffen.
-2. Förbered en separat manifestfil med `version:2`, ärende, exakt `baseRevision`,
+   teständringar måste granskas tillsammans med produktdiffen. Normala rättningar
+   av kod, tester, fixturer och testberoenden inom uppdraget ingår i samma lokala
+   GO; exakt kandidatgodkännande och ändring av skyddade referenser omfattas inte
+   automatiskt. Färdigställ även extraherade hjälpfunktioner och avsedda frysta
+   testreferenser före manifestförberedelsen, med separat referens-GO där det krävs.
+2. Förbered en separat manifestfil med rätt version för omfattningen (V2 för
+   klient/källkonfiguration; V3 för tillåten SQL-/Edge-omfattning enligt nedan), ärende, exakt `baseRevision`,
    aktuell fast `integrityRevision`, produktfilernas exakta sökvägar samt
    `beforeSha256`/`afterSha256`. Förehashar ska matcha både den fasta referensen
    och den angivna arbetsbasens Git-bytes. Basen måste vara ett faktiskt commit-
@@ -64,7 +77,13 @@ det monterar endast en syntetisk provvy och ger ingen produktregressions-PASS.
 3. Ange exakta kontroll-/test-/fixturfiler under `supportFiles` med SHA-256. Kontroll-
    skriptet, kandidatmekanismprovet och NE-UX-skriptet måste ingå. Registret får inte ingå i manifestet,
    så att godkännandet inte blir självrefererande. Kandidatbytes hashas rått;
-   även radslutsändringar kräver ny granskning.
+   även radslutsändringar kräver ny granskning. Före godkännandebegäran ska alla
+   avsedda bundna produkt-, test-, fixtur-, beroende-, referens- och dokumentationsfiler
+   ha sina slutliga bytes. Verifiera läsande manifestets fullständighet, baser,
+   slutliga råhashar/radslut och vid V3 migrationsordningen mot dessa filer.
+   Säkerställ särskilt att en planerad referensuppdatering inte fortfarande binds
+   till sin gamla hash. Förberedelsekontrollen ger inget kandidatgodkännande;
+   den verkliga kandidatgrinden ska fortsatt neka utan uttryckligt GO.
 4. Projektledaren godkänner **exakt manifesthash**, lokal omfattning och
    giltighetstid (högst 24 timmar enligt godkänd kandidatmetod). Först därefter får en post sparas i
    `scripts/product-candidate-approvals.json`:
@@ -98,10 +117,17 @@ npm run test:ne-ux -- --integrity-candidate <manifest>
    eller stopp och verifiera avslag; ingen automatisk förnyelse. Registret
    ska vara tomt mellan uppdrag. Hashar är innehållsbevis, inte en ersättning
    för projektledarens godkännande eller granskning av själva kontrollkoden.
+   Vid en nödvändig rättning: återkalla och bevara tidigare underlag, färdigställ
+   berörda ändringar och begär exakt nytt manifestgodkännande samlat. Återanvänd
+   endast verifieringar vars relevanta beroenden och förutsättningar är oförändrade
+   enligt AGENTS.md; kör inte om hela regressionen rutinmässigt. Kontrollera samma
+   bundna bytes före och efter körningen. Ett gammalt GO får aldrig automatiskt
+   omfatta en ny manifesthash eller förlängd giltighetstid.
 7. För ny permanent referens krävs **separat GO**: verifiera och skapa exakt
    produktcheckpoint först, beräkna därefter nya fasta referensvärden, bevisa
    bevarad skyddsomfattning/migrationslås och kör positiva/negativa prov.
-   Ny referens ersätter inte separata commit-/Staging-/Productionbeslut.
+   Ny referens ersätter inte gällande commitbehörighet eller separata
+   Staging-/Productionbeslut; redan auktoriserade lokala checkpoints kräver inget nytt delbeslut.
 
 ## Manifestversion 2 – KAN-152 9A.2
 
@@ -153,8 +179,8 @@ ska stanna före produktregression när registret är tomt.
 
 Granskad kontrollkod och projektledarens separata beslut är fortfarande
 förtroendegrunden. En lokal hashkontroll är ingen extern signaturtjänst eller
-kontinuerlig filövervakning. Kontrollera samma bundna bytes före och efter körning;
-en ny kontroll-/test-/produktändring kräver nytt manifest och nytt godkännande.
+kontinuerlig filövervakning. Den gemensamma arbetsordningen ovan gäller för
+förberedelse, bytekontroll, ändringar och förnyat exakt godkännande.
 
 ## Manifestversion 3 – KAN-153 9B, lokal mekanism
 
@@ -204,12 +230,26 @@ node scripts/test-product-candidate-integrity.mjs
 node scripts/test-product-server-candidate-integrity.mjs
 ```
 
-Kontrollera bundna bytes före och efter en framtida godkänd körning. Det finns
-ingen kontinuerlig övervakning eller extern signaturtjänst. Hashbindning är
+Samma gemensamma arbetsordning ovan gäller även V3. Hashbindning är
 aldrig granskning av SQL/Edge-beteende, migrationsinstallation, distributions-
 kompatibilitet eller tillstånd att köra stödskript. Dessa kräver separata GO.
 9B ger ingen permanent referensövergång, kandidatfrysning eller slutregression.
 [9B:s bevis och avgränsningar](reviews/KAN-153-9B/README.md).
+
+## Framtida förbättringsområden – inga tekniska ändringar införda
+
+Projektledaren har efter KAN-153 beslutat att följande får utredas i framtida,
+separat avgränsade uppdrag, inte genomföras genom dessa dokumentationsregler:
+
+- Översyn av kandidatbindning för löpande projektdokumentation, så att aktuell
+  status kan rapporteras utan onödig omfrysning. Nuvarande bindningskrav gäller
+  tills en ändring uttryckligen godkänts och verifierats; inga dokument undantas här.
+- Mer självständiga testgrupper där tillståndsberoenden tillåter det, med bevarade
+  assertions och tydlig giltighet för delresultat. Befintliga sammanhängande prov
+  får inte beskrivas som säkert återupptagningsbara utan stöd för detta.
+- Effektivare integritetsgodkännanden utan försvagat skydd. Ingen automatisk
+  aktivering/förnyelse, bredare dispens eller ändring av mekanism, skyddade
+  referenser, giltighetsfönster eller migrationslås är införd eller auktoriserad.
 
 ## KAN-141:s verifieringsgräns
 

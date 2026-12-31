@@ -1,0 +1,22 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "manifestSha256": "e5eb911692aeb3ca01c847a98b28ae528596b6369be1d19dcd761a025c33df0a",
+  "version": 2,
+  "implementationRevision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+  "baseRevision": "0889e82f54b1b40eba50aa50941a51e909cbe31b",
+  "integrityRevision": "53e2f9afddc348dc1ea12208f42d40629529e17c",
+  "protectedFiles": 448,
+  "productChanges": 2,
+  "unchangedMigrations": 99,
+  "supportFiles": 522,
+  "reusedBundlePins": 15,
+  "preservedUntrackedFiles": 252,
+  "practicalAcceptance": "6/6 PASS reported by product owner",
+  "registry": "EMPTY",
+  "strictGate": "DENIED_EXPECTED_PRODUCT_CHANGES",
+  "candidateGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "approved": false,
+  "activated": false,
+  "productRegressionRerun": false,
+  "databaseConnections": 0
+}
