@@ -1,10 +1,12 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-155 slutgodkänd och avslutad
+## Aktuellt – KAN-156 lokal processförenkling
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller: en enkel och tillförlitlig bokföringsprodukt för Jessika, med korrekt ekonomi, spårbarhet och användarisolering först. Återanvänd giltiga bevis och prioritera bekräftade behov.
 
 **Projektledaren har slutgodkänt Production och hela KAN-155 med PASS. Produktägarens praktiska slutacceptans är godkänd. Jira Done / resolution Done är verifierat genom genomförd övergång.** [Slutacceptans](docs/reviews/KAN-155-G/final-acceptance.json), [leverans och tidigare verifieringsgränser](docs/reviews/KAN-155-G/README.md), [kompakt arkiv](PROJECT_ARCHIVE.md#kan-155--slutgodkänd-och-avslutad-2026-12-31). Inget arbete återstår inom KAN-155.
+
+KAN-156 är lokalt implementerat och riktat verifierat efter projektledarens GO för samtliga fem förenklingar. Jira sattes till In Progress i inventeringen; inga senare Jira-ändringar ingår i detta lokala steg. [Implementation och verifiering](docs/reviews/KAN-156/README.md) är beslutsunderlag; denna fil är enbart administrativ handoff. 266 redovisade mekanismprov, strikt fil-/migrationslåskontroll, syntax/riktad lint och bevarande av äldre material PASS. Tidigare testförsök och begränsningar finns i kvittot.
 
 ## Senast verifierad leverans
 
@@ -21,12 +23,12 @@ Detta avslut återanvänder releasebevisen; ingen ny drift-, databas- eller test
 - Tidigare accepterad lintskuld (43 fel/118 varningar) och test-/isolerings-/backup-/dränagebegränsningar samt ofullständig hosted Stripe-/ekonomisk skrivverifiering kvarstår. Praktisk acceptans gäller angiven omfattning. [KAN-153:s slutunderlag](PROJECT_ARCHIVE.md#kan-153--slutdokumentation-och-avslut-2026-12-31).
 - KAN-126: full praktisk appåterställning och oberoende nyckel-/reservåtkomst fortsatt separat pausad. KAN-137: slutavstämning av Jessikas 2026-underlag, verkligt årslås, övergång till 2027 och slutligt NE-underlag kräver separata beslut. KAN-145 Kontrollcenter är avslutat och orört. Accepterad KAN-146-historik ska bevaras; historiska migrationer får inte omspelas för att jämna ut listor.
 - Framtida produktönskemål: tydligare felmeddelanden vid saknade profilinställningar för utländska inköp. Muspekare och Mer-menyn är levererade genom KAN-155. Inget nytt ärende eller arbete startas genom avslutet.
-- Eventuella framtida processförbättringar är separata uppdrag enligt [PRODUCT-INTEGRITY.md](docs/PRODUCT-INTEGRITY.md#framtida-förbättringsområden--inga-tekniska-ändringar-införda). Befintliga spärrar gäller oförändrat.
+- KAN-156 förenklar nu den lokala processen enligt [PRODUCT-INTEGRITY.md](docs/PRODUCT-INTEGRITY.md#förenklad-kosmetisk-väg-och-administrativ-handoff--kan-156). Produktreferens, migrationslås och externa publiceringsgränser kvarstår.
 
 ## Lokal checkpoint och nästa steg
 
-Endast aktiv checkout **C:/Users/Familjedator/Desktop/Sololedger-NY**, branch **codex/KAN-155-cursors-more-menu**. Utgångspunkt för avslutet **e177f36a590dc500eb7c1193357e3fbba151b242**. Slutcheckpointen är den lokala dokumentationscommit som innehåller denna status; exakt SHA redovisas i Git/slutrapport utan självrefererande kvitto. Den är opublicerad. Main/staging och alla andra brancher bevaras.
+Endast aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch codex/KAN-156-simpler-development. Bas för KAN-156: 03d414c89bbf439b35e9966fa1f194dbd012f4b2. Lokal checkpoint redovisas i Git/slutrapport. Main/staging och KAN-155-branchen bevaras.
 
-252 äldre ospårade filer och ignorerat material bevaras. Ingen worktree skapas, raderas eller arkiveras; inget verifierat skydd mot appens automatiska rensning finns. Slutsteget omfattar bara nödvändig dokumentation, Jira Done och lokal checkpoint. Ingen implementation, testkörning, push, deployment, databas-/miljö- eller Kontrollcenterändring.
+252 äldre ospårade filer och ignorerat material bevaras; metadata sparad i coverage/kan156/preserved-untracked.json. Ingen worktree skapas, raderas eller arkiveras; inget verifierat skydd mot appens automatiska rensning finns. Ingen produkt-, DB-/miljö- eller Kontrollcenterändring, push eller deployment ingår.
 
-**Nästa steg:** invänta nytt separat avgränsat uppdrag. Chattval (samma eller ny chatt) inväntar projektledarens besked. Lokal checkpoint räcker för eventuell chattövergång; ingen push krävs.
+Nästa steg i samma chatt: projektledaren granskar den samlade lokala KAN-156-leveransen och beslutar om eventuell fortsättning. Lokal checkpoint är opublicerad; ingen ny uppgift, publicering eller Jira-övergång startas automatiskt.

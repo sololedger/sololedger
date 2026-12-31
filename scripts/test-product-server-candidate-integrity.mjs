@@ -3,8 +3,11 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {loadIntegrityContext,verifyCandidateIntegrity,verifyProductIntegrity,productionRevision} from './check-kan124-product-integrity.mjs'
+import {loadIntegrityContext,verifyCandidateIntegrity,verifyProductIntegrity,productionRevision,bindCandidateReview} from './check-kan124-product-integrity.mjs'
 
+const group=process.argv[2]??'all'
+assert(process.argv.length<=3&&['all','logical','physical'].includes(group),'Use [all|logical|physical]')
+let physical
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const encode=c=>Buffer.from(JSON.stringify(c))
 const source=fs.readFileSync('scripts/check-kan124-product-integrity.mjs','utf8')
@@ -25,15 +28,17 @@ workBytes.set(extraEdge,Buffer.from('// synthetic Edge mechanism input only\nexp
 const support=new Map(['scripts/check-kan124-product-integrity.mjs','scripts/test-ne-ux.mjs','scripts/test-product-candidate-integrity.mjs','scripts/test-product-server-candidate-integrity.mjs','tests/fixtures/syntheticServer.mjs'].map(p=>[p,Buffer.from('synthetic binding '+p+'\n')]))
 const baseTree=execFileSync('git',['rev-parse',productionRevision+'^{tree}'],{encoding:'utf8'}).trim()
 const order=bytes=>[...bytes].filter(([p])=>p.startsWith('supabase/migrations/')).sort(([a],[b])=>a.localeCompare(b)).map(([path,b])=>({path,sha256:hash(b)}))
-const candidate={version:3,issue:'SYNTHETIC-153-9B',baseRevision:productionRevision,baseTree,integrityRevision:productionRevision,integrityTree:baseTree,
+const reviewBytes=new Map(['AGENTS.md','docs/PRODUCT-INTEGRITY.md'].map(p=>[p,Buffer.from('synthetic rule '+p)]))
+const candidate={reviewFiles:bindCandidateReview([...reviewBytes.keys()],p=>reviewBytes.get(p)),version:3,issue:'SYNTHETIC-153-9B',baseRevision:productionRevision,baseTree,integrityRevision:productionRevision,integrityTree:baseTree,
  integrityManifestSha256:'7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3',
  files:[edge,'src/app/page.tsx','package.json',extraEdge,sqlA,sqlB].map(path=>({path,operation:baseBytes.has(path)?'modify':'add',beforeSha256:baseBytes.has(path)?hash(baseBytes.get(path)):null,afterSha256:hash(workBytes.get(path))})),
  migrationOrder:order(workBytes),supportFiles:[...support].map(([path,b])=>({path,sha256:hash(b)}))}
-const context={...original,currentFiles:new Set(workBytes.keys()),supportPaths:new Set(support.keys()),readWorkingFile:p=>{assert(workBytes.has(p),'Missing synthetic file');return workBytes.get(p)},readSupportFile:p=>{assert(support.has(p),'Missing synthetic support');return support.get(p)}}
+const context={...original,currentFiles:new Set(workBytes.keys()),supportPaths:new Set(support.keys()),readWorkingFile:p=>{assert(workBytes.has(p),'Missing synthetic file');return workBytes.get(p)},readSupportFile:p=>{assert(support.has(p)||reviewBytes.has(p),'Missing synthetic support');return support.get(p)??reviewBytes.get(p)}}
 const now=Date.now(),approvedAt=new Date(now-60000).toISOString(),expiresAt=new Date(now+3600000).toISOString()
+const frozenSource='const Date=class extends globalThis.Date{static now(){return '+now+'}};\n'+source
 const approvalFor=c=>({manifestSha256:hash(encode(c)),approvedAt,expiresAt})
 let moduleId=0
-async function isolated(c=candidate,approval=approvalFor(c),moduleSource=source){
+async function isolated(c=candidate,approval=approvalFor(c),moduleSource=frozenSource){
  const registry=approval?{[c.issue]:approval}:{}
  const replacement='let syntheticRegistry='+JSON.stringify(registry)+';const readCandidateApprovals=()=>syntheticRegistry;export const revokeSynthetic=()=>{syntheticRegistry={}}'
  return import('data:text/javascript;base64,'+Buffer.from(moduleSource.replace(registryReader,replacement)+'\n// isolated synthetic '+moduleId++).toString('base64'))
@@ -44,6 +49,12 @@ async function reject(label,mutate=()=>{},ctx=context,error=undefined){
  const c=structuredClone(candidate);mutate(c)
  const api=await isolated(c)
  assert.throws(()=>api.verifyCandidateIntegrity(ctx,encode(c)),error,label);pass(label)
+}
+if(group==='physical'){
+ await physicalChecks()
+ assert.deepEqual(JSON.parse(fs.readFileSync('scripts/product-candidate-approvals.json','utf8')),{})
+ console.log(JSON.stringify({status:'PASS',group,checks:results.length,results,physicalEvidence:physical,realApprovalCreated:false,network:false}))
+ process.exit(0)
 }
 const api=await isolated()
 assert.deepEqual(api.verifyCandidateIntegrity(context,encode(candidate)).approvedChanges,candidate.files.map(f=>f.path));pass('v3 exact mixed client/config/SQL/Edge candidate accepted')
@@ -113,10 +124,13 @@ for(const p of support.keys()){
 await reject('complete support inventory required',c=>{c.supportFiles.pop()},context,/inventory incomplete/)
 await reject('server mechanism test binding mandatory',c=>{c.supportFiles=c.supportFiles.filter(f=>f.path!=='scripts/test-product-server-candidate-integrity.mjs')},{...context,supportPaths:new Set([...support.keys()].filter(p=>p!=='scripts/test-product-server-candidate-integrity.mjs'))},/Server candidate mechanism test hash required/)
 await reject('registry cannot bind itself',c=>{c.supportFiles.push({path:'scripts/product-candidate-approvals.json',sha256:hash(Buffer.from('{}'))})},context,/Invalid candidate support path/)
+await reject('v3 decision binding mandatory',c=>{delete c.reviewFiles},context,/decision-input hashes required/)
+await reject('v3 rules cannot be excluded',c=>{c.reviewFiles=c.reviewFiles.filter(f=>f.path!=='AGENTS.md')},context,/Required decision input missing/)
+await reject('v3 decision bytes changed',()=>{},{...context,readSupportFile:p=>p==='AGENTS.md'?Buffer.from('changed rule'):context.readSupportFile(p)},/decision-input inventory or raw bytes changed/)
 for(const [label,extra]of [
  ['expired',{approvedAt:new Date(now-7200000).toISOString(),expiresAt:new Date(now-3600000).toISOString()}],
  ['longer than 24h',{expiresAt:new Date(Date.parse(approvedAt)+86400001).toISOString()}],
- ['future start',{approvedAt:new Date(Date.now()+60000).toISOString()}],['missing start',{approvedAt:undefined}],['missing expiry',{expiresAt:undefined}],
+ ['future start',{approvedAt:new Date(now+60000).toISOString()}],['missing start',{approvedAt:undefined}],['missing expiry',{expiresAt:undefined}],
  ['non UTC',{approvedAt:approvedAt.replace('Z','+00:00')}],['invalid date',{approvedAt:'2026-02-30T00:00:00.000Z'}],
  ['wrong approved digest',{manifestSha256:'0'.repeat(64)}]
 ]){
@@ -148,9 +162,15 @@ for(const p of hidden){
  assert.throws(()=>verifyProductIntegrity({...context,currentFiles:new Set([...baseBytes.keys(),p]),readWorkingFile:q=>{assert.notEqual(q,p,'Unknown file must not be read');return baseBytes.get(q)}}),/Unapproved new protected file/)
  pass('ignored server source detected and denied '+p)
 }
+if(group==='all')await physicalChecks()
+// All real paths stay read-only except the synthetic coverage fixtures above.
+assert.deepEqual(JSON.parse(fs.readFileSync('scripts/product-candidate-approvals.json','utf8')),{})
+console.log(JSON.stringify({status:'PASS',group,checks:results.length,results,physicalEvidence:physical,versions:[1,2,3],realApprovalCreated:false,realCandidateExecuted:false,productRegressionRun:false,databaseAccess:false,network:false}))
+
+async function physicalChecks(){
 // Existing v1/v2 tests exercise the common physical canonical-path/junction
 // guard. This probe uses SQL/Edge-shaped synthetic files through that same guard.
-const physical='coverage/kan153-9B/physical-'+Date.now()
+physical='coverage/kan153-9B/physical-'+Date.now()
 fs.mkdirSync(physical+'/supabase/migrations',{recursive:true})
 fs.mkdirSync(physical+'/supabase/functions/synthetic',{recursive:true})
 for(const p of ['supabase/migrations/20990101000000_synthetic.sql','supabase/functions/synthetic/index.ts'])fs.writeFileSync(physical+'/'+p,'synthetic only\n')
@@ -162,6 +182,4 @@ for(const p of ['supabase/migrations/20990101000000_synthetic.sql','supabase/fun
 }
 fs.symlinkSync(root+'/supabase/functions/synthetic',root+'/supabase/functions/linked','junction')
 assert.throws(()=>physicalApi.inspectSyntheticFile(root,'supabase/functions/linked/index.ts'),/without links/);pass('physical Edge junction denied')
-// All real paths stay read-only except the synthetic coverage fixtures above.
-assert.deepEqual(JSON.parse(fs.readFileSync('scripts/product-candidate-approvals.json','utf8')),{})
-console.log(JSON.stringify({status:'PASS',checks:results.length,results,physicalEvidence:physical,versions:[1,2,3],realApprovalCreated:false,realCandidateExecuted:false,productRegressionRun:false,databaseAccess:false,network:false}))
+}

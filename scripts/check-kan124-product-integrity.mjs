@@ -67,6 +67,29 @@ function readRegularFile(root,p){
  return fs.readFileSync(current)
 }
 
+// KAN-156: bind decision evidence directly, without freezing administrative
+// handoff. PROJECT_STATE.md is navigation/status only, never decision authority.
+// Callers must inventory ALL decision inputs; no directory-wide exclusions.
+const requiredReviewPaths=['AGENTS.md','docs/PRODUCT-INTEGRITY.md']
+const reviewPath=p=>typeof p==='string'&&/^(?:AGENTS\.md|Architecture\.md|PROJECT_ARCHIVE\.md|docs\/[A-Za-z0-9_./-]+|coverage\/[A-Za-z0-9_./-]+)$/.test(p)&&
+ p.split('/').every(s=>s&&s!=='.'&&s!=='..'&&!/^(?:\.env|\.auth$|\.temp$|cli-home$)|pgpass|credential/i.test(s))
+export function bindCandidateReview(reviewPaths,readFile=p=>readRegularFile(fs.realpathSync(process.cwd()),p)){
+ assert(Array.isArray(reviewPaths),'Exact decision-input inventory required')
+ assertUniquePaths(reviewPaths)
+ const bound=reviewPaths.filter(p=>p!=='PROJECT_STATE.md')
+ for(const p of bound)assert(reviewPath(p),'Invalid decision-input path: '+p)
+ for(const p of requiredReviewPaths)assert(bound.includes(p),'Required decision input missing: '+p)
+ return bound.sort().map(path=>({path,sha256:hash(readFile(path))}))
+}
+export function verifyCandidateReview(reviewFiles,readFile=p=>readRegularFile(fs.realpathSync(process.cwd()),p)){
+ assert(Array.isArray(reviewFiles)&&reviewFiles.length>0,'Exact decision-input hashes required')
+ assertUniquePaths(reviewFiles.map(f=>f.path))
+ assert(!reviewFiles.some(f=>f.path==='PROJECT_STATE.md'),'Administrative handoff must stay outside decision binding')
+ const actual=bindCandidateReview(reviewFiles.map(f=>f.path),readFile)
+ assert.deepEqual(reviewFiles,actual,'Candidate decision-input inventory or raw bytes changed')
+ return actual.length
+}
+
 export function loadIntegrityContext(){
  assert.equal(execFileSync('git',['rev-parse',productionRevision+'^{tree}'],{encoding:'utf8'}).trim(),productionTree,'Accepted Git tree changed')
  const baselinePaths=paths(execFileSync('git',['ls-tree','-r','-z','--name-only',productionRevision,'--',...scopes]))
@@ -194,6 +217,7 @@ export function verifyCandidateIntegrity(context,manifestBytes){
   assert.deepEqual([...support].sort(),[...context.supportPaths].sort(),'Candidate support inventory incomplete or unknown')
   assert(support.has('scripts/test-product-candidate-integrity.mjs'),'Candidate mechanism test hash required')
   if(candidate.version===3)assert(support.has('scripts/test-product-server-candidate-integrity.mjs'),'Server candidate mechanism test hash required')
+  verifyCandidateReview(candidate.reviewFiles,context.readSupportFile)
  }
  return {...strict,mode:'candidate',issue:candidate.issue,manifestSha256:digest,expiresAt:approval.expiresAt,approvedChanges:[...changes.keys()]}
 }
