@@ -2,6 +2,8 @@
 
 Lokal presentationsändring för Jessikas användning enligt produktmålet och arbetsprinciperna i [AGENTS.md](../../../AGENTS.md). Jira: [KAN-155](https://sololedger.atlassian.net/browse/KAN-155), Medium / In Progress enligt uppdraget. Arbetsbranch `codex/KAN-155-cursors-more-menu`, bas `0889e82f54b1b40eba50aa50941a51e909cbe31b`. Ingen publicering eller databasanslutning.
 
+**Uppdatering steg C:** projektledaren har godkänt A/B med PASS inom verifierad omfattning. Produktägaren har rapporterat **6/6 PASS** i praktisk lokal acceptans och godkänt utformningen vid produktcheckpoint `2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`. [Aktuell kandidat och publiceringsplan](../KAN-155-C/README.md). Produktkod, tester och ursprungliga bevis är oförändrade; denna rapport uppdateras endast för acceptans och aktuell kandidathänvisning.
+
 ## Leverans
 
 - `src/app/globals.css`: gemensamma semantiska pekarregler för knappar, länkar med mål, select, summary, relevanta inputtyper, interaktiva roller och etiketter runt fil-/kryss-/radiokontroller. Inaktiva kontroller, även via fieldset, får förbudspekarens tydliga signal. Inert innehåll får vanlig pekare. Vanliga textfält behåller textmarkör. Ingen regel gissar klickbarhet från en div, tabellrad eller hoverklass.
@@ -20,11 +22,11 @@ Ingen full regression/build eller ekonomisk E2E: ändringen är begränsad till 
 
 ## Integritet och nästa beslut
 
-V2-manifestet förbereds först efter slutliga produkt-/test-/fixtur-/dokumentationsbytes och binder hela stödregisterinventeringen. Kontextfilen binder även denna rapport, PROJECT_STATE, regler, förberedelseverktyg och lokala bevis. Förehashar jämförs med både exakt arbetsbas och permanent referens. Alla 448 skyddade filer och migrationslås kontrolleras; endast de två produktfilerna ovan får skilja. Manifestets exakta hash och förberedelseutfall finns i `preparation.json`. Förberedelsen skapar inget godkännande. Läsande kontroll: `node docs/reviews/KAN-155/prepare-candidate.mjs --verify`.
+Det ursprungliga V2-manifestet `candidate-manifest.json`, kontextfilen och `preparation.json` bevaras som A/B-historik, hash `00c39042c9296e2d9f4f328ed76456f4388b5c341e4a556a0bd809bdb5755557`. Acceptansdokumentationen ändrar bundna bytes; den kandidaten är därför ersatt av [steg C](../KAN-155-C/README.md). Kör nu `node docs/reviews/KAN-155-C/prepare-candidate.mjs --verify`. Den gamla verifieraren ska inte användas som aktuell kandidatkontroll. Permanent referens, mekanism och migrationslås är oförändrade.
 
 Ordinarie produktgrind ska avvisa produktändringarna och kandidatgrinden ska avvisa saknat projektledargodkännande. Registret förblir tomt. Ingen kandidataktivering, permanent referensövergång, push, deployment, Staging-/Production-/Jira-statusövergång görs. Exakt kandidatgodkännande krävs separat enligt [PRODUCT-INTEGRITY.md](../../PRODUCT-INTEGRITY.md). Godkännandegrindad produktregression är inte körd eller påstådd som PASS. Den skrivfria presentationskontrollen ersätter inte denna grind.
 
-Nästa kontrollpunkt: projektledarens granskning och produktägarens praktiska lokala acceptans. Fortsätt i samma chatt för denna avgränsade granskning; vid önskat chattbyte inväntas projektledarens besked. Ingen publicering följer automatiskt.
+Nästa kontrollpunkt: projektledarens granskning av steg C:s exakta kandidat. Praktisk lokal acceptans är klar 6/6 PASS. Fortsätt i samma chatt; vid önskat chattbyte inväntas projektledarens besked. Ingen publicering följer automatiskt.
 
 ## Praktisk lokal acceptans
 
@@ -33,6 +35,6 @@ Nästa kontrollpunkt: projektledarens granskning och produktägarens praktiska l
 3. Prova Tab till Mer, Enter, pilar, Enter/mellanslag, Escape och Tab ur menyn. Fokus ska vara synligt och Escape återgå till Mer. Grupprubriker ska inte reagera på musen eller bli egna tangentbordsstopp.
 4. Prova checkboxen ”Visa syntetisk Admin-roll”: Admin ska bara finnas när den är vald. Det här aktiverar ingen riktig Admin-funktion.
 5. Prova 320–390 px mobilbredd, öppna menyn och välj sida. Alla texter ska rymmas. Prova aktiva/inaktiva kontroller, kort, rad, flik, ikon, kryssruta och textfält under menyn.
-6. Stäng provservern med Ctrl+C. Praktisk acceptans och exakt kandidatgodkännande återstår innan eventuell separat publicering.
+6. Stäng provservern med Ctrl+C. Checklistan har accepterats med samlat 6/6 PASS enligt produktägarens besked; exakt kandidatgodkännande och eventuell publicering är separata beslut.
 
 ![Mer-menyn i skrivfri lokal provvy](../../../coverage/kan155/menu-detail.png)

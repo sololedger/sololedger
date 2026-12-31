@@ -1,16 +1,18 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-155, lokal Mer-meny och muspekare
+## Aktuellt – KAN-155 steg C, färdig kandidat för granskning
 
 Produktmålet och prioriteringsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt: enkel, tillförlitlig bokföring för Jessika med korrekt ekonomi, spårbarhet och användarisolering först. Detta uppdrag ändrar enbart presentation.
 
 Arbetsbranch `codex/KAN-155-cursors-more-menu`, utgångspunkt exakt `0889e82f54b1b40eba50aa50941a51e909cbe31b`. [KAN-155](https://sololedger.atlassian.net/browse/KAN-155) skapat Medium / In Progress enligt GO. Lokal implementation: gemensamma pekarregler och tydligare grupperad Mer-meny, även mobil. Kontrollcenter, ekonomi, DB, auth/behörighetslogik och integritetsspärrar orörda. 252 äldre ospårade filer bevaras. Ingen worktree skapas/raderas; inget verifierat skydd mot appens automatiska rensning finns.
 
-Riktade skrivfria presentationsprov, TypeScript och fokuserad lint dokumenteras i [leverans/acceptans](docs/reviews/KAN-155/README.md); provresultat/bilder i `coverage/kan155/`. V2-kandidat förbereds med exakt råhashbindning, tomt register och fortsatt avvisande grindar. Exakt kandidatgodkännande, eventuell grindad regression och praktisk acceptans återstår. Ingen kandidataktivering eller permanent referensövergång är gjord. Full regression/build och DB-/hosted-tester ingår inte i denna presentationskontroll.
+**Projektledaren har godkänt steg A och B med PASS inom verifierad omfattning. Produktägaren har rapporterat lokal praktisk acceptans 6/6 PASS och godkänt utformningen.** Beslutet dokumenteras i [steg C](docs/reviews/KAN-155-C/README.md) och dess acceptanskvitto. Produktcheckpointen är exakt `2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`; produkt-/testbytes är oförändrade i C. Riktade prov, TypeScript och relevant lint återanvänds efter bytekontroll av underlag och beroenden. Ingen ny full regression eller DB-verifiering görs.
+
+Ny V2-kandidat binder slutlig acceptansdokumentation och tidigare giltiga bevis. Föregående kandidat från A/B bevaras som historik och är ersatt. Läsande verifiering: `node docs/reviews/KAN-155-C/prepare-candidate.mjs --verify`; exakt hash finns i `docs/reviews/KAN-155-C/preparation.json`. Registret förblir tomt; riktig kandidatgrind avvisar utan separat exakt hash-/tids-GO. Ingen kandidataktivering eller permanent referensövergång är gjord. [Leverans och ursprungliga testgränser](docs/reviews/KAN-155/README.md) gäller fortsatt.
 
 Den lokala checkpoint som innehåller denna status redovisas i Git/slutrapport; inget självrefererande kvitto. Endast uppdragets produkt-, test-, kandidat- och handoff-filer får ingå. Inga ändringar har publicerats och inga Staging-/Production-/DB-/miljöändringar har gjorts. Jira lämnas i begärd In Progress-status.
 
-**Nästa steg:** projektledargranskning och produktägarens lokala acceptans via `node scripts/kan155-preview.mjs`, http://127.0.0.1:3205. Fortsätt i **samma chatt** för detta avgränsade nästa steg; önskat chattbyte inväntar projektledarens besked. Ingen push/publicering utan separat GO. Admin fortfarande av enligt tidigare underlag, KAN-127 fortsatt pausat.
+**Nästa steg i samma chatt:** projektledaren granskar exakt C-manifesthash och beslutar om lokal kandidatvalidering med uttryckliga UTC-start-/sluttider, högst 24 timmar. Därefter krävs separata beslut om permanent referens och exakt Staging-publicering; efter Staging-acceptans separat Production-GO. Ingen push/deployment/miljöändring är utförd. Grenarnas miljöhistorik kräver avgränsad integration, inte antagen fast-forward från arbetsbranchen. Chattbyte inväntar projektledarens besked. Admin fortfarande av enligt tidigare underlag, KAN-127 fortsatt pausat.
 
 ## Tidigare checkpoint – Projektledning 2.0 och levererat KAN-153
 

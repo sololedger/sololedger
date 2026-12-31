@@ -1,0 +1,207 @@
+{
+  "issue": "KAN-155",
+  "purpose": "Step C preparation only; final acceptance/docs bound; no approval/activation",
+  "baseRevision": "0889e82f54b1b40eba50aa50941a51e909cbe31b",
+  "implementationRevision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+  "implementationTree": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+  "integrityRevision": "53e2f9afddc348dc1ea12208f42d40629529e17c",
+  "integrityTree": "a4db5c7767a40e423eed6f192357953a09d0ef80",
+  "integrityManifestSha256": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d",
+  "previousManifestSha256": "00c39042c9296e2d9f4f328ed76456f4388b5c341e4a556a0bd809bdb5755557",
+  "productFiles": [
+    {
+      "operation": "modify",
+      "path": "src/app/globals.css",
+      "beforeSha256": "eacae83fd95448f11472b347fc94fddec69a61804ece37b1c97b3408d4375d64",
+      "afterSha256": "b8a22e1bdc2638680c3461c8b68b18778d7eec1e95fbc226e228ff4a790fcf51"
+    },
+    {
+      "operation": "modify",
+      "path": "src/components/Layout.tsx",
+      "beforeSha256": "e545b0b155324b1206c08bf344345090c74293f55b24d91e1d57bccbb752725d",
+      "afterSha256": "3a3907eb59d5fdd50aa9daffa3b9a29facb352a242e3401d42727e723436435e"
+    }
+  ],
+  "reuse": {
+    "originalContextSha256": "7862aa32e69ded771650cea945e8b6c9ddf2d7b5eac9e261ca66a1751ea2a2f1",
+    "protectedFilesUnchangedSinceAB": 448,
+    "oldSupportFilesUnchanged": 521,
+    "bundleAndSourcePinsUnchanged": 15,
+    "productTestsRerun": false,
+    "hostedParityClaimed": false
+  },
+  "reviewAndEvidence": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "57ebd0fdc21d5b6e5745f601a2ce050c3e3f12d1f7559c02b5c037b51668cc51",
+      "bytes": 43852,
+      "lineEndings": {
+        "crlf": 403,
+        "lf": 0,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "af8ab94621938c7b747cc92fabf974fe9c6d0789e5f494d34e6f3f37146039a0",
+      "bytes": 9090,
+      "lineEndings": {
+        "crlf": 58,
+        "lf": 0,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "coverage/kan155-c/lint.json",
+      "sha256": "d1ca4b972437ff3285e0ebe9dd8297ac2fdf6a84bb67039feb1fb3a2ff969d72",
+      "bytes": 110,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 7,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "coverage/kan155/bindings.json",
+      "sha256": "15f79381ad8e57d743fc2f065ca3a06ed3f5525e06fcfe5b2951fbd55a4f660a",
+      "bytes": 1662,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 16,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "coverage/kan155/click-inventory.json",
+      "sha256": "54037806d9aa776a49d56f52f25e90a1bbfc1f8ccf0134a1e9cb05ed2d426727",
+      "bytes": 27961,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 1441,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "coverage/kan155/menu-320.png",
+      "sha256": "30cc29caedf8dc806a911b9aab74cedf51b83c43cc3c5dbdf35ee6fcec78d3cd",
+      "bytes": 32444,
+      "lineEndings": null
+    },
+    {
+      "path": "coverage/kan155/menu-detail.png",
+      "sha256": "ed7392610e0d94fd139529549eabaf71bd63808c7e97f07d2d7e161e77552998",
+      "bytes": 10305,
+      "lineEndings": null
+    },
+    {
+      "path": "coverage/kan155/preserved-untracked.json",
+      "sha256": "7ecb9138105200927aca76e3eee3aa42019565f438b7da20d5b6ac811c041305",
+      "bytes": 36439,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 1261,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "coverage/kan155/result.json",
+      "sha256": "5d7034b7c99b32cf9302ac01060cd04299e4a0587cd31e312b81a334ea0c015e",
+      "bytes": 903,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 44,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "coverage/kan155/static-checks.json",
+      "sha256": "04c68e1c78dbfa0d39a012e85d1658fbac619475296d922682698b9f39d09c26",
+      "bytes": 556,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 18,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "docs/PRODUCT-INTEGRITY.md",
+      "sha256": "13f5c60e725c5111398b8209a9186ca26ccf0fd5109ad40878a069e20c625051",
+      "bytes": 18279,
+      "lineEndings": {
+        "crlf": 257,
+        "lf": 0,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "docs/reviews/KAN-155-C/README.md",
+      "sha256": "098fd916b09f8811fa5427b8fc5692d8903ddc779fed632e357723ce23a46f1d",
+      "bytes": 6409,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 29,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "docs/reviews/KAN-155-C/acceptance.json",
+      "sha256": "2d525e2667cdc6ef0122ed62679f8ee8c3370e5b5c977ebb7ce46f357bf09afe",
+      "bytes": 690,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 18,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "docs/reviews/KAN-155-C/prepare-candidate.mjs",
+      "sha256": "379ca437f4cc7a7849e9a84d7e9476e52e512fab7f628c5991b1cd63ac7e53a2",
+      "bytes": 9997,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 136,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "docs/reviews/KAN-155/README.md",
+      "sha256": "5203f94391b7125e7c4e3af143ac6c8d537ebbc786293a42f4aa5856b0052ed3",
+      "bytes": 6741,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 40,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "docs/reviews/KAN-155/candidate-manifest.json",
+      "sha256": "00c39042c9296e2d9f4f328ed76456f4388b5c341e4a556a0bd809bdb5755557",
+      "bytes": 78646,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 2106,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "docs/reviews/KAN-155/preparation.json",
+      "sha256": "55236750fa12572ff078c73bff736bbdc2a26ffa48d48a570298208715425e14",
+      "bytes": 482,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 17,
+        "loneCr": 0
+      }
+    },
+    {
+      "path": "docs/reviews/KAN-155/prepare-candidate.mjs",
+      "sha256": "fa2ee8d428bb1a67e07ad9ab3e2c9796bdeee69af85d52934ecb71f9f1ace00f",
+      "bytes": 5663,
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 87,
+        "loneCr": 0
+      }
+    }
+  ]
+}
