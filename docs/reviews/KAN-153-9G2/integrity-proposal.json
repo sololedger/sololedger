@@ -1,0 +1,1850 @@
+{
+  "kind": "KAN153_9G2_EXACT_LOCAL_CANDIDATE_PREPARATION",
+  "status": "AWAIT_EXPLICIT_INTEGRITY_AND_PUBLICATION_GO",
+  "manifestSha256": "67d194192e4eb4f0b70f21d5ab9b4b5512f6a4bc2e4ff5a737cf58f8ab61b9a1",
+  "manifestVersion": 3,
+  "baseRevision": "2fd83518c925dd4e63fe64042aa7fe15d5e028d1",
+  "permanentReference": "66e0434b2dd85959aafdb8e81ef739f6161da630",
+  "changedProductFiles": 31,
+  "protectedProductFiles": 448,
+  "supportFiles": 517,
+  "migrations": 99,
+  "kan153Migrations": 22,
+  "registry": "EXACT_EMPTY",
+  "realCandidateDenied": true,
+  "activated": false,
+  "permanentReferenceChanged": false,
+  "protectedManifest": [
+    {
+      "path": ".gitignore",
+      "sha256": "dee471c0b8bd3b91830fc6d123b707d91c225f1dc08ad33a3b0d8ee73232f020"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "275a07c13fc7c83a652efcfa9fb6a207c451a2f5088e6793415ce44281285720"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "9083f90bb408af4068bd1b7beeef2527c7259e2948e6341bc607c101a2e99ca3"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "36de6d23f43252fc58edbfdd9923dbf7fa0e1726a1e6bace588210db849bb478"
+    },
+    {
+      "path": "package.json",
+      "sha256": "b7dfd64f8b15c727e4bbef868f2c5c488b90d476d53ab5a8600305a29242127a"
+    },
+    {
+      "path": "src/app/api/checkout/route.ts",
+      "sha256": "176f37b0a5472b666cc710870f11b5319a9f5d3209661a3e338f88444fed8a79"
+    },
+    {
+      "path": "src/app/api/declaration-archive/route.ts",
+      "sha256": "c4fe61cfe66bcdea8f5dc1e96a5425d77d1fc763f63583174c88100c53fe3a18"
+    },
+    {
+      "path": "src/app/api/portal/route.ts",
+      "sha256": "dc129f487f8a1c27bb671a9ee34f4566935266729ae227f6f88fa4f21008b537"
+    },
+    {
+      "path": "src/app/api/sie/import/route.ts",
+      "sha256": "509e568b3b5f7855936d009f2132ca563d5ed2abd6a4cebbca646199c2fe8826"
+    },
+    {
+      "path": "src/app/api/webhook/route.ts",
+      "sha256": "f12a6b85f8e3f2e60db47ebc14ea05a26591b4e60d28b70bf8d2eae8d93ee714"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "eacae83fd95448f11472b347fc94fddec69a61804ece37b1c97b3408d4375d64"
+    },
+    {
+      "path": "src/app/icon.svg",
+      "sha256": "e4ba73d3c0b72745a0395c412035cf451019fed1be3ea94cdf0600c2d6690bb5"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "94383053141d33c69cdb9fb64cf93bb8354d432262609c936f7aa448030e29d9"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "8d407946c52fa8630c8a3c00884f304e489c6e4e1958f974b97e3265e85b3edb"
+    },
+    {
+      "path": "src/components/AccountingAttachmentHistory.tsx",
+      "sha256": "04428f6012bdbaf33db28f8dd8222c81c07e5620f330a512e8b72a990229d318"
+    },
+    {
+      "path": "src/components/AccountingDataBoundary.tsx",
+      "sha256": "aba3ace84eabfa2093978fe1ead72bbcba5c806660a8bfccae9dd8bdbf67bc6c"
+    },
+    {
+      "path": "src/components/ActionReason.tsx",
+      "sha256": "d59abbf56eebed249869df47e19459235a556171931a4187c94793576de20465"
+    },
+    {
+      "path": "src/components/AdminDeletePreviewDialog.tsx",
+      "sha256": "564eb37e7f9f8d34548c725cef07dd9a7eb7e1f2f6cb0d68ffa5c6e5ad72327f"
+    },
+    {
+      "path": "src/components/AdminPanel.tsx",
+      "sha256": "3559e11fa7f9c5fef9f956cda8248538f9ce7688e17fbe392784e2d593e6184e"
+    },
+    {
+      "path": "src/components/AnnualDepreciationFeedback.tsx",
+      "sha256": "8bad9f7a698d93e84a11b8688d89a68f254309668fdcd469bca34f296d7bcab2"
+    },
+    {
+      "path": "src/components/AnnualDepreciationReview.tsx",
+      "sha256": "31b9eaac4422904a99c19e33a57e2760125b829142c3a97c7ab97f9178b5f128"
+    },
+    {
+      "path": "src/components/AttachmentTransactionGroup.tsx",
+      "sha256": "50918c971a310d5210422cbb8e70760a633ac9dbac246726420d74310f211972"
+    },
+    {
+      "path": "src/components/CategoryVisibilityControl.tsx",
+      "sha256": "feadfe0f353da400b4a59bca147318f6770377d453637b6e30649e64ebf121a6"
+    },
+    {
+      "path": "src/components/ClearDraftAction.tsx",
+      "sha256": "8147273ccfaf17b64be2a54e302cd540443d67f34cc37c1f05352c491cfb1a1e"
+    },
+    {
+      "path": "src/components/ConfirmationDialog.tsx",
+      "sha256": "14c3abf557259bbef5bac95920e3e424be07e9cda3ec24ab3176750fdbb3d64f"
+    },
+    {
+      "path": "src/components/CorrectionBlockedDialog.tsx",
+      "sha256": "40ff3d93730e99fb18461e16e438a0e627f62fedf0df81f7bd3c3daed4760472"
+    },
+    {
+      "path": "src/components/CorrectionReviewDialog.tsx",
+      "sha256": "bef1aa0532249b6f1d135481acfd81bff10bfdceaa047f0dc77224713ab632de"
+    },
+    {
+      "path": "src/components/CorrectionYearRecovery.tsx",
+      "sha256": "e5c710c50b4ac77a853a57b5840974cb0db7716830c9526685d0fc4e8bcfbfdb"
+    },
+    {
+      "path": "src/components/CustomerInvoiceBatchReview.tsx",
+      "sha256": "ad13e149db2d737314869286a547f42b0bf4e60605d09442a90ab05d8d6f38ef"
+    },
+    {
+      "path": "src/components/CustomerInvoiceReview.tsx",
+      "sha256": "023c41113aedcc2327e563d48ece0074483c49522c7fece7f76fec3f3b7d2875"
+    },
+    {
+      "path": "src/components/CustomerInvoicesPanel.tsx",
+      "sha256": "b2dcbef9a663cb44d6e786314853f665a0db9972dc2ba7042b38f9f53ec0b3e4"
+    },
+    {
+      "path": "src/components/DashboardOverview.tsx",
+      "sha256": "b8ec4d099a18f8db085bb96e75c1d1bf1d3300d87ad83c59a1ceaa1f3c30f86d"
+    },
+    {
+      "path": "src/components/DeclarationArchiveEditor.tsx",
+      "sha256": "82be462ae74ab5ade5fbc4ca8294f281fedd611deec88f27a412a44529162b4d"
+    },
+    {
+      "path": "src/components/DeclarationVersionView.tsx",
+      "sha256": "320e5e3ef296787f9628abbb7ed58b24a667f80fed8be387502588b6836162f2"
+    },
+    {
+      "path": "src/components/EconomicActionNotice.tsx",
+      "sha256": "fcd69230d98c58502635bf87093e411ef3e2f697af4cfff675f064047124c77a"
+    },
+    {
+      "path": "src/components/EmptyBookkeepingState.tsx",
+      "sha256": "e8b7932b395a1808c6912add14e439655f28499dd4dfcb70664909eea4b3067e"
+    },
+    {
+      "path": "src/components/FAQ.tsx",
+      "sha256": "a6bf52b4759dcc76e20cc0ba54bdaceb80e1b42c4e690d281df7ba8deb6af030"
+    },
+    {
+      "path": "src/components/FavoriteChips.tsx",
+      "sha256": "bf960f10af05d496fe20dd41eb6b5c8e9b1281216e19c0fb389cab51121c9ac0"
+    },
+    {
+      "path": "src/components/FixedAssetBookingReview.tsx",
+      "sha256": "64971461e94edd5202d229bff431347bbb99664ee56eae51b17c9f9a54084173"
+    },
+    {
+      "path": "src/components/FixedAssetRetirementAction.tsx",
+      "sha256": "48ccae090905bd6d486fa42d61ba424819c74f59da6db70e4ab16707733b5522"
+    },
+    {
+      "path": "src/components/FixedAssetStatusPanel.tsx",
+      "sha256": "aa806a2b7bcb0f5496234aaa566074dd828976eb8475b94839f743d7c26f3ec0"
+    },
+    {
+      "path": "src/components/FixedAssetStatusPresentation.tsx",
+      "sha256": "0d0cec2d8304735a72ec229b17a53d2871afc765f13aa5dda1f3059759145fe7"
+    },
+    {
+      "path": "src/components/FixedAssetsPanel.tsx",
+      "sha256": "01c617b0e8c2d9e8313e23ba0ec0c5c10fd92b096e67cdae9e805c6a35db4b13"
+    },
+    {
+      "path": "src/components/ForeignBookingReview.tsx",
+      "sha256": "7aa9957f0d47c0dc3358dfbc1c6bfbd767dc76d28eeef211e43a546c15646266"
+    },
+    {
+      "path": "src/components/HistoryActions.tsx",
+      "sha256": "b8a3b0f5dddb9e9c9b3dae95d9570f55dfa8bcb3826f95cb92ecc6f4a277396a"
+    },
+    {
+      "path": "src/components/Kontoplan.tsx",
+      "sha256": "8981adcb326eec4b63ce29083d1a3af06bb1d260e075b63113d4465f7a60ab21"
+    },
+    {
+      "path": "src/components/Layout.tsx",
+      "sha256": "02e8bcb7ae61ece70bb0bf986e7bbc00fa9a0345870d2ebb51059527241304ea"
+    },
+    {
+      "path": "src/components/Momsrapport.tsx",
+      "sha256": "888dc7e1bfca1eb71624a841e9b2ad3b43d24b3a25bec70c54d6c9978617f82e"
+    },
+    {
+      "path": "src/components/NEAccountTable.tsx",
+      "sha256": "4cbf832fec6a4077243d94f8a3bc499beab5021bf29f99029ffc6d991bf4644c"
+    },
+    {
+      "path": "src/components/NEBilaga.tsx",
+      "sha256": "3c090832b6ba3f26b4fcfeb4bdf92414bd0eb7582837a9632be397646facbeac"
+    },
+    {
+      "path": "src/components/NEDeclarationArchive.tsx",
+      "sha256": "0b193adf1febd0d19b275e2033345d4e054ad739ba80297152dd434b3827d728"
+    },
+    {
+      "path": "src/components/NEDeclarationGuide.tsx",
+      "sha256": "46ea6d8ccab0030a5a637f72cc95fbf410e16bead17e901bf336b2429e5a5d66"
+    },
+    {
+      "path": "src/components/NESectionNavigation.tsx",
+      "sha256": "d8aef4e22d74a61f19f7a3b68535be34d1a140e88da1163a2f8104529aac3b99"
+    },
+    {
+      "path": "src/components/NEUnderlagReview.tsx",
+      "sha256": "4820b29aa50a1f4608684e9dd788bae966c2184b0b85e86644be8854d4d2ee04"
+    },
+    {
+      "path": "src/components/OrdinaryBookingReview.tsx",
+      "sha256": "32a179928cfddfc638f7ee5eb8d0e14d1428c26a83e43a397325d4c4efecfc7b"
+    },
+    {
+      "path": "src/components/OverviewCards.tsx",
+      "sha256": "530660dff89fe8163641f954a8a40ba288f237c904c544de4509beb97e8eb6b2"
+    },
+    {
+      "path": "src/components/OverviewDetailDialog.tsx",
+      "sha256": "de2e2bbec16c20b4dbf164f0818c05f06b85122906e38021ba6788d0d73a8ed5"
+    },
+    {
+      "path": "src/components/Paywall.tsx",
+      "sha256": "4d1c591c1880f9b76787cf23e4d7bfb70cd8aa1396a160ddb2dba9d4b2578d9e"
+    },
+    {
+      "path": "src/components/PeriodizedBookingReview.tsx",
+      "sha256": "3ea99e1c1aa836f188ffa1ba6bb95f55200f9ca2c74cadecdd86a81fd53c49bf"
+    },
+    {
+      "path": "src/components/PremiumQuotaDialog.tsx",
+      "sha256": "10f2f74813e63ff42800a628ddcc575583ea4671817883f2cbbf3e06db885fe6"
+    },
+    {
+      "path": "src/components/ProfileSettings.tsx",
+      "sha256": "b445397224bd1c6c9b6d9c255829b8996343ed04a0551b32c3dfb534c608e605"
+    },
+    {
+      "path": "src/components/PurchaseBookingRecovery.tsx",
+      "sha256": "40e840b17fd90c044f32e4ab74af5ee34778f63d660306bd0a958fef43a76450"
+    },
+    {
+      "path": "src/components/PurchaseCategoryGuide.tsx",
+      "sha256": "53cbb05a2adfe5098db98fef67ad30844eeae98885c52c708390a850c6890abe"
+    },
+    {
+      "path": "src/components/ResultClosingNotice.tsx",
+      "sha256": "e5f8eb956dd44a36c5333847c67e330d4831b702aba746b03540653277be3563"
+    },
+    {
+      "path": "src/components/ResultNotice.tsx",
+      "sha256": "661b1345caaf2b25325640b74e4ef422cbc0b07ada80fd261e797f9a35f5bcb5"
+    },
+    {
+      "path": "src/components/SieImportDialogFrame.tsx",
+      "sha256": "04d8827412b2ce37f8d3ff5530a7eb74efd59d8919835aca72cde3d2736ef757"
+    },
+    {
+      "path": "src/components/SieImportModal.tsx",
+      "sha256": "ce47493c8fee7c42ee4f821ab5ac859669bb594b6a0f5511aec25a1b9588906a"
+    },
+    {
+      "path": "src/components/SieImportUndoAction.tsx",
+      "sha256": "8c6ec81c29568f29b8b568ba7a67c81856847abbcb9b9225533ae54952c6ad14"
+    },
+    {
+      "path": "src/components/SieOpeningBalanceReview.tsx",
+      "sha256": "66aac0de132388802febf7085f2e6367c5efbbfbe074a278fba3c449b2a170de"
+    },
+    {
+      "path": "src/components/SieUndoReviewDialog.tsx",
+      "sha256": "c4bffa5de681d82ab360358b6f49f2e54282f2ec44a34c1d4162d83e241a6a8a"
+    },
+    {
+      "path": "src/components/SieUndoReviewFeedback.tsx",
+      "sha256": "534decff54e69f922d79dc515b18a10f080c1521aaa89abebc63a3d7d29dda57"
+    },
+    {
+      "path": "src/components/SieVerificationReview.tsx",
+      "sha256": "d955ce94419887a5ee46c0bdbbe897f3caa5cf3483b0024aaa256cd689187864"
+    },
+    {
+      "path": "src/components/SubscribeButton.tsx",
+      "sha256": "9c335320e568f83d31576368e272d96fccb61e903ed906ec883d62ee884e022f"
+    },
+    {
+      "path": "src/components/SubscriptionGuard.tsx",
+      "sha256": "f471da308f34d5dcb2f6786e2386cde745b3ae11726df3cd3579f42a79f2c4a0"
+    },
+    {
+      "path": "src/components/SupplierYearEndPanel.tsx",
+      "sha256": "c203f97ee6d91b404db2e8227344d2974463606566ed20fb2df47168a2193c65"
+    },
+    {
+      "path": "src/components/SupplierYearEndReview.tsx",
+      "sha256": "437a0f23b5737ac00d8cf80c39c3519013176929d63d45dedbaca7694b262965"
+    },
+    {
+      "path": "src/components/SwedishDateInput.tsx",
+      "sha256": "461644d9130d9d03777ed73cfcd06618435e6930ca9400920330aa446be5ce10"
+    },
+    {
+      "path": "src/components/TransactionCorrectionHistory.tsx",
+      "sha256": "1403be0d3fdfb8a2647244d02092dce66c764293445bb521f4b8837e12171023"
+    },
+    {
+      "path": "src/components/TransactionForm.tsx",
+      "sha256": "44650dbb472180aa2efde02e8396cfc246bd877c08b1244e0da67fb599aae1ad"
+    },
+    {
+      "path": "src/components/TransactionPresentation.tsx",
+      "sha256": "8533a5167f88192b10ae12702b5f098cdad660985870ad5ba3bcc39dfadbdd52"
+    },
+    {
+      "path": "src/components/TransactionTable.tsx",
+      "sha256": "13ad4af20c5a3ba5e3d2131b29c0a41540c93304bf7e8c2c78c8e08d8e02dd92"
+    },
+    {
+      "path": "src/components/VatActionReviewDialog.tsx",
+      "sha256": "5ea9fe73babe2fa94e2b49e84ef4262d0b8811967ead12ed3975b821f655e87b"
+    },
+    {
+      "path": "src/components/VatPeriodCreationPanel.tsx",
+      "sha256": "0fba21cd280512b9c0ffc4f68173fcde383af36cbcb494f048b01518ab9b738e"
+    },
+    {
+      "path": "src/components/WithdrawalBankFields.tsx",
+      "sha256": "267d1da6ca87fe4b0f910abf17a625342ba9ec4820df8c85ae70548cedef6835"
+    },
+    {
+      "path": "src/components/WithdrawalBankForm.tsx",
+      "sha256": "a6b00f7fccbbf36ad86730cf31d4e8bf905c12033c7d01c561423eb35a929381"
+    },
+    {
+      "path": "src/components/WithdrawalBufferFields.tsx",
+      "sha256": "a4eb5bb514e4e80596d1607032904d170235ab3803ff6fab27febc00ca0977fb"
+    },
+    {
+      "path": "src/components/WithdrawalBufferForm.tsx",
+      "sha256": "7c714f3f883aea251ddd27b3e74d91b5d20624e0ca09adaef95135cc8a45e785"
+    },
+    {
+      "path": "src/components/WithdrawalCard.tsx",
+      "sha256": "46855a1248531b2f818b046d4fe7bbf77876e26d0c5325278081d9835e86fbf9"
+    },
+    {
+      "path": "src/components/WithdrawalControlForm.tsx",
+      "sha256": "14d471145555efe79463f4a0b489ca830aec45bc8ece17b014db4afc0412b661"
+    },
+    {
+      "path": "src/components/WithdrawalCoverageFields.tsx",
+      "sha256": "c467c17b27568fdc92425f09f26f2aac8377cc0f035ee24c52c19e30f556a3f2"
+    },
+    {
+      "path": "src/components/WithdrawalCoverageForm.tsx",
+      "sha256": "21fa8f8255192e341fba8bef1b05a4312663801452261f9d8857f44a31168782"
+    },
+    {
+      "path": "src/components/WithdrawalHistory.tsx",
+      "sha256": "40a40be2d74f40a3072a66a65c5bb7aa3419ff0a53546cf4311b4c353f4d5a39"
+    },
+    {
+      "path": "src/components/WithdrawalIncomeFields.tsx",
+      "sha256": "6241b951111311a75c6093ea386ac721fff9c6e2b2a33169248e14f9880a7e94"
+    },
+    {
+      "path": "src/components/WithdrawalIncomeForm.tsx",
+      "sha256": "63d2c53d6db7c301ecea7783f982f4c5a3486e3b08badc16899031016013e201"
+    },
+    {
+      "path": "src/components/WithdrawalOtherFields.tsx",
+      "sha256": "986105e8f49fece07780a66862d95661a7ad0bf86e5f7087393798f1cd09c32c"
+    },
+    {
+      "path": "src/components/WithdrawalOtherForm.tsx",
+      "sha256": "ac192dba57eb84d39f603e98e9866c67dd2e5c2b2998bbaaacf1eddd2be0dca4"
+    },
+    {
+      "path": "src/components/WithdrawalPage.tsx",
+      "sha256": "a235e073e6e0d7c2430136748faad29202ec576229ce04532580c8727ecfd6e2"
+    },
+    {
+      "path": "src/components/WithdrawalPanel.tsx",
+      "sha256": "e27866c58695d5e05a89ff3d1e5b9e9d301e705fd626c41a2ca327ff9f0123c2"
+    },
+    {
+      "path": "src/components/WithdrawalSummary.tsx",
+      "sha256": "f244d26dcc81641845cc6380c7bb7a6cfaacebbf1d33f9440f2eb6f8e778cb0f"
+    },
+    {
+      "path": "src/components/WithdrawalTaxAccountFields.tsx",
+      "sha256": "87657a8b390ca6124ccc1934fe22de773cf5d9fcae37da202dba20854a2e9275"
+    },
+    {
+      "path": "src/components/WithdrawalTaxAccountForm.tsx",
+      "sha256": "9d7180dce49675a725439741145d985e56f2cd63176002ba53f628d89dbc86c7"
+    },
+    {
+      "path": "src/components/YearEndChecklistControls.tsx",
+      "sha256": "7ee60d5bd3db8d4d2aff4a9dd0365ed62f0495ede9ec9ccde3a8b70d4d176eab"
+    },
+    {
+      "path": "src/components/YearEndGuide.tsx",
+      "sha256": "6abdc24de8bd2fb07c70542d2cc0d914d2f92aa2d535466cf11ce1ca871d37bc"
+    },
+    {
+      "path": "src/components/useVatDateField.ts",
+      "sha256": "1f70eb13a9ce9ba08f9cb371b8af3e2a839ae5f5834fdb17086ffec5d4786ae4"
+    },
+    {
+      "path": "src/hooks/useAccountingData.ts",
+      "sha256": "3fa1a41057e3fd2d545a6559a6a26810fb53f11156c3101b4ab90fe3185dd0fc"
+    },
+    {
+      "path": "src/hooks/useActionForms.ts",
+      "sha256": "54787353f2218b2086ab5738f409f2be953ea2f2a14d2cff91b894d98c391857"
+    },
+    {
+      "path": "src/hooks/useAnnualDepreciationReview.ts",
+      "sha256": "28dfe2a9582d90ae3b0fb59f062bbd052cc442749ec9234a4018e769532046f2"
+    },
+    {
+      "path": "src/hooks/useAttachmentHistoryChanges.ts",
+      "sha256": "003906bb195dd9bb36d63f82ebc44fcf7bb472422ffff8ed760cd380e48d8f53"
+    },
+    {
+      "path": "src/hooks/useAuth.ts",
+      "sha256": "382eae850d8e988bf00047bae3e4b62eca22ee86ebab582171689572fe2ca1e6"
+    },
+    {
+      "path": "src/hooks/useConfirmation.ts",
+      "sha256": "d9e347328da48693972169ab357159d7a43ac4a6f38d9dcf02091b4386a5b548"
+    },
+    {
+      "path": "src/hooks/useCorrectionReview.ts",
+      "sha256": "3f74318bc79ecb2666d1c62fcc0efb85eeec5a98d7fb57b78adbf86d4deee489"
+    },
+    {
+      "path": "src/hooks/useCorrectionYearAttempt.ts",
+      "sha256": "4252f7422f00f84825a37e9bb41ff6bba09253a0432f9c8de89fac3f1ba90891"
+    },
+    {
+      "path": "src/hooks/useCustomerInvoiceReview.ts",
+      "sha256": "03eb2350e82d4cf28386856ba255aa997512a507531febb05a9462c1d8fe60cf"
+    },
+    {
+      "path": "src/hooks/useEconomicAction.ts",
+      "sha256": "a22dae065db289140ae474be4eee9aa4a06a412cf1d16eaa198b4dae44f05678"
+    },
+    {
+      "path": "src/hooks/useFixedAssetBookingReview.ts",
+      "sha256": "7c692675ec9afb29b5246142833ebaa3e0f1d2c7af6aa72c3f87c6192d8e814e"
+    },
+    {
+      "path": "src/hooks/useFixedAssetStatus.ts",
+      "sha256": "683825219095b8da9d7372fef57700f88b62d9705733aa11f98946c7a6005fab"
+    },
+    {
+      "path": "src/hooks/useForeignBookingReview.ts",
+      "sha256": "6820a3a6f34f39607534f16cc20bf2277780a1af50c5526e621d1bf58d934447"
+    },
+    {
+      "path": "src/hooks/useHelpNavigation.ts",
+      "sha256": "dd36f8b846bd35aa337e99fe8562dafadf53ac577a9b718195ba35fc9f46d86f"
+    },
+    {
+      "path": "src/hooks/useInvoiceBookingAttempt.ts",
+      "sha256": "53bf2d8f1380012dec9712e6a10c42d13f5dc47064b906b4c20e7eebb02e267a"
+    },
+    {
+      "path": "src/hooks/useLastVerifiedValue.ts",
+      "sha256": "45a8b6b43293aa7fd47bc47954492516b85ba39d8ac2f61306970a8caf7fa0ce"
+    },
+    {
+      "path": "src/hooks/useOrdinaryBookingReview.ts",
+      "sha256": "ca2727c17b929eff3a079452fe16f812d8ae08ee99f23bee9776c7bafc6e0058"
+    },
+    {
+      "path": "src/hooks/usePaymentAccountRoleConfiguration.ts",
+      "sha256": "35fe99f4e7426230acf0d52d771ef2754b8d90da4a97a71c87808ce3522887c6"
+    },
+    {
+      "path": "src/hooks/usePeriodizedBookingReview.ts",
+      "sha256": "6335031878209e428e60a4838b09a78767c5b01e08d62cb3c3ba67338ecc542c"
+    },
+    {
+      "path": "src/hooks/useProfileContextReady.ts",
+      "sha256": "0d4975eec5f2d9dad0bc648d3e3fd28e0c05555b2f559bc616923bc613f9bff0"
+    },
+    {
+      "path": "src/hooks/usePurchaseBookingAttempt.ts",
+      "sha256": "89220fec7905808937645632c7b607d7f8c320abeaa5a5ce71bb94950107f5f2"
+    },
+    {
+      "path": "src/hooks/useSieUndoReview.ts",
+      "sha256": "2c43b140741689ac3e0aa679b1fb1e88a4af8c1ee86709e8e9501e46d3544455"
+    },
+    {
+      "path": "src/hooks/useSupplierYearEndReview.ts",
+      "sha256": "6b8daa9b794233a5e6fb36293d33cb9f3000df609010970ea54d0ac3e7f6f716"
+    },
+    {
+      "path": "src/hooks/useVatActionReview.ts",
+      "sha256": "26bc514bc512e83890c35f3632a1a8865aa9b0a93b87f9d0bd29a2328913f165"
+    },
+    {
+      "path": "src/hooks/useWithdrawal.ts",
+      "sha256": "190ed9abb473d27c737566fe1a3d866af6bfad94fe3397745d6223561635b608"
+    },
+    {
+      "path": "src/lib/accountCategoryUi.ts",
+      "sha256": "d49bd0b48e8d082e92fbd6fb02bd7bc11ded1a7d0f83a53dc1fe64525eb74f0c"
+    },
+    {
+      "path": "src/lib/accountingKnowledge.ts",
+      "sha256": "f836d96dbb232df9e0f4d7a0464c7601cc22f521441d5adbf16da24bc870182c"
+    },
+    {
+      "path": "src/lib/accountingService.ts",
+      "sha256": "b36ecfb2d625a81cb96db5158e168da13c2d17231f804e248fe933ccb8edb167"
+    },
+    {
+      "path": "src/lib/actionAvailability.ts",
+      "sha256": "0914004139ee081fa09f4039b8c6bf98267bb4350a29f900368fd777e9d34667"
+    },
+    {
+      "path": "src/lib/adminDeleteDryRun.ts",
+      "sha256": "36148a22f5424debe4bee2bf230f4192de4825b6184f323f3c64629937260dbb"
+    },
+    {
+      "path": "src/lib/adminDeleteProtocol.ts",
+      "sha256": "46de8dc5d44c6ed596f3581dbca2b3a09b2718b0b79763a55d4bc0db7e2f78b9"
+    },
+    {
+      "path": "src/lib/annualDepreciationReview.ts",
+      "sha256": "e000f5a5845d1e6d62eb9cd19423dbdd9138cc8b22fa87f13955d078f73059bd"
+    },
+    {
+      "path": "src/lib/bankAccountHistory.ts",
+      "sha256": "8f5e14c6e7ea441dde70a32d932104414f74b4e41ab122178c9c6684f2f87b22"
+    },
+    {
+      "path": "src/lib/bookingCategoryVisibility.ts",
+      "sha256": "176798f2b2eea331e62b99c77a6124c0b170a67960039992a5bff949626b3f2d"
+    },
+    {
+      "path": "src/lib/calculations.ts",
+      "sha256": "8a25f592c27062d48566904cee2fcdb3a3d59429274325541d93d3a417f09435"
+    },
+    {
+      "path": "src/lib/companyProfile.ts",
+      "sha256": "dd737e9ad77105bbf36ca68983d61cc7189d05b18c9e2cbb47a3ad3937509509"
+    },
+    {
+      "path": "src/lib/correctionActionAvailability.ts",
+      "sha256": "74e5aa963486fceff547084cd2205c34ea2b69e560566c8ec4861b1c5d11d950"
+    },
+    {
+      "path": "src/lib/correctionReview.ts",
+      "sha256": "037011bd89866f64ddd3f0e99fc6cfeb0cc6bc6e56adad880db643f78e6295c2"
+    },
+    {
+      "path": "src/lib/correctionYearAttempt.ts",
+      "sha256": "3c04b1578b2e18e15945cbb383f75cc440bc91af2c53ab17d45daaff8718cae4"
+    },
+    {
+      "path": "src/lib/correctionYearService.ts",
+      "sha256": "d93d13bd6b73acc0c5def5c1a1a6c81119b84756ad1791bb9c6bdcf0dea3345b"
+    },
+    {
+      "path": "src/lib/cp437.ts",
+      "sha256": "c46fce11d950b6c9e323828d58904779cb5abe97592c88d91deea3bc4962cf78"
+    },
+    {
+      "path": "src/lib/customerInvoiceFilters.ts",
+      "sha256": "d47a3c219fd79d9a81ea205a0367e1f2e4f767a2cf657c6585b505092888e9ed"
+    },
+    {
+      "path": "src/lib/customerInvoiceReview.ts",
+      "sha256": "006f54efc44627286190ab2829bed9d27a60b68f1e1a4e98df5f81ca1e8d1229"
+    },
+    {
+      "path": "src/lib/customerInvoiceUi.ts",
+      "sha256": "388374e9e412616185117191b1096d569ed138c5884169b7788ce98ef711d000"
+    },
+    {
+      "path": "src/lib/dashboardVat.ts",
+      "sha256": "77fb39357d1799884180060cf092ae9ab2e27179c2635156cdf34873953270fb"
+    },
+    {
+      "path": "src/lib/dateUi.ts",
+      "sha256": "6f73b11374378d5bb6021edf13535c3c984f8daeb0a2c9a59ac559468f193a59"
+    },
+    {
+      "path": "src/lib/declarationArchive.server.ts",
+      "sha256": "0c41c82e13cfd7f3e10bc0f3411d48050fc61dbbfab7c5434d17d6af336fbb2b"
+    },
+    {
+      "path": "src/lib/declarationArchive.ts",
+      "sha256": "6b0bde292bd53e41e3a6a5625a85a0ed03072ab576c01ed63075c1926fb7aa1f"
+    },
+    {
+      "path": "src/lib/declarationArchiveClient.ts",
+      "sha256": "1d8f8fec3463025da30c88ec2015cd652ed8e5fdd551c1f94e8af597990986c5"
+    },
+    {
+      "path": "src/lib/declarationArchiveExport.server.ts",
+      "sha256": "f8f843a62ef51cc49efe8089e26b68de3af5141ba685591ab14e8ce94c371492"
+    },
+    {
+      "path": "src/lib/declarationArchiveHttp.server.ts",
+      "sha256": "0b121e0dd03b9a2a333afff0f608043422f649341f1792aa5512cc6a132a82e2"
+    },
+    {
+      "path": "src/lib/declarationArchiveRead.server.ts",
+      "sha256": "7d266edb32b544ceae38588fdb83b921b6123674bab664b3e59413abd27b82e3"
+    },
+    {
+      "path": "src/lib/declarationArchiveView.ts",
+      "sha256": "a79b2c1ffac01a248dd812d84bb8331266dfa992a6a77916799d557ff2f6b29c"
+    },
+    {
+      "path": "src/lib/domesticSalesVatPolicy.ts",
+      "sha256": "b58e5f78d9e814a9e1f05f19e06f2d4ba0796388449a843a86275662b7bab60d"
+    },
+    {
+      "path": "src/lib/economicAction.ts",
+      "sha256": "b615ccd5980e0d113cab143b17e744450d75b4117214d15dda33d70b58c70d1a"
+    },
+    {
+      "path": "src/lib/fixedAssetBookingReview.ts",
+      "sha256": "33bfbb3ee3196b4f31710a6c4a84af40785152545f89fae39fbf6e84dd5071d0"
+    },
+    {
+      "path": "src/lib/fixedAssetStatus.ts",
+      "sha256": "f0616f7137253cdf539417caeee88c61d87f89d87ec42190fafc19e306ddc0ff"
+    },
+    {
+      "path": "src/lib/fixedAssetStatusService.ts",
+      "sha256": "076e9bd10e1ebdbc017e5ea8c839a9a694d3a9ddc64bec02342a139c9c080b59"
+    },
+    {
+      "path": "src/lib/fixedAssets.ts",
+      "sha256": "961190ca5da22cebefabde236f9fff2d100f63b9fb2ab607117031fd6489333f"
+    },
+    {
+      "path": "src/lib/foreignBookingReview.ts",
+      "sha256": "be1deb1f597ee5fdae5d861e1355a64874a4eee804bf04ab6dfbde3a8d2cc733"
+    },
+    {
+      "path": "src/lib/helpContent.ts",
+      "sha256": "5dbfa801b7b3da0aeb0cd84fd878c098f054225b43dfa000e5a578067276b7b2"
+    },
+    {
+      "path": "src/lib/helpNavigation.ts",
+      "sha256": "5b2fb18f5c52967f697fa84e36b7ef56878c16eaca79775a73c80404bb640124"
+    },
+    {
+      "path": "src/lib/invoiceBookingAttempt.ts",
+      "sha256": "9c37a20f74b5e49fa477b9aa5585488c396a82486ed0f9b4f7eb8ce2d537eae9"
+    },
+    {
+      "path": "src/lib/kontoplanPresentation.ts",
+      "sha256": "832b326ea060b171e9c371b5316bbebe48e4e80cbc8eb3cf26da1af66421b344"
+    },
+    {
+      "path": "src/lib/legacyVatInference.ts",
+      "sha256": "ac8777c331cca9016264094f6367bdbc842e6fecc0407b7f31d9c6e349fee558"
+    },
+    {
+      "path": "src/lib/neAccountCoverage.ts",
+      "sha256": "6a98fb568a8d05119e7a636cb130493e10f96cc345fba930311ff772de31b44d"
+    },
+    {
+      "path": "src/lib/neBalance.ts",
+      "sha256": "72c3ae848a3110b3c9ce89e14a39ae257e6f7a451f29efcb3c329079796bb7fc"
+    },
+    {
+      "path": "src/lib/neCalculation.ts",
+      "sha256": "794cc61c91d59c907f3a6bdcd875f883f16bcb443970485787aac5467f6d9f27"
+    },
+    {
+      "path": "src/lib/neChartReview.ts",
+      "sha256": "eb7175217be16cdab6673bb730b3a7aa4ea55c769257a90c2edb1603e20cc603"
+    },
+    {
+      "path": "src/lib/neEquity.ts",
+      "sha256": "57e4357f035c601ad3e06d9e5362f793b4e0b718cd5488ebc7ee5caa2813eeef"
+    },
+    {
+      "path": "src/lib/nePresentation.ts",
+      "sha256": "767e7d8cdf5878a47167c307ea03eae693c07878c29f02552735dfb47b8e2efc"
+    },
+    {
+      "path": "src/lib/neReview.ts",
+      "sha256": "b8b00f95a43f5df512c8cc18a6cf42dcb6fcf052635b74c4bc4a3f3ba4998c6c"
+    },
+    {
+      "path": "src/lib/neReviewService.ts",
+      "sha256": "331b92395c6212b24d2dadb633dff97efdbceb620794c1d3a01f71dc678465be"
+    },
+    {
+      "path": "src/lib/neSalesClassification.ts",
+      "sha256": "2d44faa9cd91f60aded1c322fce2531522923f17154001278b0bd912bd1f794a"
+    },
+    {
+      "path": "src/lib/neSourceReader.server.ts",
+      "sha256": "91c5f4bf18b0fc6c4d63c198b063fa5354cc96789bd8e483f3821aa08ea7dc2f"
+    },
+    {
+      "path": "src/lib/neSourceSnapshot.ts",
+      "sha256": "521631c7f976b43c6101763458a4e9dbc1dff94837d867b7f705ae542bfc161d"
+    },
+    {
+      "path": "src/lib/neTaxAdjustments.ts",
+      "sha256": "27f8669d4bb4aae8ce5ec945fff6405c266ae251cc0434d58522a5a2ff13c49e"
+    },
+    {
+      "path": "src/lib/ordinaryBookingReview.ts",
+      "sha256": "423f305cfd3c16bd9215a665858b22888a6bbbc4a03010e52f43546c613bc839"
+    },
+    {
+      "path": "src/lib/ordinaryPurchaseVatUi.ts",
+      "sha256": "9ca800afa432686a125e34d985fb897f78750c87a0a75e9ab1deea0cd8d6e01a"
+    },
+    {
+      "path": "src/lib/paymentAccountRoleState.ts",
+      "sha256": "a0821b6e7bbfc0a0d5c1e55782b624424a3323bd117e0da24013193234c7ebb6"
+    },
+    {
+      "path": "src/lib/paymentAccountRoleStatus.ts",
+      "sha256": "fcd8c50458683ca9a3fb435a2f42953f1d06a7baf42f2459ee2bc0b236c11ff7"
+    },
+    {
+      "path": "src/lib/paymentAccountRoles.ts",
+      "sha256": "0f32b464b4495b3bd3ddc317b5c01a237452cb9b945c118f94517e1a0ae346a0"
+    },
+    {
+      "path": "src/lib/periodizedBookingReview.ts",
+      "sha256": "7ef2e8fc2a6fa44b90661b63648495c7f1a5cd52ce9d5b4e491123d78e10ec2e"
+    },
+    {
+      "path": "src/lib/profileContext.ts",
+      "sha256": "7c9b31404a6b29bceb617e12fc4ac1ecf614310e2875de223b34edc87620f983"
+    },
+    {
+      "path": "src/lib/profileSettingsDraft.ts",
+      "sha256": "c5b15ac0e30b6ce458ad932235f461bcf8386980cc4da39d2004b65ad0a40797"
+    },
+    {
+      "path": "src/lib/profileWriteGuard.ts",
+      "sha256": "a851add901e4316fb3873906f4426c64ba94019e25b23889f82fce38f5fdf265"
+    },
+    {
+      "path": "src/lib/purchaseBookingAttempt.ts",
+      "sha256": "02a56e42cc1b152f83aee86e3312858b393db1f1d02629d907a4064c2e6f406b"
+    },
+    {
+      "path": "src/lib/purchaseCategoryGuide.ts",
+      "sha256": "58da6d464705966a2bba0b0fd97a5af4089b2f789ad8244fcf65520cea6318dc"
+    },
+    {
+      "path": "src/lib/receivableBatchAttempt.ts",
+      "sha256": "c1c521b2a35afb0675bbbfadbc20eb77c7d382a8b1872592289d113075b0a35c"
+    },
+    {
+      "path": "src/lib/resultClosingReview.ts",
+      "sha256": "cd53481496ed1a0bdcde23c39da6c424d859974824efe4fa4072463bb2dbbfd2"
+    },
+    {
+      "path": "src/lib/resultEngine.ts",
+      "sha256": "b165e54e57f73823075583d82a2d0693ca4d0199e7a516ecc616657a9789f8a2"
+    },
+    {
+      "path": "src/lib/setupDefaultAccounts.ts",
+      "sha256": "eedbd189faf1245335f0ad58d3c620958cef890174a64569091a96596cc2760d"
+    },
+    {
+      "path": "src/lib/sieExport.ts",
+      "sha256": "1c0cc880d71efdfdb460d05aa11cbaf6adfcfbfbbfa681478a5a69b073589edb"
+    },
+    {
+      "path": "src/lib/sieExportBalances.ts",
+      "sha256": "80315a7a24adda660b83a29b59a25ba37b90d0b4853a9df2705912fe2dfea295"
+    },
+    {
+      "path": "src/lib/sieImport.ts",
+      "sha256": "275eb64fc60096ccf6f840f4242be0e016f1af3acd06c57f1aca0026476f9a77"
+    },
+    {
+      "path": "src/lib/sieImportPayload.ts",
+      "sha256": "05a52233343c45d86b6ae32362697c37385515f16c73d15b90fbf60c33f6c982"
+    },
+    {
+      "path": "src/lib/sieImportServer.ts",
+      "sha256": "e3bf59b6c0d85c5b610e21e805b3e24be9180a0225c5e13ffae35fd726a9fcbf"
+    },
+    {
+      "path": "src/lib/sieOpeningReview.ts",
+      "sha256": "e5da8bd034032d89322e4eaec7fd4d30d7e292dcc08281aa5540f14b7ff1be50"
+    },
+    {
+      "path": "src/lib/sieParser.ts",
+      "sha256": "32e51b5dced353fd94a42e709956c4675ec0685b7eb90fcc650f0b767d5c3ab6"
+    },
+    {
+      "path": "src/lib/sieUndoReview.ts",
+      "sha256": "989c824585fb83cbe211a0c00b92957630f3bf7da892319da1bd8c856347eb1f"
+    },
+    {
+      "path": "src/lib/sieVatHistory.ts",
+      "sha256": "0a3daab92977a9ca7bb3401de2ea8b7c7f602c6e0384430a5c6942384642a408"
+    },
+    {
+      "path": "src/lib/standardBookingAmount.ts",
+      "sha256": "2b9d69d0fcae9e11e4c13579de05cb754608c85de9f20da91774d2fa6d4821af"
+    },
+    {
+      "path": "src/lib/standardBookingAttempt.ts",
+      "sha256": "a125e87b84d6c6b8dcb3eb69b126005ce3cef4312b60dcf27011deb035cabb70"
+    },
+    {
+      "path": "src/lib/stripeServer.ts",
+      "sha256": "55b207c1d39ef35e6e10891acf9193e44e15c951d42ca0301275544a9101f515"
+    },
+    {
+      "path": "src/lib/subscriptionLimits.ts",
+      "sha256": "7d27c8d6986dd0f305dc0bbde6b716f52885e2e98fc68e5039be796ce2ed426e"
+    },
+    {
+      "path": "src/lib/supabaseClient.ts",
+      "sha256": "ea311fe08883894ff7efb1e6f7aa67c69bdb3e3839d89160ac715ddbb08a18e3"
+    },
+    {
+      "path": "src/lib/supabaseFetchAll.ts",
+      "sha256": "88b483d4c44877149f90e1f718120ac181e784e42b7e6597f756d9d5b5f3747a"
+    },
+    {
+      "path": "src/lib/supplierYearEnd.ts",
+      "sha256": "9d9a90c04f0f1f97c222418e93b6fe4366008d6c2f3bbc0405119edcc0a6635e"
+    },
+    {
+      "path": "src/lib/supplierYearEndReview.ts",
+      "sha256": "e888897b6e5fa2996ee8ecf1a823c2aea10616de9d54aa0ee068deff679801a4"
+    },
+    {
+      "path": "src/lib/swedishSearch.ts",
+      "sha256": "057a374f24d071549bb1ab16f1b75327db6c87d0b1fbc06ec5aed5898f346e09"
+    },
+    {
+      "path": "src/lib/taxAccountMovementErrors.ts",
+      "sha256": "6a7f5e776ff263b709b8ad84e8eee0678fac635cc50f4673fc192a769108e592"
+    },
+    {
+      "path": "src/lib/taxAccountMovementRpc.ts",
+      "sha256": "551cffe7fbe26aa8a47eb18575ae22fc6125a8f4d2e4019869adf94b99332af2"
+    },
+    {
+      "path": "src/lib/taxAccountMovementUi.ts",
+      "sha256": "e202d432be422b76e8d55a0d7921626b0279dadbe57f2262bb1eb9c73425c27d"
+    },
+    {
+      "path": "src/lib/transactionAttachmentGroups.ts",
+      "sha256": "e17dd37c0fd2d8e6503673b4d8805786d54d4f8108fabc565ac233621a5d9991"
+    },
+    {
+      "path": "src/lib/transactionHistoryFilters.ts",
+      "sha256": "b10ff389c940242b0b394712eb4445dae6ed162ff169bec78cc6e48893fc4238"
+    },
+    {
+      "path": "src/lib/transactionHistoryLoader.ts",
+      "sha256": "7eb131ef498b410aa6c98a0622d15560e34bb3266ed0b870bf104470892eb652"
+    },
+    {
+      "path": "src/lib/transactionHistoryPresentation.ts",
+      "sha256": "b93e6cb412c6fd2e08d56c20207af390d87a888b660f46fc1a1851dbf2044408"
+    },
+    {
+      "path": "src/lib/transactionHistoryState.ts",
+      "sha256": "0ceffd8a1d37b35faae431f0a9f3f64d1631599f274fcdf9b653473342f90737"
+    },
+    {
+      "path": "src/lib/transactionSourceUi.ts",
+      "sha256": "bfc84b1f3ded19a5a197a2d477e4c5b2451a0374b2a0335bdce5682e3a996b3e"
+    },
+    {
+      "path": "src/lib/transactionVatPresentation.ts",
+      "sha256": "ef8ea0fa5545635d84704b4a7bf3c84ad4d25aa2d3ca277af13257f24be0e3db"
+    },
+    {
+      "path": "src/lib/vatActionReview.ts",
+      "sha256": "f5270d26826fd975e88234245c965af91a7c9307de9c4886e296a8ddc0872c92"
+    },
+    {
+      "path": "src/lib/vatAuditSnapshot.ts",
+      "sha256": "64a1da5b75c5b3c2b0c9b46c6470c12084c553ce98ce0c84b77b3dcbebccef27"
+    },
+    {
+      "path": "src/lib/vatBusinessFacts.ts",
+      "sha256": "f309839b3b9e8a0562f8815381e1ffae396e5759e17de213cb98fe0755c03c5e"
+    },
+    {
+      "path": "src/lib/vatDeclarationRpc.ts",
+      "sha256": "20c25937c82963eb7853886d803e52b6eaacdfee09d53a06ce8d342a1f433cbf"
+    },
+    {
+      "path": "src/lib/vatDomain.ts",
+      "sha256": "2c1af5bed58de70d706f9f3033e3c616469cc5eb650f8ad6d1de6fbd1fbc4c20"
+    },
+    {
+      "path": "src/lib/vatJournalPlan.ts",
+      "sha256": "819e18a8e69a6676ce7112633a7dd3c289b3f31eba280d19f597b5864a6cb5b2"
+    },
+    {
+      "path": "src/lib/vatLifecycleUi.ts",
+      "sha256": "3bc131d47c039deed753c08cd1f0696ec7a57853c4613f42c56be7e7b8e541fe"
+    },
+    {
+      "path": "src/lib/vatNetPresentation.ts",
+      "sha256": "4ecb090d4d6b66c878dce94df704a40dfa2e24aa0c99bd2dacfafe2095832ed8"
+    },
+    {
+      "path": "src/lib/vatPaymentSource.ts",
+      "sha256": "dc21c68d0d675a7d58a2401c833689b287cfef169504382598ea285216ce727a"
+    },
+    {
+      "path": "src/lib/vatPeriodCreation.ts",
+      "sha256": "e4d82af873bf40451019cb0f574d7646f183bba82d3f2786ed255d0f069563b4"
+    },
+    {
+      "path": "src/lib/vatProfileAdapter.ts",
+      "sha256": "055fc4bfd86e1b8c52454368b7450df579755dcd0c62fd0137acaf34b1cf3718"
+    },
+    {
+      "path": "src/lib/vatReportAggregation.ts",
+      "sha256": "e41b4966c1ea90fb3de8838d0e5859c1da8291ae6e207b7974b7b69c709418af"
+    },
+    {
+      "path": "src/lib/vatReportPresentation.ts",
+      "sha256": "02088ecfce3654488d9e174ade18b57f81bfdbf83351fd9214546f2a9de9736b"
+    },
+    {
+      "path": "src/lib/vatReportService.ts",
+      "sha256": "cf14b793c22c64d0a2ecdbe5189d700f02d5ec827bea86b757b9807936add672"
+    },
+    {
+      "path": "src/lib/vatRuntimeBooking.ts",
+      "sha256": "de610c34dce93824f6a055f581d5053c4e1bcb4fb9cd4e1b156a5b0d20db3e9e"
+    },
+    {
+      "path": "src/lib/vatSettlementErrors.ts",
+      "sha256": "4ad03d5ea386e41ad11cf0f947f0534fe6b05b7b891236718b4d6371c948ee25"
+    },
+    {
+      "path": "src/lib/vatSettlementRpc.ts",
+      "sha256": "201e20f9717bc7dbcfb255b782ae1e74992d05bc4826c33da923c4363e17afd6"
+    },
+    {
+      "path": "src/lib/vatSettlementUi.ts",
+      "sha256": "3c1ab6185d3c79ea4bc020a833b799132782f3938cc52406648e975c1d1551e5"
+    },
+    {
+      "path": "src/lib/vatTransactionPreflight.ts",
+      "sha256": "bef5fa6f7dc969b623332b3145ccbf8cc9b4b6f3f58b4712ae702b727c3a17c0"
+    },
+    {
+      "path": "src/lib/vatTreatmentDecision.ts",
+      "sha256": "62ec78bcc64a5c713e684da529c27d8d20e4f7a6943b30e8767db6b744937129"
+    },
+    {
+      "path": "src/lib/withdrawalAssessment.ts",
+      "sha256": "49d00f5dc743ed78a105319258853fe621626ff104dc78e4a462a89c796294fb"
+    },
+    {
+      "path": "src/lib/withdrawalHelp.ts",
+      "sha256": "27aa473738e41fb2a41fc3f4a902da82f6b7d67219a9703e4043d365f54d4703"
+    },
+    {
+      "path": "src/lib/withdrawalHistory.ts",
+      "sha256": "35df1b2e60cb83f4a3377cbf2cd1f71a0292c459b9ab1eafc2a47d221081277e"
+    },
+    {
+      "path": "src/lib/withdrawalInvoiceValidation.ts",
+      "sha256": "c9a3fe3267148a8b520c5c06b42474ccbe03ef70e39fd73a01726fdcbeee5dee"
+    },
+    {
+      "path": "src/lib/withdrawalModel.ts",
+      "sha256": "6f72d0d6dadf059ef783ad9da694b558075b4f5a9cb396f39703cf287e30d91a"
+    },
+    {
+      "path": "src/lib/withdrawalPresentation.ts",
+      "sha256": "b11f116dcbb094e532def1270634d9c51629ac991dc28e85cb26315b13c8e156"
+    },
+    {
+      "path": "src/lib/withdrawalService.ts",
+      "sha256": "085f1e7243df8931936666dbbdd76e16db83a7aa96bfc2d35317dcf670b11872"
+    },
+    {
+      "path": "src/lib/withdrawalSupplierProof.ts",
+      "sha256": "1cef6f7d51e11105df0155f447357da83cc6b2b30f01bc983d865b0167531e6c"
+    },
+    {
+      "path": "src/lib/withdrawalSupplierValidation.ts",
+      "sha256": "2ca7e8635b14c8cbc3a0f4bab425765ba8c13e1dbc82ec79d1f6c717a66bbcc8"
+    },
+    {
+      "path": "src/lib/yearCloseDate.ts",
+      "sha256": "511d08361c8d9be45898b670f20b47417b9f8651963491366bcb81e40ab58221"
+    },
+    {
+      "path": "src/lib/yearEndChecklist.ts",
+      "sha256": "fcd4c0ecb1ec5fbda22fb273a9ba44b943cc255ecfbbed9a0c8df48057b2b35e"
+    },
+    {
+      "path": "src/lib/yearEndChecklistClient.ts",
+      "sha256": "03d7861ac9c088ce1de80d154a2fc7e6aaaa16cc64c5c6201d00ddeab0248aeb"
+    },
+    {
+      "path": "supabase/baseline/20260911_production_schema_baseline.sql",
+      "sha256": "f7621a888ca3a4013c8de021731df6edf08d686db0384eb111e528028aeca29d"
+    },
+    {
+      "path": "supabase/baseline/README.md",
+      "sha256": "01f8570eae1177ec6d1c2b7883913997952fc06b65ea4a782c16af09a33aa165"
+    },
+    {
+      "path": "supabase/functions/delete-user/index.ts",
+      "sha256": "eb2a2034aded4bdfb902481a4aa833ab23b577730260777fa42c8bdb1ef37e71"
+    },
+    {
+      "path": "supabase/functions/delete-user/protocol.ts",
+      "sha256": "e4d0416f4678cfc891a3fd6b1ab4ed6ef84868c7469cc961eb7c52cbccc2bbec"
+    },
+    {
+      "path": "supabase/functions/deno.json",
+      "sha256": "1b118ce8eec2d8387c64022a78153ed4452685d9df035e7f355b6529679802ef"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260824_sie_import_schema.sql",
+      "sha256": "a7fcd7e92a6f397de436a0e6c574b49d0b56724a8d7026fbe0c6e530ea09075a"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260903_ib_migration.sql",
+      "sha256": "81e5eea77750c12f1fd710c9f895c2661258eb63db8c64d6465bd648b02264ce"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260907_sie_ib_result_bridge_2019.sql",
+      "sha256": "9909946e0b019604b7b5b692fdb8b473ccb611416967a8a4209444ffb800be04"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260907_sie_opening_balance_duplicate_guard.sql",
+      "sha256": "b7a0a24625cb4970b68182eccb3c381a2a0c8a1a44f8438ca492d5daecbd6c91"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260908_atomic_book_transaction.sql",
+      "sha256": "df3b9d4e4baf7bfa21a5eaaf8fc666533356bdd24526de9978953e9ecfef21c0"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260908_atomic_correction_transaction.sql",
+      "sha256": "c2893517cc49cf6ab854a106031894556347ef1b72ec768eb1111e07715dd54e"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260908_atomic_periodized_transaction.sql",
+      "sha256": "f589b3788f5685eeabf896f2de9a8ff399de712049f615245b3f92646b3d4308"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260908_vat_rate_output_accounts.sql",
+      "sha256": "a092bdf722d905ad2ddcdc36c95f79be20260722888a8c21364cf8b7c93d5a84"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260909_atomic_undo_sie_import.sql",
+      "sha256": "646bd3d35cf29808c74dbcafa0edda7dc3b430fbe36852a12d100266c95db3dd"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260909_harden_bookkeeping_rpcs.sql",
+      "sha256": "f1e0db4feebc1b3ef3f50b23ae9230bdb1b71490014d6b58d9b40535385a08d3"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260909_rls_cleanup.sql",
+      "sha256": "0de3a0118b5468ee61ec2d96d3583f1685e0c3ecb2fdadac57c70d80937b731a"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260909_safe_update_transaction.sql",
+      "sha256": "34c5f65cc68113a4fe5771c25e7ea446e7a46ee53138b3d6c41ac539c4574731"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260910_atomic_delete_user_data.sql",
+      "sha256": "10460c3a549e208c5c253ada08e6645d90f86312e4b2519b9dd7a192bc50e59a"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260910_block_booked_transaction_date_update.sql",
+      "sha256": "8ac431786332e1bb97955d4f49ada9f71d1fbd1a49be16801e1e8f3d800ff045"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260910_harden_storage_attachment_policies.sql",
+      "sha256": "88530e997f292ea72a5cfbae7b72b181cd16e0a3fee745288fb4c748e9fd47be"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260910_prevent_deleting_used_accounts.sql",
+      "sha256": "91cf9e68861bc85a784aadf152462e67fed965913e2cc2830c968138856d23b8"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260910_prevent_duplicate_corrections.sql",
+      "sha256": "7e227e156dc8942ce2a986ccd6f0bf90454068538cf4f1f572c39e589f42870f"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260910_validate_supported_vat_rates.sql",
+      "sha256": "3d211007d0ec1a662370ec5fed7c4c6423738260d41c36c800d7d3881a52db55"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260911_lock_booked_transaction_description.sql",
+      "sha256": "850e64517b00af898952c2f9119e8cff083f00dcba0687fbf72bc6ea097f995e"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260911_restore_sie_result_bridge.sql",
+      "sha256": "e3fc9225a4de0bb32a67414a81ee53f5985989b41b4ccfe5ad545c593720c2ca"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260911_validate_periodized_vat_rates.sql",
+      "sha256": "774d0b7f2578de0d739166cbb8159e924e9389857e41c9573054e2578e538ebb"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260916_add_ensure_vat_periods.sql",
+      "sha256": "46aec0b5362b00902be03be70cb511f4630e6ea9b6cbbe380cb31164de70b449"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260916_add_vat_closing_transaction_source.sql",
+      "sha256": "e9ceb73b05f1dfa9f0c60153be2ddcaa770f27baeb1b000b414afd67fbe53712"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260916_add_vat_periods.sql",
+      "sha256": "80de26ae6b378d10b338c8da5ad74fe29454272aa2253e80e7478f6cd5e69da2"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260916_add_vat_profile_settings.sql",
+      "sha256": "49149fb98785e3d14a4c0e3f14662daaa2b6868b0f1b44ddc687824ad81667b7"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260916_adjust_vat_period_closing_constraint.sql",
+      "sha256": "b73d42d2cc6b5d485d0d23524f2917f7ce9342329fc323e752017d94c0dcb0ca"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260916_guard_non_vat_registered_bookings.sql",
+      "sha256": "99058dc08d183691fb37e63a1019b2fd2d723938305d4980126f5971aa833ac7"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260916_secure_year_closing.sql",
+      "sha256": "cbe6142920ff29f3efbe52e1b7466d115f83e5ecd290f2d9a2f54ce965af3f31"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260917_add_vat_concurrency_helpers.sql",
+      "sha256": "dc7a9b1b7b1e6d94dd4162032f9b56c2aba0c690149e0f0b9bba87bff814fd85"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260917_add_vat_guard_to_book_transaction.sql",
+      "sha256": "c9ee367bd070e7fe1d7f67fcf2270ec3d4916dc487749669aee65531b7a2f522"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260917_add_vat_guard_to_correction_transaction.sql",
+      "sha256": "15c188cec8b0755cc01561146a7741bab63bf559d6c09614dae1efaa0bbc6341"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260917_add_vat_guard_to_periodized_transaction.sql",
+      "sha256": "2df64a9d78572c0b308ed39d4e77e7bb0df9c9e7562199a72b0693765e735c51"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260917_add_vat_guard_to_undo_sie_import.sql",
+      "sha256": "dc8e0911dc7c99bbca7e0be101d16ca0f5271056baa58208c846893ace2f041c"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260918_add_close_vat_period_atomic.sql",
+      "sha256": "89d0486d832da9ee0265aa5359a02f51ad752c6b67e99e300fbb751f1e3eb33c"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260918_add_vat_guard_to_import_sie_batch.sql",
+      "sha256": "9d97c32b04fd08ff0587ae24c8ac02d7bba8aa108456ade106428422881ae908"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260919_guard_vat_closing_system_transactions.sql",
+      "sha256": "949e2be6fe907b381ab36bcdc91feb8f3b13a706fbab95dafd29b4c23812c45b"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/20260920_add_declare_vat_period_atomic.sql",
+      "sha256": "15f08374ccef5473ac5aa86b0990f472dbba25f2d93ed88b7106933a5c762790"
+    },
+    {
+      "path": "supabase/migration_archive/pre_20260925000000_legacy_date_only/README.md",
+      "sha256": "107a0eb5ba8627c79e5d47f9c6d5a31213c3b93ede625fb12b0425896c7a1f76"
+    },
+    {
+      "path": "supabase/migrations/20260925000000_pre_kan17_cli_baseline.sql",
+      "sha256": "084ff46ae36dd21dd33c19bb3ed167b28d1df8e9dea43da5b037d27bb4808463"
+    },
+    {
+      "path": "supabase/migrations/20260925050113_20260925_add_vat_account_classification.sql",
+      "sha256": "fbded32b1e44805b335451e63482395eea54d7ddb4b289625827eb9cdb0c772d"
+    },
+    {
+      "path": "supabase/migrations/20260925070346_20260925_delegate_vat_concurrency_account.sql",
+      "sha256": "9ed65d449751f0aee646c96bd8341eeba9ebb76c65742934331521392af9af2e"
+    },
+    {
+      "path": "supabase/migrations/20260925124023_delegate_vat_close_account_classification.sql",
+      "sha256": "8e5f0023baeaaa1e421a5c5c4bbdb1746a2815e2deb780ebc2a37d99e6e5d561"
+    },
+    {
+      "path": "supabase/migrations/20260926132107_add_2645_vat_account_classification.sql",
+      "sha256": "0ce7d1d0b24f146e1a5821f5b0c9c40c96e0d153e2f0b96e0d0a1bd3f1d7feff"
+    },
+    {
+      "path": "supabase/migrations/20260926174535_add_vat_v2_reverse_charge_booking.sql",
+      "sha256": "5bd1008f9461bd9ec4b3568593988ede47dcd486c40cf91bd73f8e9a832f5af9"
+    },
+    {
+      "path": "supabase/migrations/20260927070224_add_vat_profile_runtime_fields.sql",
+      "sha256": "f46cedf0364b06587d6eb8c67cb7d9c5ed6fb2c943862d3874bd17376d177ee4"
+    },
+    {
+      "path": "supabase/migrations/20260927151231_add_payment_account_roles.sql",
+      "sha256": "cdbf95529d4cf4c0477fe4f0dc92c9f0155a01e4cca0243884e7fe28bd849af3"
+    },
+    {
+      "path": "supabase/migrations/20260927174627_harden_payment_account_roles_acl.sql",
+      "sha256": "919016726eaf5259ca1e51f47d109132e183c215be5fab124364eb230e03672b"
+    },
+    {
+      "path": "supabase/migrations/20260928193000_add_vat_declaration_submission_date.sql",
+      "sha256": "3190eed835f09410312fd128e8b17b1605433bf71d02535dc38605bc213ff398"
+    },
+    {
+      "path": "supabase/migrations/20260929101500_add_vat_lifecycle_source_taxonomy.sql",
+      "sha256": "d089a486b7e156f9cae4b17f784ff2bb57bd7cd76178ec23133992ac287457d8"
+    },
+    {
+      "path": "supabase/migrations/20260929143000_add_vat_settlement_foundation.sql",
+      "sha256": "5f5c7e04703b98d128d45d58e152c1d54eb0bed5710b0e05a39250e684012ef0"
+    },
+    {
+      "path": "supabase/migrations/20260929183000_add_tax_account_movement.sql",
+      "sha256": "88fdc21824ab7ce5a6a533f1f6f7defdbad34bd862b8c7e42153e9ce9544593a"
+    },
+    {
+      "path": "supabase/migrations/20260930120000_audit1_p0_vat_lifecycle_semantics.sql",
+      "sha256": "b448efef2fa74bc85f17d8cb6c4c24623a9d8dda82dfcf0fb6e58b37c854a7b5"
+    },
+    {
+      "path": "supabase/migrations/20260930163000_kan30_delete_user_data_vat_lifecycle.sql",
+      "sha256": "3b63bf850608dcb12e2958c807b70f5efb5a858841f88ec25ced0f6839c3f077"
+    },
+    {
+      "path": "supabase/migrations/20260930190000_kan31_idempotency_replay.sql",
+      "sha256": "2b37aa008fb6f7d2f9310f14593ff64e3c94e2725c177378c2805d38bf25ac72"
+    },
+    {
+      "path": "supabase/migrations/20261001060000_kan31_vat_v2_idempotency_acl_fix.sql",
+      "sha256": "904d11aebf64d855675ad58a27fc107e391382d99b3a2cc8fb800425ae90e7b1"
+    },
+    {
+      "path": "supabase/migrations/20261001120000_kan33_account_balance_rpcs.sql",
+      "sha256": "538bd7e1e877d0e05df1ecf865695de4d2061464668e7d3ccf0f8b78536ed2b5"
+    },
+    {
+      "path": "supabase/migrations/20261004152057_kan38_vat_v2_payment_role_enforcement.sql",
+      "sha256": "eeee57cfe75a140fc1eb49c01f8b9b86b7967ca0cbc1a1d7954bca1152833997"
+    },
+    {
+      "path": "supabase/migrations/20261005105538_kan42_close_year_ne_guard.sql",
+      "sha256": "1617e78140368d1a35a460e4cfd90a0c487a40ecdb5f6b334d2787e98a2db433"
+    },
+    {
+      "path": "supabase/migrations/20261005193000_kan46_customer_invoice_lifecycle.sql",
+      "sha256": "e94c0cb67146ad538256af619a7f0a2f0042d91573bb8776e1a31909b442f0c9"
+    },
+    {
+      "path": "supabase/migrations/20261005203000_ensure_attachments_storage_bucket.sql",
+      "sha256": "0f310962d1e1680e81f487c57e80a9a24a4dd109a2554454321c1a7033a478f6"
+    },
+    {
+      "path": "supabase/migrations/20261005210000_fix_customer_invoice_year_end_scope.sql",
+      "sha256": "1f98b09291e9c7c8c4596f1ea4cb7f3d4eba8e8d75cdf93ae379df89011fae74"
+    },
+    {
+      "path": "supabase/migrations/20261005213000_allow_customer_invoice_controlled_reversal.sql",
+      "sha256": "c6945f276258340b0cbfb2d575bd8a95ba1dfca0d26c1c7790fa9bae0ddd0df2"
+    },
+    {
+      "path": "supabase/migrations/20261006120000_kan14_vat_v2_no_deduction.sql",
+      "sha256": "748b2204856704c3b38432a93fac925b1cffd6d9b864e10f823a278076012ebb"
+    },
+    {
+      "path": "supabase/migrations/20261006143000_add_profile_vat_number.sql",
+      "sha256": "aeafd4d6eb4391bea0f52cc8abdee04810fa8167a1d44fbf0b1a30f1d890a07d"
+    },
+    {
+      "path": "supabase/migrations/20261007110000_kan51_historical_customer_invoice_linkage.sql",
+      "sha256": "0117ce348dafc736c3679eaabf82ea5a1feb7ffbe609813542e05791b56871b6"
+    },
+    {
+      "path": "supabase/migrations/20261007130000_kan22_vat_v2_business_facts.sql",
+      "sha256": "df46398e7bee9e8f24a69dd992697ff2aaf6aec63dc87f751c436d3af0b19fd8"
+    },
+    {
+      "path": "supabase/migrations/20261007160000_kan36_fixed_assets.sql",
+      "sha256": "917a56e062b337693f1e40eb093a16c552a5eaa2c5aba7b06944642a3c6caffb"
+    },
+    {
+      "path": "supabase/migrations/20261008110000_kan36_redirect_manual_equipment_purchases.sql",
+      "sha256": "826e50e893e7e1817d9f504260840afc8bef9649085632bf1207325ed76950e4"
+    },
+    {
+      "path": "supabase/migrations/20261008170000_kan54_fixed_asset_vat_deduction_guard.sql",
+      "sha256": "8d56eff575c41cddb07ad76fc41c1a137b6f45777a680346a73ffb24557c8dff"
+    },
+    {
+      "path": "supabase/migrations/20261008173000_kan54_revoke_internal_delegate_service_role.sql",
+      "sha256": "8581f6dd89bd32bb3aec6bea87ba5513c8047178fd79a786a7f05bde1854db70"
+    },
+    {
+      "path": "supabase/migrations/20261008175927_kan55_purchase_input_vat_deduction.sql",
+      "sha256": "8071e6194c3f51ab37429d2e1a29ec64dcb680e079664a718c1bc95867b0f894"
+    },
+    {
+      "path": "supabase/migrations/20261009203900_kan56_kan57_db_regression_repair.sql",
+      "sha256": "9a2f6bf4f7c0736ac3a25778adadd9458e94acac937a67e1792b12236a453344"
+    },
+    {
+      "path": "supabase/migrations/20261009220552_kan56_customer_invoice_booking_delete_context.sql",
+      "sha256": "c823cf1e9d611dc78d4236e0506943607a0804f9bcaf468881bcbcc7c80c8c5d"
+    },
+    {
+      "path": "supabase/migrations/20261012123000_kan62_fixed_asset_gross_vat_rate.sql",
+      "sha256": "8b1c5508148c600cf72d9dcbc1727a393c00734423e9030d907043bbe5a37abe"
+    },
+    {
+      "path": "supabase/migrations/20261012153000_kan62_fixed_asset_group_locking.sql",
+      "sha256": "69a29ddf52a556e1b83d01ae3938e170f62b539a54a4d7e983e68db3529dea8a"
+    },
+    {
+      "path": "supabase/migrations/20261013103000_kan63_customer_invoice_vat_guard.sql",
+      "sha256": "f5e592bc2ee662f2a880868d680487dca6479eff49284219de2116e863c3a642"
+    },
+    {
+      "path": "supabase/migrations/20261014100000_kan72_standard_booking_integrity.sql",
+      "sha256": "2ea035c251a728518706c23a689f8b73bd01ae1136e98bbfb352f21c5da92e29"
+    },
+    {
+      "path": "supabase/migrations/20261014123000_kan72_journal_user_ver_index.sql",
+      "sha256": "e01870efe4a2d8c3a1df5f3b241c2923ea9329ab5305849a9dd7aa69feef9bc2"
+    },
+    {
+      "path": "supabase/migrations/20261014162850_kan71_sie_undo_vat_period_guard.sql",
+      "sha256": "c3e8c5149731985e96267541653fbbb2c48c57c351b9ab867a71000863e9b7d1"
+    },
+    {
+      "path": "supabase/migrations/20261014171038_kan71_sie_correction_period_guard.sql",
+      "sha256": "582d8ad2631855cf1a12da8627900a899d3b6a72004fd2074a988da0d44c0e4c"
+    },
+    {
+      "path": "supabase/migrations/20261014174218_kan71_legacy_sie_correction_history_guard.sql",
+      "sha256": "c8ac1437465bfbca76ff19fc414cba6382baa5006ebedd3103dc9319ca870967"
+    },
+    {
+      "path": "supabase/migrations/20261015115900_kan74_sie_verified_inputs.sql",
+      "sha256": "4d5c930f5cf7fc665986c7ff174bcf3eefe0b51a24f50a4fd11c71d5769cbfd0"
+    },
+    {
+      "path": "supabase/migrations/20261015120000_kan74_sie_opening_balance_guard.sql",
+      "sha256": "ed3f4a2f58342e273f0d64434f6e460d6a1e97e0a0c630de15b695d48de78ac1"
+    },
+    {
+      "path": "supabase/migrations/20261015121000_kan74_sie_receipt_deletion.sql",
+      "sha256": "72cc65d9af695dc6c1d8fd4fc8da037b5c1232ebbaf96b40116dd1191d6c8bf9"
+    },
+    {
+      "path": "supabase/migrations/20261015180458_kan84_explicit_first_vat_year_period.sql",
+      "sha256": "ad2ad5afad73fa6a69943dd33896d020d47268c35e35870bd5f7fa293f935498"
+    },
+    {
+      "path": "supabase/migrations/20261017122027_kan88_ne_sales_classification.sql",
+      "sha256": "9ca9c80da6ef159e51a85379a593d4ad704ca231bca2c658f67d5583db0d5044"
+    },
+    {
+      "path": "supabase/migrations/20261017164431_kan89_category_visibility.sql",
+      "sha256": "051a368ae27b265744fedf833ed356c5033128fbb5d3058219505225466bffc6"
+    },
+    {
+      "path": "supabase/migrations/20261017190000_kan80_standard_booking_idempotency.sql",
+      "sha256": "6c4b631847c101ad3c21e938c1ec78b84063ed3beac627011f3eec1cd9741e64"
+    },
+    {
+      "path": "supabase/migrations/20261018190000_kan93_ne_equity_transfers.sql",
+      "sha256": "5d1d7e1b3db6fa85b0485cd26c740f31d128c8c8ee580b93be7fad370b2aad45"
+    },
+    {
+      "path": "supabase/migrations/20261019120000_kan75_year_close_concurrency.sql",
+      "sha256": "57ccfa875a5c66b49d93c20c79ab836e8a1cee94d96b8bcd407ab953804d2b80"
+    },
+    {
+      "path": "supabase/migrations/20261019200000_kan97_withdrawal_assessments.sql",
+      "sha256": "5c0d216e271e3c39ded65eea8cca46f4454977b0ec1314987ef5aa39dfc3f742"
+    },
+    {
+      "path": "supabase/migrations/20261020130000_kan97_withdrawal_invoice_context.sql",
+      "sha256": "99e01b4f2bcb256ea6b21a35b6909837354124717a8f5d5aac58dc57c5a838fd"
+    },
+    {
+      "path": "supabase/migrations/20261020233000_kan62_rule_contract.sql",
+      "sha256": "b5f54425b4a356a416ca1b0f362daf264ded3a6286ec7e546d03688d5950cfd4"
+    },
+    {
+      "path": "supabase/migrations/20261021120000_inventory_k1_depreciation_contract.sql",
+      "sha256": "2425839bd1b3e8bc536f4ddec10f7bc2d70cae08fa512541287a0053fea7475d"
+    },
+    {
+      "path": "supabase/migrations/20261021123000_inventory_journal_boundary.sql",
+      "sha256": "7db59eecb51aca8e1e6afbe8cae1b171ab36eb2f6427e0768a52d4cfceed9d18"
+    },
+    {
+      "path": "supabase/migrations/20261021130000_inventory_prior_year_validation.sql",
+      "sha256": "2c4de531e88ad5b5277461ad380da6fb2537dd14df461a6a78dec6414bc034f0"
+    },
+    {
+      "path": "supabase/migrations/20261022120000_kan98_supplier_year_end.sql",
+      "sha256": "77d1cc5a563e094474764dd7372204750eb82966f9e6e7517347d5f121ab0f30"
+    },
+    {
+      "path": "supabase/migrations/20261023205734_kan100_declaration_archive.sql",
+      "sha256": "0efdfc5a4ecfd4d9511193db1175276ca819d69eaed9b88c401ea59ea64a8e6b"
+    },
+    {
+      "path": "supabase/migrations/20261025093000_kan100_archive_conflict_sqlstate.sql",
+      "sha256": "cbcef852c7cd4bd7032b270e124c1ef40e0c1095b589fe1e5161f69050e75aff"
+    },
+    {
+      "path": "supabase/migrations/20261026090000_kan110_vat_year_coverage.sql",
+      "sha256": "7e6a0addc5fe9decb452c7254286dc89e912dad7466494a338c710819ab0bf87"
+    },
+    {
+      "path": "supabase/migrations/20261026091000_kan111_explicit_vat_period_generation.sql",
+      "sha256": "18e8cc6044f244fed5680699a553214b453268abde031f346677430cfe6c91b9"
+    },
+    {
+      "path": "supabase/migrations/20261026092741_kan112_year_end_checklist.sql",
+      "sha256": "aa4d24153edbd876423a1f492d01ff4976c4b24ab97513e54f05563e30ac5fe3"
+    },
+    {
+      "path": "supabase/migrations/20261026110015_kan112_conflict_and_profile_scope.sql",
+      "sha256": "028cdc205b4da1d311ae691e4369aea3b564d531f28499e70a28204d9e030839"
+    },
+    {
+      "path": "supabase/migrations/20261026162305_kan113_calendar_year_close_guard.sql",
+      "sha256": "75af59b98768eb24795be4b4e4a27fa53c2b6e2283feec3be386d5107d9ed733"
+    },
+    {
+      "path": "supabase/migrations/20261026210000_kan117_vat_period_preview.sql",
+      "sha256": "3fbd1aea4b84b10e8433a1c4f3054d92b20174ee242c83db1ab2f26e5dcb4b4d"
+    },
+    {
+      "path": "supabase/migrations/20261026220000_kan117_cross_year_profile_guard.sql",
+      "sha256": "2faf016ba9dbce57aae6f71bfd76902f8c1f1a9bc3f97fdc54fbf0c70124a4d7"
+    },
+    {
+      "path": "supabase/migrations/20261026230000_kan117_final_rejection_and_plan_revision.sql",
+      "sha256": "c42eca1f23ed1d4ec27e7657860e25fdb99bd7545059cd588cc70f355124ffef"
+    },
+    {
+      "path": "supabase/migrations/20261028125031_kan96_result_closing_safety.sql",
+      "sha256": "e6e4deb3cf7e13788e0e560dfab9ef77c102c410080d5ea0ac6e7c66c5aa6551"
+    },
+    {
+      "path": "supabase/migrations/20261031133758_kan122_closed_year_boundary.sql",
+      "sha256": "9b458db6fe6443f04b80fcd19f42ef81736a6fd34cf306b26eb2963605a59e40"
+    },
+    {
+      "path": "supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql",
+      "sha256": "b1a65a7d8a8c95f9ee8474204533d55f88eaf81bb74f7ff4467451d896f7b819"
+    },
+    {
+      "path": "supabase/migrations/20261101213818_kan128_attachment_history.sql",
+      "sha256": "6fd47797ddf6da7e6c1ed1dfdc9228fe96a72528f7b4eb8240a75be45f618d96"
+    },
+    {
+      "path": "supabase/migrations/20261103090840_kan123_restrict_ver_number_execute.sql",
+      "sha256": "7f90f3e180fade46555a7cdabe73f0ebafd52afdb50c2f40f3b3835c53145dae"
+    },
+    {
+      "path": "supabase/migrations/20261104190000_kan133_withdrawal_conflict_sqlstate.sql",
+      "sha256": "aec4af2df256cbeabc123faf0b3d01fedce491372be40d20624b8313137e1b50"
+    },
+    {
+      "path": "supabase/migrations/20261108161158_kan135_auth_profile_trigger.sql",
+      "sha256": "ca9c47b5c710a107eed6703797c83539956a03ec4845e298d512547932aaa856"
+    },
+    {
+      "path": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    {
+      "path": "supabase/migrations/20261222144535_kan153_admin_delete_protocol.sql",
+      "sha256": "9bac74959432778173ec7933ba9d8b3b1e0d4469fa60677861b7316734e1d7fb"
+    },
+    {
+      "path": "supabase/migrations/20261222194017_kan153_invoice_receipts_and_purchase_close.sql",
+      "sha256": "6b0465c7a20254882329403c2414cafe4ec2d9fe19a8239287cbce569c1ab762"
+    },
+    {
+      "path": "supabase/migrations/20261223072138_kan153_correction_year_receipts.sql",
+      "sha256": "bf240975b9d6918eb3630a17320b56c201332f83dc5b1b6bbdfdcef854055d09"
+    },
+    {
+      "path": "supabase/migrations/20261223185830_kan153_ordinary_booking_review.sql",
+      "sha256": "008584dc364b71f61d442124183a76484352d461c3a4a6670f9e955ead002272"
+    },
+    {
+      "path": "supabase/migrations/20261224103112_kan153_periodized_booking_review.sql",
+      "sha256": "7707f8af2435b66294cbfd013c15f3571f244669aa6fbf6a4556ddeb96769ce4"
+    },
+    {
+      "path": "supabase/migrations/20261224110000_kan153_foreign_core_exact_preimage.sql",
+      "sha256": "e2a5b2969b5d633f9eb3f6fd8644855f26974b8e8a5d2143970c045e5b113525"
+    },
+    {
+      "path": "supabase/migrations/20261224110914_kan153_foreign_booking_review.sql",
+      "sha256": "ec5d104a292bea790ed831d61b900275bb62c468debaa2bd71b98fd89805df94"
+    },
+    {
+      "path": "supabase/migrations/20261224120220_kan153_fixed_asset_review.sql",
+      "sha256": "be32e9ced95f9490e53764bc4c5c13e64060a930bf8a2e20300eeb0d53ecd285"
+    },
+    {
+      "path": "supabase/migrations/20261225000000_kan153_invoice_registration_lf_preimage.sql",
+      "sha256": "2deab3c7e2dd2ccc6aaac6ca68c61e6c69e93bd6331237d82622ec1557ce0f40"
+    },
+    {
+      "path": "supabase/migrations/20261227070314_kan153_invoice_review.sql",
+      "sha256": "49510f6b96bfaac5ba8ca8426e00ee48745d664bd16748f8e378db6096559129"
+    },
+    {
+      "path": "supabase/migrations/20261227075807_kan153_receivable_review.sql",
+      "sha256": "1523492f2afe0879e70e742083576e48a03cf45874b3e0c1570fd7df1fe9e738"
+    },
+    {
+      "path": "supabase/migrations/20261227173022_kan153_supplier_review.sql",
+      "sha256": "cec5aed24114e322b4991e102078547dafc62f0dbb8244b0c21dd0d1edb69b78"
+    },
+    {
+      "path": "supabase/migrations/20261227175040_kan153_supplier_review_event_binding.sql",
+      "sha256": "986964d5c44e253be2f573791eb4fe6c0cebb0c2a93a3ec641272a5810dc121a"
+    },
+    {
+      "path": "supabase/migrations/20261227204232_kan153_vat_action_review.sql",
+      "sha256": "cbcaa22f3bc17f088d03e0bd12fef884a9232030d8afab08154882b4ac1ec713"
+    },
+    {
+      "path": "supabase/migrations/20261227204921_kan153_vat_review_native_receipt_guard.sql",
+      "sha256": "a647088c71964f6a8dd033c30938f2d601f8b83a2b32194256a846fe18a6b0b7"
+    },
+    {
+      "path": "supabase/migrations/20261227223312_kan153_correction_review.sql",
+      "sha256": "f6e8e67e1e29b445a8d4923b18dfa50ce9d55b00163d68e735e196a1eb634fa6"
+    },
+    {
+      "path": "supabase/migrations/20261227224243_kan153_correction_preview_source_guard.sql",
+      "sha256": "856180996c852b0e74e38372bf61016242655ef3db65db868e6bab122edb15d9"
+    },
+    {
+      "path": "supabase/migrations/20261228082131_kan153_sie_undo_review.sql",
+      "sha256": "8c49733c1dd1d1c0779864ce880b5ea18b64a95b9db23640a55e8be6f59e7d0a"
+    },
+    {
+      "path": "supabase/migrations/20261228082406_kan153_sie_undo_plan_aliases.sql",
+      "sha256": "d0015382b3da428aae878ad1200857c4fc18b4fc8a53e2c4e7efbf6a67c98374"
+    },
+    {
+      "path": "supabase/migrations/20261228110000_kan153_annual_depreciation_review.sql",
+      "sha256": "a6ba6256e28fbd6649fb895a5074c83b25b6e71d1d44b1f92645b85a43653a0e"
+    },
+    {
+      "path": "supabase/migrations/20261228230316_kan153_fixed_asset_status.sql",
+      "sha256": "f0d269db76827b740143a11e0811dcf559990102eb32b8008a0cf29cb6d79a2d"
+    },
+    {
+      "path": "supabase/migrations/20261228231525_kan153_asset_status_profile_context.sql",
+      "sha256": "f80961394433c5ad078e6597b47b2d708fb46c0d850f0f527256660e38e0ddcb"
+    },
+    {
+      "path": "supabase/repair_scripts/20261007_kan51_jessika_historical_invoice_linkage_REVIEW_ONLY.sql",
+      "sha256": "11b34c818fe69bc89cb6fa1d1c0a8e59d1270c6e6e13fc8284bb8e2971cf00c9"
+    },
+    {
+      "path": "supabase/repair_scripts/20261010_staging_schema_parity_baseline_notes.md",
+      "sha256": "f523648b6c81b532a75489de7b41e211ff40951852d42fc4a974d536f8c38231"
+    },
+    {
+      "path": "supabase/repair_scripts/20261010_staging_schema_parity_postcheck_READ_ONLY.sql",
+      "sha256": "0b2e940f72744795712fa829deb26f14ff9f95220ba93d064601d27edb862ade"
+    },
+    {
+      "path": "supabase/repair_scripts/20261010_staging_schema_parity_repair_DRAFT.sql",
+      "sha256": "046dfc5824f40f94c12b5226c25b7f6d600a504ab1ade2caf66fbbfe89215311"
+    },
+    {
+      "path": "supabase/repair_scripts/20261010_staging_schema_parity_repair_without_event_trigger_DRAFT.sql",
+      "sha256": "1799c69138146108910c9a7748a947de59244843bf144276830e0d6a7428ff0a"
+    },
+    {
+      "path": "supabase/tests/KAN71_SIE_VAT_PERIODS.md",
+      "sha256": "562a75b64483c25f8e89ad6c6ed58a55ec998ada112d38431d21d61c3d1eff8f"
+    },
+    {
+      "path": "supabase/tests/KAN72_JOURNAL_INDEX.md",
+      "sha256": "5b7260343f4fb71ffb2cad30d0b6adf4c92f7848a22b52006edb5f62c3d471e4"
+    },
+    {
+      "path": "supabase/tests/README.md",
+      "sha256": "3fcdc11f052d561c6d6b00576812a6cba92dcb4c726a826b22b6a2574d4bcc15"
+    },
+    {
+      "path": "supabase/tests/audit1_remediation_batch1_red_candidate.sql",
+      "sha256": "4747a4f1231a52e242c3a96cf3abaca871f4ce21a12e37270e2208f7105fdca4"
+    },
+    {
+      "path": "supabase/tests/db_regression_schema_prerequisites.sql",
+      "sha256": "3cff56735470caeb4e01f7032415b4bc4a378647d34a18ba04fd9e87d3f028c6"
+    },
+    {
+      "path": "supabase/tests/helpers/kan74_receipt_fixture.sql",
+      "sha256": "30191ae5e69c7a1cc12b900bf9ac9782cbe4fcf69fce90611aa0f9ace7572532"
+    },
+    {
+      "path": "supabase/tests/inventory_k1_regression.sql",
+      "sha256": "e0197b1d16ee022416c1e78b4d568061fd16537ae2f2860ef2202a24777f7c96"
+    },
+    {
+      "path": "supabase/tests/kan135_auth_profile_trigger.sql",
+      "sha256": "fa898986eeeab57430899e2293757c4841fc2b90ac032ce3c7561c43a5de66a7"
+    },
+    {
+      "path": "supabase/tests/kan17a_vat_account_classification_candidate.sql",
+      "sha256": "e1e85655d90bdada85448a6c4dd53b424d5d2618e2794aa5cd1867e9c22edf6d"
+    },
+    {
+      "path": "supabase/tests/kan17b_vat_concurrency_account_delegate_candidate.sql",
+      "sha256": "770ff25f6e31f9104c408b3be4c0bb2ada6c508b1d460d8a90b7b1ec4d5bbdd1"
+    },
+    {
+      "path": "supabase/tests/kan17c_vat_close_account_classification_candidate.sql",
+      "sha256": "ccff0fa9dfd36b8f727811a5bf3c502dd8347a057d4ed0992e157b295718b03b"
+    },
+    {
+      "path": "supabase/tests/kan19_2645_vat_account_classification_candidate.sql",
+      "sha256": "e539d44ca775b81c2159edce1aa3758c9283cc1cf2e0a3bdc048fdb191e3e6ff"
+    },
+    {
+      "path": "supabase/tests/kan19_vat_profile_runtime_fields_candidate.sql",
+      "sha256": "22b9a7b12428d6849408156718996133249051d1dd96aadb8e164f66cb5c45a4"
+    },
+    {
+      "path": "supabase/tests/kan19_vat_v2_reverse_charge_persistence_candidate.sql",
+      "sha256": "65c5fa37417babe6e8bc5d3441a366c1c4ebbaeb154c6fe1e074205226e278c6"
+    },
+    {
+      "path": "supabase/tests/kan21_vat_lifecycle_source_taxonomy_candidate.sql",
+      "sha256": "61857e8b909eccbad66617d9d3a10eb8bde0c5be4b3ecbd24ae30c81f6e814bd"
+    },
+    {
+      "path": "supabase/tests/kan23_vat_v1_v2_acceptance_candidate.sql",
+      "sha256": "983dcb5aa678a74545d6383de4214985af3078c2f7a6e05bd3e45ba56bc572cd"
+    },
+    {
+      "path": "supabase/tests/kan27_vat_settlement_foundation_candidate.sql",
+      "sha256": "a9df614eb916f517dda52332dfd2bfe8c154a8a061eccf87da6d98984e5ce6a5"
+    },
+    {
+      "path": "supabase/tests/kan30_delete_user_data_vat_lifecycle_red_candidate.sql",
+      "sha256": "59ad6fadfa261a503796c2d87f9af50f4d7aa3283aefa7125b14c4133489e9b6"
+    },
+    {
+      "path": "supabase/tests/kan31_idempotency_replay_green_candidate.sql",
+      "sha256": "81e926d00877d9754d9b24d4a4f90c15e0bc7d159ac78381cd3ffce994ae3d8a"
+    },
+    {
+      "path": "supabase/tests/kan36_fixed_assets_candidate.sql",
+      "sha256": "d361ac6309880ece6b3540b83135b30cc05c0042560c081758406295a083d08c"
+    },
+    {
+      "path": "supabase/tests/kan38_vat_v2_payment_role_enforcement_candidate.sql",
+      "sha256": "e497a4bdf1a645d45e330231433916bd1f07c5a00930cb7125d19c3fa7c81277"
+    },
+    {
+      "path": "supabase/tests/kan46_customer_invoice_lifecycle_candidate.sql",
+      "sha256": "65cd20e581c57c87010993c89f07b1ea97104beba2d117aa67cc3b3eb49084e4"
+    },
+    {
+      "path": "supabase/tests/kan51_historical_customer_invoice_linkage_candidate.sql",
+      "sha256": "52c77c0a33fd1a50e665f2bd6a33e092e2a8c5afb71e219b622fa8d31763c25c"
+    },
+    {
+      "path": "supabase/tests/kan54_fixed_asset_vat_deduction_guard_candidate.sql",
+      "sha256": "60e704a6ad5d14ed369f884cb656a37a805fb16baad9a3f063281b61d9d95f07"
+    },
+    {
+      "path": "supabase/tests/kan55_purchase_input_vat_deduction_candidate.sql",
+      "sha256": "1d76d3512eb6128915ad2eaecd7896585780a076bff8cdefb2f7bc7b6c6b7d54"
+    },
+    {
+      "path": "supabase/tests/kan56_kan57_db_regression_candidate.sql",
+      "sha256": "13b9c480286aecdf5cb642406ea798ce10e5d728aaba145c8baeed13d4c88a76"
+    },
+    {
+      "path": "supabase/tests/kan62_identity_guard.sql",
+      "sha256": "4b0adad620207702e1ee6411589b0c3fe6b56ccd9617ebcf70cd957df5308bbf"
+    },
+    {
+      "path": "supabase/tests/kan62_rule_contract_candidate.sql",
+      "sha256": "426abdf7ca0ed95bbbdedc7335c339a36dfbc8bd3977d441bfade8e90f2c6082"
+    },
+    {
+      "path": "supabase/tests/kan62_rule_contract_expanded.sql",
+      "sha256": "dfd49d0dc740985f28aba552b90d80d55e2de0160ebba770be9a915f53ce962d"
+    },
+    {
+      "path": "supabase/tests/kan62_test_helpers.sql",
+      "sha256": "6b44741255561e59fced2141b9297752f6747bdcce40b477aefc7548ed54f12d"
+    },
+    {
+      "path": "supabase/tests/kan63_customer_invoice_vat_guard_candidate.sql",
+      "sha256": "f8c5d316b7f454610c964aca2efc281a926ff9a2bc8fcc65b1fb730ef369a4a9"
+    },
+    {
+      "path": "supabase/tests/kan6_import_sie_vat_guard_candidate.sql",
+      "sha256": "3dc1d57bc6846bc67e87fc501a7f2f1f62f20e8f5403177b28cf55bb5a22a350"
+    },
+    {
+      "path": "supabase/tests/kan71_concurrency_fixture.sql",
+      "sha256": "0f9eb9f4bcc39ffd224e14bcc00b452e8dbd9a389205dc0ed46868d21bc54f3c"
+    },
+    {
+      "path": "supabase/tests/kan71_generic_sie_correction_guard.sql",
+      "sha256": "95e42128c1575ca75ccd755a817a9c087635b9f9c7df61e29b431340167c54d8"
+    },
+    {
+      "path": "supabase/tests/kan71_legacy_sie_history_guard.sql",
+      "sha256": "ea7183d35dc8664b9f7c701e19b7613e101cfd7978a89d4ef0d5d0a56b1fbb6c"
+    },
+    {
+      "path": "supabase/tests/kan71_sie_vat_period_guard.sql",
+      "sha256": "8917c6bc13b87792729ad929bd1ac0f44e0b41cd704bc9650d7f2f168220f71e"
+    },
+    {
+      "path": "supabase/tests/kan72_standard_booking_integrity_candidate.sql",
+      "sha256": "2a97e50b6cc0bff45fb9d99cce5f206c098213e9146189b06c49e1219d81be86"
+    },
+    {
+      "path": "supabase/tests/kan74_sie_opening_guard.sql",
+      "sha256": "b6fd6f48091e6eddec8b65f43fc21a9540f86304f9066073f069f9533522dcf5"
+    },
+    {
+      "path": "supabase/tests/kan7_close_vat_period_atomic_candidate.sql",
+      "sha256": "1e9295a382b0a3b400143f5648634e00764fab20e504c12c9c6f04edf3b572d6"
+    },
+    {
+      "path": "supabase/tests/kan7b_vat_closing_system_guard_candidate.sql",
+      "sha256": "e302a5da9f70e15561424e6f606c4ef1c438917b1585f704aeb11f2088d4a0d8"
+    },
+    {
+      "path": "supabase/tests/kan88_ne_sales_classification.sql",
+      "sha256": "1844bad2b077e720d8f7cc221ecf7e308b5f7b6e38eb6dafc748514a82ecf251"
+    },
+    {
+      "path": "supabase/tests/kan89_category_visibility.sql",
+      "sha256": "7abc2e7221000d66016166b7f31c578ed8f28659b883450613ab6e7310751e28"
+    },
+    {
+      "path": "supabase/tests/kan8_declare_vat_period_atomic_candidate.sql",
+      "sha256": "361f61573583d0bb45f7f2639196947823fd4540ce97bb4f9bfd15f31eb65418"
+    },
+    {
+      "path": "supabase/tests/vat_lifecycle_tax_account_movement_candidate.sql",
+      "sha256": "fb1238a381427526b1bdf74ba433e82cc20899d2784fcbd065615a41df3cbcab"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "04931895f0fe3cdd7b8d5e9fb89c973d9f14ef19f65665ce165069fd077bd243"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283/final-auth-focus.json",
+      "sha256": "2efe20dcf2d9ede3ab07b85493452dd9aeaa842d033688c209912df379d41868"
+    },
+    {
+      "path": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283/accepted-profile-context.json",
+      "sha256": "627c8e222c727a35762d3bc8ad74e8fb3b93e69faf111b53ce9c55548f3d6415"
+    },
+    {
+      "path": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283/delivery-scope-flows.json",
+      "sha256": "a6f1ead71b199a84dad6c1df6569ae4e4cd10238dda4a2319b03b4c5377db1ed"
+    },
+    {
+      "path": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283/accepted-profile-drafts.json",
+      "sha256": "d4a4aaa110d94453980c81a2aed884355bf17cbcf8e42a8562db8b90c0c187d9"
+    },
+    {
+      "path": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283/profile-sie-presentation.json",
+      "sha256": "6ed497e7bde00c5d37276fbe83583f1fe8d4c0874c01a55eebdb33575d39e700"
+    },
+    {
+      "path": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283/delivery-typecheck.json",
+      "sha256": "6ee66892b28275366ad046c6ffd3a39265ca25f97eb3698bb1f6101cd875d159"
+    },
+    {
+      "path": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283/delivery-build.json",
+      "sha256": "8d0e2d1d822552bdfdc633f8019771be58740364c3fb024dc45f4640dd6cdc22"
+    },
+    {
+      "path": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283/confirmations.json",
+      "sha256": "8c87a5e38d05410cdd54808ff55cb856ed42e6e554f23899a2226970f14dfb43"
+    }
+  ],
+  "limitations": [
+    "Full candidate validation/activation requires exact owner approval; no in-memory or registry approval injected",
+    "Historical support context remains historical; no permanent baseline or legacy frozen hash was rewritten",
+    "Frozen confirmations regression stops at prior protected dialog hash; actual narrowed UI/state checks passed; exact updated reference requires separate integrity decision"
+  ]
+}

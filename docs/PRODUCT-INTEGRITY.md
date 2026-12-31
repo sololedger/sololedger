@@ -1,3 +1,9 @@
+# Aktuell permanent integritetsreferens – KAN-153 9G.3.2
+
+Exakt kandidat 8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e godkänd av projektledaren och bekräftelseprovet PASS. Ny produktreferens `53e2f9afddc348dc1ea12208f42d40629529e17c`, träd `a4db5c7767a40e423eed6f192357953a09d0ef80`, manifest `67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d`, **448 skyddade filer och 99 aktiva migrationer (22 KAN-153)**. Kandidat återkallad; register exakt tomt. Kontrollkodens enda ändringar är fasta referens-/antalspinnar; V3:s append-regel och alla migrationslås bevarade. SQL, Edge och ekonomisk beräkning är oförändrade. [9G.3.2](reviews/KAN-153-9G32/README.md).
+
+Tidigare fasta referenser och underlag bevaras nedan som historik.
+
 # Aktuell permanent integritetsreferens – KAN-153 9F.6
 
 Exakt övergångsförslag 3adc659ace6107ad166361979067193bb6d45f79f77387ed7a0dbafa6887aaaf uttryckligen godkänt av projektledaren. Ny produktcheckpoint `66e0434b2dd85959aafdb8e81ef739f6161da630`, träd `5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc`, manifest `eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f`, **446 skyddade filer och 99 aktiva migrationer**. Samtliga tidigare 445 skyddade sökvägar och KAN-122/124/145-lås bevaras. Enbart godkänd exakt CR-komplettering har tillkommit; V3:s append-regel och validerings-/godkännandelogik är oförändrade. Inget kandidatgodkännande har skapats; register ska förbli exakt tomt. [9F.6-underlag](reviews/KAN-153-9F6/README.md).

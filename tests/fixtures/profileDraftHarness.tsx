@@ -14,7 +14,7 @@ function Session({ auth }: { auth: ReturnType<typeof useAuth> }) {
   const [visible, setVisible] = useState(true)
   useLayoutEffect(() => { navigate = setVisible }, [])
   return <><output id="saved">{JSON.stringify(auth.profile)}</output>
-    {visible && auth.profile && <ProfileSettings key={auth.profileContextKey} user={auth.user} profile={auth.profile}
+    {visible && auth.profile && <ProfileSettings key={auth.user?.id} user={auth.user} profile={auth.profile}
       draft={draft} onDraftChange={setDraft} verifyProfile={auth.verifyProfile} onProfileUpdate={auth.setProfile}
       onUpdatePassword={async () => ({ success: true })}
       kontoplan={[{id:'bank',name:'Bank',debit_account:'1930',credit_account:'3001'},{id:'private',name:'Privat',debit_account:'2018',credit_account:'1930'}]} kontoplanLoading={false} kontoplanLoaded={true} kontoplanError={null}

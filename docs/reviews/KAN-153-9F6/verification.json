@@ -1,92 +1,177 @@
 {
   "stage": "KAN-153 9F.6",
-  "status": "REFERENCE_PASS_STAGING_PUBLICATION_PENDING",
+  "status": "PASS_TECHNICAL_STAGING_AWAIT_OWNER_ACCEPTANCE",
+  "completedAt": "2026-12-30T19:13:48.076Z",
+  "approvedProposalSha256": "3adc659ace6107ad166361979067193bb6d45f79f77387ed7a0dbafa6887aaaf",
   "productCommit": "66e0434b2dd85959aafdb8e81ef739f6161da630",
-  "productTree": "5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc",
-  "manifestSha256": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f",
+  "referenceCommit": "f4eecf2a415cd9ca519d54c74bde05d7b3f510f2",
+  "stagingCommit": "168f0f52da0a0c3a8e9c42fa04db8011fe76e9fb",
+  "permanentManifestSha256": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f",
   "protectedFiles": 446,
+  "repositoryMigrations": 99,
+  "kan153Migrations": 22,
   "mechanism": {
-    "results": [
-      {
-        "name": "permanent",
-        "args": [
-          "scripts/check-kan124-product-integrity.mjs"
-        ],
-        "startedAt": "2026-12-30T18:59:01.639Z",
-        "endedAt": "2026-12-30T18:59:04.423Z",
-        "exitCode": 0,
-        "expectedExitCode": 0,
-        "signal": null,
-        "status": "PASS"
-      },
-      {
-        "name": "self-test",
-        "args": [
-          "scripts/check-kan124-product-integrity.mjs",
-          "--self-test"
-        ],
-        "startedAt": "2026-12-30T18:59:04.424Z",
-        "endedAt": "2026-12-30T18:59:39.393Z",
-        "exitCode": 0,
-        "expectedExitCode": 0,
-        "signal": null,
-        "status": "PASS"
-      },
-      {
-        "name": "candidate-v1-v2",
-        "args": [
-          "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/candidate-v1-v2-reused-fixture.mjs"
-        ],
-        "startedAt": "2026-12-30T18:59:39.393Z",
-        "endedAt": "2026-12-30T19:01:07.048Z",
-        "exitCode": 0,
-        "expectedExitCode": 0,
-        "signal": null,
-        "status": "PASS"
-      },
-      {
-        "name": "candidate-v3",
-        "args": [
-          "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/candidate-v3-reused-fixture.mjs"
-        ],
-        "startedAt": "2026-12-30T19:01:07.050Z",
-        "endedAt": "2026-12-30T19:02:04.301Z",
-        "exitCode": 0,
-        "expectedExitCode": 0,
-        "signal": null,
-        "status": "PASS"
-      },
-      {
-        "name": "old-approvals",
-        "args": [
-          "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/old-approval-probe.mjs"
-        ],
-        "startedAt": "2026-12-30T19:02:04.301Z",
-        "endedAt": "2026-12-30T19:02:07.376Z",
-        "exitCode": 0,
-        "expectedExitCode": 0,
-        "signal": null,
-        "status": "PASS"
-      },
-      {
-        "name": "actual-denial",
-        "args": [
-          "scripts/check-kan124-product-integrity.mjs",
-          "--candidate",
-          "docs/reviews/KAN-153-9D17/candidate-manifest.json"
-        ],
-        "startedAt": "2026-12-30T19:02:07.376Z",
-        "endedAt": "2026-12-30T19:02:09.126Z",
-        "exitCode": 1,
-        "expectedExitCode": 1,
-        "signal": null,
-        "actualDenial": true,
-        "status": "PASS"
-      }
-    ],
-    "registry": "EXACT_EMPTY",
-    "managedProxyPresent": true
+    "commands": 6,
+    "v1v2": 119,
+    "v3": 118,
+    "selfTestFiles": 446,
+    "oldApprovalsDenied": true,
+    "appendRuleUnchanged": true,
+    "registry": "EXACT_EMPTY"
   },
-  "register": "EXACT_EMPTY",
-  "appendRulePreserved": true
+  "staging": {
+    "projectRef": "fzxqiqenqjzhlyxxpvhg",
+    "installation": {
+      "status": "PASS",
+      "installed": 17,
+      "totalKan153": 22,
+      "ledgerBefore": 83,
+      "ledgerAfter": 100,
+      "oldLedgerUnchanged": true,
+      "adminEnabled": false,
+      "functionsMatchedLocal": 130,
+      "maintenanceWaitRepeated": false,
+      "formalDrainGuarantee": false,
+      "ownerAcceptedResidualRisk": true
+    },
+    "adminEnabled": false,
+    "newTablesRlsEnabled": true,
+    "newTablesAcl": "POSTGRES_ONLY",
+    "metadataDependenciesPublicExecute": false,
+    "edge": {
+      "version": 30,
+      "verifyJwt": true,
+      "checks": [
+        {
+          "name": "delete-user/index.ts",
+          "exact": true
+        },
+        {
+          "name": "delete-user/protocol.ts",
+          "exact": true
+        }
+      ]
+    },
+    "deployment": "dpl_9cqbkXuTkct9EzdoTygZ22pqHro5",
+    "deploymentReady": true,
+    "preview": true,
+    "alias": "sololedger-git-staging-sololedger1.vercel.app",
+    "aliasVerification": {
+      "changed": true,
+      "previous": "dpl_D96DBE3YDcX5GSPf1kWqw55kBhcd",
+      "deployment": "dpl_9cqbkXuTkct9EzdoTygZ22pqHro5",
+      "sha": "168f0f52da0a0c3a8e9c42fa04db8011fe76e9fb",
+      "production": "dpl_GTnZB3XCvXfbtun1ZENeCjji13iS"
+    },
+    "smoke": {
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "originalSpecAssertionsUnchanged": true,
+      "transport": "Actual Staging HTML/JS/CSS/fonts read via authenticated Vercel CLI; browser renders signed-out app; GET/HEAD-only exact-origin routes, writes/other hosts/WebSockets blocked; immutable asset cache",
+      "initialHarnessFailure": "ESM loader failed before tests; local-only package type corrected; original failure and separate final output preserved"
+    }
+  },
+  "production": {
+    "mainUnchanged": "68989a7b24f1281918f6da3e6101b1f6824292c4",
+    "aliasDeploymentUnchanged": "dpl_GTnZB3XCvXfbtun1ZENeCjji13iS",
+    "databaseAccess": false,
+    "changes": false
+  },
+  "reused": {
+    "ordinary": 140,
+    "kan141": "PASS",
+    "typeScript": "PASS",
+    "productionBuildLocal": "PRIOR_PASS_REUSED",
+    "writeProtection": "PASS",
+    "lint": "FAIL_ACCEPTED_43_ERRORS_118_WARNINGS"
+  },
+  "limits": [
+    "Hosted authenticated/economic writes not tested by signed-out smoke; owner acceptance pending",
+    "Prior accepted practical drain uncertainty retained; no repeated maintenance wait",
+    "Prior accepted UDPv6 packet-trace limit retained",
+    "Git push reported one moderate advisory on default branch; not investigated or fixed within this scope"
+  ],
+  "scope": {
+    "candidateActivation": false,
+    "newFullRegression": false,
+    "newLocalBuild": false,
+    "newLint": false,
+    "realUserDeletion": false,
+    "adminActivation": false,
+    "jiraChanges": false,
+    "kan127": "PAUSED",
+    "ownProcesses": 0
+  },
+  "acceptance": "docs/reviews/KAN-153-9F6/ACCEPTANCE.md",
+  "evidence": [
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/preflight.json",
+      "sha256": "eac4f62bb0f6cf5162288f80d01ea26c4615f3334f5ef78626527d52361cc319"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/reference.json",
+      "sha256": "18f5fc5ef6f26bb4375fbc14ecbe3fa067a17416a52a92bc56b8f07980f14f88"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/mechanism-results.json",
+      "sha256": "328818433eb501c78934d15a02fc14c24d59e759703d409f135112d76508c39e"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/mxc-job.json",
+      "sha256": "f53fd86d07ff73f45fddd1ce53c7513c166018e769398af9c18ef9ce6320ada5"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/physical-fixture-reuse.json",
+      "sha256": "dfcf240be27b13543aee8502bc255ce1dcce19e6d083578dc1bd83abfe3040c0"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/old-approval-probe.json",
+      "sha256": "89243e2215f6e8a04a72e196a2a3f9aef3e5410c1ddadd9a9cd58467f955d90a"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/database-before.json",
+      "sha256": "417228f68f23fc490fdd05cb2db0fdd394ba21370a2859991d761ab9113feab3"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/dry-run.json",
+      "sha256": "f48118bd647c5125148a49686bc1124dcf1d6bed5013197ca59e1c629c4ac41f"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/installation.json",
+      "sha256": "4237c887275155c86973d7ad07e619bb4238437fcb88a23831ae73b4dfee1677"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/install-attempt.json",
+      "sha256": "c1f5296af8f1b2716be6360ef1ffea5592a78d5b1e7ca7a05754d5802eb238dc"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/ledger-after.json",
+      "sha256": "e7c81d0844b7adda8c5ef6c18f5d905a0c893feac62300c3827e53cfad3cd516"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/functions-after.json",
+      "sha256": "0c1e813568f4f526088a4920443ffec5259355015643e15d1f229d5b5c1a2550"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/edge-verification.json",
+      "sha256": "5d5343b7f93f85758eb2e5f85518df13127fdfefc6a6f2ddb07274bdf0b564c5"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/alias-verification.json",
+      "sha256": "39b685cf762cbd4badd9286688a934d0bc6732713f93a9f8151d9a706b000853"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/smoke-results.json",
+      "sha256": "e065371e480e97cd6b2bc1cc904c134dc90fed9b7195b571603d0ec63c5a64a4"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/smoke-results-final.json",
+      "sha256": "57f03a5f71490a5bbc585eda50ea2ed4d8e74ae7532f67a7c0902af3fcba876d"
+    },
+    {
+      "path": "coverage/kan153-9F6/bf27a864-2ebc-4726-a1c0-c93f4270cd87/process-closure.json",
+      "sha256": "318cab3e43e7d6ad56756b0d99fae25caab75871b0f07ff7bd697fefee30ca90"
+    }
+  ]
 }

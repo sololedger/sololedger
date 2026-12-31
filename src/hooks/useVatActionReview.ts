@@ -1,19 +1,21 @@
 'use client'
 import {useEffect,useLayoutEffect,useRef,useState}from'react'
+import {useProfileContextReady}from'./useProfileContextReady'
 import {isCurrentProfileContext,requireProfileContext}from'@/lib/profileContext'
 import {sameBookingJson}from'@/lib/purchaseBookingAttempt'
 import {previewVatAction,readLegacyVatMarkers,readVatReviewAttempt,submitVatReviewAttempt,vatAttemptLockKey,vatAttemptStorageKey,verifyLegacyVatOwner,VatReviewRejectedError,type LegacyVatMarker,type VatReviewAction,type VatReviewAttempt,type VatReviewDraft}from'@/lib/vatActionReview'
 
 export function useVatActionReview(owner:string|undefined,scopeKey:string){
+ const profileReady=useProfileContextReady()
  const[review,setReview]=useState<VatReviewDraft|null>(null),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState<string|null>(null),[snapshot,setSnapshot]=useState<{owner:string;ready:boolean;pending:VatReviewAttempt|null;legacy:LegacyVatMarker[];error:string|null}|null>(null)
  const alive=useRef(false),live=useRef({owner,scopeKey}),current=useRef<VatReviewDraft|null>(null),request=useRef<object|null>(null),running=useRef(false)
  useLayoutEffect(()=>{live.current={owner,scopeKey}},[owner,scopeKey])
  const close=()=>{current.current=null;setReview(null)}
- function refresh(){if(!alive.current||!owner)return;try{if(requireProfileContext().userId!==owner)return;if(!navigator.locks)throw new Error('Webbläsaren saknar stöd för säkra momsförsök.');setSnapshot({owner,ready:true,pending:readVatReviewAttempt(localStorage,owner),legacy:readLegacyVatMarkers(sessionStorage),error:null})}catch(e){setSnapshot({owner,ready:false,pending:null,legacy:[],error:e instanceof Error?e.message:'Försökslagringen kunde inte läsas.'})}}
+ function refresh(){if(!profileReady||!alive.current||!owner)return;try{if(requireProfileContext().userId!==owner)return;if(!navigator.locks)throw new Error('Webbläsaren saknar stöd för säkra momsförsök.');setSnapshot({owner,ready:true,pending:readVatReviewAttempt(localStorage,owner),legacy:readLegacyVatMarkers(sessionStorage),error:null})}catch(e){setSnapshot({owner,ready:false,pending:null,legacy:[],error:e instanceof Error?e.message:'Försökslagringen kunde inte läsas.'})}}
  const notify=()=>window.dispatchEvent(new Event('sololedger-vat-attempt-changed'))
  useEffect(()=>{alive.current=true;let disposed=false;void Promise.resolve().then(()=>{if(!disposed)refresh()});window.addEventListener('storage',refresh);window.addEventListener('sololedger-vat-attempt-changed',refresh);return()=>{disposed=true;alive.current=false;request.current=null;window.removeEventListener('storage',refresh);window.removeEventListener('sololedger-vat-attempt-changed',refresh)}} ,// Owner-specific listeners never read another owner's persistent request.
  // eslint-disable-next-line react-hooks/exhaustive-deps
- [owner])
+ [owner,profileReady])
  useEffect(()=>{if(current.current&&(current.current.owner!==owner||current.current.scopeKey!==scopeKey)){close();setError('Uppgifterna ändrades. Granska igen.')}return()=>{request.current=null}},[owner,scopeKey])
  const assertCurrent=(draft:VatReviewDraft)=>{requireProfileContext(draft.profileTicket);if(!alive.current||current.current!==draft||live.current.owner!==draft.owner||live.current.scopeKey!==draft.scopeKey)throw new Error('Granskningsunderlaget ändrades. Granska igen.')}
  async function start(action:VatReviewAction,args:Record<string,unknown>){if(running.current||loading||!owner)return;const ticket=requireProfileContext(),captured=live.current,token={};request.current=token;const trigger=document.activeElement instanceof HTMLElement?document.activeElement:null;close();setLoading(true);setError(null);try{const server=await previewVatAction(owner,action,args);if(!alive.current||request.current!==token||live.current.owner!==owner||live.current.scopeKey!==captured.scopeKey||!isCurrentProfileContext(ticket))return;const draft={owner,scopeKey:captured.scopeKey,input:{action,args},server,profileTicket:ticket,returnFocus:trigger};current.current=draft;setReview(draft)}catch(e){if(alive.current&&request.current===token)setError(e instanceof Error?e.message:'Granskningen kunde inte hämtas.')}finally{if(alive.current)setLoading(false)}}
@@ -41,5 +43,5 @@ export function useVatActionReview(owner:string|undefined,scopeKey:string){
   }finally{running.current=false;if(alive.current){setBusy(false);notify()}}
  }
  const s=snapshot?.owner===owner?snapshot:null
- return{review:review&&review.owner===owner&&review.scopeKey===scopeKey?review:null,loading,busy,error:error??s?.error,ready:s?.ready??false,pending:s?.pending??null,legacy:s?.legacy??[],blocked:!s?.ready||!!s.pending||!!s.legacy.length||busy||loading,start,run,close,assertCurrent}
+ return{review:review&&review.owner===owner&&review.scopeKey===scopeKey?review:null,loading,busy,error:error??s?.error,ready:profileReady&&(s?.ready??false),pending:s?.pending??null,legacy:s?.legacy??[],blocked:!profileReady||!s?.ready||!!s.pending||!!s.legacy.length||busy||loading,start,run,close,assertCurrent}
 }

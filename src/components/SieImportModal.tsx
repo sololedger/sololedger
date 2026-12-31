@@ -1,5 +1,6 @@
 'use client'
 import { economicActionMessages } from '@/lib/economicAction'
+import { useProfileContextReady } from '@/hooks/useProfileContextReady'
 import { useEconomicAction } from '@/hooks/useEconomicAction'
 import ResultNotice from './ResultNotice'
 import EconomicActionNotice from './EconomicActionNotice'
@@ -40,6 +41,7 @@ export default function SieImportModal({
 }: SieImportModalProps) {
   
   const { action, state: actionState } = useEconomicAction()
+  const profileReady = useProfileContextReady()
   const [step, setStep] = useState<Step>('select')
   const [isDragging, setIsDragging] = useState(false)
   const [filename, setFilename] = useState<string>('')
@@ -119,6 +121,7 @@ export default function SieImportModal({
   }
 
   const handleImport = async () => {
+    if (!profileReady) return
     if (!active.current || !parseResult || !originalFile || parseResult.errors.length > 0) return
     const request = generation.current
     if (importPending.current) return
@@ -325,7 +328,7 @@ export default function SieImportModal({
                 </button>
                 <button
                   onClick={handleImport}
-                  disabled={hasBlockingErrors}
+                  disabled={hasBlockingErrors || !profileReady}
                   title={hasBlockingErrors ? 'Åtgärda felen i källfilen och försök igen' : undefined}
                   className={`flex-1 h-12 rounded-2xl font-black text-sm transition-colors ${
                     hasBlockingErrors

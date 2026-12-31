@@ -1,0 +1,12 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_APPLIED_NOT_APPROVED",
+  "fixturePath": "scripts/confirmation-harness.mjs",
+  "fixtureBeforeSha256": "68acc9b90a4f56acedfb6f9dcbc33e135f0fcc7956222b76cd09192c39df6eb9",
+  "fixtureProposedSha256": "448d28138e16b0655d0b26d491091f6ca5c210045839d01ee99a3666028bf507",
+  "manifestProposedSha256": "8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e",
+  "change": "Add existing verifyInvoiceOwner helper to extraction list, no product or assertion changes",
+  "supportBindingsChanged": 1,
+  "sourceChanged": false,
+  "currentWorkingFixtureStillOriginal": true,
+  "requires": "Explicit GO to apply this exact fixture and approve/activate the proposed exact manifest before resuming remaining tests"
+}

@@ -1,11 +1,15 @@
 'use client'
+import { useProfileContextReady } from '@/hooks/useProfileContextReady'
 import { useEffect, useId, useRef } from 'react'
 import { BAS_ACCOUNT_HELP } from '@/lib/accountingKnowledge'
 import { formatIsoDateSv } from '@/lib/dateUi'
 import { correctionYearImpact } from '@/lib/correctionReview'
 import type { SieUndoPlan } from '@/lib/sieUndoReview'
 const money = (n: number) => n.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kr'
-export default function SieUndoReviewDialog({ plan, returnFocus, busy, confirmDisabled = false, onBack, onConfirm }: { plan: SieUndoPlan; returnFocus: HTMLElement | null; busy: boolean; confirmDisabled?: boolean; onBack: () => void; onConfirm: () => Promise<void> }) {
+export default function SieUndoReviewDialog({ plan, returnFocus, busy: requestedBusy, confirmDisabled = false, onBack, onConfirm }: { plan: SieUndoPlan; returnFocus: HTMLElement | null; busy: boolean; confirmDisabled?: boolean; onBack: () => void; onConfirm: () => Promise<void> }) {
+  const profileReady = useProfileContextReady()
+  const busy = requestedBusy
+
   const dialog = useRef<HTMLDialogElement>(null), sending = useRef(false), id = useId(), impact = correctionYearImpact(plan)
   useEffect(() => { const d = dialog.current; d?.showModal(); d?.querySelector<HTMLButtonElement>('[data-sie-cancel]')?.focus(); return () => { d?.close(); if (returnFocus?.isConnected) returnFocus.focus() } }, [returnFocus])
   const back = () => { if (!busy && !sending.current) onBack() }
@@ -25,6 +29,6 @@ export default function SieUndoReviewDialog({ plan, returnFocus, busy, confirmDi
         {plan.bookings.some(b => b.rows.some(r => /^7[0-6]\d{2}$/.test(r.account_number))) && <p role="note" className="text-sm text-amber-900">Personalrelaterade konton spegelvänds som befintlig journal. SoloLedger bedömer inte deras skattebehandling.</p>}
         <details className="text-sm text-slate-600"><summary className="cursor-pointer py-2 font-semibold text-emerald-800">Kontoförändringar och datum</summary>{impact.map(y => <section key={y.year}><h4 className="mt-2 font-bold">{y.year}</h4>{Object.entries(y.balances).map(([a, n]) => <p key={a}>{a} · ändrat debetsaldo {money(n)}</p>)}</section>)}<p className="mt-2">Varje original rättas på det senare av dagens serverdatum och originaldatumet. Ett tidigare års journal ändras inte av bokföring ett senare år. Bankens bokförda saldo kan påverkas; ingen bankbetalning utförs. Fakturors betalningsstatus ändras inte.</p></details>
         {plan.context.periods.length > 0 && <div className="text-xs text-slate-600"><h3 className="font-semibold">Berörda momsperioder</h3>{plan.context.periods.map(p => <p key={p.id}>{formatIsoDateSv(p.period_start)}–{formatIsoDateSv(p.period_end)} · {p.status === 'open' ? 'Öppen' : p.status}</p>)}</div>}
-      </div><footer className="flex shrink-0 flex-col-reverse gap-2 border-t bg-white px-4 py-3 sm:flex-row sm:justify-end sm:px-6"><button data-sie-cancel type="button" disabled={busy} onClick={back} className="sl-action min-h-11 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold">Avbryt</button><button type="button" disabled={busy || confirmDisabled} aria-busy={busy} onClick={() => void confirm()} className="sl-action min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white">{busy ? 'Ångrar…' : 'Bekräfta och ångra import'}</button></footer></div>
+      </div><footer className="flex shrink-0 flex-col-reverse gap-2 border-t bg-white px-4 py-3 sm:flex-row sm:justify-end sm:px-6"><button data-sie-cancel type="button" disabled={busy} onClick={back} className="sl-action min-h-11 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold">Avbryt</button><button type="button" disabled={!profileReady || (busy || confirmDisabled)} aria-busy={busy} onClick={() => void confirm()} className="sl-action min-h-11 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white">{busy ? 'Ångrar…' : 'Bekräfta och ångra import'}</button></footer></div>
   </dialog>
 }

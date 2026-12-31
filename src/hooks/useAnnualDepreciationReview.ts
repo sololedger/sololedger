@@ -1,10 +1,12 @@
 'use client'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { isCurrentProfileContext, requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { useProfileContextReady } from './useProfileContextReady'
 import { exactCorrectionJson } from '@/lib/correctionReview'
 import { annualDepreciationOutcome, previewAnnualDepreciation, readAnnualDepreciation, runAnnualDepreciation, type AnnualDepreciationAttempt, type AnnualDepreciationPlan } from '@/lib/annualDepreciationReview'
 
 export function useAnnualDepreciationReview(owner: string, year: number, scope: string) {
+  const profileReady = useProfileContextReady()
   const [snapshot, setSnapshot] = useState<{ owner: string; attempt: AnnualDepreciationAttempt | null; error: string | null } | null>(null)
   const [draft, setDraft] = useState<{ ticket: ProfileTicket; scope: string; plan: AnnualDepreciationPlan; returnFocus: HTMLElement | null } | null>(null)
   const [failure, setFailure] = useState<{ owner: string; ticket: ProfileTicket; text: string } | null>(null)
@@ -12,7 +14,7 @@ export function useAnnualDepreciationReview(owner: string, year: number, scope: 
   const alive = useRef(false), current = useRef({ owner, scope }), pending = useRef(false)
   useLayoutEffect(() => { current.current = { owner, scope } }, [owner, scope])
   function refresh() {
-    if (!alive.current) return
+    if (!profileReady || !alive.current) return
     try { if (requireProfileContext().userId !== owner || !navigator.locks) throw new Error('Profil eller webbläsarstöd behöver kontrolleras.'); setSnapshot({ owner, attempt: readAnnualDepreciation(localStorage, owner), error: null }) }
     catch (e) { setSnapshot({ owner, attempt: null, error: e instanceof Error ? e.message : 'Lagringen kunde inte läsas.' }) }
   }
@@ -24,11 +26,12 @@ export function useAnnualDepreciationReview(owner: string, year: number, scope: 
     return () => { alive.current = false; disposed = true; window.removeEventListener('storage', listener); window.removeEventListener('sololedger-annual-depreciation', listener) }
     // Capture this owner; never migrate a stored request across profiles.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [owner])
+  }, [owner, profileReady])
   const visible = snapshot?.owner === owner ? snapshot : null
   let review: typeof draft = null, attempt = visible?.attempt ?? null
+  if (draft && isCurrentProfileContext(draft.ticket) && draft.ticket.userId === owner && draft.scope === scope) review = draft
   try { const t = requireProfileContext(); if (draft?.ticket === t && t.userId === owner && draft.scope === scope) review = draft; if (direct?.ticket === t && t.userId === owner && annualDepreciationOutcome(direct.attempt).kind === 'succeeded' && exactCorrectionJson(direct.attempt.request, attempt?.request)) attempt = direct.attempt } catch { /* profile unavailable */ }
-  const blocked = !visible || !!visible.error || (!!visible.attempt && annualDepreciationOutcome(visible.attempt).kind === 'unknown')
+  const blocked = !profileReady || !visible || !!visible.error || (!!visible.attempt && annualDepreciationOutcome(visible.attempt).kind === 'unknown')
   async function start() {
     if (blocked || pending.current) return
     const ticket = requireProfileContext(), trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
