@@ -1,14 +1,17 @@
 # SoloLedger Project State
 
-## Pågår – KAN-153 9G.3.2 lokalt PASS, permanent referens etablerad; Staging-publicering återstår
+## Aktuellt – KAN-153 9G.3.2 PASS, rättning publicerad till Staging; inväntar produktägaracceptans
 
 Produktmålet/prioriteringarna i AGENTS.md gäller. [Rapport](docs/reviews/KAN-153-9G32/README.md), [referenskvitto](docs/reviews/KAN-153-9G32/permanent-reference.json), [förberedd acceptans](docs/reviews/KAN-153-9G32/ACCEPTANCE.md). Exakt kandidat **8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e** och minimal fixtur godkända av projektledaren.
 
 - Fixtur applicerad; samtliga bindningar matchade före aktivering. **test-confirmations 87 grupper PASS**, verklig verifierad ägarkontroll, bevarade assertions. Samma MXC. Ingen ny lint/build/full regression eller produktimplementation; tidigare 9G.2-resultat återanvänds.
 - Aktivering **2026-12-30T23:58:43.891Z**, slut **2026-12-31T23:58:43.891Z**. Kandidatvalidator PASS före/efter, återkallat **2026-12-30T23:59:37.257Z**, exakt tomt register/verkligt avslag. Inget aktivt godkännande. Förra fixturfelet är löst; tidigare rapporter nedan är historik.
 - Permanent produktreferens **53e2f9afddc348dc1ea12208f42d40629529e17c**, träd **a4db5c7767a40e423eed6f192357953a09d0ef80**, manifest **67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d**, **448 skyddade filer**. Endast fasta kontroll-/testpinnar uppdaterade, ingen algoritm-/append-/låsändring. Ordinarie integritet och 448-filssjälvtest PASS. Alla 99 migrationer/22 KAN-153, SQL, Edge och ekonomiska beräkningskällor oförändrade.
-- GitHub main/staging och Vercel projekt/team/Preview/åtta alias verifierade före publicering. Main/Production **0f49cc78… / dpl_BK9Wn9ZLwRNqr78PsMT4NRjJAZzY** oförändrade. Inga DB-/Edge-/miljöändringar.
-- **Återstår inom tidigare GO:** lokala commits, Staging-push och READY/alias/miljö/riktad läsande smoke, därefter slutrapport/produktägaracceptans. Vid avbrott läs råbevis **coverage/kan153-9G32/e24adff9-f9a1-4a8b-b14d-f7ed039ef1d2/** och verifiera faktisk remote/deployment/processstatus före återupptagning; kör inte testet igen utan anledning. Arbetsbranch codex/KAN-153-admin-delete-safety; ändringar ännu okommitterade i detta skede.
+- Lokal referens-/fixturcommit **467cef5fba3aa13a2eed702b0412f50f550eef73**. Publicerad Staging-integration **dc8c767197bab42fc27c1884570620eb9400b66e**, Vercel **dpl_2APX7KYe3MBcHwwZ8Wdf5E4GGD61 READY**. Staging-workflows bevarade, produkt identisk med godkänd referens. Endast staging pushad, ingen force-push.
+- Fast alias https://sololedger-git-staging-sololedger1.vercel.app/ korrigerades från tidigare 9cq… till nya READY-bygget. Projekt/team/repo/Preview/SHA, faktisk klient och enbart rätt Staging-Supabase verifierade. Samtliga andra alias oförändrade. Main/Production **0f49cc78dc0c038ced81572e62dc4278967c3b76 / dpl_BK9Wn9ZLwRNqr78PsMT4NRjJAZzY** bevarade. Inga DB-/Edge-/miljöändringar.
+- **3/3 läsande Staging-smoke PASS**, originalassertions och endast GET/HEAD på rätt origin, externa/skrivande browseranrop och WebSockets nekas. Ingen inloggning/kunddata/ekonomisk skrivning/radering. Slutlig permanent integritet PASS, register exakt tomt och kandidatavslag. Noll egna kvarvarande test-/browserjobb verifierade.
+- [Samlat kvitto](docs/reviews/KAN-153-9G32/verification.json). Råbevis **coverage/kan153-9G32/e24adff9-f9a1-4a8b-b14d-f7ed039ef1d2/**. Tidigare giltiga 9G.2-resultat, original och 252 äldre ospårade filer bevaras. Arbetsbranch codex/KAN-153-admin-delete-safety. Slutlig lokal dokumentationscheckpoint efter publiceringen pushas inte och startar ingen extra deployment.
+- **Nästa: produktägarens praktiska Staging-acceptans enligt ACCEPTANCE.md.** Upprepa inte godkända prov. Ingen Production-publicering eller ytterligare implementation utan separat GO.
 - Production-publicering och Adminaktivering NO-GO. Admin fortsatt av enligt oförändrat tidigare underlag; KAN-127 pausat. Ingen Jira-ändring; äldre arbetsmaterial/originalreferenser bevaras.
 
 ## Aktuellt – KAN-153 9G.3.1 PARTIAL: kandidat verifierad/återkallad, bekräftelseprov FAIL på fixtur
