@@ -1,6 +1,20 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-155 permanent referens och lokal Staging-release
+## Aktuellt – KAN-155 publicerad på Staging, inväntar praktisk acceptans
+
+Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller: en enkel och tillförlitlig bokföringsprodukt för Jessika, med korrekt ekonomi, spårbarhet och användarisolering först. [Lokal acceptans 6/6 PASS](docs/reviews/KAN-155-C/acceptance.json) och giltiga tidigare verifieringar återanvänds.
+
+**Staging `eb580ae145ddfe88fcedf1df4ac730a29a2e90b8` är publicerad och tekniskt verifierad**, READY `dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS`, vanlig Git Preview på rätt projekt/team/staging. [Fast acceptansadress](https://sololedger-git-staging-sololedger1.vercel.app/). Aliaset korrigerades från `dpl_2APX7KYe3MBcHwwZ8Wdf5E4GGD61`; övriga sju alias är oförändrade. Tio JavaScript och två CSS-filer är byteidentiska mellan unik deployment och alias. Menygrupper/pekarregler och rätt Staging-Supabase `fzxqiqenqjzhlyxxpvhg` verifierade i levererad klient och offentlig Preview-konfiguration.
+
+**3/3 skrivfria public-auth-röktester PASS sammanlagt:** två i första körningen, det tredje efter en enda riktad omkörning av ett CLI-transportfel vid JS-hämtning. Ursprungliga assertions och skrivspärrar bevarade; båda körningarna sparade. Ingen full regression eller DB-verifiering. [Releasekvitto, begränsningar och acceptans](docs/reviews/KAN-155-E/README.md).
+
+**Production är oförändrad och NO-GO:** main `c0edc0d6193af03005977204feb7e1cbfee87b5c`, deployment `dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1`. Inga DB-/Edge-/miljöändringar, Adminaktivering eller Jira-mutationer. Kontrollcenter orört. Permanent integritetskontroll PASS vid referens `2ef5b15`, 448 skyddade filer och 99 migrationer; registret fortsatt exakt tomt.
+
+Arbetsbranch `codex/KAN-155-cursors-more-menu` bevaras; lokal staging och origin/staging pekar på godkänd release, main är orörd. Endast ett lokalt dokumentationscheckpoint tillkommer efter releasen och pushas inte. Samtliga 252 äldre ospårade filer är bevarade. Ingen worktree skapas/raderas; appens automatiska rensningsrisk är fortsatt inte löst.
+
+**Nästa steg i samma chatt:** produktägaren provar Staging och rapporterar praktisk acceptans. Därefter krävs separat exakt Production-GO; ingen automatisk publicering. Admin fortsatt av enligt tidigare underlag, KAN-127 fortsatt pausat. Chattbyte inväntar projektledarens besked.
+
+## Tidigare checkpoint – KAN-155 permanent referens och lokal Staging-release
 
 Produktmålet och prioriteringsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt: enkel, tillförlitlig bokföring för Jessika med korrekt ekonomi, spårbarhet och användarisolering först. Detta uppdrag ändrar enbart presentation.
 
