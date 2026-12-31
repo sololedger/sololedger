@@ -2,7 +2,7 @@
 
 import type { User } from '@supabase/supabase-js'
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { beginProfileContext, isCurrentProfileContext, isProfileContextReady, acceptProfileContext, requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { beginProfileContext, suspendProfileContext, isCurrentProfileContext, isProfileContextReady, acceptProfileContext, requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
 import { verifyProfileWrite } from '@/lib/profileWriteGuard'
 import { supabase } from '@/lib/supabaseClient'
 import { helpPasswordResetUrl } from '@/lib/helpNavigation'
@@ -74,20 +74,46 @@ export function useAuth() {
   const ticketRef = useRef<ProfileTicket | null>(null)
   const [profileTicket, setProfileTicket] = useState<ProfileTicket | null>(null)
   const mounted = useRef(false)
+  const loadSequence = useRef(0)
+  const identitySequence = useRef(0)
+  const validationFlight = useRef<Promise<boolean | undefined> | null>(null)
+  const verifiedProfile = useRef<AuthProfile>(null)
+  const [, renderValidation] = useState(0)
   const loadProfile = useCallback(async (ticket: ProfileTicket) => {
     if (!ticket.userId) return
+    const sequence = ++loadSequence.current
     try {
       const data = await fetchProfileWithTimeout(ticket.userId, 8000)
-      if (!mounted.current || !acceptProfileContext(ticket, data.id)) return
-      setProfile(data)
+      if (!mounted.current || sequence !== loadSequence.current || !isCurrentProfileContext(ticket)) return
+      const previous = verifiedProfile.current
+      const unchanged = previous?.id === data.id && profileColumns.split(', ').every(column =>
+        previous[column as keyof NonNullable<AuthProfile>] === data[column as keyof NonNullable<AuthProfile>])
+      const acceptedTicket = previous && !unchanged ? beginProfileContext(data.id) : ticket
+      ticketRef.current = acceptedTicket
+      setProfileTicket(acceptedTicket)
+      if (!acceptProfileContext(acceptedTicket, data.id)) return
+      verifiedProfile.current = unchanged ? previous : data
+      setProfile(verifiedProfile.current)
       setProfileError(false)
+      renderValidation(value => value + 1)
+      return true
     } catch (error) {
-      if (!mounted.current || !isCurrentProfileContext(ticket)) return
+      if (!mounted.current || sequence !== loadSequence.current || !isCurrentProfileContext(ticket)) return
+      verifiedProfile.current = null
+      const failed = beginProfileContext(ticket.userId)
+      ticketRef.current = failed
+      setProfileTicket(failed)
       console.error('Fel vid profilhämtning:', error)
       setProfile(null)
       setProfileError(true)
+      return false
     }
   }, [])
+  const startProfileLoad = useCallback((ticket: ProfileTicket) => {
+    const flight = loadProfile(ticket)
+    validationFlight.current = flight
+    return flight
+  }, [loadProfile])
   useEffect(() => {
     mounted.current = true
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
@@ -96,29 +122,34 @@ export function useAuth() {
       const previousOwner = ticketRef.current?.userId
       const sameOwnerRefresh = Boolean(currentUser && previousOwner === currentUser.id &&
         (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED'))
-      // Invalidate before React renders or any pending reply runs.
-      const ticket = beginProfileContext(currentUser?.id ?? null)
+      // Block writes synchronously; unchanged facts retain their ticket.
+      const ticket = sameOwnerRefresh && ticketRef.current ? ticketRef.current : beginProfileContext(currentUser?.id ?? null)
+      if (sameOwnerRefresh) suspendProfileContext(ticket)
+      else { verifiedProfile.current = null; identitySequence.current++ }
       ticketRef.current = ticket
       setProfileTicket(ticket)
       // Returning to a visible tab can emit SIGNED_IN again. Keep this owner's
-      // verified view mounted while rechecking; the new ticket still blocks
+      // verified view mounted while rechecking; the suspended ticket blocks
       // writes, and a failed read or identity change clears access as before.
       setProfile(previous => sameOwnerRefresh && previous?.id === currentUser?.id ? previous : null)
       setProfileError(false)
       setUser(currentUser)
       setAuthLoading(false)
+      renderValidation(value => value + 1)
       if (event === 'PASSWORD_RECOVERY') setPasswordRecoveryMode(true)
       else if (!currentUser || previousOwner !== currentUser.id) setPasswordRecoveryMode(false)
       // Do not await Supabase work inside its auth callback/lock.
-      if (currentUser) void loadProfile(ticket)
+      if (currentUser) void startProfileLoad(ticket)
     })
     return () => {
       mounted.current = false
+      loadSequence.current++
+      identitySequence.current++
       beginProfileContext(null)
       ticketRef.current = null
       subscription.unsubscribe()
     }
-  }, [loadProfile])
+  }, [startProfileLoad])
 
   const handleAuth = useCallback(async (e: React.FormEvent, credentials: AuthCredentials) => {
     e.preventDefault()
@@ -186,6 +217,8 @@ export function useAuth() {
   const exitPasswordRecoveryMode = useCallback(() => setPasswordRecoveryMode(false), [])
 
   const handleLogout = useCallback(async () => {
+    identitySequence.current++
+    verifiedProfile.current = null
     ticketRef.current = beginProfileContext(null)
     setProfile(null)
     setUser(null)
@@ -203,23 +236,31 @@ export function useAuth() {
   const retryProfile = useCallback(async () => {
     const owner = ticketRef.current?.userId
     if (!owner) return
-    const ticket = beginProfileContext(owner)
-    ticketRef.current = ticket
-    setProfileTicket(ticket)
-    setProfile(null)
+    const ticket = ticketRef.current!
+    const identity = identitySequence.current
+    suspendProfileContext(ticket)
+    renderValidation(value => value + 1)
     setProfileError(false)
-    await loadProfile(ticket)
-  }, [loadProfile])
+    let flight = startProfileLoad(ticket)
+    for (;;) {
+      const result = await flight
+      if (identity !== identitySequence.current || ticketRef.current?.userId !== owner) return false
+      if (flight === validationFlight.current) return result
+      // A same-owner focus refresh superseded this read. Await the newest read,
+      // rather than showing a failed save or trusting the older response.
+      flight = validationFlight.current!
+    }
+  }, [startProfileLoad])
   const renderedTicket = profileTicket
   const verifyProfile = useCallback(async () => {
     if (!renderedTicket) throw new Error('Profilen är inte laddad.')
     requireProfileContext(renderedTicket)
     return verifyProfileWrite(renderedTicket)
   }, [renderedTicket])
-  const updateProfile = useCallback((updated: AuthProfile) => {
-    if (!updated || !renderedTicket || !isCurrentProfileContext(renderedTicket) || updated.id !== renderedTicket.userId) return
+  const updateProfile = useCallback(async (updated: AuthProfile) => {
+    if (!updated || !renderedTicket || !isCurrentProfileContext(renderedTicket) || updated.id !== renderedTicket.userId) throw new Error('Inloggningen har ändrats. Läs in profilen igen.')
     // Trust a fresh read of persisted values, never the submitted form draft.
-    void retryProfile()
+    if (await retryProfile() !== true) throw new Error('Profilen kunde inte verifieras efter omläsningen.')
   }, [renderedTicket, retryProfile])
 
   return {

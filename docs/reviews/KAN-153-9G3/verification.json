@@ -1,0 +1,39 @@
+{
+  "stage": "KAN-153 9G.3",
+  "status": "PARTIAL_EXACT_MANIFEST_APPROVAL_BLOCKER",
+  "checkpoint": "53e2f9afddc348dc1ea12208f42d40629529e17c",
+  "approvedManifestSha256": "67d194192e4eb4f0b70f21d5ab9b4b5512f6a4bc2e4ff5a737cf58f8ab61b9a1",
+  "proposedManifestSha256": "6113da7d92cde8047b3ed1b6111356c5a61279e74702eccca164cc1fb81ae9ec",
+  "approvedReferenceChangesApplied": 8,
+  "assertionsAndWriteContractsPreserved": true,
+  "reference": {
+    "path": "tests/fixtures/confirmationWrites.json",
+    "beforeSha256": "e75e0afa3931dced910b98352a99efe1debd9a1f90478534fd1ced77e9a365f0",
+    "afterSha256": "308e982c365581cb90d0dd1acbb34cd50ec44278fe498e1d5c16ee2b29643701",
+    "originalCopy": "docs/reviews/KAN-153-9G3/confirmationWrites.original.json"
+  },
+  "manifestDelta": {
+    "supportBindingsChanged": 1,
+    "productFilesChanged": 0,
+    "migrationBindingsChanged": 0,
+    "basesChanged": false,
+    "controlLogicChanged": false
+  },
+  "sourceBindings": 31,
+  "supportBindings": 517,
+  "migrations": 99,
+  "kan153Migrations": 22,
+  "registry": "EXACT_EMPTY",
+  "candidateActivated": false,
+  "realCandidateDenied": true,
+  "testsRun": false,
+  "permanentReferenceChanged": false,
+  "commit": false,
+  "stagingPush": false,
+  "deployment": false,
+  "databaseConnection": false,
+  "edgeUpdate": false,
+  "productionChanged": false,
+  "rawEvidence": "coverage/kan153-9G3/a34061a1-1435-4add-b997-d7b3e7778e10",
+  "next": "Explicit approval of proposed exact manifest SHA256 before activation/test-confirmations; no exception or automatic approval"
+}

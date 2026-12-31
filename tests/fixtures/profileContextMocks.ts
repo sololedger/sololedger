@@ -29,7 +29,8 @@ function rpc(name: string, args?: unknown) {
     setHeader(_name: string, value: string) { token = value.replace('Bearer ', ''); return query },
     then(resolve: (v: unknown) => void) {
       if (name === 'get_standard_booking_protocol') return Promise.resolve({ data: 1, error: null }).then(resolve)
-      bookings.push({ owner: token!, inputVat: profiles[token!].default_deduction_entitlement === 'none' ? 0 : 250, args })
+      const requestOwner = token!.replace('synthetic-token:', '')
+      bookings.push({ owner: requestOwner, inputVat: profiles[requestOwner].default_deduction_entitlement === 'none' ? 0 : 250, args })
       return Promise.resolve({ data: { success: true, idempotent_replay: false, transaction_id: '00000000-0104-4000-8000-000000000001', ver_nr: 1 }, error: null }).then(resolve)
     },
   }
@@ -38,8 +39,8 @@ function rpc(name: string, args?: unknown) {
 export const supabase = {
   auth: {
     onAuthStateChange(cb: typeof callback) { callback = cb; return { data: { subscription: { unsubscribe() {} } } } },
-    getSession: async () => ({ data: { session: owner ? { access_token: owner } : null }, error: null }),
-    getUser: async (token?: string) => ({ data: { user: { id: wrongIdentity ? 'other' : token ?? owner } }, error: null }),
+    getSession: async () => ({ data: { session: owner ? { access_token: 'synthetic-token:' + owner } : null }, error: null }),
+    getUser: async (token?: string) => ({ data: { user: { id: wrongIdentity ? 'other' : token?.replace('synthetic-token:', '') ?? owner } }, error: null }),
   },
   rpc,
   from(table: string) {

@@ -1,0 +1,178 @@
+{
+  "stage": "KAN-153 9G.2",
+  "status": "PARTIAL_FROZEN_CONFIRMATION_REFERENCE_AWAITS_EXACT_APPROVAL",
+  "localImplementation": "PASS_WITHIN_VERIFIED_SCOPE",
+  "at": "2026-12-30T20:53:04.500Z",
+  "manifestSha256": "67d194192e4eb4f0b70f21d5ab9b4b5512f6a4bc2e4ff5a737cf58f8ab61b9a1",
+  "manifestVersion": 3,
+  "changedProductFiles": 31,
+  "protectedFiles": 448,
+  "supportFiles": 517,
+  "migrations": 99,
+  "kan153Migrations": 22,
+  "permanentReference": "66e0434b2dd85959aafdb8e81ef739f6161da630",
+  "results": [
+    {
+      "label": "final-auth-focus",
+      "script": "scripts/test-auth-focus.mjs",
+      "sourceSha256": "d4f15e7a0e06d8d3c831f81126160f9cfa23dcf103513e689632b854d5648a96",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-30T20:38:04.079Z",
+      "endedAt": "2026-12-30T20:38:08.156Z",
+      "isolationProfileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "candidateActivated": false
+    },
+    {
+      "label": "accepted-profile-context",
+      "script": "scripts/test-profile-context.mjs",
+      "sourceSha256": "1bd94026d15e70120fc7ecb7b28bf70c0fdfb230abe83e06df0057c45655f0ae",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-30T20:43:47.980Z",
+      "endedAt": "2026-12-30T20:43:50.026Z",
+      "isolationProfileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "candidateActivated": false
+    },
+    {
+      "label": "accepted-profile-drafts",
+      "script": "scripts/test-profile-drafts.mjs",
+      "sourceSha256": "88c86330c55f06ce52f2f67cd85cdcb752d18dcbc4cca86f597087de9ea4e274",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-30T20:43:50.027Z",
+      "endedAt": "2026-12-30T20:43:52.298Z",
+      "isolationProfileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "candidateActivated": false
+    },
+    {
+      "label": "profile-sie-presentation",
+      "script": "scripts/test-profile-sie-presentation.mjs",
+      "sourceSha256": "7a3fc3272f7e234c94cbf83d9998ac1dd73a1f0ce61b8eaf9c7caaaae6b8afe0",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-30T20:34:36.130Z",
+      "endedAt": "2026-12-30T20:35:39.001Z",
+      "isolationProfileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "candidateActivated": false
+    },
+    {
+      "label": "delivery-scope-flows",
+      "script": "scripts/test-kan153-session-revalidation.mjs",
+      "sourceSha256": "1fe31a8b966472155c5a15591af46801e48ac39972d5d64c576b1bff67a5066a",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-30T20:46:11.245Z",
+      "endedAt": "2026-12-30T20:46:16.320Z",
+      "isolationProfileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "candidateActivated": false
+    },
+    {
+      "label": "delivery-typecheck",
+      "script": "coverage/kan153-9G2/typecheck.mjs",
+      "sourceSha256": "50cb2079cb751aed23be820185ec165572e6db8436a369273a578e3d915d213b",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-30T20:45:34.867Z",
+      "endedAt": "2026-12-30T20:45:39.655Z",
+      "isolationProfileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "candidateActivated": false
+    },
+    {
+      "label": "delivery-build",
+      "script": "coverage/kan153-9G2/build.mjs",
+      "sourceSha256": "1695d5462a09304b934396e5b82352b9b0020723ff004a1dffa715ed8f0d3372",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-30T20:45:39.656Z",
+      "endedAt": "2026-12-30T20:46:15.820Z",
+      "isolationProfileSha256": "60973ccff41c5ef07c52cda8c6a2f01411203130370367419544a95822d7e925",
+      "candidateActivated": false
+    }
+  ],
+  "focusedRegressions": {
+    "passed": 5,
+    "failedFrozenReference": 1,
+    "fullRegressionRun": false
+  },
+  "newFlowGroups": [
+    {
+      "tokenIsNotOwner": true,
+      "actualInvoiceVerifierWorks": true,
+      "identityMismatchDenied": true,
+      "keyboardTrap": true
+    },
+    {
+      "event": "SIGNED_IN",
+      "allTenReviewsPreserved": true,
+      "allEightAssertCurrentBlockedDuringCheck": true
+    },
+    {
+      "event": "TOKEN_REFRESHED",
+      "allTenReviewsPreserved": true,
+      "allEightAssertCurrentBlockedDuringCheck": true
+    },
+    {
+      "scrollLocked": true,
+      "nestedLock": true,
+      "escapeAndFocusRestored": true,
+      "reopen": true
+    },
+    {
+      "changedEconomicProfileInvalidates": true,
+      "changedDraftInvalidates": true
+    },
+    {
+      "saveNoticePreserved": true,
+      "overlappingSaveAndFocusRead": true,
+      "sieStatusRecovered": true,
+      "syntheticProfileWrites": 1
+    },
+    {
+      "unknownMarkersPreserved": true,
+      "noFinancialDispatch": true
+    },
+    {
+      "identitySwitchAndLateResponseBlocked": true,
+      "failedProfileBlocks": true
+    }
+  ],
+  "profileConsumers": 38,
+  "nativeModalOwners": 19,
+  "writePayloadContractsUnchanged": 6,
+  "typeScript": "PASS",
+  "productionBuild": "PASS_8_OF_8_STATIC_PAGES",
+  "lint": {
+    "newHooks": "PASS_ZERO_FINDINGS",
+    "fullRun": false,
+    "historicalAcceptedBaseline": "Not recalculated"
+  },
+  "candidate": {
+    "activated": false,
+    "registry": "EXACT_EMPTY",
+    "registrySha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "realDenial": true,
+    "permanentReferenceChanged": false
+  },
+  "sourceSafety": {
+    "sql": false,
+    "edge": false,
+    "financialCalculation": false,
+    "smallBusinessConfirmation": false
+  },
+  "productionWrites": false,
+  "hostedConnection": false,
+  "databaseConnection": false,
+  "push": false,
+  "deployment": false,
+  "jiraChanged": false,
+  "adminActivation": "NO_GO",
+  "KAN127": "PAUSED",
+  "rawEvidence": "coverage/kan153-9G2/84fed692-d692-4105-b047-a57bcb7d3283",
+  "limitations": [
+    "Full frozen confirmations command stops at original exact protected hash; original reference/assertions preserved; 8 exact deltas proposed for owner decision",
+    "Full candidate validation/activation and permanent reference transition require separate exact GO",
+    "No full project regression or hosted write test; previous valid financial/server evidence reused",
+    "Positive profile/SIE presentation result reused for unchanged constant-ready fixture branches; pending/async behavior freshly verified by actual hooks/components"
+  ]
+}

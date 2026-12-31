@@ -11,6 +11,7 @@ export const confirmationHandlers = [
   ['src/app/page.tsx', 'startOrdinaryReview'], ['src/app/page.tsx', 'handleLockYear'],
   ['src/components/Kontoplan.tsx', 'handleDelete'], ['src/components/ProfileSettings.tsx', 'handleClearPaymentRole'],
   ['src/components/Momsrapport.tsx', 'handleDeclarePeriod'], ['src/components/CustomerInvoicesPanel.tsx', 'handleEditInvoice'],
+  ['src/components/CustomerInvoicesPanel.tsx', 'verifyInvoiceOwner'],
 ]
 export async function extractConfirmationFunction(file, name) {
   const source = ts.createSourceFile(file, await readFile(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)

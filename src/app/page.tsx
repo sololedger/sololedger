@@ -15,6 +15,7 @@ import { useCorrectionYearAttempt } from '@/hooks/useCorrectionYearAttempt'
 import CorrectionYearRecovery from '@/components/CorrectionYearRecovery'
 import type { CorrectionYearTarget } from '@/lib/correctionYearAttempt'
 import { isCurrentProfileContext, requireProfileContext, type ProfileTicket } from '@/lib/profileContext'
+import { useLastVerifiedValue } from '@/hooks/useLastVerifiedValue'
 import { actionAvailability } from '@/lib/actionAvailability'
 import { usePurchaseBookingAttempt } from '@/hooks/usePurchaseBookingAttempt'
 import PurchaseBookingRecovery from '@/components/PurchaseBookingRecovery'
@@ -350,7 +351,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   }, [refreshDataWithStatus, user?.id])
   const { action: economicAction, state: economicState } = useEconomicAction()
   const ordinaryReviewScope = ordinaryReviewKey({
-    owner: user?.id, profileContextKey, profileContextReady, selectedYear, activeTab,
+    owner: user?.id, profileContextKey, selectedYear, activeTab,
     date: formData.date, description: formData.description, amount: formData.amount,
     type: formData.type, vatRate: formData.vatRate, deduction: formData.inputVatDeduction,
     editingId, periodisera, periodMonth, isYearLocked,
@@ -361,7 +362,8 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       vat_management_from: profile.vat_management_from, org_nr: profile.org_nr, vat_number: profile.vat_number },
   })
   const ordinaryReview = useOrdinaryBookingReview(user?.id, ordinaryReviewScope, formData.file)
-  const confirmation = useConfirmation(useMemo(() => ({ ordinaryReviewScope, file: formData.file, blocked: correctionYear.blocked, correctionBusy: correctionYear.busy, economicBusy: economicState.busy }), [ordinaryReviewScope, formData.file, correctionYear.blocked, correctionYear.busy, economicState.busy]))
+  const verifiedCorrectionBlocked = useLastVerifiedValue(correctionYear.blocked, profileContextReady)
+  const confirmation = useConfirmation(useMemo(() => ({ ordinaryReviewScope, file: formData.file, blocked: verifiedCorrectionBlocked, correctionBusy: correctionYear.busy, economicBusy: economicState.busy }), [ordinaryReviewScope, formData.file, verifiedCorrectionBlocked, correctionYear.busy, economicState.busy]))
   const periodizedReview = usePeriodizedBookingReview(user?.id, ordinaryReviewScope, formData.file)
   const [foreignDraftKey, setForeignDraftKey] = useState('')
   const [foreignBookingGeneration, setForeignBookingGeneration] = useState(0)
@@ -1552,7 +1554,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
         <FAQ reading={help.reading} onReadingChange={help.setReading} unknownId={help.unknownId} focusRevision={help.focusRevision} onQuestion={help.openQuestion} onNavigate={help.openDestination} />
       ) : activeTab === 'profil' ? (
         <ProfileSettings taxSettings={<TaxSettingsSection onTarget={setTaxControlTarget} focusRequest={taxSettingsFocusRequest} onFocusComplete={() => setTaxSettingsFocusRequest(0)} onOpenWithdrawal={() => setActiveTab('sakert-uttag')} />} draft={profileDraft} onDraftChange={setProfileDraft}
-          key={`${user.id}:${profileContextKey}`}
+          key={user.id}
           verifyProfile={verifyProfile}
           user={user} 
           profile={profile} 

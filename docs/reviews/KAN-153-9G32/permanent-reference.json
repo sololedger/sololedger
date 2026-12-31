@@ -1,0 +1,71 @@
+{
+  "productCommit": "53e2f9afddc348dc1ea12208f42d40629529e17c",
+  "productTree": "a4db5c7767a40e423eed6f192357953a09d0ef80",
+  "manifestSha256": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d",
+  "protectedFiles": 448,
+  "migrations": 99,
+  "kan153Migrations": 22,
+  "previous": {
+    "revision": "66e0434b2dd85959aafdb8e81ef739f6161da630",
+    "tree": "5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc",
+    "hash": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f"
+  },
+  "changes": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "replacements": [
+        {
+          "before": "productionRevision='66e0434b2dd85959aafdb8e81ef739f6161da630'",
+          "after": "productionRevision='53e2f9afddc348dc1ea12208f42d40629529e17c'"
+        },
+        {
+          "before": "productionTree='5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc'",
+          "after": "productionTree='a4db5c7767a40e423eed6f192357953a09d0ef80'"
+        },
+        {
+          "before": "manifestHash='eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f'",
+          "after": "manifestHash='67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d'"
+        },
+        {
+          "before": "protectedFileCount=446",
+          "after": "protectedFileCount=448"
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "replacements": [
+        {
+          "before": "const protectedFileCount=446",
+          "after": "const protectedFileCount=448"
+        },
+        {
+          "before": "assert.equal(original.baselineFiles.size,446)",
+          "after": "assert.equal(original.baselineFiles.size,448)"
+        },
+        {
+          "before": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f",
+          "after": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d"
+        },
+        {
+          "before": "5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc",
+          "after": "a4db5c7767a40e423eed6f192357953a09d0ef80"
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "replacements": [
+        {
+          "before": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f",
+          "after": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d"
+        }
+      ]
+    }
+  ],
+  "approvedCandidateSha256": "8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e",
+  "onlyPinsChanged": true,
+  "appendRuleUnchanged": true,
+  "sqlEdgeFinancialCoreUnchanged": true,
+  "registry": "EXACT_EMPTY"
+}

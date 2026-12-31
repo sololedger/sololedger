@@ -1,5 +1,7 @@
 'use client'
 import { economicActionMessages } from '@/lib/economicAction'
+import { useLastVerifiedValue } from '@/hooks/useLastVerifiedValue'
+import { useProfileContextReady } from '@/hooks/useProfileContextReady'
 import { useEconomicAction } from '@/hooks/useEconomicAction'
 import ResultNotice from './ResultNotice'
 import EconomicActionNotice from './EconomicActionNotice'
@@ -53,7 +55,9 @@ export default function SupplierYearEndPanel({owner,selectedYear,isYearLocked,ac
   const key = `sololedger.supplierYearEnd.${owner}`
   const { connect: connectForms, observe: observeForms, reason: formReason } = useActionForms()
   const [formRevision,setFormRevision]=useState(0)
-  const review = useSupplierYearEndReview(owner,JSON.stringify([selectedYear,rows,formRevision,accountingReady,externalActionReason,externalBusy]),file)
+  const profileReady = useProfileContextReady()
+  const verifiedActionReason = useLastVerifiedValue(externalActionReason, profileReady)
+  const review = useSupplierYearEndReview(owner,JSON.stringify([selectedYear,rows,formRevision,accountingReady,verifiedActionReason,externalBusy]),file)
   async function load() {
     const seq=++loadSeq.current
     setReady(false); setRows([]); setError('')
