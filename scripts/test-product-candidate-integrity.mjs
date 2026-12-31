@@ -143,7 +143,7 @@ await rejected('v2 exact KAN145 LF required',v2,{...v2Context,readWorkingFile:p=
 for(const p of [css,pkg,added])await rejected('v1 still narrow '+p,{...candidate,files:[{path:p,beforeSha256:hash(bytes.get(css)),afterSha256:hash(v2Bytes.get(p))}]},v2Context)
 // Separate permanent-reference transition, simulated only in an isolated module.
 const newManifest=[...v2Bytes].sort(([a],[b])=>Buffer.compare(Buffer.from(a),Buffer.from(b))).map(([p,b])=>p+'\0'+hash(b)+'\n').join('')
-const transitioned=source.replace(productionRevision,'1'.repeat(40)).replace("const protectedFileCount=448",'const protectedFileCount='+v2Bytes.size).replace("const manifestHash='67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d'","const manifestHash='"+hash(Buffer.from(newManifest))+"'").replace(registryImport,'const readCandidateApprovals=()=>('+JSON.stringify({[v2.issue]:{manifestSha256:hash(encode(v2)),approvedAt,expiresAt:future}})+')')
+const transitioned=source.replace(productionRevision,'1'.repeat(40)).replace("const protectedFileCount=448",'const protectedFileCount='+v2Bytes.size).replace("const manifestHash='7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3'","const manifestHash='"+hash(Buffer.from(newManifest))+"'").replace(registryImport,'const readCandidateApprovals=()=>('+JSON.stringify({[v2.issue]:{manifestSha256:hash(encode(v2)),approvedAt,expiresAt:future}})+')')
 const transitionApi=await import('data:text/javascript;base64,'+Buffer.from(transitioned).toString('base64'))
 assert.equal(transitionApi.verifyProductIntegrity({...v2Context,baselineFiles:v2Bytes}).protectedFiles,v2Bytes.size);passed++
 assert.throws(()=>transitionApi.verifyCandidateIntegrity({...v2Context,baselineFiles:v2Bytes},encode(v2)),/integrity reference changed/);passed++
@@ -169,7 +169,7 @@ function mockedGitSource(moduleSource,treeFiles,treeId,{ignored=null,baseExtra=[
  const adapter=`const gitPaths=${JSON.stringify(list)},gitBatch=Buffer.from('${batch.toString('base64')}','base64');const execFileSync=(_bin,args)=>{if(args[0]==='rev-parse')return '${treeId}';if(args[0]==='cat-file'&&args[1]==='-t')return 'commit';if(args[0]==='ls-tree')return Buffer.from([...gitPaths,...${JSON.stringify(baseExtra)}].join(String.fromCharCode(0))+String.fromCharCode(0));if(args[0]==='ls-files')return Buffer.from((args.includes('scripts')?${JSON.stringify([...v2Support.keys()])}:[...gitPaths,...(!args.includes('--exclude-standard')&&${JSON.stringify(ignored)}?[${JSON.stringify(ignored)}]:[])]).join(String.fromCharCode(0))+String.fromCharCode(0));throw Error('Unexpected synthetic Git call')};const spawnSync=()=>({status:0,stdout:gitBatch})`
  return moduleSource.replace("import {execFileSync,spawnSync} from 'node:child_process'",adapter)
 }
-const oldTree='a4db5c7767a40e423eed6f192357953a09d0ef80'
+const oldTree='fda59ad500f1bd76a88e95577e13c37ec2303a25'
 const baseOnly='src/components/ExistingOnlyInWorkBase.tsx'
 const addOnly={...v2,files:[{path:baseOnly,operation:'add',beforeSha256:null,afterSha256:hash(Buffer.from('synthetic'))}]}
 const baseOnlyRegistry={[addOnly.issue]:{manifestSha256:hash(encode(addOnly)),approvedAt,expiresAt:future}}
@@ -185,7 +185,7 @@ const loadTransitionApi=await import('data:text/javascript;base64,'+Buffer.from(
 const loaded=loadTransitionApi.loadIntegrityContext();assert(loaded.baselineFiles.has(added));assert.equal(loaded.baselineFiles.size,v2Bytes.size)
 assert.equal(loadTransitionApi.verifyProductIntegrity({...loaded,readWorkingFile:v2Context.readWorkingFile}).protectedFiles,v2Bytes.size);passed++
 // Bad pins must fail even when a caller offers matching synthetic working bytes.
-for(const [pin,replacement]of [[oldTree,'3'.repeat(40)],['67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d','0'.repeat(64)]]){
+for(const [pin,replacement]of [[oldTree,'3'.repeat(40)],['7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3','0'.repeat(64)]]){
  const wrong=await import('data:text/javascript;base64,'+Buffer.from(mockedGitSource(source.replace(registryImport,'const readCandidateApprovals=()=>({})').replace(pin,replacement),bytes,oldTree)).toString('base64'))
  assert.throws(()=>wrong.loadIntegrityContext());passed++
 }

@@ -37,6 +37,18 @@ const YEAR_END_LABEL = 'Bokslut och deklaration'
 const ADMIN_ITEM: NavItem = { tab: 'admin', label: 'Admin' }
 const DESKTOP_BUTTON_CLASS = 'whitespace-nowrap px-3 py-2 rounded-lg font-bold text-xs transition-all'
 
+function MoreIcon({ tab }: { tab: string }) {
+  const paths: Record<string, React.ReactNode> = {
+    arsavslut: <><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M8 3v4m8-4v4M4 11h16m-12 5 2 2 5-5" /></>,
+    leverantorsskulder: <><path d="M6 3h9l3 3v15H6zM14 3v5h4M9 12h6m-6 4h6" /></>,
+    ne: <><path d="M6 3h9l3 3v15H6zM14 3v5h4M9 12v5m3-3v3m3-6v6" /></>,
+    faq: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4m0 3h.01" /></>,
+    profil: <><circle cx="12" cy="8" r="3" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></>,
+    admin: <><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM9 12l2 2 4-4" /></>,
+  }
+  return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px] shrink-0 opacity-80">{paths[tab]}</svg>
+}
+
 export default function Layout({ children, activeTab, setActiveTab, onLogout, isAdmin }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [moreMenuOpen, setMoreMenuOpen] = useState(false)
@@ -113,13 +125,15 @@ export default function Layout({ children, activeTab, setActiveTab, onLogout, is
         setActiveTab(item.tab)
         closeMore()
       }}
-      className={`w-full rounded-xl px-3 py-2 text-left text-sm font-bold transition-all ${
+      className={`sl-more-item flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-emerald-50 hover:text-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700 ${
         activeTab === item.tab
-          ? item === ADMIN_ITEM ? 'bg-purple-50 text-purple-700' : 'bg-emerald-50 text-emerald-700'
-          : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
+          ? 'bg-emerald-100 font-semibold text-emerald-900'
+          : 'font-medium text-slate-600'
       }`}
     >
-      {item.label}
+      <MoreIcon tab={item.tab} />
+      <span>{item.label}</span>
+      {activeTab === item.tab && <span aria-hidden="true" className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-700" />}
     </button>
   )
 
@@ -132,13 +146,14 @@ export default function Layout({ children, activeTab, setActiveTab, onLogout, is
         setActiveTab(item.tab)
         closeMobileMenu()
       }}
-      className={`min-w-0 break-words px-4 py-3 rounded-xl font-bold text-sm text-left transition-all ${item.tab === 'kontoplan' ? 'col-span-2' : ''} ${
+      className={`flex min-w-0 items-center gap-2 break-words px-4 py-3 rounded-xl font-bold text-sm text-left transition-all hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700 ${item.tab === 'kontoplan' ? 'col-span-2' : ''} ${
         activeTab === item.tab
-          ? item === ADMIN_ITEM ? 'bg-white text-purple-600 shadow-sm' : 'bg-white text-emerald-600 shadow-sm'
-          : 'text-gray-500 hover:bg-white'
+          ? 'bg-emerald-100 text-emerald-900 shadow-sm'
+          : 'text-slate-600'
       }`}
     >
-      {item.label}
+      {[...YEAR_END_ITEMS, ...OTHER_ITEMS, ADMIN_ITEM].includes(item) && <MoreIcon tab={item.tab} />}
+      <span className="min-w-0 break-words">{item.label}</span>
     </button>
   )
 
@@ -227,15 +242,16 @@ export default function Layout({ children, activeTab, setActiveTab, onLogout, is
                   id="main-more-menu"
                   role="menu"
                   aria-label="Fler sidor"
-                  className="absolute right-0 top-full z-30 mt-2 w-56 rounded-2xl border border-gray-100 bg-white p-2 shadow-xl"
+                  className="absolute right-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
                 >
                   <div role="group" aria-labelledby="desktop-year-end-label">
-                    <div id="desktop-year-end-label" className="px-3 py-2 text-xs font-bold text-gray-600">
+                    <div id="desktop-year-end-label" className="mb-1 rounded-lg bg-emerald-50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
                       {YEAR_END_LABEL}
                     </div>
                     {YEAR_END_ITEMS.map(renderMoreItem)}
                   </div>
-                  <div role="presentation" className="mt-1 border-t border-gray-100 pt-1">
+                  <div role="group" aria-labelledby="desktop-other-label" className="mt-2 border-t border-slate-200 pt-2">
+                    <div id="desktop-other-label" className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Övrigt</div>
                     {otherItems.map(renderMoreItem)}
                   </div>
                 </div>
@@ -265,15 +281,16 @@ export default function Layout({ children, activeTab, setActiveTab, onLogout, is
               {PRIMARY_ITEMS.map(renderMobileItem)}
             </div>
             <div role="group" aria-labelledby="mobile-year-end-label" className="mt-3 border-t border-gray-200 pt-3">
-              <div id="mobile-year-end-label" className="px-4 pb-2 text-xs font-bold text-gray-600">
+              <div id="mobile-year-end-label" className="mb-2 rounded-lg bg-emerald-50 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
                 {YEAR_END_LABEL}
               </div>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {YEAR_END_ITEMS.map(renderMobileItem)}
               </div>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-gray-200 pt-3">
-              {otherItems.map(renderMobileItem)}
+            <div role="group" aria-labelledby="mobile-other-label" className="mt-3 border-t border-gray-200 pt-3">
+              <div id="mobile-other-label" className="px-4 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Övrigt</div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{otherItems.map(renderMobileItem)}</div>
             </div>
 
             {onLogout && (

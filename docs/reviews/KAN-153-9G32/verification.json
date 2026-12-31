@@ -1,0 +1,95 @@
+{
+  "stage": "KAN-153 9G.3.2",
+  "status": "PASS_TECHNICAL_STAGING_AWAIT_OWNER_ACCEPTANCE",
+  "completedAt": "2026-12-31T00:13:47.636Z",
+  "approvedCandidateSha256": "8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e",
+  "approvalWindow": {
+    "manifestSha256": "8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e",
+    "approvedAt": "2026-12-30T23:58:43.891Z",
+    "expiresAt": "2026-12-31T23:58:43.891Z"
+  },
+  "revokedAt": "2026-12-30T23:59:37.257Z",
+  "registry": "EXACT_EMPTY",
+  "registrySha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "realCandidateDenied": true,
+  "confirmations": {
+    "status": "PASS",
+    "groups": 87,
+    "errors": 0,
+    "externalRequests": 0,
+    "allAssertionsPreserved": true,
+    "actualOwnerVerifierExtracted": true,
+    "lintRun": false,
+    "buildRun": false,
+    "fullRegressionRun": false
+  },
+  "permanentReference": {
+    "revision": "53e2f9afddc348dc1ea12208f42d40629529e17c",
+    "tree": "a4db5c7767a40e423eed6f192357953a09d0ef80",
+    "manifestSha256": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d",
+    "protectedFiles": 448,
+    "migrations": 99,
+    "kan153Migrations": 22,
+    "previous": {
+      "revision": "66e0434b2dd85959aafdb8e81ef739f6161da630",
+      "tree": "5c4fb5cbfc8ef3f0bb4b41a0a195388b202470dc",
+      "hash": "eaa3aead53733e9ecb31142b1a4276ea8dfb63f6b17c90fd25df1bc8d4ba068f"
+    },
+    "onlyFixedPinsChanged": true,
+    "appendRuleUnchanged": true,
+    "migrationLocksPreserved": true,
+    "selfTest": {
+      "changedRejected": 448,
+      "missingRejected": 448
+    }
+  },
+  "localReferenceCommit": "467cef5fba3aa13a2eed702b0412f50f550eef73",
+  "stagingCommit": "dc8c767197bab42fc27c1884570620eb9400b66e",
+  "staging": {
+    "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "deployment": "dpl_2APX7KYe3MBcHwwZ8Wdf5E4GGD61",
+    "state": "READY",
+    "target": "preview",
+    "supabaseRef": "fzxqiqenqjzhlyxxpvhg",
+    "alias": "https://sololedger-git-staging-sololedger1.vercel.app/",
+    "aliasCorrectionNeeded": true,
+    "previousDeployment": "dpl_9cqbkXuTkct9EzdoTygZ22pqHro5",
+    "deliveredClientVerified": true,
+    "allOtherAliasesUnchanged": true,
+    "smoke": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "readOnly": true,
+      "assertionsUnchanged": true
+    }
+  },
+  "production": {
+    "mainUnchanged": "0f49cc78dc0c038ced81572e62dc4278967c3b76",
+    "deploymentUnchanged": "dpl_BK9Wn9ZLwRNqr78PsMT4NRjJAZzY",
+    "published": false,
+    "changed": false
+  },
+  "sqlChanged": false,
+  "edgeChanged": false,
+  "migrationsApplied": 0,
+  "databaseConnection": false,
+  "financialCalculationsChanged": false,
+  "newProductImplementation": false,
+  "jiraChanged": false,
+  "ownRemainingJobs": 0,
+  "adminActivation": "NO_GO",
+  "adminFalseEvidence": "Prior verified Staging false reused; no DB/Edge/config changes or activation",
+  "KAN127": "PAUSED",
+  "reused": "9G.2 valid local flows/typecheck/build and unchanged financial/server evidence; prior integrity algorithm tests where only pins changed",
+  "limitations": [
+    "Hosted signed-in acceptance remains with owner; public smoke is signed out",
+    "No Production publication; original Production acceptance remains partial pending separate approved release",
+    "Known accepted lint/dependency/backup/drain limitations unchanged; no new audit/build/lint",
+    "Final documentation checkpoint is local only and not an additional deployment"
+  ],
+  "rawEvidence": "coverage/kan153-9G32/e24adff9-f9a1-4a8b-b14d-f7ed039ef1d2",
+  "next": "Owner practical Staging acceptance per ACCEPTANCE.md"
+}
