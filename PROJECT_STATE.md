@@ -1,5 +1,38 @@
 # SoloLedger Project State
 
+## Pågår – KAN-153 9G.3.2 lokalt PASS, permanent referens etablerad; Staging-publicering återstår
+
+Produktmålet/prioriteringarna i AGENTS.md gäller. [Rapport](docs/reviews/KAN-153-9G32/README.md), [referenskvitto](docs/reviews/KAN-153-9G32/permanent-reference.json), [förberedd acceptans](docs/reviews/KAN-153-9G32/ACCEPTANCE.md). Exakt kandidat **8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e** och minimal fixtur godkända av projektledaren.
+
+- Fixtur applicerad; samtliga bindningar matchade före aktivering. **test-confirmations 87 grupper PASS**, verklig verifierad ägarkontroll, bevarade assertions. Samma MXC. Ingen ny lint/build/full regression eller produktimplementation; tidigare 9G.2-resultat återanvänds.
+- Aktivering **2026-12-30T23:58:43.891Z**, slut **2026-12-31T23:58:43.891Z**. Kandidatvalidator PASS före/efter, återkallat **2026-12-30T23:59:37.257Z**, exakt tomt register/verkligt avslag. Inget aktivt godkännande. Förra fixturfelet är löst; tidigare rapporter nedan är historik.
+- Permanent produktreferens **53e2f9afddc348dc1ea12208f42d40629529e17c**, träd **a4db5c7767a40e423eed6f192357953a09d0ef80**, manifest **67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d**, **448 skyddade filer**. Endast fasta kontroll-/testpinnar uppdaterade, ingen algoritm-/append-/låsändring. Ordinarie integritet och 448-filssjälvtest PASS. Alla 99 migrationer/22 KAN-153, SQL, Edge och ekonomiska beräkningskällor oförändrade.
+- GitHub main/staging och Vercel projekt/team/Preview/åtta alias verifierade före publicering. Main/Production **0f49cc78… / dpl_BK9Wn9ZLwRNqr78PsMT4NRjJAZzY** oförändrade. Inga DB-/Edge-/miljöändringar.
+- **Återstår inom tidigare GO:** lokala commits, Staging-push och READY/alias/miljö/riktad läsande smoke, därefter slutrapport/produktägaracceptans. Vid avbrott läs råbevis **coverage/kan153-9G32/e24adff9-f9a1-4a8b-b14d-f7ed039ef1d2/** och verifiera faktisk remote/deployment/processstatus före återupptagning; kör inte testet igen utan anledning. Arbetsbranch codex/KAN-153-admin-delete-safety; ändringar ännu okommitterade i detta skede.
+- Production-publicering och Adminaktivering NO-GO. Admin fortsatt av enligt oförändrat tidigare underlag; KAN-127 pausat. Ingen Jira-ändring; äldre arbetsmaterial/originalreferenser bevaras.
+
+## Aktuellt – KAN-153 9G.3.1 PARTIAL: kandidat verifierad/återkallad, bekräftelseprov FAIL på fixtur
+
+Produktmålet/prioriteringarna i AGENTS.md gäller. [Rapport](docs/reviews/KAN-153-9G31/README.md), [kvitto](docs/reviews/KAN-153-9G31/verification.json). Godkänd manifesthash **6113da7d92cde8047b3ed1b6111356c5a61279e74702eccca164cc1fb81ae9ec** aktiverades med dokumenterat UTC-fönster **2026-12-30T23:52:18.187Z–2026-12-31T23:52:18.187Z**. **Återkallat 23:52:52.212Z**, exakt tomt register och verkligt kandidatavslag verifierade. Inget aktivt godkännande finns.
+
+- Ordinarie kandidatvalidator **PASS före/efter**, identiska resultat för 448 skyddade filer/31 produktändringar/517 supportbindningar/99 migrationer, varav 22 KAN-153. Inga bundna filer ändrade under körningen; baser/lås bevarade.
+- Återstående bekräftelsekontroller kördes med original browserassertions under samma verifierade MXC; ingen ny lint/build/full regression. **17 browsergrupper + en statisk grupp PASS**, därefter **FAIL** vid 320 px fakturaredigering: väntad simulerad räknare 5, faktiskt 4. 390/1440 px och efterföljande negativa/specialfall återstår. Noll browserfel/externa anrop registrerade.
+- Bekräftat fixturfel: confirmation-harness extraherar handleEditInvoice men inte dess nya beroende verifyInvoiceOwner, som finns i godkänd produktkod. Handlerns catch stoppar simulerad dispatch. Ingen produktavvikelse konstaterad av detta; inga fixtur-/produktbytes ändrade som rättning under fryst kandidat.
+- Ett exakt, **ej applicerat** enradigt fixturförslag och motsvarande manifest finns i 9G31. Föreslagen fixtur-SHA **448d28138e16b0655d0b26d491091f6ca5c210045839d01ee99a3666028bf507**. Föreslaget nytt V3-manifest **8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e**, endast fixturens supporthash ändras; separat exakt GO krävs. Original/assertions och nuvarande fixtur är orörda.
+- Ingen permanent referensövergång, commit, push, deployment, DB-/Edge-/Production- eller Jira-ändring. HEAD fortsatt **53e2f9afddc348dc1ea12208f42d40629529e17c**, branch codex/KAN-153-admin-delete-safety. Tidigare referensfiländring och PROJECT_STATE samt nya 9G.3/9G.3.1-rapporter/förslag är okommitterade; alla tidigare arbetsmaterial och delresultat bevarade. Egna browser/MXC-jobb avslutade, noll egna kvarvarande jobb verifierade.
+- **Nästa: separat GO för konkret fixturrättning och exakt nya manifesthashen; återuppta bara berörda/återstående prov.** Publicera inte Staging eller gå över permanent referens före PASS. Production orörd; Admin fortsatt av enligt tidigare verifiering, ingen aktivering; KAN-127 pausat.
+
+## Aktuellt – KAN-153 9G.3 PARTIAL: åtta referenser tillämpade, ny exakt manifesthash behöver GO
+
+Produktmålet/prioriteringarna i AGENTS.md gäller. Projektledaren har godkänt 9G.2 och sammanhängande verifiering/Staging, men en konkret bindningskonflikt hindrar kandidataktivering. [Rapport](docs/reviews/KAN-153-9G3/README.md), [kvitto](docs/reviews/KAN-153-9G3/verification.json).
+
+- HEAD **53e2f9afddc348dc1ea12208f42d40629529e17c**, branch codex/KAN-153-admin-delete-safety verifierade. Ursprungligt manifest **67d194192e4eb4f0b70f21d5ab9b4b5512f6a4bc2e4ff5a737cf58f8ab61b9a1**, dess 31 produkt-, 517 support- och 99 migrationsbindningar matchade exakt före ändring. Registret byteexakt tomt.
+- De åtta uttryckligen godkända ändringarna i tests/fixtures/confirmationWrites.json är tillämpade. Alla assertions/skrivkontrakt/övriga bytes bevarade. Original-SHA **e75e0afa3931dced910b98352a99efe1debd9a1f90478534fd1ced77e9a365f0**, ny SHA **308e982c365581cb90d0dd1acbb34cd50ec44278fe498e1d5c16ee2b29643701**. Originalfil i 9G3/confirmationWrites.original.json och tidigare checkpoint bevarad.
+- 9G.2:s förberedelse band fortfarande just denna referensfil till gamla hashvärdet. Gamla exakt godkända manifestet kan därför inte användas efter referensbytet utan integritetsavslag. Inga undantag/automatgodkännanden införda.
+- Nytt förberett V3-manifest **6113da7d92cde8047b3ed1b6111356c5a61279e74702eccca164cc1fb81ae9ec** i docs/reviews/KAN-153-9G3/candidate-manifest.proposed.json. Enda ändring är referensfilens supporthash; produkt, SQL/Edge, ekonomiska källor, baser, kontrollkod och alla 99 migrationer/22 KAN-153 är oförändrade. Förslagets råbindningar verifierade; full aktiverad validator återstår efter GO.
+- Ingen aktivering/UTC-fönster, test-confirmations, permanent referensövergång, commit, push, deployment, DB-/Edge-/Production- eller Jira-ändring. Verkligt kandidatavslag och fortsatt exakt tomt register verifierade. Ingen onödig regression/build/lint; 9G.2-bevis bevarade. Inga egna runtime-jobb startade. Lokal referensfil, PROJECT_STATE och nya 9G.3-dokument är okommitterade.
+- **Nästa: explicit GO för nya exakt manifesthashen, därefter återuppta återstående godkända 9G.3 i ordning.** Inte Staging-publicerat. Admin fortsatt av enligt tidigare verifiering, ingen extern flaggläsning/aktivering; KAN-127 pausat.
+
 ## Aktuellt – KAN-153 9G.2, lokal rättning klar; verifiering PARTIAL inför integritetsbeslut
 
 Projektledaren har godkänt 9G.1 och lokal rättning/verifiering. Praktisk Production-acceptans fortsatt PARTIAL. **Ingen extern skrivning, kandidataktivering, push, deployment eller Jira-ändring. Adminaktivering NO-GO; KAN-127 pausat.**
