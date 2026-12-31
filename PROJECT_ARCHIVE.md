@@ -8,6 +8,17 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 Historiska lägen, versionsantal och instruktioner gäller angiven tidpunkt och dåvarande branch. De är inte aktuell driftstatus eller tillstånd att köra återställning, migration eller publicering. Aktuellt arbetsläge finns i [PROJECT_STATE.md](PROJECT_STATE.md). Historiska KAN-137-fixtures/kvitton ligger kvar på bevarad branch. Fyra verifieringsskript och körinstruktionen överfördes senare i steg D enligt nedan.
 
+## KAN-155 – slutgodkänd och avslutad 2026-12-31
+
+Projektledaren har godkänt Production och hela KAN-155 med **PASS**; produktägarens praktiska slutacceptans är godkänd. [Jira KAN-155](https://sololedger.atlassian.net/browse/KAN-155) har genom verifierad övergång fått **Done / resolution Done**. [Slutacceptanskvitto](docs/reviews/KAN-155-G/final-acceptance.json). Inget återstår inom ärendet.
+
+- Levererat: enhetliga muspekare och tydligare Mer-meny på dator/mobil, med bevarad navigation, tangentbord, fokus och Admin-synlighet. Kontrollcenter, ekonomi, DB, auth-/behörighetslogik och integritetsspärrar är orörda.
+- Production **f1d2b0bdc7965314c976eff78b7a7623bced67a8 / dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn**; Staging **eb580ae145ddfe88fcedf1df4ac730a29a2e90b8 / dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS**. Miljöernas produktbytes är samma, Productions två workflows bevarade som avsiktlig skillnad. [Production](docs/reviews/KAN-155-G/README.md), [Staging](docs/reviews/KAN-155-E/README.md).
+- Riktade lokala UI-prov, TypeScript och relevant lint godkända. Lokal acceptans 6/6 PASS, därefter godkänd praktisk Staging- och Production-acceptans. Production 3/3 skrivfria röktester PASS; Staging 3/3 sammanlagt efter ett enda riktat omprov av CLI-transportfel. Begränsningar och tidigare försök bevaras i releasekvittona. Ingen ny full regression eller DB-verifiering.
+- Uttryckligen godkänd förenklad väg enligt punkt 7: permanent referens **2ef5b15**, träd **fda59ad500f1bd76a88e95577e13c37ec2303a25**, manifest **7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3**, fortsatt 448 skyddade filer/99 migrationer. Ingen tillfällig kandidataktivering. [Referensprov](docs/reviews/KAN-155-D/permanent-reference.json): självtest avvisar alla 448 ändrade/saknade filer, V1/V2 119 PASS, V3 118 PASS och KAN-122/124/145 bevarade. Enbart fasta kontrollvärden ändrades; V3:s syntetiska framtidstid rättades med oförändrad assertion/tidskontroll. Äldre kandidatmanifest bevaras som historik och registret är tomt.
+
+Detta slutsteg återanvänder giltiga bevis och genomför endast dokumentationsavslut, Jira Done och opublicerad lokal checkpoint. Ingen implementation, testkörning, push, deployment eller ny drift-/DB-/miljökontroll. 252 äldre ospårade filer bevaras; ingen worktree tas bort och appens rensningsrisk är fortsatt inte löst. Tidigare accepterade begränsningar består; Admin fortsatt av enligt tidigare underlag och KAN-127 pausat. Produktmålet och prioriteringarna i AGENTS.md gäller; nästa avgränsade uppdrag och chattval beslutas av projektledaren.
+
 ## Projektledning 2.0 – erfarenhetsåterföring efter KAN-153 2026-12-31
 
 Projektledaren godkände den läsande granskningens åtta förbättringsförslag och tio särskilda beslut. Införandet gäller endast samordnade dokumentationsregler i AGENTS.md, docs/PRODUCT-INTEGRITY.md, PROJECT_STATE.md och detta arkiv, med uttryckligen godkänd lokal commit. KAN-153 förblir slutgodkänt och avslutat; historiska rapporter och resultat skrivs inte om.

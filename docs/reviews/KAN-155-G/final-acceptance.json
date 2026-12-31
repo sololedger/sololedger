@@ -1,0 +1,25 @@
+{
+  "issue": "KAN-155",
+  "status": "FINAL_APPROVED_PASS_CLOSED",
+  "source": "Projektledarens uttryckliga slutgodkännande i denna chatt",
+  "leaderApproval": "Production och hela KAN-155 PASS",
+  "productOwnerPracticalFinalAcceptance": "APPROVED",
+  "productionCommit": "f1d2b0bdc7965314c976eff78b7a7623bced67a8",
+  "productionDeployment": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn",
+  "stagingCommit": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8",
+  "jira": {
+    "key": "KAN-155",
+    "issueId": "11267",
+    "status": "Done",
+    "resolution": "Done",
+    "transitionId": "41",
+    "updated": "2026-12-31T12:01:14.968+0100"
+  },
+  "checkpointBeforeCloseout": "e177f36a590dc500eb7c1193357e3fbba151b242",
+  "priorEvidenceReused": true,
+  "newImplementation": false,
+  "newTestsRun": false,
+  "push": false,
+  "deployment": false,
+  "preservedOlderUntrackedFiles": 252
+}
