@@ -1,5 +1,16 @@
 # SoloLedger Project State
 
+## Aktuellt – KAN-153 9G.4 tekniskt PASS, rättning publicerad till Production; inväntar produktägaracceptans
+
+Produktmålet/prioriteringarna i AGENTS.md gäller. Projektledaren har godkänt hela 9G.3 och Staging-acceptans **6/6 PASS** samt uttryckligen godkänt Production-release. Detta ersätter tidigare Production-NO-GO för rättningen. [Slutrapport](docs/reviews/KAN-153-9G4/README.md), [kvitto](docs/reviews/KAN-153-9G4/verification.json).
+
+- Production/main **c0edc0d6193af03005977204feb7e1cbfee87b5c**, READY **dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1**, https://sololedger.vercel.app/. Exakt godkänd Staging-produkt **dc8c767197bab42fc27c1884570620eb9400b66e** med enbart två bevarade Production-workflows. Endast main pushad, ingen force-push; Staging-ref/alias bevarade.
+- Permanent referens **53e2f9afddc348dc1ea12208f42d40629529e17c**, manifest **67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d**, **448 filer PASS**. SQL/Edge, 99 migrationer/22 KAN-153, migrationslås och ekonomiska beräkningskällor oförändrade; register exakt tomt. Ingen implementation, DB-anslutning/migration eller Edge-/miljöändring.
+- READY/projekt/team/repo/main/SHA/Production-anspråk och faktisk aliasmappning PASS. Tio klient-JS byteidentiska med unikt bygge; endast Production-Supabase. Tre Production-alias uppdaterade automatiskt, alla övriga alias oförändrade. **3/3 skrivfria utloggade röktester PASS**, ursprungliga assertions; GET/HEAD, externa/skrivande anrop och WebSockets blockerade. Ingen kunddata/inloggning/ekonomisk skrivning/radering.
+- 9G.32:s 87 grupper och 448-filssjälvtest, 9G.2:s typ/build-/flödes- och ekonomiska/serverbevis samt Staging-acceptansen återanvända. Ingen ny full regression/lokal build/lint. Tidigare accepterade begränsningar består.
+- Rollbackpunkt **0f49cc78dc0c038ced81572e62dc4278967c3b76 / dpl_BK9Wn9ZLwRNqr78PsMT4NRjJAZzY**. Ingen återställning utförd; separat explicit GO krävs. [Råbevis](coverage/kan153-9G4/release-20261231/). Dokumentationscheckpoint lokal, ingen extra deployment; tidigare material bevarat.
+- **Nästa: produktägarens praktiska Production-acceptans.** Admin fortsatt av enligt tidigare verifiering, ingen ny flaggläsning/aktivering. KAN-127 pausat. Ingen Jira-ändring.
+
 ## Aktuellt – KAN-153 9G.3.2 PASS, rättning publicerad till Staging; inväntar produktägaracceptans
 
 Produktmålet/prioriteringarna i AGENTS.md gäller. [Rapport](docs/reviews/KAN-153-9G32/README.md), [referenskvitto](docs/reviews/KAN-153-9G32/permanent-reference.json), [förberedd acceptans](docs/reviews/KAN-153-9G32/ACCEPTANCE.md). Exakt kandidat **8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e** och minimal fixtur godkända av projektledaren.

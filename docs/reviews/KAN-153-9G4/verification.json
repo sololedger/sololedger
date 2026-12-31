@@ -1,0 +1,107 @@
+{
+  "stage": "KAN-153 9G.4",
+  "status": "PASS_TECHNICAL_PRODUCTION_AWAIT_OWNER_ACCEPTANCE",
+  "completedAt": "2026-12-31T00:25:05.549Z",
+  "approvedStaging": "dc8c767197bab42fc27c1884570620eb9400b66e",
+  "stagingOwnerAcceptance": "6/6 PASS per explicit project leader GO",
+  "productionCommit": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+  "tree": "b83d21f70c742d7efe34f8402a078ee510d0e68e",
+  "productReference": "53e2f9afddc348dc1ea12208f42d40629529e17c",
+  "permanentManifestSha256": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d",
+  "protectedFiles": 448,
+  "productionWorkflowsPreserved": true,
+  "onlyDifferencesFromStaging": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "sqlChanged": false,
+  "edgeChanged": false,
+  "migrationLocksChanged": false,
+  "financialCalculationSourcesChanged": false,
+  "databaseConnection": false,
+  "migrationsApplied": 0,
+  "edgeUpdates": 0,
+  "newImplementation": false,
+  "mainOnlyPush": true,
+  "stagingUnchanged": true,
+  "deployment": {
+    "status": "PASS",
+    "id": "dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1",
+    "sha": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+    "url": "sololedger-4w5xvy9f4-sololedger1.vercel.app",
+    "target": "production",
+    "aliases": {
+      "sololedger-git-codex-kan-134-first-year-tax-help-sololedger1.vercel.app": "dpl_Dh22r5gzPcKWfg5DGspDcm2CqosH",
+      "sololedger-git-codex-kan-143-git-verification-sololedger1.vercel.app": "dpl_3NsQ3b1CAdSCFGnzzuqHkqpF3Jhn",
+      "sololedger-git-codex-kan-62-fixed-asset-vat-sololedger1.vercel.app": "dpl_WRLFQCJLpXWuFeKfDR142bi1qwxT",
+      "sololedger-git-codex-staging-alias-release-helper-sololedger1.vercel.app": "dpl_7JAdAmDq1agMjmRjGXPy5AcsgKrP",
+      "sololedger-git-main-sololedger1.vercel.app": "dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1",
+      "sololedger-git-staging-sololedger1.vercel.app": "dpl_2APX7KYe3MBcHwwZ8Wdf5E4GGD61",
+      "sololedger-sololedger1.vercel.app": "dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1",
+      "sololedger.vercel.app": "dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1"
+    },
+    "allOtherAliasesUnchanged": true,
+    "assets": [
+      "/_next/static/immutable/chunks/015sl44ysm24g.js",
+      "/_next/static/immutable/chunks/07xi13omtjdwh.js",
+      "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+      "/_next/static/immutable/chunks/16exrkv6tzrr6.js",
+      "/_next/static/immutable/chunks/1ekenir_5b6-i.js",
+      "/_next/static/immutable/chunks/1rgh21s5h5ufl.js",
+      "/_next/static/immutable/chunks/31yqo86pww814.js",
+      "/_next/static/immutable/chunks/3sav3yefleyvp.js",
+      "/_next/static/immutable/chunks/3xpio18arg8jt.js",
+      "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js"
+    ],
+    "productionSupabaseOnly": true
+  },
+  "smoke": {
+    "passed": 3,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "readOnly": true,
+    "originalAssertionsPreserved": true,
+    "onlyGetHead": true,
+    "externalRequestsBlocked": true,
+    "webSocketsBlocked": true,
+    "loggedIn": false,
+    "customerRowsRead": false,
+    "productionWrites": false,
+    "originalCurrentSourceAssertionsVerified": true
+  },
+  "registry": "EXACT_EMPTY",
+  "adminActivation": "NO_GO",
+  "adminFalseEvidence": "Prior Production 9G false evidence reused; no DB/Edge/config changes or activation",
+  "KAN127": "PAUSED",
+  "jiraChanged": false,
+  "reused": [
+    "9G.32: 87 confirmation groups PASS and 448-file self-test",
+    "9G.2: local flows, TypeScript, build and financial/server evidence",
+    "Owner Staging acceptance 6/6 PASS"
+  ],
+  "fullRegressionRun": false,
+  "localBuildRun": false,
+  "lintRun": false,
+  "rollback": {
+    "commit": "0f49cc78dc0c038ced81572e62dc4278967c3b76",
+    "deployment": "dpl_BK9Wn9ZLwRNqr78PsMT4NRjJAZzY",
+    "url": "https://sololedger-rbtvbgrp6-sololedger1.vercel.app",
+    "executed": false,
+    "requiresSeparateApproval": true
+  },
+  "tooling": [
+    "Vercel plugin 404; established official CLI read transport succeeded",
+    "Initial local PowerShell ref-array comparison stopped before push; corrected with exact per-ref assertions",
+    "READY assertion initially stopped while BUILDING; passed after READY"
+  ],
+  "limitations": [
+    "Signed-out smoke does not verify authenticated financial workflows, Stripe or full restore",
+    "Existing accepted lint/dependency/backup/drain limitations remain; dependency files unchanged",
+    "Admin false is prior verified evidence, no new live flag read",
+    "Final documentation checkpoint is local only; no extra deployment"
+  ],
+  "rawEvidence": "coverage/kan153-9G4/release-20261231",
+  "next": "Owner practical Production acceptance; no additional publication or Admin activation",
+  "ownReleaseProcessesRemaining": 0
+}
