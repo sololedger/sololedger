@@ -1,5 +1,19 @@
 # SoloLedger Project State
 
+## Aktuellt – KAN-155, lokal Mer-meny och muspekare
+
+Produktmålet och prioriteringsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt: enkel, tillförlitlig bokföring för Jessika med korrekt ekonomi, spårbarhet och användarisolering först. Detta uppdrag ändrar enbart presentation.
+
+Arbetsbranch `codex/KAN-155-cursors-more-menu`, utgångspunkt exakt `0889e82f54b1b40eba50aa50941a51e909cbe31b`. [KAN-155](https://sololedger.atlassian.net/browse/KAN-155) skapat Medium / In Progress enligt GO. Lokal implementation: gemensamma pekarregler och tydligare grupperad Mer-meny, även mobil. Kontrollcenter, ekonomi, DB, auth/behörighetslogik och integritetsspärrar orörda. 252 äldre ospårade filer bevaras. Ingen worktree skapas/raderas; inget verifierat skydd mot appens automatiska rensning finns.
+
+Riktade skrivfria presentationsprov, TypeScript och fokuserad lint dokumenteras i [leverans/acceptans](docs/reviews/KAN-155/README.md); provresultat/bilder i `coverage/kan155/`. V2-kandidat förbereds med exakt råhashbindning, tomt register och fortsatt avvisande grindar. Exakt kandidatgodkännande, eventuell grindad regression och praktisk acceptans återstår. Ingen kandidataktivering eller permanent referensövergång är gjord. Full regression/build och DB-/hosted-tester ingår inte i denna presentationskontroll.
+
+Den lokala checkpoint som innehåller denna status redovisas i Git/slutrapport; inget självrefererande kvitto. Endast uppdragets produkt-, test-, kandidat- och handoff-filer får ingå. Inga ändringar har publicerats och inga Staging-/Production-/DB-/miljöändringar har gjorts. Jira lämnas i begärd In Progress-status.
+
+**Nästa steg:** projektledargranskning och produktägarens lokala acceptans via `node scripts/kan155-preview.mjs`, http://127.0.0.1:3205. Fortsätt i **samma chatt** för detta avgränsade nästa steg; önskat chattbyte inväntar projektledarens besked. Ingen push/publicering utan separat GO. Admin fortfarande av enligt tidigare underlag, KAN-127 fortsatt pausat.
+
+## Tidigare checkpoint – Projektledning 2.0 och levererat KAN-153
+
 ## Aktuellt – Projektledning 2.0 införd i dokumentationen
 
 Produktmålet och arbets-/prioriteringsprinciperna i [AGENTS.md](AGENTS.md) gäller: en tillförlitlig och begriplig bokföringsprodukt för Jessika, med korrekt bokföring, spårbarhet och användarisolering först. Återanvänd giltiga bevis; prioritera verkliga behov och bekräftade fel.

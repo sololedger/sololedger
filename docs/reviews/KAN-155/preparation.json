@@ -1,0 +1,17 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "manifestSha256": "00c39042c9296e2d9f4f328ed76456f4388b5c341e4a556a0bd809bdb5755557",
+  "version": 2,
+  "changedFiles": [
+    "src/app/globals.css",
+    "src/components/Layout.tsx"
+  ],
+  "protectedFiles": 448,
+  "supportFiles": 521,
+  "preservedUntrackedFiles": 252,
+  "registry": "EMPTY",
+  "strictGate": "DENIED_EXPECTED_PRODUCT_CHANGES",
+  "candidateGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "approved": false,
+  "activated": false
+}
