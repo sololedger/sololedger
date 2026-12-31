@@ -4,7 +4,7 @@
 
 Produktmålet och arbets-/prioriteringsprinciperna i [AGENTS.md](AGENTS.md) gäller: en tillförlitlig och begriplig bokföringsprodukt för Jessika, med korrekt bokföring, spårbarhet och användarisolering först. Återanvänd giltiga bevis; prioritera verkliga behov och bekräftade fel.
 
-Projektledaren har uttryckligen godkänt **9G.4 och hela KAN-153 med PASS inom verifierad omfattning**. Produktägarens praktiska acceptans: **Staging 6/6 PASS, Production 6/6 PASS**. Tidigare väntelägen är avslutade. [Slutunderlag och accepterade begränsningar](PROJECT_ARCHIVE.md#kan-153--slutdokumentation-och-avslut-2026-12-31), [9H-rapport](docs/reviews/KAN-153-9H/README.md). Jira-avslut är godkänt och genomförs efter lokal dokumentationscommit; initial läsning: To Do, inga kommentarer.
+Projektledaren har uttryckligen godkänt **9G.4 och hela KAN-153 med PASS inom verifierad omfattning**. Produktägarens praktiska acceptans: **Staging 6/6 PASS, Production 6/6 PASS**. Tidigare väntelägen är avslutade. [Slutunderlag och accepterade begränsningar](PROJECT_ARCHIVE.md#kan-153--slutdokumentation-och-avslut-2026-12-31), [9H-rapport](docs/reviews/KAN-153-9H/README.md). **Jira KAN-153: Done, resolution Done**, återläst och verifierat efter övergång 41. [Slutkommentar 11810](https://sololedger.atlassian.net/browse/KAN-153?focusedCommentId=11810). Initialt To Do utan kommentarer; inga andra ärenden ändrade.
 
 ## Slutligt levererat läge
 
@@ -25,4 +25,4 @@ Projektledaren har uttryckligen godkänt **9G.4 och hela KAN-153 med PASS inom v
 
 Endast aktiv checkout **C:/Users/Familjedator/Desktop/Sololedger-NY**, branch **codex/KAN-153-admin-delete-safety**. Alla tidigare commits, brancher och äldre ospårade/ignorerade arbetsmaterial bevaras. 252 äldre ospårade filer före avslutet; de ingår inte i dokumentationscommiten. Ingen worktree skapas eller tas bort; inget verifierat skydd mot appens automatiska rensning finns.
 
-9H omfattar endast lokal slutdokumentation och uttryckligen godkänd slutkommentar/status Done för KAN-153. **Ingen implementation, testkörning, push/deployment, DB-/Edge-/miljöändring eller nytt Jira-ärende.** Dokumentationscommiten publiceras inte. Nästa steg: slutför och verifiera Jira-avslutet, därefter invänta nytt separat uppdrag.
+9H omfattar endast lokal slutdokumentation och uttryckligen godkänd slutkommentar/status Done för KAN-153. **Ingen implementation, testkörning, push/deployment, DB-/Edge-/miljöändring eller nytt Jira-ärende.** Dokumentationscommiten publiceras inte. Första lokala dokumentationscommit **1fddff9f1006d8126b0b81735dcaa71683bb3754**; efterföljande lokal kvittocommit sparar verifierat Jira-avslut, exakt SHA är aktuell HEAD. Spårade filer/index ska vara rena efter checkpointen; 252 äldre ospårade filer är avsiktligt kvar. **KAN-153 är avslutat. Nästa steg: invänta nytt separat uppdrag.**
