@@ -1,6 +1,6 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-155 steg C, färdig kandidat för granskning
+## Aktuellt – KAN-155 permanent referens och lokal Staging-release
 
 Produktmålet och prioriteringsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt: enkel, tillförlitlig bokföring för Jessika med korrekt ekonomi, spårbarhet och användarisolering först. Detta uppdrag ändrar enbart presentation.
 
@@ -8,11 +8,13 @@ Arbetsbranch `codex/KAN-155-cursors-more-menu`, utgångspunkt exakt `0889e82f54b
 
 **Projektledaren har godkänt steg A och B med PASS inom verifierad omfattning. Produktägaren har rapporterat lokal praktisk acceptans 6/6 PASS och godkänt utformningen.** Beslutet dokumenteras i [steg C](docs/reviews/KAN-155-C/README.md) och dess acceptanskvitto. Produktcheckpointen är exakt `2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`; produkt-/testbytes är oförändrade i C. Riktade prov, TypeScript och relevant lint återanvänds efter bytekontroll av underlag och beroenden. Ingen ny full regression eller DB-verifiering görs.
 
-Ny V2-kandidat binder slutlig acceptansdokumentation och tidigare giltiga bevis. Föregående kandidat från A/B bevaras som historik och är ersatt. Läsande verifiering: `node docs/reviews/KAN-155-C/prepare-candidate.mjs --verify`; exakt hash finns i `docs/reviews/KAN-155-C/preparation.json`. Registret förblir tomt; riktig kandidatgrind avvisar utan separat exakt hash-/tids-GO. Ingen kandidataktivering eller permanent referensövergång är gjord. [Leverans och ursprungliga testgränser](docs/reviews/KAN-155/README.md) gäller fortsatt.
+Projektledaren har från checkpoint `73caea6` godkänt den förenklade vägen: permanent referens enligt punkt 7, utan tillfällig kandidataktivering. Ny fast produktreferens **2ef5b15**, träd `fda59ad500f1bd76a88e95577e13c37ec2303a25`, manifest `7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3`, fortsatt 448 skyddade filer och 99 oförändrade migrationer. Tre fasta kontrollvärden och motsvarande testvärden uppdateras. V3-testets framtidstid rättas efter ett tidsberoende testfel; kontrollogik/assertions och alla lås bevaras. [Referensprov och exakt releaseförberedelse](docs/reviews/KAN-155-D/README.md), [maskinellt kvitto](docs/reviews/KAN-155-D/permanent-reference.json). Kandidatunderlagen A/B/C bevaras som historik och ska inte aktiveras. Registret är exakt tomt. [Ursprungliga verifieringsgränser](docs/reviews/KAN-155/README.md) gäller fortsatt.
 
 Den lokala checkpoint som innehåller denna status redovisas i Git/slutrapport; inget självrefererande kvitto. Endast uppdragets produkt-, test-, kandidat- och handoff-filer får ingå. Inga ändringar har publicerats och inga Staging-/Production-/DB-/miljöändringar har gjorts. Jira lämnas i begärd In Progress-status.
 
-**Nästa steg i samma chatt:** projektledaren granskar exakt C-manifesthash och beslutar om lokal kandidatvalidering med uttryckliga UTC-start-/sluttider, högst 24 timmar. Därefter krävs separata beslut om permanent referens och exakt Staging-publicering; efter Staging-acceptans separat Production-GO. Ingen push/deployment/miljöändring är utförd. Grenarnas miljöhistorik kräver avgränsad integration, inte antagen fast-forward från arbetsbranchen. Chattbyte inväntar projektledarens besked. Admin fortfarande av enligt tidigare underlag, KAN-127 fortsatt pausat.
+Staging-kandidaten förbereds på separat lokal branch **codex/KAN-155-staging-release**, med aktuell Staging som första förälder och den lokala referenscheckpointen som andra. `.github` bevaras exakt från Staging; dess två frånvarande Production-workflows tillförs inte. Ordinarie arbetsbranch, lokal main/staging och de 252 äldre ospårade filerna bevaras. Exakt release-SHA redovisas i Git/slutrapport och `coverage/kan155-d/staging-release.json`, inte genom en självrefererande kvittocommit. Origin/main `c0edc0d6193af03005977204feb7e1cbfee87b5c` och origin/staging `dc8c767197bab42fc27c1884570620eb9400b66e` är färskt verifierade läsande via GitHub; inför push ska de kontrolleras igen.
+
+**Nästa steg i samma chatt:** explicit publicerings-GO för den exakta lokala Staging-kandidaten. Därefter verifiering av READY/SHA/Preview/projekt/team, fast alias, levererad klient och Staging-Supabase samt riktad skrivfri acceptans. Ingen push/deployment/extern miljöändring är utförd. Production kräver senare separat exakt GO efter Staging-acceptans. Chattbyte inväntar projektledarens besked. Admin fortfarande av enligt tidigare underlag, KAN-127 fortsatt pausat.
 
 ## Tidigare checkpoint – Projektledning 2.0 och levererat KAN-153
 

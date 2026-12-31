@@ -1,0 +1,194 @@
+{
+  "status": "PASS",
+  "route": "Explicit permanent-reference GO under PRODUCT-INTEGRITY point 7; no temporary candidate activation",
+  "productCommit": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+  "productTree": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+  "manifestSha256": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+  "protectedFiles": 448,
+  "previous": {
+    "revision": "53e2f9afddc348dc1ea12208f42d40629529e17c",
+    "tree": "a4db5c7767a40e423eed6f192357953a09d0ef80",
+    "manifestSha256": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d"
+  },
+  "productChangesFromPrevious": [
+    {
+      "path": "src/app/globals.css",
+      "beforeSha256": "eacae83fd95448f11472b347fc94fddec69a61804ece37b1c97b3408d4375d64",
+      "afterSha256": "b8a22e1bdc2638680c3461c8b68b18778d7eec1e95fbc226e228ff4a790fcf51"
+    },
+    {
+      "path": "src/components/Layout.tsx",
+      "beforeSha256": "e545b0b155324b1206c08bf344345090c74293f55b24d91e1d57bccbb752725d",
+      "afterSha256": "54db63a38671726b5739259586bc628cd3bf5503d40f1be29b69ca3710471ecb"
+    }
+  ],
+  "acceptedWorkingBytes": [
+    {
+      "path": "src/app/globals.css",
+      "workingSha256": "b8a22e1bdc2638680c3461c8b68b18778d7eec1e95fbc226e228ff4a790fcf51",
+      "gitSha256": "b8a22e1bdc2638680c3461c8b68b18778d7eec1e95fbc226e228ff4a790fcf51"
+    },
+    {
+      "path": "src/components/Layout.tsx",
+      "workingSha256": "3a3907eb59d5fdd50aa9daffa3b9a29facb352a242e3401d42727e723436435e",
+      "gitSha256": "54db63a38671726b5739259586bc628cd3bf5503d40f1be29b69ca3710471ecb"
+    }
+  ],
+  "pinChanges": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "replacements": [
+        {
+          "before": "productionRevision='53e2f9afddc348dc1ea12208f42d40629529e17c'",
+          "after": "productionRevision='2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef'",
+          "count": 1
+        },
+        {
+          "before": "productionTree='a4db5c7767a40e423eed6f192357953a09d0ef80'",
+          "after": "productionTree='fda59ad500f1bd76a88e95577e13c37ec2303a25'",
+          "count": 1
+        },
+        {
+          "before": "manifestHash='67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d'",
+          "after": "manifestHash='7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3'",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "replacements": [
+        {
+          "before": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d",
+          "after": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+          "count": 2
+        },
+        {
+          "before": "a4db5c7767a40e423eed6f192357953a09d0ef80",
+          "after": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "replacements": [
+        {
+          "before": "67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d",
+          "after": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "onlyCorePinsChanged": true,
+  "testFixtureCorrection": {
+    "path": "scripts/test-product-server-candidate-integrity.mjs",
+    "before": "new Date(now+60000).toISOString()",
+    "after": "new Date(Date.now()+60000).toISOString()",
+    "reason": "The synthetic future timestamp must be calculated when its case is created, after earlier long-running cases; assertion and real clock policy remain unchanged."
+  },
+  "initialV3Attempts": [
+    {
+      "status": "FAIL_TEST_CLOCK",
+      "evidence": "coverage/kan155-d/test-2.log"
+    },
+    {
+      "status": "BLOCKED_SANDBOX_JUNCTION",
+      "evidence": "coverage/kan155-d/test-2-retry.log"
+    }
+  ],
+  "controlAlgorithmsUnchanged": true,
+  "migrationsUnchanged": 99,
+  "lockedMigrations": [
+    "KAN-122",
+    "KAN-124",
+    "KAN-145"
+  ],
+  "testResults": [
+    [
+      {
+        "status": "PASS",
+        "changedRejected": 448,
+        "missingRejected": 448,
+        "exactGitAccepted": true,
+        "crlfAccepted": 437,
+        "mixedRejected": 437,
+        "newPathRejected": 10,
+        "forgedBaselineRejected": true,
+        "incorrectPinsRejected": 3,
+        "requiredMigrationAccepted": true,
+        "requiredMigrationChangesRejected": 3,
+        "requiredMigrationMissingRejected": true,
+        "renamedMigrationRejectedBeforeRead": true,
+        "incorrectRequiredHashRejected": true,
+        "readOnly": true
+      },
+      {
+        "productionRevision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+        "productionTree": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+        "manifestHash": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+        "protectedFiles": 448,
+        "approvedChanges": [],
+        "kan122Unchanged": true,
+        "kan124Unchanged": true,
+        "requiredMigration": {
+          "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+          "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+        }
+      }
+    ],
+    [
+      {
+        "status": "PASS",
+        "candidateChecks": 119,
+        "versions": [
+          1,
+          2
+        ],
+        "strictChangedAndMissingRejected": 448,
+        "strictCrLfPreserved": true,
+        "permanentTransitionSimulated": true,
+        "physicalCanonicalAndJunctionChecks": true,
+        "ignoredSourceDetected": true,
+        "realCandidateExecuted": false,
+        "realApprovalCreated": false,
+        "network": false,
+        "syntheticFileWritesOnly": true
+      }
+    ],
+    [
+      {
+        "status": "PASS",
+        "checks": 118,
+        "versions": [
+          1,
+          2,
+          3
+        ],
+        "realApprovalCreated": false,
+        "realCandidateExecuted": false,
+        "productRegressionRun": false,
+        "databaseAccess": false,
+        "network": false,
+        "physicalEvidence": "coverage/kan153-9B/physical-1798712038820"
+      }
+    ]
+  ],
+  "reused": {
+    "protectedRawFiles": 448,
+    "sourceAndBundlePins": 15,
+    "priorSupportFilesUnchangedExceptThreePinFiles": true,
+    "practicalAcceptance": "6/6 PASS",
+    "newFullRegression": false
+  },
+  "preservedUntrackedFiles": 252,
+  "registry": "EXACT_EMPTY",
+  "historicalCandidateDenials": 2,
+  "localMain": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+  "stagingBase": "dc8c767197bab42fc27c1884570620eb9400b66e",
+  "remoteRefsReadOnlyVerified": true,
+  "push": false,
+  "deployment": false,
+  "databaseConnections": 0
+}

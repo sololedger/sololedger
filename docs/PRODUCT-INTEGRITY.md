@@ -1,4 +1,12 @@
-# Aktuell permanent integritetsreferens – KAN-153 9G.3.2
+# Aktuell permanent integritetsreferens – KAN-155
+
+Projektledaren har uttryckligen godkänt permanent referensövergång enligt punkt 7 för accepterade produktbytes från `2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`, med utgångspunkt `73caea68ad06322c571a50a68c32c81e7df4e0bf`. Ingen tillfällig kandidataktivering ingår. Produktägarens lokala acceptans är 6/6 PASS; tidigare giltiga funktionella verifieringar återanvänds.
+
+Ny produktreferens **`2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`**, träd **`fda59ad500f1bd76a88e95577e13c37ec2303a25`**, manifest **`7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3`**, fortsatt **448 skyddade filer och 99 aktiva migrationer**. Endast `src/app/globals.css` och `src/components/Layout.tsx` skiljer från föregående produktreferens. Kontrollkodens enda ändringar är tre fasta referensvärden. Motsvarande testvärden uppdateras; ett tidsberoende V3-testfall beräknar sin syntetiska framtidstid när fallet skapas, med samma assertion och oförändrad verklig tidskontroll. KAN-122/124/145, alla andra skyddade sökvägar och V3:s append-regel bevaras. Registret förblir exakt tomt; historiska kandidater förnyas inte. [Referens-/låsprov och releaseförberedelse](reviews/KAN-155-D/README.md).
+
+Följande referenser och kandidatunderlag är historik. Ingen publicering följer av referensövergången.
+
+# Historisk permanent integritetsreferens – KAN-153 9G.3.2
 
 Exakt kandidat 8f36913e9f3cfd2d734f52697f9a677e84979da81c4391f4efff462928353c2e godkänd av projektledaren och bekräftelseprovet PASS. Ny produktreferens `53e2f9afddc348dc1ea12208f42d40629529e17c`, träd `a4db5c7767a40e423eed6f192357953a09d0ef80`, manifest `67b63d697c4e3ecb434d81918e3abe02a904e1f1b86c6fbfcadb17e7fe04014d`, **448 skyddade filer och 99 aktiva migrationer (22 KAN-153)**. Kandidat återkallad; register exakt tomt. Kontrollkodens enda ändringar är fasta referens-/antalspinnar; V3:s append-regel och alla migrationslås bevarade. SQL, Edge och ekonomisk beräkning är oförändrade. [9G.3.2](reviews/KAN-153-9G32/README.md).
 

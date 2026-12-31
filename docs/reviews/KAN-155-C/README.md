@@ -1,5 +1,7 @@
 # KAN-155 steg C – exakt kandidat för projektledargranskning
 
+**Historiskt kandidatunderlag:** projektledaren har därefter godkänt permanent referensövergång enligt punkt 7 utan tillfällig aktivering. [Aktuellt referens-/releaseunderlag](../KAN-155-D/README.md). C-manifestet och dess bevis bevaras; ingen aktivering eller ny tidsperiod skapas. Den tidigare planen nedan ersätts av det senare uttryckliga beslutet.
+
 **A/B godkända PASS inom verifierad omfattning. Lokal produktägaracceptans 6/6 PASS; utformningen godkänd.** [Acceptanskvitto](acceptance.json) återger projektledarens besked, inga nya praktiska prov påstås. Produktmålet och prioriteringarna i [AGENTS.md](../../../AGENTS.md) gäller: en tillförlitlig och enkel produkt för Jessika, med korrekt ekonomi och spårbarhet först.
 
 Produktcheckpoint: `2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`, träd `fda59ad500f1bd76a88e95577e13c37ec2303a25`, branch `codex/KAN-155-cursors-more-menu`. C ändrar bara acceptans-/handoff-dokumentation och kandidatunderlag. [Leveransen och dess verifieringsgränser](../KAN-155/README.md) är oförändrade.
