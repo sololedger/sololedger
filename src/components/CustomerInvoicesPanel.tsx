@@ -32,6 +32,7 @@ import {
 } from '@/lib/accountingService'
 import {
   customerInvoiceHasUnsafeVatBlocker,
+  customerInvoiceUnsupportedYearNotice,
   customerInvoiceCanUndoPayment,
   customerInvoiceNeedsYearEndBooking,
   customerInvoicePaymentLabel,
@@ -294,7 +295,7 @@ export default function CustomerInvoicesPanel({
   }
   function createAvailability(nativeReason = nativeFormReason('invoice-create')) {
     return actionAvailability({ ...writeConditions, blockedReason: writeConditions.blockedReason || (isYearLocked ? 'Räkenskapsåret är låst för ändringar.' : null),
-      validationReason: nativeReason || (!form.attachment ? 'Lägg till fakturaunderlaget innan du registrerar fakturan.' : form.vatTreatment === 'taxable' && !vatPolicy.taxableAllowed ? vatPolicy.taxableBlocker ?? 'Kontrollera företagets momsinställningar i Profil.' : null) })
+      validationReason: nativeReason || customerInvoiceUnsupportedYearNotice(form) || (!form.attachment ? 'Lägg till fakturaunderlaget innan du registrerar fakturan.' : form.vatTreatment === 'taxable' && !vatPolicy.taxableAllowed ? vatPolicy.taxableBlocker ?? 'Kontrollera företagets momsinställningar i Profil.' : null) })
   }
   function editYearLocked(invoice: CustomerInvoice) {
     return isYearLocked && (customerInvoiceYearEndFiscalYear(invoice) === selectedYear ||
@@ -315,17 +316,17 @@ export default function CustomerInvoicesPanel({
         ? vatPolicy.taxableBlocker ?? 'Kundfakturan kan inte uppdateras med svensk moms enligt Profil.' : null
   }
   function editAvailability(invoice: CustomerInvoice, nativeReason = nativeFormReason('invoice-edit-'+invoice.id)) {
-    return actionAvailability({ ...writeConditions, blockedReason: writeConditions.blockedReason || (editYearLocked(invoice) ? 'Räkenskapsåret är låst för ändringar.' : null), validationReason: nativeReason || (!editForm.attachment && !editAttachmentUrl ? 'Lägg till fakturaunderlaget innan du sparar.' : editPolicyReason(invoice)) })
+    return actionAvailability({ ...writeConditions, blockedReason: writeConditions.blockedReason || (editYearLocked(invoice) ? 'Räkenskapsåret är låst för ändringar.' : null), validationReason: nativeReason || customerInvoiceUnsupportedYearNotice(editForm) || (!editForm.attachment && !editAttachmentUrl ? 'Lägg till fakturaunderlaget innan du sparar.' : editPolicyReason(invoice)) })
   }
   function paymentReason(invoice: CustomerInvoice, nativeReason: string | null) {
     const paymentDateIso = parseSvDateToIso(paymentDates[invoice.id] ?? '')
     const anyReceivableBooked = hasAnyCustomerInvoiceYearEndBooking(invoice)
     const receivableDate = invoice.bookings.filter(booking => booking.bookingKind === 'year_end_receivable').map(booking => booking.bookingDate).sort().at(-1)
-    return invoice.vatTreatment === 'unknown' ? 'SoloLedger stoppar betalning och bokslut tills fakturans momsstatus är säker.'
+    return customerInvoiceUnsupportedYearNotice(invoice) || (invoice.vatTreatment === 'unknown' ? 'SoloLedger stoppar betalning och bokslut tills fakturans momsstatus är säker.'
       : nativeReason || !paymentDateIso ? nativeReason || 'Ange ett giltigt betalningsdatum innan du registrerar betalningen.'
       : isYearLocked && Number(paymentDateIso.slice(0,4)) === selectedYear ? 'Räkenskapsår '+selectedYear+' är låst för ändringar.'
       : !anyReceivableBooked && paymentDateIso.slice(0,4) !== invoice.invoiceDate.slice(0,4) ? 'Betalning utanför fakturaåret kräver årsskiftesbokning av kundfordran först.'
-      : receivableDate && paymentDateIso <= receivableDate ? 'Betalningsdatumet måste ligga efter bokslutsbokningen.' : null
+      : receivableDate && paymentDateIso <= receivableDate ? 'Betalningsdatumet måste ligga efter bokslutsbokningen.' : null)
   }
   function yearEndAvailability() {
     return actionAvailability({ ...writeConditions, blockedReason: writeConditions.blockedReason || (isYearLocked ? 'Räkenskapsåret är låst för ändringar.' : null), validationReason: yearEndCandidates.length === 0 ? 'Det finns inga kundfordringar att bokföra för året.' : null })

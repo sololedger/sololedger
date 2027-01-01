@@ -12,7 +12,13 @@ for(const flow of['direct','receivable']){
  if(flow==='receivable'){assert(rpc(u,'book_customer_invoice_year_end_receivable_atomic',{p_invoice_id:created.invoice_id,p_fiscal_year:2025,p_idempotency_key:randomUUID()}).success);r=reports(u);assert.equal(r.ne.R1,0);assert.equal(Number(r.s.cumulative['1510']),1250);checks.push({flow,stage:'receivable-2025',reports:r})}
  const pa=flow==='direct'?'record_customer_invoice_payment_atomic':'settle_customer_invoice_receivable_atomic',p={p_invoice_id:created.invoice_id,p_payment_date:'2026-03-10'},paid=confirm(u,pa,reviewed(pa,p,preview(u,pa,p)));assert(paid.success)
  r=reports(u);assert.equal(r.ne.R1,flow==='direct'?1000:0);assert.equal(r.dashboard.intakter,flow==='direct'?1000:0);assert.equal(r.dashboard.bankSaldo,1250);assert.equal(r.vat.report.fields['10']??0,flow==='direct'?250:0);assert.equal(Number(r.s.cumulative['1510']??0),0);checks.push({flow,stage:'paid',reports:r})
- const ua='undo_customer_invoice_payment_atomic',up={p_invoice_id:created.invoice_id},undone=confirm(u,ua,reviewed(ua,up,preview(u,ua,up)));assert(undone.success)
+ const ua='undo_customer_invoice_payment_atomic',up={p_invoice_id:created.invoice_id}
+ const currentYear=read('SELECT jsonb_build_array(extract(year from current_date)::integer);')[0][0]
+ if(currentYear>Number(p.p_payment_date.slice(0,4))){
+  const before=census(u);assert.throws(()=>preview(u,ua,up),/över ett årsskifte/);assert.deepEqual(census(u),before);assert.deepEqual(reports(u),r)
+  checks.push({flow,stage:'cross-year-undo-blocked',reports:r});continue
+ }
+ const undone=confirm(u,ua,reviewed(ua,up,preview(u,ua,up)));assert(undone.success)
  r=reports(u);assert.equal(r.ne.R1,0);assert.equal(r.dashboard.intakter,0);assert.equal(r.dashboard.bankSaldo,0);assert.equal(r.vat.report.fields['10']??0,0);assert.equal(Number(r.s.cumulative['1510']??0),flow==='receivable'?1250:0);assert.equal(read(`SELECT jsonb_build_object('count',count(*)) FROM journal_entries WHERE user_id=${q(u)} AND transaction_id=${q(paid.transaction_id)};`)[0].count,3-(flow==='receivable'?1:0));checks.push({flow,stage:'undone',reports:r})
  query(`INSERT INTO closed_years(user_id,year) VALUES(${q(u)},2026);`);assert.throws(()=>preview(u,pa,p),/låst/);assert.equal(confirm(u,ua,reviewed(ua,up,previewFromReceipt(undone),undone.attempt_key)).transaction_id,undone.transaction_id)
 }

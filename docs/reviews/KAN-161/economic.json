@@ -1,0 +1,85 @@
+{
+  "identity": {
+    "oid": "116922",
+    "port": 5432,
+    "user": "postgres",
+    "major": 17,
+    "marker": "KAN153 9C disposable synthetic only 0c4b6c76-9953-4c27-9ca8-383453fa177f",
+    "address": "127.0.0.1",
+    "database": "sololedger_kan153_9c_20261229_0c4b6c76",
+    "subscriptions": 0,
+    "foreignServers": 0
+  },
+  "results": [
+    {
+      "finding": "157-01",
+      "crossYearUndo": "blocked in preview and write core",
+      "originalUnchanged": true,
+      "replay": true,
+      "totals": {
+        "R1": 1000,
+        "R11": 1000,
+        "B7": 0,
+        "B9": 1250,
+        "B16": 0,
+        "vat": 250
+      }
+    },
+    {
+      "finding": "157-03",
+      "newRegistration": "blocked",
+      "legacyDecemberPayment": "blocked",
+      "legacyJanuaryPayment": "blocked",
+      "legacyReceivable": "blocked",
+      "finalVatClosing": "blocked",
+      "noJournal": true
+    },
+    {
+      "historicalCrossYearUndo": "new receivable and VAT close blocked",
+      "historicalJournal": "unchanged"
+    },
+    {
+      "finalPeriod": "month",
+      "unpaidInvoice": "blocked",
+      "bookThenClose": "success"
+    },
+    {
+      "finalPeriod": "quarter",
+      "unpaidInvoice": "blocked",
+      "bookThenClose": "success"
+    },
+    {
+      "nonFinalPeriod": "unchanged zero close"
+    },
+    {
+      "staleZeroPlan": "terminal rejection",
+      "replayAfterBooking": "still rejected",
+      "newReviewedAttempt": "success"
+    },
+    {
+      "ownerIsolation": "foreign id hidden/rejected",
+      "privateHelperExecute": "denied authenticated/anon"
+    },
+    {
+      "editCannotIntroduceAdvance": true,
+      "invoiceAndJournalUnchanged": true
+    },
+    {
+      "finding": "157-02",
+      "prematureClosing": "blocked in preview and legacy write",
+      "receivable": {
+        "R1": 1000,
+        "R11": 1000,
+        "B7": 1250,
+        "B9": 0,
+        "B16": 0,
+        "vat": 250
+      },
+      "closing": 250,
+      "januarySettlement": "bank/1510 only",
+      "lateRegistration": "blocked",
+      "replay": true
+    }
+  ],
+  "restored": true
+}

@@ -1,0 +1,190 @@
+{
+  "normal": {
+    "owner": "f02fe3c1-ffb3-4f76-b528-f4d6ea76892a",
+    "lock": {
+      "year": 2026,
+      "success": true,
+      "closed_at": "2027-01-01T18:16:50.490254+00:00"
+    },
+    "opening": {
+      "1510": 1250,
+      "2611": 0,
+      "2650": -250,
+      "3010": -1000
+    },
+    "NE2027": {
+      "paid": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": 1250,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B9",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "2650",
+            "balance": -250,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 1250,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 1250,
+        "B10_total": 1000,
+        "B13": 0,
+        "B14": 250,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 0,
+        "negativeBankBalances": [],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1510": -1250,
+            "1930": 1250
+          },
+          "cumulative": {
+            "1510": 0,
+            "1930": 1250,
+            "2611": 0,
+            "2650": -250,
+            "3010": -1000
+          }
+        }
+      },
+      "undone": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1510",
+            "balance": 1250,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B7",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "2650",
+            "balance": -250,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 1250,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 1000,
+        "B13": 0,
+        "B14": 250,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 0,
+        "negativeBankBalances": [],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1510": 0,
+            "1930": 0
+          },
+          "cumulative": {
+            "1510": 1250,
+            "1930": 0,
+            "2611": 0,
+            "2650": -250,
+            "3010": -1000
+          }
+        }
+      }
+    }
+  },
+  "legacyAdvance": {
+    "owner": "8bd12f86-6fe7-463f-be28-a2a5f081931d",
+    "blocked": true
+  },
+  "candidateDdlRestored": true,
+  "fixturesPreserved": true
+}

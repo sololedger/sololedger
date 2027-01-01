@@ -31,8 +31,8 @@ for(const change of['amount','profile','year','period','tamper','year-input','un
  const before=census(u),r=confirm(u,action,a);assert.equal(r.success,false,change+JSON.stringify(r));assert(r.attempt_closed);assert.deepEqual({...census(u),receipts:before.receipts},before);assert.equal(confirm(u,action,a).success,false);checks.push(change+':terminal/no-economy')
 }
 {
- const u=fixture(),i=create(u,payload(u,{invoice_date:'2025-12-01',service_date:'2026-01-01'}));assert.equal(preview(u,action,{p_invoice_id:i.invoice_id,p_fiscal_year:2026}).date,'2026-12-31');assert.throws(()=>preview(u,action,{p_invoice_id:i.invoice_id,p_fiscal_year:2025}));
- const exempt=create(u,payload(u,{vat_treatment:'exempt',vat_rate:0}));query(`INSERT INTO vat_periods(user_id,period_start,period_end,period_type,status,source,closing_amount) VALUES(${q(u)},'2026-01-01','2026-12-31','year','closed','sololedger',0);`);assert.equal(preview(u,action,{p_invoice_id:exempt.invoice_id,p_fiscal_year:2026}).invoice.vat_amount,0);checks.push('later-invoice/service-year preserved; exempt zero-VAT period rule unchanged')
+ const u=fixture(),i=create(u,payload(u,{invoice_date:'2025-12-01',service_date:'2026-01-01'}));assert.equal(i.success,false);assert.match(i.message,/olika år stöds inte/);
+ const exempt=create(u,payload(u,{vat_treatment:'exempt',vat_rate:0}));query(`INSERT INTO vat_periods(user_id,period_start,period_end,period_type,status,source,closing_amount) VALUES(${q(u)},'2026-01-01','2026-12-31','year','closed','sololedger',0);`);assert.equal(preview(u,action,{p_invoice_id:exempt.invoice_id,p_fiscal_year:2026}).invoice.vat_amount,0);checks.push('unsupported cross-year invoice blocked; exempt zero-VAT period rule unchanged')
 }
 {
  const u=fixture(),i=create(u),args={p_invoice_id:i.invoice_id,p_fiscal_year:2026},a=reviewed(action,args,preview(u,action,args)),before=census(u)
