@@ -1,0 +1,55 @@
+{
+  "rules": [
+    {
+      "rules": {
+        "k1_fixed_assets": {
+          "small_value_comparison": "lt",
+          "small_value_threshold_basis": "half_price_base_amount",
+          "ordinary_declining_balance_percent": 30,
+          "collective_full_writeoff_comparison": "lte",
+          "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+        }
+      },
+      "tax_year": 2025,
+      "created_at": "2026-10-08T06:22:45.466675+00:00",
+      "source_url": "https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/konsumentprisindex-kpi/pong/statistiknyhet/prisbasbeloppet-for-ar-2025/",
+      "source_name": "SCB prisbasbeloppet för år 2025 / BFN K1 2025",
+      "rule_version": "k1-fixed-assets-pbb-v1-2025",
+      "price_base_amount": 58800,
+      "source_verified_on": "2026-10-07"
+    },
+    {
+      "rules": {
+        "k1_fixed_assets": {
+          "small_value_comparison": "lt",
+          "small_value_threshold_basis": "half_price_base_amount",
+          "ordinary_declining_balance_percent": 30,
+          "collective_full_writeoff_comparison": "lte",
+          "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+        }
+      },
+      "tax_year": 2026,
+      "created_at": "2026-10-08T06:22:45.466675+00:00",
+      "source_url": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html",
+      "source_name": "Skatteverket belopp och procent 2026 / BFN K1 2025",
+      "rule_version": "k1-fixed-assets-pbb-v1-2026",
+      "price_base_amount": 59200,
+      "source_verified_on": "2026-10-07"
+    }
+  ],
+  "table": {
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+    "rls": true
+  },
+  "policies": null,
+  "functions": {
+    "close_year_atomic(integer)": "c281475f53a41af1dcedbb822d6ab466",
+    "inventory_depreciation_state(integer)": "501fe491d1dd4f4fdb140e745d91bd3b",
+    "fixed_asset_acquisition_plan_v1(jsonb)": "e1aaadf35e220361e4eb47561b2d4828",
+    "book_fixed_asset_acquisition_atomic(jsonb)": "66f2f091ce39ba15fbf47b6e059a30bf",
+    "book_fixed_asset_depreciation_checked(jsonb)": "b3e6f6505a481d38c9c9ab5f21db9467",
+    "get_fixed_asset_depreciation_preview(integer)": "b70c6b8af7c6aacd94730aeef7cfac1b",
+    "book_fixed_asset_acquisition_atomic_unchecked_kan54(jsonb)": "135fec32095f630aba285b4f4c7f1fc2"
+  },
+  "definition": "CREATE OR REPLACE FUNCTION public.get_tax_rule_parameters_for_year(p_tax_year integer)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_params public.tax_rule_parameters%ROWTYPE;\n  v_half_price_base_amount numeric;\nBEGIN\n  IF p_tax_year IS NULL OR p_tax_year < 1900 OR p_tax_year > 9999 THEN\n    RAISE EXCEPTION 'Ogiltigt beskattningsår.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  SELECT *\n    INTO v_params\n  FROM public.tax_rule_parameters\n  WHERE tax_year = p_tax_year;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'SoloLedger saknar verifierade skatteregler för år %. Bokningen stoppades.', p_tax_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_half_price_base_amount := round((v_params.price_base_amount / 2)::numeric, 2);\n\n  RETURN jsonb_build_object(\n    'taxYear', v_params.tax_year,\n    'priceBaseAmount', v_params.price_base_amount,\n    'halfPriceBaseAmount', v_half_price_base_amount,\n    'ruleVersion', v_params.rule_version,\n    'sourceName', v_params.source_name,\n    'sourceUrl', v_params.source_url,\n    'sourceVerifiedOn', v_params.source_verified_on,\n    'rules', v_params.rules\n  );\nEND;\n$function$\n"
+}

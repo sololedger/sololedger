@@ -1,0 +1,179 @@
+{
+  "status": "PASS_TECHNICAL_STAGING_AWAIT_OWNER_ACCEPTANCE",
+  "approvedCommit": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8",
+  "deployment": {
+    "id": "dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS",
+    "url": "sololedger-hn6y2ccxx-sololedger1.vercel.app",
+    "state": "READY",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": {
+      "id": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+      "name": "Pontus' projects",
+      "slug": "sololedger1"
+    },
+    "target": null,
+    "source": "git",
+    "gitSource": {
+      "ref": "staging",
+      "repoId": 1244768485,
+      "sha": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8",
+      "type": "github",
+      "prId": null
+    },
+    "environment": "preview"
+  },
+  "alias": {
+    "changed": true,
+    "previous": "dpl_2APX7KYe3MBcHwwZ8Wdf5E4GGD61",
+    "deployment": "dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS",
+    "sha": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8",
+    "production": "dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1"
+  },
+  "client": {
+    "status": "PASS",
+    "sha": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8",
+    "host": "sololedger-git-staging-sololedger1.vercel.app",
+    "desktopGrouping": true,
+    "mobileGrouping": true,
+    "interactiveCursorSelectors": true,
+    "disabledCursor": true,
+    "inertBoundary": true,
+    "javascript": [
+      {
+        "path": "/_next/static/immutable/chunks/015sl44ysm24g.js",
+        "sha256": "efcc48d9545422b50e7e91a0c91d1d0c1c0e4e5acd97c11b7c2f01097bb2a4df",
+        "bytes": 22332
+      },
+      {
+        "path": "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+        "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+        "bytes": 112594
+      },
+      {
+        "path": "/_next/static/immutable/chunks/19j01i8hl-tct.js",
+        "sha256": "b8599f6fe8ffbbeb1b225a587dcecd442d4ef576b89fac0f84faba99bf51046f",
+        "bytes": 229359
+      },
+      {
+        "path": "/_next/static/immutable/chunks/1ekenir_5b6-i.js",
+        "sha256": "136119b0715ec955547a5fb32945849d9ad80a51b727db08867d789c3536e216",
+        "bytes": 134812
+      },
+      {
+        "path": "/_next/static/immutable/chunks/1rgh21s5h5ufl.js",
+        "sha256": "77a1c428aec91f9054b9d0af4b52e04a5d688cd6cb55d4679354fac8ec4d7db7",
+        "bytes": 181713
+      },
+      {
+        "path": "/_next/static/immutable/chunks/23tvwl7su7bex.js",
+        "sha256": "171590ad82db0efdfe334d92c0e92906df2e9ec46eae772faf43bfffc26d3764",
+        "bytes": 1085828
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3sav3yefleyvp.js",
+        "sha256": "0f13eecc75702fa059f047636cf8814acbb7acaf3702e75d5835ef85a49528b1",
+        "bytes": 13994
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3tb_lnx8zg7yj.js",
+        "sha256": "4801c6f9715b855a1d4696fd8e3ae7b27f16c09e2ca87daf80e70b662f8e2fb1",
+        "bytes": 223938
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3xpio18arg8jt.js",
+        "sha256": "c224fa7c6d92d9f8a28cab20011c089caf7e0ab2fe521fb48e17a3c316e680cb",
+        "bytes": 6934
+      },
+      {
+        "path": "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+        "sha256": "439be7f075d69bbf510ceca09cbc0856956be6f1268f40948a2566148e13de07",
+        "bytes": 9974
+      }
+    ],
+    "css": [
+      {
+        "path": "/_next/static/immutable/chunks/18c61ulh2b5r5.css",
+        "sha256": "a315514a519130ce56a559141d1ada86b33faa43f871269a7f1a8de650937c7c",
+        "bytes": 3609
+      },
+      {
+        "path": "/_next/static/immutable/chunks/44vgezes00kp7.css",
+        "sha256": "fcfc1129d311bf53ecb91cb38713e53a8b93f1d7f8a440c7a1bdcae53108eebc",
+        "bytes": 154327
+      }
+    ]
+  },
+  "cssByteParity": {
+    "status": "PASS",
+    "cssFiles": 2,
+    "uniqueDeployment": "sololedger-hn6y2ccxx-sololedger1.vercel.app",
+    "alias": "sololedger-git-staging-sololedger1.vercel.app",
+    "byteIdentical": true
+  },
+  "otherAliasesUnchanged": true,
+  "aliasCount": 8,
+  "productionUnchanged": {
+    "id": "dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1",
+    "sha": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+    "state": "READY",
+    "target": "production"
+  },
+  "push": {
+    "status": "PASS",
+    "approvedCommit": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8",
+    "before": {
+      "refs/heads/main": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+      "refs/heads/staging": "dc8c767197bab42fc27c1884570620eb9400b66e"
+    },
+    "after": {
+      "refs/heads/main": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+      "refs/heads/staging": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8"
+    },
+    "onlyStaging": true,
+    "force": false,
+    "output": ""
+  },
+  "publicSupabaseURL": "https://fzxqiqenqjzhlyxxpvhg.supabase.co",
+  "smoke": {
+    "status": "PASS_COMBINED_TARGETED_RUNS",
+    "passed": 3,
+    "initial": {
+      "expected": 2,
+      "unexpected": 1,
+      "evidence": "coverage/kan155-e/smoke-results.json"
+    },
+    "targetedRetry": {
+      "expected": 1,
+      "unexpected": 0,
+      "evidence": "coverage/kan155-e/smoke-retry-results.json"
+    },
+    "initialFailure": "CLI transport error fetching immutable JavaScript chunk before page navigation completed",
+    "assertionsUnchanged": true,
+    "writesBlocked": true,
+    "recordingsDisabled": true
+  },
+  "integrity": {
+    "productionRevision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+    "productionTree": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+    "manifestHash": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+    "protectedFiles": 448,
+    "approvedChanges": [],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    }
+  },
+  "preservedUntrackedFiles": 252,
+  "registry": "EMPTY",
+  "productCodeChanged": false,
+  "fullRegressionRun": false,
+  "databaseVerificationRun": false,
+  "productionApproved": false,
+  "tooling": "Vercel connector 403; established official CLI fallback succeeded",
+  "evidence": {
+    "specSha256": "e42746cff9e75475f9718df1c66ac295b43bfcaa3597a5735f81872a6cd42871",
+    "transportSha256": "7d9fc863a76768bf65653f76f9215d06966a5c4af060524c73e28948c4985918"
+  }
+}

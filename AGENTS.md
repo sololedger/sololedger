@@ -101,6 +101,8 @@ Honor environment execution approvals and any narrower task conditions. Resolve 
 
 ## Permanent Git, Staging, And Production Workflow
 
+Använd den etablerade officiella Vercel CLI-vägen först för godkänd publicering och verifiering; connector är reservväg vid behov. Återanvänd verifierad installation och autentisering utan att läsa credentials. CLI-valet ger ingen ny publiceringsrätt: Git-push från rätt branch utlöser ordinarie bygge; skapa inte en extra direktdeployment. Verifiera alltid exakt SHA, team/projekt, Git-branch, miljö, alias, levererad klient och avsedd Supabase. Behåll Staging-aliasets befintliga begränsningar och avbryt vid osäker identitet.
+
 Publication verification follows actual impact, not file extension. Pure presentation changes use focused checks and visual acceptance; client authentication/session/owner changes require targeted lifecycle and isolation checks; accounting, RPC, RLS, SQL or Edge behavior requires relevant integration and security verification. A client-only release does not automatically require broad database checks: establish compatibility and reuse valid DB/Edge evidence when the relevant contracts and prerequisites are unchanged. Every publication still verifies the exact approved commit, project/team, branch/environment, alias, delivered client and intended Supabase target under the steps below.
 
 - `main` is Production. A push to GitHub `main` deploys Production and always
@@ -329,7 +331,18 @@ applicable instead of running unnecessary E2E.
 ## Testing And Regression
 
 - Playwright is the E2E/regression tool for browser-level verification. Keep tests deterministic and focused on user-observable behavior.
-- Motivate test scope from actual impact, dependencies and risk. Full regression is not standard; use it for broad/cross-cutting impact or when dependencies cannot be bounded with sufficient confidence. Low-risk text/layout/presentation changes normally need focused local/static/type checks plus visual acceptance. Authentication, profile identity, sessions, accounting, DB integrity, RPC/RLS and meaningful migration side effects require the relevant security/integration checks even when only client files change. Preserve journal, report, isolation, replay, correction, locking and concurrency verification where affected. Prefer existing focused tests over new infrastructure.
+
+Välj en av tre testvägar efter faktisk påverkan och beroenden, inte filändelse eller diffstorlek. Motivera valet kort i befintlig arbetsrapport; ingen separat riskblankett.
+
+| Väg | Omfattning | Normal verifiering före lokal leverans |
+| --- | --- | --- |
+| Kosmetik | Text, färg, pekare, avgränsad layout utan ändrat beteende | Diff och riktad lint/statisk kontroll; typkontroll när TS/TSX berörs; berört visuellt/Playwright-prov och produktägarens visuella acceptans. Ingen rutinmässig full regression, build eller DB-granskning. Gemensam CSS kräver prov av faktiskt berörda vyer. |
+| Funktion | Ändrat användarbeteende utan kritisk ekonomisk eller säkerhetsmässig påverkan | Berörda enhets-/browserprov och verkliga användarförlopp, fel/återförsök och relevanta beroenden; typ-/byggkontroll efter påverkan. |
+| Kritisk | Bokföring, rapportbelopp, betalningar, auth/session/ägare, RPC/RLS, SQL/Edge eller dataintegritet | Berörd integrations-/säkerhetsverifiering, inklusive bokföringsytan ovan, journal/rapporter, isolering, replay, rättelser, lås och samtidighet där de berörs. Små klientändringar kan också vara kritiska. |
+
+Vid osäker påverkan: undersök beroendet och välj den strängare vägen tills det är avgränsat. Full regression används vid bred/tvärgående påverkan eller när beroendena inte kan avgränsas säkert. Föredra befintliga fokuserade prov. Låg risk ger aldrig dispens från integritet eller exakt release-/miljöverifiering.
+
+- Oberoende testgrupper får köras/återupptas separat endast med egen uppsättning och utan delat muterbart tillstånd. Resultat ska ange gruppen; ett del-PASS är aldrig hela svitens PASS. Återanvänd endast giltiga resultat enligt nästa punkt. För kandidatmekanismen finns `logical` och `physical` i båda befintliga provskripten; utan argument körs båda. Fysiska Windowsprov körs på verifierad körväg med junction-rättighet. Tidsfall använder en privat syntetisk klocka i modulkopior; produktens verkliga tidskontroll ändras aldrig.
 - Reuse a PASS only when its relevant product/test/fixture/dependency/configuration/runtime and environment prerequisites remain valid. Record the evidence reference, scope, why it remains valid and what must rerun; compare exact bound bytes where required by integrity rules. Earlier FAIL, partial runs and accepted limitations remain explicit. Synthetic/local results do not establish hosted parity. A new task does not inherit an old task's waiver automatically.
 - Update affected tests, fixtures, extracted helpers, test dependencies and frozen references during implementation. Preserve independent behavioral expectations, assertions and safety guards; do not merely copy new output into expectations. Before manifest approval, complete and verify the final bound bytes under PRODUCT-INTEGRITY.md.
 - Test real user behavior early in affected functions: tab switching, session refresh, reload, profile saving, dialogs (cancel/focus/scroll/keyboard) and error/retry recovery. For identity/session changes include owner changes, stale/concurrent responses and blocked writes; test tokens distinct from owner ids. Verify extracted test components include their actual helper dependencies.
@@ -360,7 +373,7 @@ applicable instead of running unnecessary E2E.
 ## Jira Workflow
 
 - Jira is the source of truth for work queue, issue status, and assignment. It is not a source of truth for code, database implementation, accounting behavior, or live Supabase state.
-- Pontus normally chooses and prioritizes work and assigns it to Codex.
+- Projektledaren skapar normalt Jira-ärenden och avgränsar/prioriterar uppdragen tillsammans med Pontus. Codex fokuserar på implementation och tekniska resultat. Nya ärenden eller Jira-ändringar kräver fortfarande uppdragets uttryckliga behörighet.
 - Do not start implementing other Jira issues just because they exist.
 - Before using Jira for task tracking, verify the current Jira project, issue type, status, assignee, account IDs, and available transitions from Jira itself. Never guess Jira status, transition, or account IDs.
 - Do not infer the active engineering task from an existing Jira issue unless the user explicitly selects it or the issue is clearly assigned as the current task.
@@ -379,7 +392,7 @@ applicable instead of running unnecessary E2E.
 - At the start of a substantive work session, read `AGENTS.md` and `PROJECT_STATE.md` when they exist.
 - Do not read `PROJECT_ARCHIVE.md` by default. Read it only when the current task needs older history or `PROJECT_STATE.md` points to it.
 - If a current Jira issue is listed, read it before acting on that task.
-- Keep `PROJECT_STATE.md` concise and current for active work: branch, checkpoint, dirty files, current focus, verified external connections, and next safe step.
+- Keep `PROJECT_STATE.md` concise and current for active work: branch, checkpoint, dirty files, current focus, verified external connections, and next safe step. Filen är strikt administrativ status/handoff och undantas ensam från nya kandidatbindningar. Den får länka beslut/bevis men får aldrig bära ett nytt godkännande, undantag, testförväntning eller annat auktoritativt beslutsunderlag; sådant sparas och binds i befintliga regler/review-underlag. Filnamnet ger aldrig ett innehållsmässigt undantag för beslutsgrundande material.
 - Keep `PROJECT_STATE.md` normally under about 150 lines.
 - Use `PROJECT_ARCHIVE.md` only for compact long-term summaries of completed or superseded workstreams. Do not move an active workstream there prematurely.
 - Do not put quickly stale task state in `AGENTS.md`; keep permanent rules here and task-specific state in `PROJECT_STATE.md` or the current prompt.
@@ -400,4 +413,4 @@ Use this single workflow for `Prepare handoff`, `Finalize checkpoint` and planne
 4. Verify the resulting commit and Git status. A local checkpoint with accurate handoff documentation is sufficient for a chat change: report `LOCAL HANDOFF READY` when verified, identifying any preserved unrelated/incomplete material. Push, matching remote HEAD and deployment are not prerequisites. State whether the checkpoint is unpublished; any published handoff requires separate explicit publication approval and verification.
 5. Report briefly what changed, new/reused/not-run checks, Git status, commit and any external actions. The project leader must explicitly choose same chat or new chat and give the bounded next instruction; if not specified, record that choice as pending without starting new work. Keep reports short and link existing evidence instead of repeating inventories.
 
-Exact candidate approvals, permanent integrity reference changes, push/deployment, live DB writes and Jira mutations retain their separate authorization boundaries. Bound documentation must not be changed under a frozen candidate; follow [PRODUCT-INTEGRITY.md](docs/PRODUCT-INTEGRITY.md).
+Exact candidate approvals, permanent integrity reference changes, push/deployment, live DB writes and Jira mutations retain their separate authorization boundaries. För färdigverifierad kosmetik får exakt integritets-/referensbeslut samlas enligt [PRODUCT-INTEGRITY.md](docs/PRODUCT-INTEGRITY.md); inget generellt lokalt GO godkänner nya bytes. Bindande dokumentation får inte ändras under en fryst kandidat. Enbart strikt administrativ PROJECT_STATE-status/handoff ligger utanför bindningen; ändrade beslut eller bevis kräver nytt exakt underlag. Använd en kort samlad rapport vid lokal leverans, Staging-acceptans och Production-acceptans; skapa inte extra dokumentations-/GO-etapper för rutinsteg.

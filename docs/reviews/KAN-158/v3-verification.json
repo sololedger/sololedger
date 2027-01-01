@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "checkpoint": "60c997a872d25edf352397faad9b77c45a10c024",
+  "manifestSha256": "50f75b8ebd0baa8eb1c91f570c4b91349eedf8c5ba8895f6fca6c2bf6077c3a1",
+  "approvedAt": "2027-01-01T10:35:00.000Z",
+  "expiresAt": "2027-01-01T14:35:00.000Z",
+  "startedAt": "2027-01-01T10:37:37.841Z",
+  "finishedAt": "2027-01-01T10:37:46.648Z",
+  "activeGate": {
+    "productionRevision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+    "productionTree": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+    "manifestHash": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+    "protectedFiles": 449,
+    "approvedChanges": [
+      "src/components/FixedAssetsPanel.tsx",
+      "src/lib/fixedAssets.ts",
+      "supabase/migrations/20270101103000_kan158_fixed_asset_rules_2027.sql"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-158",
+    "manifestSha256": "50f75b8ebd0baa8eb1c91f570c4b91349eedf8c5ba8895f6fca6c2bf6077c3a1",
+    "expiresAt": "2027-01-01T14:35:00.000Z"
+  },
+  "revoked": true,
+  "postRevocationCandidateGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "ordinaryGate": "DENIED_PRODUCT_CHANGE",
+  "registry": "EXACT_ORIGINAL_EMPTY",
+  "economicTestsReused": true,
+  "newRegression": false,
+  "permanentReferenceChanged": false,
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}

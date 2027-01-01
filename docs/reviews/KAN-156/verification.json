@@ -1,0 +1,146 @@
+{
+  "issue": "KAN-156",
+  "status": "PASS_LOCAL_SCOPED",
+  "baseRevision": "03d414c89bbf439b35e9966fa1f194dbd012f4b2",
+  "node": "v24.15.0",
+  "groups": [
+    {
+      "name": "client-logical-final",
+      "status": "PASS",
+      "group": "logical",
+      "checks": 132,
+      "rawLog": "coverage/kan156/client-logical-final.log",
+      "rawLogSha256": "942c49d25373978f2132b39f5f0f621198fd1d2db3e953aab374ef422ec311b3"
+    },
+    {
+      "name": "client-physical-corrected",
+      "status": "PASS",
+      "group": "physical",
+      "checks": 13,
+      "rawLog": "coverage/kan156/client-physical-corrected.log",
+      "rawLogSha256": "05065c4bdcb5f18c28780714dd6fc10ad3021fc90f2268da6944fd0ab66128d6"
+    },
+    {
+      "name": "server-logical-final",
+      "status": "PASS",
+      "group": "logical",
+      "checks": 116,
+      "rawLog": "coverage/kan156/server-logical-final.log",
+      "rawLogSha256": "5dc8f7fcdb8e49c63df17c3733c95d6bec893f68afa2b856f7b2500a4a3dd4dc"
+    },
+    {
+      "name": "server-physical-final",
+      "status": "PASS",
+      "group": "physical",
+      "checks": 5,
+      "rawLog": "coverage/kan156/server-physical-final.log",
+      "rawLogSha256": "420351c2cbb4e4e4865c250b498dd625f8405ab7cf631b9e9d7756418da9bfea"
+    }
+  ],
+  "reportedMechanismChecks": 266,
+  "strictChecks": [
+    {
+      "status": "PASS",
+      "changedRejected": 448,
+      "missingRejected": 448,
+      "exactGitAccepted": true,
+      "crlfAccepted": 437,
+      "mixedRejected": 437,
+      "newPathRejected": 10,
+      "forgedBaselineRejected": true,
+      "incorrectPinsRejected": 3,
+      "requiredMigrationAccepted": true,
+      "requiredMigrationChangesRejected": 3,
+      "requiredMigrationMissingRejected": true,
+      "renamedMigrationRejectedBeforeRead": true,
+      "incorrectRequiredHashRejected": true,
+      "readOnly": true
+    },
+    {
+      "productionRevision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+      "productionTree": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+      "manifestHash": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+      "protectedFiles": 448,
+      "approvedChanges": [],
+      "kan122Unchanged": true,
+      "kan124Unchanged": true,
+      "requiredMigration": {
+        "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+        "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+      }
+    }
+  ],
+  "staticChecks": [
+    {
+      "check": "syntax scripts/check-kan124-product-integrity.mjs",
+      "exitCode": 0
+    },
+    {
+      "check": "syntax scripts/test-product-candidate-integrity.mjs",
+      "exitCode": 0
+    },
+    {
+      "check": "syntax scripts/test-product-server-candidate-integrity.mjs",
+      "exitCode": 0
+    },
+    {
+      "check": "targeted eslint",
+      "exitCode": 0
+    },
+    {
+      "check": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "finalTestInputs": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "sha256": "775c77bb255a2b9877bfa25d6c00b612545c34094b024ec1e7dc6933ea52d114"
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "sha256": "7c28467b1aa6497431cbee839912ce75fe5f71395ceb7200ba720aac6a606851"
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "sha256": "9f5ed9cf93171609ade899fc4de707f5d08ac2ae9eb976e9f9bf1e994924510f"
+    }
+  ],
+  "logicalReuse": {
+    "reason": "Only physicalChecks fixture changed after initial client test source load; exact executable logical prefix unchanged. Only physical group rerun.",
+    "logicalSourceSha256": "758aa2cb8a9738b012e7a1a188b56944b45e1e91fb441d0b212a205a30ba4989",
+    "earlierPhysicalSourceSha256": "8f7201ef4e10e6824998a54a3c28c86fd5cbb0802d532e0704c3d3dceda945b1",
+    "finalPhysicalSourceSha256": "0ffe722c3587dc68e5ba4b58f37f4b8ce364d8752ee4817d73da2143eec25b5f"
+  },
+  "earlierAttempts": [
+    {
+      "group": "client physical",
+      "status": "FAIL_TEST_EXPECTATION",
+      "reason": "Case-alias duplicate rejected earlier than the expected physical canonical-path assertion; fixture separated, same safety assertion retained.",
+      "rawLog": "coverage/kan156/client-physical-final.log"
+    }
+  ],
+  "preservation": {
+    "status": "PASS",
+    "preservedFiles": 252,
+    "contentsRead": false
+  },
+  "realRegistry": "EMPTY",
+  "productReferenceChanged": false,
+  "controlCenterChanged": false,
+  "realApprovalCreated": false,
+  "networkOrDatabaseOperations": false,
+  "publication": false,
+  "notRun": [
+    "full product regression",
+    "Next build",
+    "browser or hosted DB tests",
+    "combined all mode (same groups verified separately)"
+  ],
+  "limitations": [
+    "Review inventory and administrative-only content classification require human review.",
+    "Historical V2/V3 manifests without reviewFiles remain evidence and cannot be reused as new candidates.",
+    "Synthetic local mechanism results do not establish hosted parity.",
+    "No measured time/quota reduction; previously accepted project limitations remain."
+  ]
+}

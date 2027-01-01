@@ -1,0 +1,69 @@
+{
+  "status": "PASS_WITHIN_TARGETED_LOCAL_SCOPE",
+  "issue": "KAN-158",
+  "baseRevision": "f3b0f931baee055a1be8855367ef8e80bd9248a5",
+  "branch": "codex/KAN-158-inventory-rules-2027",
+  "date": "2027-01-01",
+  "checks": [
+    [
+      "node scripts/test-kan158-inventory.mjs",
+      "PASS: 24 purchases; 4 annual plans/checked writes; historical carry, group/short-life, replay/isolation, missing-rule and duplicate-year rejection; VAT/NE/dashboard"
+    ],
+    [
+      "npx tsx scripts/test-fixed-assets.ts",
+      "PASS"
+    ],
+    [
+      "npx tsx scripts/test-fixed-asset-rule-contract.ts",
+      "PASS"
+    ],
+    [
+      "node scripts/test-fixed-asset-service.mjs",
+      "PASS"
+    ],
+    [
+      "node scripts/test-fixed-asset-panel.mjs",
+      "PASS: existing UI plus 2027 error, safe retry; synthetic intercepted transport, existing Chromium outside sandbox"
+    ],
+    [
+      "npm run typecheck",
+      "PASS"
+    ],
+    [
+      "npx eslint src/lib/fixedAssets.ts src/components/FixedAssetsPanel.tsx",
+      "PASS"
+    ],
+    [
+      "git diff --check",
+      "PASS"
+    ]
+  ],
+  "limitations": [
+    "No new hosted writes or persistent local migration installation",
+    "Reviewed annual confirmation in separate transactions reuses unchanged 5W/9C evidence; new rollback test uses supported signature/amount-checked confirmation",
+    "No full regression/build, hosted Auth/HTTP or real annual close",
+    "No exact candidate approval or permanent reference transition; gates must remain denied",
+    "Product-owner visual acceptance remains"
+  ],
+  "files": {
+    "product": [
+      "src/lib/fixedAssets.ts",
+      "src/components/FixedAssetsPanel.tsx"
+    ],
+    "migration": "supabase/migrations/20270101103000_kan158_fixed_asset_rules_2027.sql",
+    "tests": [
+      "scripts/test-kan158-inventory.mjs",
+      "scripts/test-fixed-asset-panel.mjs"
+    ]
+  },
+  "integrity": {
+    "reference": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+    "registry": "EMPTY",
+    "historicalMigrationsChanged": false,
+    "controlCodeChanged": false,
+    "controlCenterChanged": false,
+    "hostedMigration": false,
+    "push": false,
+    "deployment": false
+  }
+}
