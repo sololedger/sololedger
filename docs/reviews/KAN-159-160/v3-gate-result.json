@@ -1,0 +1,49 @@
+{
+  "manifestSha256": "963553ffe73535f17a3a4f4f8fa5e83f9e46f97e49543b3112597f09fb3bc653",
+  "approvedAt": "2027-01-01T15:53:31.000Z",
+  "expiresAt": "2027-01-02T15:53:31.000Z",
+  "startedAt": "2027-01-01T16:15:11.045Z",
+  "regression": "REUSED_ACCEPTED_PASS",
+  "activationScope": "EXACT_LOCAL_V3_GATE_ONLY",
+  "positiveGate": {
+    "productionRevision": "60c997a872d25edf352397faad9b77c45a10c024",
+    "productionTree": "60746206e372e0e7d776e8c0680b8087824888ad",
+    "manifestHash": "a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a",
+    "protectedFiles": 452,
+    "approvedChanges": [
+      "package.json",
+      "src/components/Momsrapport.tsx",
+      "src/components/OverviewCards.tsx",
+      "src/components/VatActionReviewDialog.tsx",
+      "src/lib/accountingService.ts",
+      "src/lib/calculations.ts",
+      "src/lib/dashboardVat.ts",
+      "src/lib/sieVatHistory.ts",
+      "src/lib/vatJournalPlan.ts",
+      "src/lib/vatReportAggregation.ts",
+      "src/lib/vatReportPresentation.ts",
+      "src/lib/vatReportService.ts",
+      "src/lib/vatRuntimeBooking.ts",
+      "src/lib/vatTreatmentDecision.ts",
+      "src/lib/withdrawalAssessment.ts",
+      "src/lib/vatDeclarationAmounts.ts",
+      "src/lib/vatOre.ts",
+      "supabase/migrations/20270101130000_kan159_vat_closing_rounding.sql"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-159",
+    "manifestSha256": "963553ffe73535f17a3a4f4f8fa5e83f9e46f97e49543b3112597f09fb3bc653",
+    "expiresAt": "2027-01-02T15:53:31.000Z"
+  },
+  "revokedGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "ordinaryGate": "DENIED_PRODUCT_CHANGE",
+  "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+  "finishedAt": "2027-01-01T16:15:32.570Z",
+  "status": "PASS_ACTIVATE_VERIFY_REVOKE_DENY"
+}

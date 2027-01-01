@@ -6,6 +6,38 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 ## Archived Workstreams
 
+## KAN-158 – Inventarieregler 2027 slutgodkända 2027-01-01
+
+Projektledaren har slutgodkänt Production och hela KAN-158 med **PASS inom
+verifierad omfattning**. Produktägarens praktiska visuella acceptans är
+godkänd. Jira är verifierat **Done / resolution Done**, slutkommentar 11812.
+[Slutacceptans](docs/reviews/KAN-158/final-acceptance.json),
+[Production-rapport](docs/reviews/KAN-158/PRODUCTION.md).
+
+Levererad Production/main `c48150afc989c5bd53736053b161f09f88c8870b`, READY
+`dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C`, https://sololedger.vercel.app/.
+Accepterad Staging `7c1314b48891df124d501731fb4914682ea30522` har samma
+produktbytes. Endast ny årsregel 2027 och begriplig saknad-regeltext;
+migration `20270101103000_kan158_fixed_asset_rules_2027.sql` installerad
+i båda miljöerna med bevarade äldre regler, historik och rättigheter.
+Prisbasbelopp 59 600 / halvt 29 800 kr; officiella källor och oberoende
+ekonomiskt facit finns i [lokalt underlag](docs/reviews/KAN-158/README.md).
+
+Godkända lokala 24 köpgränser, Stagings sex fall/fyra granskade årsavskrivningar
+med journal/moms/NE/dashboard/replay/isoleringsprov samt 3/3 skrivfria
+Production-röktester återanvänds. Klientkontrollens textkodningsavvikelse är
+löst som kontrollmetod; inget produktfel bekräftades. Permanent referens
+`60c997a`, 449 skyddade filer och 100 repomigrationer bevaras med KAN-122/124/145
+och tomt register. Alla bevis och syntetiska kohorter lämnas kvar.
+
+Avslutet gör endast dokumentation, Jira Done/slutkommentar och en opublicerad
+lokal administrativ checkpoint från `80cf6ba`. Ingen ny implementation,
+testkörning, drift-/DB-kontroll, push, migration, deployment eller
+Kontrollcenterändring. Övriga auditfynd, tidigare verifieringsbegränsningar
+och KAN-127:s paus kvarstår. Ingen worktree eller äldre lokalt material tas
+bort; appens automatiska rensningsrisk är fortsatt inte löst. Produktmålet
+och prioriteringarna i AGENTS.md gäller; nästa avgränsade uppdrag tas i ny chatt.
+
 ## KAN-157 – slutgodkänd oberoende audit 2027-01-01
 
 Projektledaren har slutgodkänt auditen med **PASS inom verifierad granskningsomfattning**. Det innebär inte GO för verkligt bokslut 2026. [Godkännande och uppföljning](docs/reviews/KAN-157/ACCEPTANCE.md), [rapport](docs/reviews/KAN-157/REPORT.md) och [21 fynd](docs/reviews/KAN-157/FINDINGS.md) bevaras med sex granskningsskript och syntetiskt testunderlag. Verkligt lokalt syntetiskt 2026-lås och IB 2027 verifierades under auditen. Inga nya ekonomiska prov kördes i avslutet.

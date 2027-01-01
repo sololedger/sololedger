@@ -187,7 +187,11 @@ export function buildWithdrawalAssessment(s: WithdrawalSnapshot) {
         ['closed', 'declared'].includes(p.status ?? '') && p.closing_amount != null)
       const p = candidates.length === 1 ? candidates[0] : null
       const clearing = rows.filter(j => /^26[1-4]/.test(j.account_number)).reduce((sum, j) => sum + toOre(j.debit) - toOre(j.credit), 0)
-      matched = matched && !!p && !matchedClosings.has(p.id) && debtNet === toOre(p.closing_amount) && clearing === debtNet && rows.every(j => /^26[1-5]/.test(j.account_number))
+      const roundingRows = rows.filter(j => j.account_number === '3740')
+      const rounding = roundingRows.reduce((sum, j) => sum + toOre(j.debit) - toOre(j.credit), 0)
+      matched = matched && !!p && !matchedClosings.has(p.id) && debtNet === toOre(p.closing_amount) &&
+        roundingRows.length <= 1 && clearing + rounding === debtNet &&
+        rows.every(j => /^26[1-5]/.test(j.account_number) || j.account_number === '3740')
       if (p) matchedClosings.add(p.id)
     } else if (t.source === 'vat_settlement') {
       const events = s.events.filter(e => e.transaction_id === t.id && e.event_date === t.date)
@@ -215,11 +219,19 @@ export function buildWithdrawalAssessment(s: WithdrawalSnapshot) {
       } else for (const e of s.events.filter(e => e.event_date > (tax.date as string))) taxAccountOre += (e.event_kind === 'vat_debit' ? -1 : 1) * toOre(e.amount)
     }
   }
+  // The established withdrawal RPC omits closing_transaction_id. Bind its
+  // closed periods to a unique native closing from the same signed snapshot;
+  // the report then verifies the exact rounding row/amount. No RPC change.
+  const reportPeriods = s.periods.map(p => {
+    if (p.closing_transaction_id || p.source !== 'sololedger' || !['closed', 'declared'].includes(p.status ?? '')) return p
+    const closings = s.transactions.filter(t => t.source === 'vat_closing' && t.date === p.period_end)
+    return closings.length === 1 ? { ...p, closing_transaction_id: closings[0].id } : p
+  })
   for (const interval of intervals) {
     const report = calculateVatReportFromLoadedRows({ userId: s.user_id, startDate: interval.from, endDate: interval.through,
-      rows: { transactions: s.transactions, journalRows: s.journal, vatV2Snapshots: s.snapshots, vatPeriods: s.periods } })
+      rows: { transactions: s.transactions, journalRows: s.journal, vatV2Snapshots: s.snapshots, vatPeriods: reportPeriods } })
     if (report.status !== 'ready' || report.report.historicalReviewRequired || report.report.closingReconciliationRequired) { issues.push('Momsunderlaget behöver granskas i momsrapporten.'); continue }
-    const gross = Math.max(0, toOre(report.report.fields['49']))
+    const gross = Math.max(0, toOre(Math.round((report.report.fields['49'] + (report.report.closingRoundingAdjustment ?? 0)) * 100) / 100))
     const debits = tax ? s.events.filter(e => e.vat_period_id === interval.key && e.event_kind === 'vat_debit').reduce((sum, e) => sum + toOre(e.amount), 0) : 0
     if (debits > gross) issues.push('Momsavräkningen överstiger periodens beräknade moms.')
     parts.push({ key: `vat:${interval.key}`, kind: 'vat', ore: Math.max(0, gross - debits), quality: 'checked' })

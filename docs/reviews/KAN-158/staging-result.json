@@ -1,0 +1,91 @@
+{
+  "status": "STOPPED_CLIENT_PROOF_INCOMPLETE",
+  "at": "2027-01-01T10:57:46.224Z",
+  "permanentReference": {
+    "status": "PASS",
+    "productCommit": "60c997a872d25edf352397faad9b77c45a10c024",
+    "protectedFiles": 449,
+    "migrations": 100
+  },
+  "stagingCheckpoint": "7c1314b48891df124d501731fb4914682ea30522",
+  "migration": {
+    "status": "INSTALLED_VERIFIED",
+    "name": "20270101103000_kan158_fixed_asset_rules_2027.sql",
+    "project": "fzxqiqenqjzhlyxxpvhg",
+    "ledgerBefore": 100,
+    "ledgerAfter": 101,
+    "priceBaseAmount": 59600,
+    "halfPriceBaseAmount": 29800,
+    "oldHistoryRulesAndGrantsPreserved": true
+  },
+  "deployment": {
+    "id": "dpl_E8qrEas58awwopgiSTmEX1RDRTou",
+    "url": "sololedger-cz046ecbl-sololedger1.vercel.app",
+    "state": "READY",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "environment": "preview",
+    "gitSource": {
+      "ref": "staging",
+      "repoId": 1244768485,
+      "sha": "7c1314b48891df124d501731fb4914682ea30522",
+      "type": "github",
+      "prId": null
+    }
+  },
+  "alias": {
+    "host": "sololedger-git-staging-sololedger1.vercel.app",
+    "previous": "dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS",
+    "current": "dpl_E8qrEas58awwopgiSTmEX1RDRTou",
+    "changed": true,
+    "allOtherMappingsUnchanged": true
+  },
+  "clientVerification": {
+    "officialAliasHelperReturnedBeforeExtraAssertion": true,
+    "extraKan158TextAssertion": "FAILED: KAN158 missing-rule client helper absent",
+    "meaning": "The new text was not found in the JS resources read by this check. No confirmed application defect; encoding or chunk coverage has not been diagnosed.",
+    "releaseVerificationComplete": false
+  },
+  "economicStagingTests": {
+    "status": "NOT_STARTED",
+    "syntheticCohortCreated": false
+  },
+  "visualAcceptance": "WAIT_FOR_CLIENT_PROOF_AND_ECONOMIC_TESTS",
+  "productionChanged": false,
+  "controlCenterChanged": false,
+  "sourceWorkCommit": "ff7d92a42f337b4ca7bc032f44d0bf1e9bc808b5",
+  "aliasesAfter": [
+    {
+      "alias": "sololedger-git-codex-kan-134-first-year-tax-help-sololedger1.vercel.app",
+      "deploymentId": "dpl_Dh22r5gzPcKWfg5DGspDcm2CqosH"
+    },
+    {
+      "alias": "sololedger-git-codex-kan-143-git-verification-sololedger1.vercel.app",
+      "deploymentId": "dpl_3NsQ3b1CAdSCFGnzzuqHkqpF3Jhn"
+    },
+    {
+      "alias": "sololedger-git-codex-kan-62-fixed-asset-vat-sololedger1.vercel.app",
+      "deploymentId": "dpl_WRLFQCJLpXWuFeKfDR142bi1qwxT"
+    },
+    {
+      "alias": "sololedger-git-codex-staging-alias-release-helper-sololedger1.vercel.app",
+      "deploymentId": "dpl_7JAdAmDq1agMjmRjGXPy5AcsgKrP"
+    },
+    {
+      "alias": "sololedger-git-main-sololedger1.vercel.app",
+      "deploymentId": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn"
+    },
+    {
+      "alias": "sololedger-git-staging-sololedger1.vercel.app",
+      "deploymentId": "dpl_E8qrEas58awwopgiSTmEX1RDRTou"
+    },
+    {
+      "alias": "sololedger-sololedger1.vercel.app",
+      "deploymentId": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn"
+    },
+    {
+      "alias": "sololedger.vercel.app",
+      "deploymentId": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn"
+    }
+  ]
+}

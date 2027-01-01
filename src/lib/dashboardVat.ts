@@ -44,7 +44,8 @@ export function dashboardVatBreakdownFromReportResult(
   return {
     utgaendeMoms: presentation.totalOutputVat,
     ingaendeMoms: presentation.deductibleInputVat,
-    momsNetto: presentation.netVat,
+    momsNetto: Math.round((presentation.netVat + (result.report.closingRoundingAdjustment ?? 0)) * 100) / 100,
+    momsAvrundning: result.report.closingRoundingAdjustment ?? 0,
     manualReviewRequired: false,
     manualReviewMessage: null,
     utgaendeMoms25: presentation.ordinaryOutputVat25,

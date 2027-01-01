@@ -1,0 +1,30 @@
+{
+  "issue": "KAN-158",
+  "status": "FINAL_APPROVED_PASS_CLOSED",
+  "source": "Projektledarens uttryckliga slutgodkännande i denna chatt",
+  "leaderApproval": "Production och hela KAN-158 PASS inom verifierad omfattning",
+  "productOwnerPracticalVisualAcceptance": "APPROVED",
+  "productionCommit": "c48150afc989c5bd53736053b161f09f88c8870b",
+  "productionDeployment": "dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C",
+  "stagingCommit": "7c1314b48891df124d501731fb4914682ea30522",
+  "productReference": "60c997a872d25edf352397faad9b77c45a10c024",
+  "referenceCheckpoint": "ff7d92a42f337b4ca7bc032f44d0bf1e9bc808b5",
+  "checkpointBeforeCloseout": "80cf6ba71e3d7a95aa0c9c65b31631c6c8eabd4f",
+  "jira": {
+    "key": "KAN-158",
+    "issueId": "11270",
+    "status": "Done",
+    "resolution": "Done",
+    "transitionId": "41",
+    "commentId": "11812",
+    "updated": "2027-01-01T12:22:38.923+0100"
+  },
+  "priorEvidenceReused": true,
+  "newImplementation": false,
+  "newTestsRun": false,
+  "newDatabaseOrDeploymentChecks": false,
+  "push": false,
+  "migration": false,
+  "deployment": false,
+  "controlCenterChanged": false
+}

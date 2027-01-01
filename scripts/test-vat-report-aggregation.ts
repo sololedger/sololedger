@@ -268,9 +268,15 @@ const v1Only = assertReady(
     ],
     journalRows: [
       row('v1-sale-25', '2611', 0, 25),
+      row('v1-sale-25', '3010', 0, 100),
+      row('v1-sale-25', '1930', 125, 0),
       row('v1-sale-12', '2621', 0, 12),
+      row('v1-sale-12', '3010', 0, 100),
+      row('v1-sale-12', '1930', 112, 0),
       row('v1-purchase', '2641', 30, 0),
       row('sie-sale-25', '2611', 0, 50),
+      row('sie-sale-25', '3010', 0, 200),
+      row('sie-sale-25', '1930', 250, 0),
       row('sie-opening-input', '2641', 10, 0),
       row('closing', '2611', 25, 0),
       row('closing', '2650', 0, 25),
@@ -284,8 +290,9 @@ assertField(v1Only.fields, '05', 400, 'CASE A')
 assertField(v1Only.fields, '10', 75, 'CASE A')
 assertField(v1Only.fields, '11', 12, 'CASE A')
 assertField(v1Only.fields, '12', 0, 'CASE A')
-assertField(v1Only.fields, '48', 40, 'CASE A')
-assertField(v1Only.fields, '49', 47, 'CASE A')
+assertField(v1Only.fields, '48', 30, 'CASE A excludes opening VAT from period deduction')
+assertField(v1Only.fields, '49', 57, 'CASE A excludes opening VAT from period net')
+assertEqual(v1Only.historicalReviewRequired, true, 'CASE A opening VAT requires historical review')
 assertEqual(v1Only.legacy.domesticSalesBase25, 300, 'CASE A -> 25 percent base')
 assertEqual(v1Only.legacy.domesticSalesBase12, 100, 'CASE A -> 12 percent base')
 
@@ -309,13 +316,19 @@ const unknownSourceDefaultDeny = assertReady(
     transactions: [
       tx('known-manual-sale', 'manual'),
       tx('historical-null-sale', null),
+      tx('known-manual-purchase', 'manual'),
+      tx('historical-null-purchase', null),
       tx('unknown-future-sale', 'future_business_source_not_classified'),
     ],
     journalRows: [
       row('known-manual-sale', '2611', 0, 25),
-      row('known-manual-sale', '2641', 10, 0),
+      row('known-manual-sale', '3010', 0, 100),
+      row('known-manual-sale', '1930', 125, 0),
+      row('known-manual-purchase', '2641', 10, 0),
       row('historical-null-sale', '2611', 0, 75),
-      row('historical-null-sale', '2641', 30, 0),
+      row('historical-null-sale', '3010', 0, 300),
+      row('historical-null-sale', '1930', 375, 0),
+      row('historical-null-purchase', '2641', 30, 0),
       row('unknown-future-sale', '2611', 0, 50),
       row('unknown-future-sale', '2641', 20, 0),
     ],
@@ -690,6 +703,8 @@ const mixed = assertReady(
     ],
     journalRows: [
       row('v1-sale-25', '2611', 0, 50),
+      row('v1-sale-25', '3010', 0, 200),
+      row('v1-sale-25', '1930', 250, 0),
       row('v1-purchase', '2641', 20, 0),
       ...vatV2Rows('v2-1'),
     ],

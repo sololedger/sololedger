@@ -1,6 +1,7 @@
 import type { VatReportAggregation } from './vatReportAggregation'
 import type { VatReturnField } from './vatDomain'
 import type { VatReportServiceError } from './vatReportService'
+import { vatDeclarationAmounts } from './vatDeclarationAmounts.ts'
 
 export interface VatReportDisplayRow {
   field: VatReturnField
@@ -12,7 +13,9 @@ export interface VatReportDisplayRow {
 export interface VatReportPresentation {
   historicalReviewRequired: boolean
   closingReconciliationRequired: boolean
+  closingRoundingAdjustment: number
   fields: Record<VatReturnField, number>
+  declarationFields: Record<VatReturnField, number>
   domesticSalesBase: number
   domesticSalesBase25: number
   domesticSalesBase12: number
@@ -55,7 +58,9 @@ export function buildVatReportPresentation(
   return {
     historicalReviewRequired: report.historicalReviewRequired === true,
     closingReconciliationRequired: report.closingReconciliationRequired === true,
+    closingRoundingAdjustment: report.closingRoundingAdjustment ?? 0,
     fields,
+    declarationFields: vatDeclarationAmounts(fields),
     domesticSalesBase: fields['05'],
     domesticSalesBase25: report.legacy.domesticSalesBase25,
     domesticSalesBase12: report.legacy.domesticSalesBase12,
@@ -106,6 +111,12 @@ export function buildVatReportPresentation(
   }
 }
 
+export function vatReportNeedsReview(report: VatReportPresentation | null, hasCurrentReport: boolean, closingAmount: number | null | undefined) {
+  return report?.historicalReviewRequired === true || report?.closingReconciliationRequired === true ||
+    (hasCurrentReport && closingAmount != null &&
+      Math.abs((report?.netVat ?? 0) + (report?.closingRoundingAdjustment ?? 0) - Number(closingAmount)) >= 0.005)
+}
+
 export function vatReportBlockedMessage(errors: VatReportServiceError[]) {
   const fallback = 'Momsrapporten kan inte beräknas säkert eftersom underlaget inte kan verifieras. Granska periodens verifikationer och momsunderlag i Bokföring.'
   const reasonFor = (code: string) => {
@@ -128,6 +139,8 @@ export function vatReportBlockedMessage(errors: VatReportServiceError[]) {
         return 'Momsunderlaget för ett inköp med omvänd moms stämmer inte med verifikationen. Granska inköpets momsunderlag och verifikation i Bokföring.'
       case 'legacy_reverse_charge_ambiguous':
         return 'Äldre eller importerad bokföring innehåller uppgifter om omvänd moms som inte kan tolkas säkert. Granska verifikationen och momsunderlaget i Bokföring.'
+      case 'legacy_sales_base_ambiguous':
+        return 'Försäljningsunderlaget kan inte stämmas av säkert mot journalen. Granska försäljningsrader, momssatser och hela verifikationen i Bokföring. SoloLedger räknar inte baklänges från avrundad moms.'
       case 'fixed_asset_voucher_inconsistent':
         return 'En inventaries verifikation är ofullständig eller motsägelsefull. Granska inventarien och dess verifikation i Inventarier/Bokföring.'
       case 'supplier_invoice_voucher_inconsistent':

@@ -1626,6 +1626,7 @@ export interface MomsBreakdown {
   utgaendeMoms: number
   ingaendeMoms: number
   momsNetto: number
+  momsAvrundning?: number
   manualReviewRequired?: boolean
   manualReviewMessage?: string | null
 

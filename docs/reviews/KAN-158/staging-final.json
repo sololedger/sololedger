@@ -1,0 +1,200 @@
+{
+  "status": "PASS_TECHNICAL_STAGING_AWAIT_OWNER_VISUAL_ACCEPTANCE",
+  "at": "2027-01-01T11:05:16.902Z",
+  "stagingCheckpoint": "7c1314b48891df124d501731fb4914682ea30522",
+  "deployment": {
+    "id": "dpl_E8qrEas58awwopgiSTmEX1RDRTou",
+    "url": "sololedger-cz046ecbl-sololedger1.vercel.app",
+    "state": "READY",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "environment": "preview",
+    "gitSource": {
+      "ref": "staging",
+      "repoId": 1244768485,
+      "sha": "7c1314b48891df124d501731fb4914682ea30522",
+      "type": "github",
+      "prId": null
+    }
+  },
+  "stagingUrl": "https://sololedger-git-staging-sololedger1.vercel.app/",
+  "clientDiagnosis": {
+    "cause": "Original extra probe searched for literal UTF-8 Swedish text; the delivered JavaScript encodes ö/å/ä as hexadecimal escapes such as \\xf6. Module was present in one of 10 initial Next.js chunks.",
+    "productDefect": false,
+    "codeSplittingConsidered": true,
+    "initialChunkCount": 10,
+    "foundInInitialChunk": true,
+    "rawOriginalProbeMatched": false,
+    "decodedJavaScriptLiteralsMatch": true,
+    "parser": "TypeScript JavaScript AST; no fetched code execution",
+    "resource": "/_next/static/immutable/chunks/3a1nxg4juo4eo.js",
+    "sha256": "5d3fa2576b19c1dc49a3383f61093fd5c7b14e4dfe2b0a469d4a605f09bbab4e",
+    "bytes": 135214,
+    "aliasUniqueDeploymentByteParity": true
+  },
+  "permanentReference": {
+    "status": "PASS_REUSED",
+    "productCommit": "60c997a872d25edf352397faad9b77c45a10c024",
+    "protectedFiles": 449,
+    "migrations": 100,
+    "registry": "EMPTY"
+  },
+  "migration": {
+    "status": "INSTALLED_VERIFIED_REUSED",
+    "name": "20270101103000_kan158_fixed_asset_rules_2027.sql",
+    "project": "fzxqiqenqjzhlyxxpvhg",
+    "ledgerBefore": 100,
+    "ledgerAfter": 101,
+    "priceBaseAmount": 59600,
+    "halfPriceBaseAmount": 29800,
+    "oldHistoryRulesAndGrantsPreserved": true
+  },
+  "economicTests": {
+    "status": "PASS",
+    "groups": 6,
+    "reviewedAnnualWrites": 4,
+    "purchaseReplay": 6,
+    "annualReplay": 4,
+    "isolation": {
+      "runs": 0,
+      "assets": 0,
+      "journal": 0
+    },
+    "run": "kan158-20270101-32f3b3f2",
+    "syntheticUsers": 6,
+    "persistentSyntheticEvidence": true,
+    "cases": [
+      {
+        "label": "full-under",
+        "oracle": {
+          "gross": 37249.99,
+          "net": 29799.99,
+          "cost": 29799.99,
+          "vat": 7450,
+          "capital": false,
+          "annual": 0
+        },
+        "owner": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+        "purchaseTransaction": "4d7a1777-f21a-4d4f-8e91-5abfe8758473",
+        "annualTransaction": null,
+        "status": "PASS"
+      },
+      {
+        "label": "full-at",
+        "oracle": {
+          "gross": 37250,
+          "net": 29800,
+          "cost": 29800,
+          "vat": 7450,
+          "capital": true,
+          "annual": 29800
+        },
+        "owner": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+        "purchaseTransaction": "d0e47510-c150-45a7-a34e-1141382161d5",
+        "annualTransaction": "c59600ae-41c1-465d-a9e7-c3c07eab4767",
+        "status": "PASS"
+      },
+      {
+        "label": "full-above",
+        "oracle": {
+          "gross": 37250.01,
+          "net": 29800.01,
+          "cost": 29800.01,
+          "vat": 7450,
+          "capital": true,
+          "annual": 8940
+        },
+        "owner": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+        "purchaseTransaction": "f73fde23-5543-4bc4-b37e-22c2162b5061",
+        "annualTransaction": "3673ca96-30e1-41ea-8403-9017a8f3b016",
+        "status": "PASS"
+      },
+      {
+        "label": "none-under",
+        "oracle": {
+          "gross": 37249.99,
+          "net": 29799.99,
+          "cost": 37249.99,
+          "vat": 0,
+          "capital": false,
+          "annual": 0
+        },
+        "owner": "7a97d671-4434-41fe-886e-ded5ae257456",
+        "purchaseTransaction": "16e34b66-39eb-47a7-93a7-cf9b16c18335",
+        "annualTransaction": null,
+        "status": "PASS"
+      },
+      {
+        "label": "none-at",
+        "oracle": {
+          "gross": 37250,
+          "net": 29800,
+          "cost": 37250,
+          "vat": 0,
+          "capital": true,
+          "annual": 11175
+        },
+        "owner": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+        "purchaseTransaction": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0",
+        "annualTransaction": "1198b5e2-e792-4850-b819-d5ce7c04a727",
+        "status": "PASS"
+      },
+      {
+        "label": "none-above",
+        "oracle": {
+          "gross": 37250.01,
+          "net": 29800.01,
+          "cost": 37250.01,
+          "vat": 0,
+          "capital": true,
+          "annual": 11175
+        },
+        "owner": "1afba54a-e494-4099-acd0-d3c0cb831043",
+        "purchaseTransaction": "0caf137e-cebf-495c-8841-01bd50b09a25",
+        "annualTransaction": "5108c1af-a168-49f2-a7f8-1141df0ab99e",
+        "status": "PASS"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "docs/reviews/KAN-158/client-diagnosis.json",
+      "sha256": "00eead5a15fba5ec036588ca6c6c443c9a563f5865e5289448af6a26e417044f"
+    },
+    {
+      "path": "docs/reviews/KAN-158/economic-staging.json",
+      "sha256": "a701232a9eb668645f2b5c3b6e8c6395a9921b3758814a766d9ce3fd7cb3deb9"
+    },
+    {
+      "path": "docs/reviews/KAN-158/staging-cohort.json",
+      "sha256": "418ac2097add2cd65af7604146fb50828fd022f7977d2dfa081c098d22e019c1"
+    },
+    {
+      "path": "docs/reviews/KAN-158/staging-evidence/db.mjs",
+      "sha256": "faf30ffc5e896e8d1124a040172091420c001ccbb35067bbab0b0909efe50ae4"
+    },
+    {
+      "path": "docs/reviews/KAN-158/staging-evidence/economic.mjs",
+      "sha256": "884dede870b32a990b16d9a48048183a3a78c04bb7f3d79d6aa7238bc5f771f0"
+    },
+    {
+      "path": "docs/reviews/KAN-158/staging-evidence/complete-client-diagnosis.mjs",
+      "sha256": "0339fdd6a3b5fd8534824f549d60b5625b3b8111d566acd4988df78a4be7acb2"
+    }
+  ],
+  "resolvedDeviations": [
+    "Original text probe missed valid hexadecimal character escapes; exact decoded client literals and approved deployment byte parity now verified",
+    "Initial economic harness import required an SDK transport stub for the pure parser; resolved before any database calls/cohort creation. No product change"
+  ],
+  "limitations": [
+    "Economic RPCs ran as authenticated synthetic owners via verified psql; no new hosted Auth/browser session lifecycle proof",
+    "Product-owner visual acceptance remains"
+  ],
+  "reusedApprovedChecks": true,
+  "newEconomicRegressionOutsideScopedStaging": false,
+  "newDeployment": false,
+  "productChanged": false,
+  "productionAction": false,
+  "controlCenterChanged": false,
+  "realCustomerRowsReadOrChanged": false
+}
