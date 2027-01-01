@@ -1,0 +1,110 @@
+{
+  "status": "PASS_PRODUCTION_TECHNICAL_OWNER_ACCEPTANCE_PENDING",
+  "at": "2027-01-01T22:09:40.316Z",
+  "approvedStaging": "34137b4ec5d07d2471d263435679ef588774cd3b",
+  "productionCommit": "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+  "productReference": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+  "productTestControlBytesIdenticalToAcceptedStaging": true,
+  "productionWorkflowsPreserved": true,
+  "migration": "20270101180000_kan161_invoice_year_end_guards.sql",
+  "migrationVersion": "20270101180000",
+  "migrationSha256": "bc101c8f61dc7d6321899d0b9d579a9fc421cc98c6b6f39ba3e01d2a7812d24f",
+  "supabase": "wbaxmuvudpnkvuliicuy",
+  "ledger": [
+    100,
+    101
+  ],
+  "repositoryMigrations": 102,
+  "acceptedMissingVersions": [
+    "20261012123000",
+    "20261012153000"
+  ],
+  "acceptedProductionHistoryMarker": "20261205142326",
+  "deployment": {
+    "id": "dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu",
+    "url": "sololedger-6zgi73x9l-sololedger1.vercel.app",
+    "state": "READY",
+    "target": "production",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "source": "git",
+    "gitSource": {
+      "ref": "main",
+      "repoId": 1244768485,
+      "sha": "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+      "type": "github",
+      "prId": null
+    },
+    "environment": "production"
+  },
+  "productionUrl": "https://sololedger.vercel.app/",
+  "productionAliases": [
+    "sololedger.vercel.app",
+    "sololedger-sololedger1.vercel.app",
+    "sololedger-git-main-sololedger1.vercel.app"
+  ],
+  "allOtherAliasesUnchanged": true,
+  "stagingDeployment": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+  "stagingGitUnchanged": "34137b4ec5d07d2471d263435679ef588774cd3b",
+  "oldHistoryAndIntegrityLocksPreserved": true,
+  "metadataDependenciesUnchanged": true,
+  "publicSmoke": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "writesDenied": true,
+    "otherHostsDenied": true,
+    "noFormSubmissions": true
+  },
+  "acceptedEconomicEvidence": "REUSED_LOCAL_AND_STAGING_PASS",
+  "newEconomicRegression": false,
+  "syntheticBookings": false,
+  "realCustomerChanges": false,
+  "controlCenterChanges": false,
+  "newImplementation": false,
+  "fullRegression": false,
+  "normalBrowserFinalAcceptanceAllowed": true,
+  "jira": "KEEP_IN_PROGRESS_UNTIL_OWNER_PRODUCTION_ACCEPTANCE",
+  "evidence": [
+    {
+      "path": "production-evidence/release.json",
+      "sha256": "4ad39c0b362735ab0ba833b90ad01bbfe3ee8229ad98c907f2f4c91ac8bab532"
+    },
+    {
+      "path": "production-evidence/publication-conditions.json",
+      "sha256": "ebde18d8a5311c8e9c7db70984621062f45372536bb51f8e56fcb8908cc054cf"
+    },
+    {
+      "path": "production-evidence/database-before.json",
+      "sha256": "4c7e06c2e2948b30d4a2741a2d2257183efc0b3623ae74968a960b0be5b37bdc"
+    },
+    {
+      "path": "production-evidence/cli-plan.json",
+      "sha256": "24c45f09169ff64550e39249d47e126e169d6561d68b6674d92955ca72692f79"
+    },
+    {
+      "path": "production-evidence/cli-install.json",
+      "sha256": "04c27a8f467b9ceca90904c5bbcee2d8ca820ddd4749ba8582aec21bedeeb452"
+    },
+    {
+      "path": "production-evidence/vercel-before.json",
+      "sha256": "8b9378d71f3681f4f7b759c040f074ceb70a0f2037b5103ea4689bf4e2df3c10"
+    },
+    {
+      "path": "production-evidence/push.json",
+      "sha256": "6f2aa0ecbfcddad278ca177581490735d79ac48112df72bc1328f71917afa4c6"
+    },
+    {
+      "path": "production-evidence/deployment-verified.json",
+      "sha256": "398991472e0dcd8c9a59ae80d3b0c630bb4b1a56a388f8fb620b66278a2c0e6e"
+    },
+    {
+      "path": "production-evidence/smoke-results.json",
+      "sha256": "9f65ed1427498722389e92f1b694f65ef481b490d98ad0683820f97e5d33d697"
+    },
+    {
+      "path": "production-evidence/database-final.json",
+      "sha256": "d25eefeeda499375693f305a33c87a01040137fa9623d7819acf7be37ee22777"
+    }
+  ]
+}

@@ -1,20 +1,22 @@
-# Pågående – KAN-161: Staging tekniskt PASS, acceptans återstår
+# Pågående – KAN-161: Production tekniskt PASS, slutacceptans återstår
 
-Staging publicerat på exakt klient 34137b4ec5d07d2471d263435679ef588774cd3b,
-READY dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu. Fast Staging-alias verifierat/korrigerat.
-Supabase Staging fzxqiqenqjzhlyxxpvhg: migration 20270101180000 installerad och verifierad.
-Alla 13 funktioner/ACL och äldre historik bevarade. Tre ekonomiska ROLLBACK-prov
-med noll testrester och tre skrivfria röktester PASS. Giltiga lokala prov återanvänds.
-[Staging-kvitto, länk och acceptanssteg](docs/reviews/KAN-161/STAGING.md).
+Production/main 8e121957da248bf3e74a5ddc91cdef865db5d4e8, READY
+dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu, https://sololedger.vercel.app/.
+Godkänt Staging-innehåll 34137b4 och migration 20270101180000 är publicerade.
+Alla 13 funktioner/registrerad SQL verifierade; äldre historik, rättigheter och
+övriga public-funktioner/policies bevarade. Tre skrivfria röktester PASS.
+Ingen ny ekonomisk regression eller syntetisk bokning i Production. Lokala/Staging-PASS återanvänds.
+[Aktuellt kvitto och normal slutacceptans](docs/reviews/KAN-161/PRODUCTION.md).
+Produktägaren kan nu öppna appen som vanligt; privat session krävs inte för acceptansen.
+KAN-161 ska kvarstå In Progress tills produktägaren godkänt Production; ingen Jira-mutation gjord.
+Staging/main har samma accepterade produktinnehåll med bevarad workflowseparation.
 Permanent produktreferens b389bdd, 453 skyddade filer/102 repomigrationer; register tomt.
-Appstängning bekräftades före SQL; produktägaren kan nu öppna Staging i ny privat session.
-Aktiv lokal branch codex/KAN-161-invoice-year-end; lokal staging pekar på publicerad kandidat.
-Production/main 3e009223bc3584b3aa20da4cd089fe7aaf0b08fc och dess alias är oförändrade.
-Jira kvar In Progress; ingen ny Jira-mutation. Kunduppgifter och Kontrollcenter orörda.
-Inga worktrees skapade/raderade; äldre ospårat/ignorerat material och syntetiska kohorter bevaras.
-Produktmål/prioriteringar enligt AGENTS.md gäller. Nästa: produktägarens Staging-acceptans
-eller avvikelse i samma chatt. Production kräver separat exakt GO; inget sådant är givet.
-Föregående godkända Production-leverans nedan är fortfarande aktuell.
+Aktiv lokal branch codex/KAN-161-invoice-year-end; lokal main/staging pekar på sina publicerade kandidater.
+Kunduppgifter och Kontrollcenter orörda. Äldre ospårat/ignorerat material, lokala syntetiska kohorter
+samt worktrees bevaras. Produktmål/prioriteringar enligt AGENTS.md gäller.
+Nästa kontrollpunkt i samma chatt: produktägarens Production PASS eller konkret avvikelse.
+Ingen ny implementation, testning, historisk rättelse eller verkligt momsavslut/årslås startas.
+Föregående avslutade leverans nedan bevaras som historik tills KAN-161 slutgodkänts.
 
 # SoloLedger Project State
 
