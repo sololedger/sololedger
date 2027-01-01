@@ -1,0 +1,66 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "migration": "supabase/migrations/20270101180000_kan161_invoice_year_end_guards.sql",
+  "version": "20270101180000",
+  "sha256": "bc101c8f61dc7d6321899d0b9d579a9fc421cc98c6b6f39ba3e01d2a7812d24f",
+  "functions": 13,
+  "topLevelStatements": 26,
+  "statementKinds": [
+    "DO preimage check",
+    "CREATE OR REPLACE FUNCTION"
+  ],
+  "topLevelDataChanges": false,
+  "newTables": false,
+  "grantChanges": false,
+  "rpcSignaturesChanged": false,
+  "reviewContractChanged": false,
+  "cli": {
+    "version": "2.120.0",
+    "binary": "C:/Users/Familjedator/AppData/Local/npm-cache/_npx/0e23c24576954b26/node_modules/@supabase/cli-windows-x64/bin/supabase.exe",
+    "versionRechecked": true,
+    "atomicityEvidence": "coverage/kan159-staging/cli-file.go:121-186",
+    "singlePgconnBatchIncludesMigrationLedger": true,
+    "noPipelineIncompatibleStatements": true,
+    "noExplicitTransactionControl": true,
+    "priorSuccessfulExecution": "docs/reviews/KAN-159-160/STAGING.md",
+    "upgradePlanned": false
+  },
+  "staging": {
+    "supabase": "fzxqiqenqjzhlyxxpvhg",
+    "branch": "staging",
+    "base": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+    "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "alias": "sololedger-git-staging-sololedger1.vercel.app",
+    "preserveAcceptedHistoryMarker": "20261205074651"
+  },
+  "productionMain": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+  "preflightAtApprovedPublication": [
+    "Recheck exact Git refs and quiet app",
+    "Read-only target identity, ledger, 13 preimages and ACL",
+    "Official CLI dry-run exactly one new migration, zero roles/seeds; preserve accepted Staging marker without repair",
+    "Recheck before apply; atomic db push via verified pooler/PGPASSFILE; no credential reads"
+  ],
+  "syntheticStagingVerificationAfterSeparateGo": {
+    "scope": "Three new isolated synthetic users/cohorts, ROLLBACK only; no real user data and no committed fixtures",
+    "cases": [
+      "2026 payment cannot be undone into 2027; journal unchanged",
+      "Unpaid invoice blocks final VAT close; receivable 1250/revenue 1000/VAT 250 then close and January bank/1510 settlement without new revenue/VAT",
+      "Cross-year invoice/advance 7500 rejected; no journal"
+    ],
+    "also": [
+      "idempotent replay",
+      "foreign-owner denial",
+      "exact function bodies/ACL and stored migration SQL",
+      "zero synthetic residual rows"
+    ],
+    "reuse": [
+      "local actual year lock and IB proof",
+      "all accepted local economic/browser evidence",
+      "KAN-159/160 unchanged VAT arithmetic evidence"
+    ]
+  },
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}

@@ -1,16 +1,16 @@
-# Pågående – KAN-161: lokal V3-verifiering klar
+# Pågående – KAN-161: permanent referens klar
 
-Produktcheckpoint b389bdd03d48516ac117f5b64995ca0fa8adb564 på
-codex/KAN-161-invoice-year-end är oförändrad. Projektledaren har accepterat lokal
-implementation och ekonomisk verifiering inom rapporterad omfattning.
-V3-grind, KAN-141-klientprov och NE-prov PASS. Kandidaten är återkallad och registret
-återställt exakt tomt. Permanent referens endast föreslagen, inte aktiverad.
-[Aktuellt kvitto, referensförslag och visuell acceptans](docs/reviews/KAN-161/V3-AND-REFERENCE.md).
-Jira kvar In Progress; ingen ny Jira-mutation. Inga nya ekonomiska prov eller DB-skrivningar.
-Ingen hosted migration, push eller deployment; kunduppgifter och Kontrollcenter orörda.
-Befintliga lokala syntetiska kohorter, äldre ospårat/ignorerat material och worktrees bevaras.
-Nästa kontrollpunkt i samma chatt: visuell acceptans och separat exakt referensbeslut.
-Produktmål och prioriteringar enligt AGENTS.md gäller; föregående godkända leverans nedan.
+Visuell acceptans, V3 och exakt permanent referensövergång godkända och genomförda.
+Produktreferens b389bdd03d48516ac117f5b64995ca0fa8adb564, 453 skyddade filer/102 migrationer.
+Ordinarie grind/självtest och V2/V3-prov PASS; historiska migrationslås bevarade,
+kandidatregister exakt tomt. Ingen produktlogik eller ekonomiska prov ändrades/kördes om.
+[Aktuellt kvitto och Staging-plan](docs/reviews/KAN-161/REFERENCE-AND-STAGING.md).
+Aktiv branch codex/KAN-161-invoice-year-end; separat lokal Staging-kandidat förbereds.
+Jira kvar In Progress; ingen ny Jira-mutation. Ingen hosted migration, push eller deployment.
+Kunduppgifter och Kontrollcenter orörda. Befintliga syntetiska kohorter, äldre ospårat/
+ignorerat material och worktrees bevaras. Produktmål/prioriteringar enligt AGENTS.md gäller.
+Nästa kontrollpunkt i samma chatt: separat exakt Staging-GO; appen kan hållas stängd.
+Föregående godkända driftleverans nedan är fortfarande aktuell.
 
 # SoloLedger Project State
 
