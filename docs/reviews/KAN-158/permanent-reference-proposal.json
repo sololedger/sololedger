@@ -1,0 +1,122 @@
+{
+  "status": "PROPOSED_NOT_ACTIVE",
+  "issue": "KAN-158",
+  "productCommit": "60c997a872d25edf352397faad9b77c45a10c024",
+  "productTree": "60746206e372e0e7d776e8c0680b8087824888ad",
+  "manifestSha256": "a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a",
+  "protectedFiles": 449,
+  "migrations": 100,
+  "previous": {
+    "revision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+    "tree": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+    "manifestSha256": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+    "protectedFiles": 448,
+    "migrations": 99
+  },
+  "acceptedV3ManifestSha256": "50f75b8ebd0baa8eb1c91f570c4b91349eedf8c5ba8895f6fca6c2bf6077c3a1",
+  "productChanges": [
+    {
+      "path": "src/components/FixedAssetsPanel.tsx",
+      "sha256": "e7ef9812b35da5f1b578085182f1eeae9efac7232946679424eace1572cf5909"
+    },
+    {
+      "path": "src/lib/fixedAssets.ts",
+      "sha256": "1c8858ec3c1c7e3ac57871e25969df018d3b36c9446db05c2c12bd627e4c63b5"
+    },
+    {
+      "path": "supabase/migrations/20270101103000_kan158_fixed_asset_rules_2027.sql",
+      "sha256": "ef3d882c199738084629873439d7751198a344435cfe58d9c0241d6397b88a95"
+    }
+  ],
+  "oldProtectedPathsPreserved": 448,
+  "oldMigrationsPreserved": 99,
+  "pinChanges": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "beforeSha256": "775c77bb255a2b9877bfa25d6c00b612545c34094b024ec1e7dc6933ea52d114",
+      "afterSha256": "99f18a4c483f3f56112ab7781ad2a17b86b051eb6e5bbbf05b7815ad032e2743",
+      "replacements": [
+        {
+          "before": "productionRevision='2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef'",
+          "after": "productionRevision='60c997a872d25edf352397faad9b77c45a10c024'",
+          "count": 1
+        },
+        {
+          "before": "productionTree='fda59ad500f1bd76a88e95577e13c37ec2303a25'",
+          "after": "productionTree='60746206e372e0e7d776e8c0680b8087824888ad'",
+          "count": 1
+        },
+        {
+          "before": "manifestHash='7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3'",
+          "after": "manifestHash='a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a'",
+          "count": 1
+        },
+        {
+          "before": "protectedFileCount=448",
+          "after": "protectedFileCount=449",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "beforeSha256": "7c28467b1aa6497431cbee839912ce75fe5f71395ceb7200ba720aac6a606851",
+      "afterSha256": "a22a0761dab163f8177211ce37dbcfdebcb24b552e4bd228aa577b184a43c661",
+      "replacements": [
+        {
+          "before": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+          "after": "a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a",
+          "count": 2
+        },
+        {
+          "before": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+          "after": "60746206e372e0e7d776e8c0680b8087824888ad",
+          "count": 1
+        },
+        {
+          "before": "const protectedFileCount=448",
+          "after": "const protectedFileCount=449",
+          "count": 1
+        },
+        {
+          "before": "assert.equal(original.baselineFiles.size,448)",
+          "after": "assert.equal(original.baselineFiles.size,449)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "beforeSha256": "9f5ed9cf93171609ade899fc4de707f5d08ac2ae9eb976e9f9bf1e994924510f",
+      "afterSha256": "a30e4087b970cbda566be5c1bdc7f9a2532725b46b8e64adf84bcd27533a766e",
+      "replacements": [
+        {
+          "before": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+          "after": "a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "documentationChange": {
+    "path": "docs/PRODUCT-INTEGRITY.md",
+    "operation": "prepend",
+    "beforeSha256": "2b5473a9445ce96df6b63f9c7f88f623ad8e90274edf1180a65a511b932e28a5",
+    "afterSha256": "c1082cee7006aeb4b937fa2e95a32f0a362af3dcd77fb207531aa861578f6fb9",
+    "prepend": "# Aktuell permanent integritetsreferens – KAN-158\n\nEfter separat exakt referens-GO: produktreferens `60c997a872d25edf352397faad9b77c45a10c024`, träd `60746206e372e0e7d776e8c0680b8087824888ad`, manifest `a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a`, **449 skyddade filer och 100 aktiva migrationer**. Lokal implementation/verifiering är accepterad med PASS inom rapporterad omfattning. V3-grinden har passerat för exakt kandidat `50f75b8ebd0baa8eb1c91f570c4b91349eedf8c5ba8895f6fca6c2bf6077c3a1`; kandidaten är återkallad och registret exakt tomt. Endast två produktfiler och en ny regelmigration skiljer från föregående referens. Alla 448 tidigare skyddade sökvägar, 99 historiska migrationer och KAN-122/124/145 bevaras. Enbart fasta kontroll-/testvärden uppdateras enligt [exakt övergångsförslag](reviews/KAN-158/permanent-reference-proposal.json). Referens-/låsprov verifieras efter godkänd övergång; inga nya ekonomiska regressioner ingår. Ingen hosted migration, push eller deployment följer av referensövergången.\n\nFöljande tidigare fasta referenser och kandidatunderlag är historik.\n\n"
+  },
+  "verificationAfterSeparateGo": [
+    "Verify exact product commit/tree/manifest and 449 paths / 100 migration order before any pin edit",
+    "Apply only the exact proposed fixed pin and documentation changes",
+    "Run positive ordinary reference/self-test and targeted negative KAN-122/124/145 and missing/changed/unknown-path checks",
+    "Run only integrity mechanism checks affected by pin changes (logical/physical V2/V3), reusing other accepted evidence",
+    "Verify historical candidate rejection and exactly empty registry",
+    "Save local evidence/checkpoint; no hosted migration/push/deployment"
+  ],
+  "economicRegression": "REUSE_ACCEPTED_PASS",
+  "registry": "MUST_REMAIN_EMPTY",
+  "permanentActivationAuthorized": false,
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}

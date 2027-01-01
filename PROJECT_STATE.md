@@ -1,23 +1,19 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-158 lokal rättning klar för granskning
+## Aktuellt – KAN-158 permanent referens PASS, Staging förbereds
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt.
-KAN-158 är In Progress enligt beställd Jira-övergång. Arbetsbranch
-`codex/KAN-158-inventory-rules-2027`, utgångspunkt `f3b0f931baee055a1be8855367ef8e80bd9248a5`.
-Lokal årsregel 2027 och begriplig saknad-regeltext är implementerade; riktade
-ekonomiska databas-/browserprov, TypeScript och riktad lint passerar inom
-rapporterad omfattning. [Resultat, officiella källor och begränsningar](docs/reviews/KAN-158/README.md).
+Lokal implementation vid `60c997a` är accepterad. Exakt godkänd permanent
+referensövergång är genomförd: 449 skyddade filer och 100 migrationer,
+alla äldre migrationsbytes och KAN-122/124/145 bevarade. Registret är tomt.
+[Referens-/låsprov](docs/reviews/KAN-158/permanent-reference-result.json).
 
-Ingen hosted migration, push, deployment, Kontrollcenterändring eller ändring
-av verkliga kunduppgifter. Lokal 9C-testdata återställd. Permanent referens
-och integritetsregister är orörda; exakt V3-förslag finns i
-`docs/reviews/KAN-158/candidate-manifest.json`, SHA-256
-`50f75b8ebd0baa8eb1c91f570c4b91349eedf8c5ba8895f6fca6c2bf6077c3a1`.
-Förberedelsekontrollen passerar; verkliga grinden nekar utan godkännande.
-Lokal checkpoint redovisas i slutrapport. Fortsätt i **samma chatt**
-vid integritetskontrollpunkten enligt KAN-158-underlaget. Driftläget nedan
-återanvänds; 2027-rättningen är ännu inte installerad där.
+Projektledarens samlade villkorade Staging-GO omfattar exakt slutcheckpoint,
+endast migration `20270101103000_kan158_fixed_asset_rules_2027.sql`,
+staging-publicering och avgränsade syntetiska prov. Staging-identitet/TLS/
+sessionskontinuitet är skrivfritt verifierade; ingen hosted migration eller
+push har ännu utförts. Production och Kontrollcenter är orörda.
+Fortsätt i **samma chatt** från aktuell verifierad kontrollpunkt.
 
 ## Aktuellt – KAN-157 slutgodkänd audit
 

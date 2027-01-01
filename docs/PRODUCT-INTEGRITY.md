@@ -1,3 +1,9 @@
+# Aktuell permanent integritetsreferens – KAN-158
+
+Efter separat exakt referens-GO: produktreferens `60c997a872d25edf352397faad9b77c45a10c024`, träd `60746206e372e0e7d776e8c0680b8087824888ad`, manifest `a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a`, **449 skyddade filer och 100 aktiva migrationer**. Lokal implementation/verifiering är accepterad med PASS inom rapporterad omfattning. V3-grinden har passerat för exakt kandidat `50f75b8ebd0baa8eb1c91f570c4b91349eedf8c5ba8895f6fca6c2bf6077c3a1`; kandidaten är återkallad och registret exakt tomt. Endast två produktfiler och en ny regelmigration skiljer från föregående referens. Alla 448 tidigare skyddade sökvägar, 99 historiska migrationer och KAN-122/124/145 bevaras. Enbart fasta kontroll-/testvärden uppdateras enligt [exakt övergångsförslag](reviews/KAN-158/permanent-reference-proposal.json). Referens-/låsprov verifieras efter godkänd övergång; inga nya ekonomiska regressioner ingår. Ingen hosted migration, push eller deployment följer av referensövergången.
+
+Följande tidigare fasta referenser och kandidatunderlag är historik.
+
 # Aktuell permanent integritetsreferens – KAN-155
 
 Projektledaren har uttryckligen godkänt permanent referensövergång enligt punkt 7 för accepterade produktbytes från `2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef`, med utgångspunkt `73caea68ad06322c571a50a68c32c81e7df4e0bf`. Ingen tillfällig kandidataktivering ingår. Produktägarens lokala acceptans är 6/6 PASS; tidigare giltiga funktionella verifieringar återanvänds.
