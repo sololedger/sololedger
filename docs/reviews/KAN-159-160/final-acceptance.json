@@ -1,0 +1,63 @@
+{
+  "issues": [
+    "KAN-159",
+    "KAN-160"
+  ],
+  "status": "FINAL_APPROVED_PASS_CLOSED",
+  "source": "Projektledarens uttryckliga slutgodkännande i denna chatt",
+  "leaderApproval": "Båda ärendena och samtliga sex auditfynd PASS inom verifierad omfattning",
+  "productOwnerPracticalProductionAcceptance": "APPROVED",
+  "ownerObservation": "Jessikas momsrapport 2026 visar förväntade belopp, korrekt momsperiod och korrekt presentation av deklarationens hela kronor",
+  "findings": [
+    "157-06",
+    "157-10",
+    "157-11",
+    "157-12",
+    "157-13",
+    "157-14"
+  ],
+  "approvedProductCommit": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+  "productionCommit": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+  "productionDeployment": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx",
+  "stagingDeployment": "dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK",
+  "migration": "20270101130000_kan159_vat_closing_rounding.sql",
+  "permanentProductReference": "faddc5b23997cec968a7fbb4192442934cbc5939",
+  "protectedFiles": 452,
+  "repositoryMigrations": 101,
+  "checkpointBeforeCloseout": "17396fb",
+  "jira": [
+    {
+      "key": "KAN-159",
+      "issueId": "11271",
+      "status": "Done",
+      "resolution": "Done",
+      "transitionId": "41",
+      "commentId": "11813",
+      "updated": "2027-01-01T18:53:06.869+0100"
+    },
+    {
+      "key": "KAN-160",
+      "issueId": "11272",
+      "status": "Done",
+      "resolution": "Done",
+      "transitionId": "41",
+      "commentId": "11814",
+      "updated": "2027-01-01T18:53:08.832+0100"
+    }
+  ],
+  "acceptedLimitations": [
+    "Äldre öresavslut utan dokumenterad avrundning kräver separat historikgranskning",
+    "NE-granskning av konto 3740 bevaras inför slutlig bokslutsverifiering"
+  ],
+  "realVatClosingAuthorized": false,
+  "realYearLockAuthorized": false,
+  "priorEvidenceReused": true,
+  "newImplementation": false,
+  "newTestsRun": false,
+  "newDatabaseOrDeploymentChecks": false,
+  "push": false,
+  "migrationExecutedDuringCloseout": false,
+  "deployment": false,
+  "customerDataChanged": false,
+  "kontrollcenterChanged": false
+}

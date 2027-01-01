@@ -1,5 +1,18 @@
 # KAN-159/160 – Production publicerat, tekniskt PASS
 
+## Slutgodkänt och avslutat
+
+Projektledaren och produktägaren har slutgodkänt båda ärendena och samtliga
+sex auditfynd med **PASS inom verifierad omfattning**. Jessikas momsrapport
+för 2026 visar förväntade belopp, korrekt momsperiod och korrekt presentation
+av deklarationens hela kronor. Jira är verifierat Done / resolution Done:
+KAN-159 slutkommentar 11813, KAN-160 slutkommentar 11814.
+[Slutacceptans](final-acceptance.json). Äldre öresavslut och NE-granskning av
+konto 3740 följs upp inför slutlig bokslutsverifiering. **Inget GO för verkligt
+momsavslut eller årslåsning.** Ingen ny implementation, testkörning eller
+publicering gjordes vid avslutet. Nedanstående verifieringshistorik bevaras.
+
+
 Projektledarens exakta Production-GO genomfört: SQL först, därefter ordinarie
 Git-utlöst Production-bygge, med appen stängd enligt produktägaren.
 Staging är slutgodkänt; förnyad inloggning fungerar normalt enligt produktägaren.
@@ -38,9 +51,8 @@ Staging är slutgodkänt; förnyad inloggning fungerar normalt enligt produktäg
 · [Verifieringsbevis](production-evidence/). Körharness/loggar bevarade i
 `coverage/kan159-production/`. Kör inte migration/push på nytt.
 
-Nästa steg: öppna en ny privat session vid Production-adressen, logga in och
-kontrollera att bokföringssidan, momsrapporten och Säkert uttag visas normalt.
-Ingen ny bokning behövs för slutacceptansen. Bekräfta i **samma chatt**.
+Produktägarens praktiska Production-slutacceptans är godkänd. Ingen ytterligare
+bokning, testkörning eller publicering ingår i avslutet.
 Accepterade begränsningar om äldre öresavslut och NE-granskning av konto 3740
 kvarstår inför slutlig bokslutsverifiering. Äldre sessioner är inte generellt
 serverblockerade; publiceringen bygger på godkänd ensam användare/stängd app.

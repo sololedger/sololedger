@@ -1,5 +1,18 @@
 # KAN-159 / KAN-160 – gemensamt lokalt arbetsunderlag
 
+## Slutgodkänt och avslutat
+
+Projektledaren och produktägaren har slutgodkänt båda ärendena och samtliga
+sex auditfynd med **PASS inom verifierad omfattning**. Jessikas momsrapport
+för 2026 visar förväntade belopp, korrekt momsperiod och korrekt presentation
+av deklarationens hela kronor. Jira är verifierat Done / resolution Done:
+KAN-159 slutkommentar 11813, KAN-160 slutkommentar 11814.
+[Slutacceptans](final-acceptance.json). Äldre öresavslut och NE-granskning av
+konto 3740 följs upp inför slutlig bokslutsverifiering. **Inget GO för verkligt
+momsavslut eller årslåsning.** Ingen ny implementation, testkörning eller
+publicering gjordes vid avslutet. Nedanstående verifieringshistorik bevaras.
+
+
 Utgångspunkt 07b0051, branch codex/KAN-159-vat-rounding. Produktmål och
 prioriteringar enligt AGENTS.md gäller: korrekt, begripligt och spårbart för
 Jessikas enskilda firma. KAN-158 är avslutat; dess verifieringar upprepas inte.
