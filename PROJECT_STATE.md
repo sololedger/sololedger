@@ -1,13 +1,15 @@
-# Pågående – KAN-161 kundfakturor och årsskifte
+# Pågående – KAN-161: lokal V3-verifiering klar
 
-Lokal implementation och riktad verifiering klar på codex/KAN-161-invoice-year-end,
-utgångspunkt f7c10c5. Jira In Progress. Lokal checkpoint redovisas vid leverans.
-[Arbetsrapport, bevis, begränsningar och återupptagning](docs/reviews/KAN-161/README.md).
-Exakt integritetskandidat ännu inte godkänd/aktiverad; ingen permanent referensändring.
-Ingen hosted migration, push eller deployment. Kontrollcenter och kunduppgifter orörda.
-Två nya bevarade lokala syntetiska kohorter används för årslåsprov i separat transaktion;
-kandidat-DDL är alltid återställd. Övrigt äldre ospårat/ignorerat material bevaras.
-Nästa kontrollpunkt: exakt kandidatbeslut och kvarvarande grindade prov i samma chatt.
+Produktcheckpoint b389bdd03d48516ac117f5b64995ca0fa8adb564 på
+codex/KAN-161-invoice-year-end är oförändrad. Projektledaren har accepterat lokal
+implementation och ekonomisk verifiering inom rapporterad omfattning.
+V3-grind, KAN-141-klientprov och NE-prov PASS. Kandidaten är återkallad och registret
+återställt exakt tomt. Permanent referens endast föreslagen, inte aktiverad.
+[Aktuellt kvitto, referensförslag och visuell acceptans](docs/reviews/KAN-161/V3-AND-REFERENCE.md).
+Jira kvar In Progress; ingen ny Jira-mutation. Inga nya ekonomiska prov eller DB-skrivningar.
+Ingen hosted migration, push eller deployment; kunduppgifter och Kontrollcenter orörda.
+Befintliga lokala syntetiska kohorter, äldre ospårat/ignorerat material och worktrees bevaras.
+Nästa kontrollpunkt i samma chatt: visuell acceptans och separat exakt referensbeslut.
 Produktmål och prioriteringar enligt AGENTS.md gäller; föregående godkända leverans nedan.
 
 # SoloLedger Project State

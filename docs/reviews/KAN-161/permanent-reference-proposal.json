@@ -1,0 +1,112 @@
+{
+  "status": "PROPOSED_NOT_ACTIVE",
+  "issue": "KAN-161",
+  "productCommit": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+  "productTree": "b8fa9ec29755a15260b9d8fbd140a3a4e9c17377",
+  "manifestSha256": "c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6",
+  "protectedFiles": 453,
+  "migrations": 102,
+  "previous": {
+    "revision": "faddc5b23997cec968a7fbb4192442934cbc5939",
+    "tree": "241d760c538fedfe11707f860d6415e120e0da70",
+    "manifestSha256": "9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8",
+    "protectedFiles": 452,
+    "migrations": 101
+  },
+  "priorV3ManifestSha256": "bceee057be3d6b17c54ce44e9715b37f00e0aea8c9e049f67507cddd3964f316",
+  "priorV3ManifestChanged": false,
+  "v3Gate": "PASS_ACTIVATE_VERIFY_REVOKE_DENY",
+  "oldProtectedPathsPreserved": 452,
+  "oldMigrationsPreserved": 101,
+  "workingByteNormalizations": [],
+  "pinChanges": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "beforeSha256": "84f4ae4554f60053c380396ac9de0252228cab559d4dd3af0e20e857bec137fd",
+      "afterSha256": "07cb7806bc4443164b1575b3cf7b6910306a423058e6db1e3910430ee331db05",
+      "replacements": [
+        {
+          "before": "productionRevision='faddc5b23997cec968a7fbb4192442934cbc5939'",
+          "after": "productionRevision='b389bdd03d48516ac117f5b64995ca0fa8adb564'",
+          "count": 1
+        },
+        {
+          "before": "productionTree='241d760c538fedfe11707f860d6415e120e0da70'",
+          "after": "productionTree='b8fa9ec29755a15260b9d8fbd140a3a4e9c17377'",
+          "count": 1
+        },
+        {
+          "before": "manifestHash='9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8'",
+          "after": "manifestHash='c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6'",
+          "count": 1
+        },
+        {
+          "before": "protectedFileCount=452",
+          "after": "protectedFileCount=453",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "beforeSha256": "aaceed45674a32ea47a7b499bc43420e75e48cf05f8493dc2dae939e174158a6",
+      "afterSha256": "5677df54ff7925e10eb730c4d9b8b58de29c8c9a2a2c33b2f9446e0f4ebef30f",
+      "replacements": [
+        {
+          "before": "9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8",
+          "after": "c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6",
+          "count": 2
+        },
+        {
+          "before": "241d760c538fedfe11707f860d6415e120e0da70",
+          "after": "b8fa9ec29755a15260b9d8fbd140a3a4e9c17377",
+          "count": 1
+        },
+        {
+          "before": "const protectedFileCount=452",
+          "after": "const protectedFileCount=453",
+          "count": 1
+        },
+        {
+          "before": "assert.equal(original.baselineFiles.size,452)",
+          "after": "assert.equal(original.baselineFiles.size,453)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "beforeSha256": "9a42987ccd3bcee3ca27c4ee886344edfc2225fcc4380177965a85685208479f",
+      "afterSha256": "d04ac5448c06ea9554c82fed54917b0d8bdbfbf551aa5d964c0f2d98cbab3465",
+      "replacements": [
+        {
+          "before": "9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8",
+          "after": "c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "documentationChange": {
+    "path": "docs/PRODUCT-INTEGRITY.md",
+    "operation": "prepend_after_separate_reference_go",
+    "beforeSha256": "25eb9a5f006d634ec54ea6207fd3d80de1303b74ab498a3bfc99977c8c279e94",
+    "afterSha256": "4aef72e1891af0d42777c2e0398d0e76a96133fea1adb8af3a89ce9c0ad96e91",
+    "prepend": "# Aktuell permanent integritetsreferens – KAN-161\n\nEfter separat exakt referens-GO: produktreferens `b389bdd03d48516ac117f5b64995ca0fa8adb564`, träd `b8fa9ec29755a15260b9d8fbd140a3a4e9c17377`, manifest `c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6`, **453 skyddade filer och 102 aktiva migrationer**. Lokal implementation och riktad ekonomisk verifiering är accepterade inom rapporterad omfattning; V3-grinden, KAN-141 och NE-prov PASS. Kandidaten är återkallad och registret exakt tomt. Samtliga 452 tidigare skyddade sökvägar, 101 historiska migrationer och KAN-122/124/145 bevaras. Enbart fasta kontroll-/testpinnar uppdateras; ingen produktlogik eller journalhistorik ändras i referensövergången. Konservativa spärrar för ej stödda kundfakturaflöden accepteras för dagens användning; full hantering av legitima förskott och andra giltiga årsskiftesflöden är framtida produktförbättring inför eventuell kommersiell lansering. Ingen hosted migration, push eller deployment följer av referensövergången.\n\nTidigare fasta referenser och kandidatunderlag är historik.\n\n"
+  },
+  "prerequisites": [
+    "Separate explicit GO for this exact reference proposal",
+    "Product-owner visual acceptance remains pending"
+  ],
+  "verificationAfterSeparateGo": [
+    "Verify exact commit/tree/manifest and preserved migrations",
+    "Apply only the listed fixed pins and documentation; no product logic changes",
+    "Run affected positive/negative reference and KAN-122/124/145 checks",
+    "Verify empty registry and rejection of historical candidate approvals; reuse accepted economic evidence"
+  ],
+  "economicRegression": "REUSE_ACCEPTED_PASS",
+  "activationAuthorized": false,
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}
