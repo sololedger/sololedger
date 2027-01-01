@@ -1,66 +1,44 @@
-# Pågående – KAN-161: Production tekniskt PASS, slutacceptans återstår
-
-Production/main 8e121957da248bf3e74a5ddc91cdef865db5d4e8, READY
-dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu, https://sololedger.vercel.app/.
-Godkänt Staging-innehåll 34137b4 och migration 20270101180000 är publicerade.
-Alla 13 funktioner/registrerad SQL verifierade; äldre historik, rättigheter och
-övriga public-funktioner/policies bevarade. Tre skrivfria röktester PASS.
-Ingen ny ekonomisk regression eller syntetisk bokning i Production. Lokala/Staging-PASS återanvänds.
-[Aktuellt kvitto och normal slutacceptans](docs/reviews/KAN-161/PRODUCTION.md).
-Produktägaren kan nu öppna appen som vanligt; privat session krävs inte för acceptansen.
-KAN-161 ska kvarstå In Progress tills produktägaren godkänt Production; ingen Jira-mutation gjord.
-Staging/main har samma accepterade produktinnehåll med bevarad workflowseparation.
-Permanent produktreferens b389bdd, 453 skyddade filer/102 repomigrationer; register tomt.
-Aktiv lokal branch codex/KAN-161-invoice-year-end; lokal main/staging pekar på sina publicerade kandidater.
-Kunduppgifter och Kontrollcenter orörda. Äldre ospårat/ignorerat material, lokala syntetiska kohorter
-samt worktrees bevaras. Produktmål/prioriteringar enligt AGENTS.md gäller.
-Nästa kontrollpunkt i samma chatt: produktägarens Production PASS eller konkret avvikelse.
-Ingen ny implementation, testning, historisk rättelse eller verkligt momsavslut/årslås startas.
-Föregående avslutade leverans nedan bevaras som historik tills KAN-161 slutgodkänts.
-
 # SoloLedger Project State
 
-## Aktuellt – KAN-159 och KAN-160 slutgodkända och avslutade
+## Aktuellt – KAN-161 slutgodkänt och avslutat
 
-Projektledaren och produktägaren har slutgodkänt Production och samtliga sex
-berörda auditfynd med PASS inom verifierad omfattning. Jessikas momsrapport
-2026 visar förväntade belopp, rätt momsperiod och korrekt presentation av
-hela kronor. Jira verifierat Done / resolution Done, slutkommentarer 11813
-(KAN-159) och 11814 (KAN-160).
-[Slutacceptans och exakta Jira-kvitton](docs/reviews/KAN-159-160/final-acceptance.json).
-[Komprimerad leveranshistorik](PROJECT_ARCHIVE.md#kan-159160--momshantering-och-avrundning-slutgodkända-2027-01-01).
+Projektledaren och produktägaren har slutgodkänt Production och samtliga tre
+berörda auditfynd 157-01–03 med **PASS inom verifierad och levererad omfattning**.
+Jira verifierat Done / resolution Done; slutkommentar 11815.
+[Slutacceptans och Jira-kvitto](docs/reviews/KAN-161/final-acceptance.json).
+[Komprimerad leveranshistorik](PROJECT_ARCHIVE.md#kan-161--kundfakturor-och-årsskifte-slutgodkända-2027-01-01).
 
-Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller:
-enkelt och tillförlitligt för Jessika, korrekt ekonomi, spårbarhet och isolering.
-KAN-156:s förenklade arbetsregler gäller fortsatt. Ingen ny uppgift startas
-av avslutet. KAN-157:s övriga auditfynd ligger kvar som separat uppföljning;
-KAN-158 är redan avslutat och dess prov har inte upprepats.
+Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller: enkelt,
+korrekt, spårbart och användbart för Jessika. KAN-156:s förenklade arbetsregler
+gäller. KAN-158/159/160 är avslutade; övriga auditfynd lämnas som separata uppdrag.
 
 ## Senast godkända leverans och referens
 
-- Production/main: **3e009223bc3584b3aa20da4cd089fe7aaf0b08fc**, READY
-  **dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx**, https://sololedger.vercel.app/.
-- Godkänt produktinnehåll/Staging: **ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a**,
-  READY **dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK**. Production har samma
-  produkt-/test-/kontrollbytes och bevarar sina två befintliga GitHub-workflows.
-- Exakt migration **20270101130000_kan159_vat_closing_rounding.sql** installerad
-  i båda miljöerna. [Publiceringsbevis](docs/reviews/KAN-159-160/PRODUCTION.md).
-- Permanent produktreferens **faddc5b23997cec968a7fbb4192442934cbc5939**,
-  manifest **9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8**,
-  452 skyddade filer och 101 repomigrationer. Historiska migrationslås och
-  exakt tomt kandidatregister enligt [godkänt kvitto](docs/reviews/KAN-159-160/permanent-reference-result.json).
+- Production/main: **8e121957da248bf3e74a5ddc91cdef865db5d4e8**, READY
+  **dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu**, https://sololedger.vercel.app/.
+- Godkänd Staging: **34137b4ec5d07d2471d263435679ef588774cd3b**, READY
+  **dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu**. Samma produkt-/test-/kontrollinnehåll
+  med Productions två befintliga GitHub-workflows bevarade.
+- Migration **20270101180000_kan161_invoice_year_end_guards.sql** installerad
+  och verifierad i båda miljöerna. [Publiceringsbevis](docs/reviews/KAN-161/PRODUCTION.md).
+- Permanent produktreferens **b389bdd03d48516ac117f5b64995ca0fa8adb564**,
+  manifest **c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6**,
+  453 skyddade filer och 102 repomigrationer; migrationslås bevarade och register
+  tomt enligt [godkänt kvitto](docs/reviews/KAN-161/permanent-reference-result.json).
 
-Befintliga lokala, Staging-, mobil- och Production-PASS återanvänds. Ingen ny
-implementation, testkörning, drift-/DB-kontroll, push eller deployment vid avslutet.
+Alla giltiga ekonomiska, integritets-, Staging-, Production- och acceptansbevis
+bevaras. Ingen ny implementation, testkörning, drift-/DB-kontroll, push eller
+deployment vid avslutet. KAN-159/160:s accepterade momshantering bevaras.
 
-## Bevarat inför verklig moms-/bokslutshantering
+## Bevarade begränsningar och framtida produktarbete
 
-Äldre öresavslut utan dokumenterad avrundning behöver separat historikgranskning.
-NE-granskning av konto 3740 kvarstår inför slutlig bokslutsverifiering.
-Begränsningarna är accepterade för leveransen. **Inget GO för verkligt momsavslut
-eller årslåsning**; dessa kräver separata beslut. Kunduppgifter och Kontrollcenter
-är orörda. Förnyad inloggning fungerar normalt enligt produktägaren; ingen
-KAN-159/160-regression har påvisats.
+Konservativ spärr för fakturaflöden över räkenskapsår accepteras tills vidare.
+Fullständig hantering av legitima kundförskott och övriga giltiga årsskiftesflöden
+blir separat framtida Jira-ärende som projektledaren skapar; inget nytt ärende
+eller arbete startas genom avslutet. Historiska rättelser kräver separat beslut.
+Äldre öresavslut och NE-granskning av konto 3740 kvarstår inför slutlig
+bokslutsverifiering. **Inget GO för verkligt momsavslut eller årslåsning.**
+Kunduppgifter och Kontrollcenter är orörda.
 
 ## Kvarstående gränser och separata behov
 
@@ -72,12 +50,13 @@ KAN-159/160-regression har påvisats.
 
 ## Lokal slutcheckpoint och nästa steg
 
-Aktiv checkout: C:/Users/Familjedator/Desktop/Sololedger-NY, branch
-codex/KAN-159-vat-rounding. Föregående dokumentcheckpoint 17396fb; lokal
-slutcheckpoint sparar endast slutacceptans, projektdokument och Jira-kvitton.
+Aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch
+codex/KAN-161-invoice-year-end. Föregående checkpoint e79bc12; lokal
+slutcheckpoint sparar endast slutacceptans, projektdokument och Jira-kvitto.
 Exakt slut-SHA redovisas i slutrapporten. Dokumentcheckpointen pushas inte.
-Äldre ospårat och ignorerat material bevaras; ingen worktree ändras eller tas bort.
-Verifieringsunderlagen i docs/reviews/KAN-159-160/ och coverage/ bevaras.
+Alla review-/coverage-bevis, äldre ospårat/ignorerat material och worktrees
+bevaras; ingen cleanup eller borttagning sker.
 
-Nästa steg är projektledarens val av nytt avgränsat uppdrag och samma eller ny
-chatt. Inget ytterligare implementations-, test- eller publiceringsarbete startas.
+Uppdraget är avslutat. Projektledaren väljer nästa avgränsade uppdrag samt
+samma eller ny chatt; valet inväntas. Ny chatt rekommenderas för nästa uppdrag.
+Ingen ny implementation, testning eller publicering startas.

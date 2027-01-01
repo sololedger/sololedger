@@ -741,7 +741,7 @@ Kandidat och testgränser: docs/reviews/KAN-112-LOCAL-IMPLEMENTATION-20261026.md
 
 KAN-112/KAN-113 publicerade i Production 2026-10-26: e992e4f, ledger64 och
 delete-user v17/verify_jwt=true. Se docs/reviews/KAN-112-KAN-113-PRODUCTION-RELEASE-20261026.md.
-## KAN-161 – kundfakturor vid årsskifte, lokal kandidat
+## KAN-161 – kundfakturor vid årsskifte, publicerat och slutgodkänt
 
 Automatisk betalningsångring över ett räkenskapsår stoppas i granskning och
 skrivkärna. Befintliga sådana återföringar kräver separat avstämning före
@@ -756,4 +756,7 @@ Registrering/redigering och båda publika avslutsvägarna samordnas genom
 stängd sista momsperiod stoppas. Journalformat, customer_invoice-källa,
 atomiska kvitton/replay, ACL/RLS och KAN-159/160:s beloppsregler bevaras.
 Publika KAN-122-årslåset är orört; dess privata befintliga kärna får avgränsade
-fakturakontroller. [Status, bevis och gränser](docs/reviews/KAN-161/README.md).
+fakturakontroller. Production och fynd 157-01–03 är slutgodkända inom levererad
+omfattning. Fullständig hantering av legitima årsskiftesflöden är framtida separat
+produktarbete; ingen automatisk historikrättelse ingår.
+[Slutacceptans, bevis och gränser](docs/reviews/KAN-161/PRODUCTION.md).

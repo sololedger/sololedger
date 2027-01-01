@@ -1,9 +1,12 @@
-# KAN-161 – Production publicerat, tekniskt PASS
+# KAN-161 – Production slutgodkänt och avslutat
 
-**Redo för produktägarens normala Production-slutacceptans. KAN-161 lämnas
-In Progress tills denna är godkänd.** Staging och praktisk acceptans godkändes
-av projektledaren före Production-GO. Appstängning och avsaknad av pågående
-ekonomiska försök bekräftades före SQL-steget.
+Projektledaren och produktägaren har slutgodkänt Production samt fynd 157-01–03
+med **PASS inom verifierad och levererad omfattning**. Jira verifierat Done /
+resolution Done; [slutkommentar 11815](https://sololedger.atlassian.net/browse/KAN-161?focusedCommentId=11815).
+[Slutacceptans](final-acceptance.json). Konservativ årsskiftesspärr accepterad;
+fullständig hantering följer i ett separat framtida ärende som projektledaren skapar.
+Inget GO för verkligt momsavslut eller årslåsning. Ingen ny testkörning eller
+publicering gjordes vid avslutet. Nedanstående verifieringshistorik bevaras.
 
 - Godkänt Staging-innehåll: `34137b4ec5d07d2471d263435679ef588774cd3b`.
 - Production/main: `8e121957da248bf3e74a5ddc91cdef865db5d4e8`. Alla 453 skyddade
@@ -39,14 +42,11 @@ ekonomiska försök bekräftades före SQL-steget.
 · [Verifieringsbevis](production-evidence/). Körharness/loggar bevaras i
 coverage/kan161-production. Kör inte migration/push igen.
 
-## Normal slutacceptans
+## Slutacceptans godkänd
 
-Produktägaren kan nu öppna SoloLedger som vanligt och ladda om sidan.
-Privat session krävs inte; ingen konkret teknisk anledning har identifierats.
-Kontrollera Kundfakturor och att den accepterade årsskiftesinformationen visas
-begripligt. Ingen ny bokning, betalning, momsavslut eller årslåsning behövs
-för slutacceptansen. Rapportera **Production PASS** eller konkret avvikelse
-i samma chatt. Ingen Jira-statusändring eller avslut har gjorts här.
+Produktägarens praktiska Production-slutacceptans är godkänd enligt projektledaren.
+Normal webbläsarsession accepterades. Ingen ytterligare bokning, testkörning,
+publicering eller Jira-åtgärd återstår inom detta avslut.
 
 Produktmål/prioriteringar enligt [AGENTS.md](../../../AGENTS.md) gäller:
 enkelt, korrekt och spårbart för Jessika. Den konservativa kundförskottsspärren

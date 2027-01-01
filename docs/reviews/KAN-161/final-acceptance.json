@@ -1,0 +1,53 @@
+{
+  "issue": "KAN-161",
+  "status": "FINAL_APPROVED_PASS_CLOSED",
+  "source": "Projektledarens uttryckliga slutgodkännande i denna chatt",
+  "leaderApproval": "PASS inom verifierad omfattning; samtliga tre berörda auditfynd godkända inom levererad omfattning",
+  "productOwnerPracticalProductionAcceptance": "APPROVED",
+  "findings": [
+    "157-01",
+    "157-02",
+    "157-03"
+  ],
+  "conservativeCrossYearInvoiceBlock": "ACCEPTED_UNTIL_FUTURE_SEPARATE_PRODUCT_WORK",
+  "futureWork": {
+    "scope": "Fullständig hantering av legitima kundförskott och andra giltiga fakturaflöden över räkenskapsår",
+    "jiraIssueCreated": false,
+    "owner": "Projektledaren skapar separat framtida Jira-ärende"
+  },
+  "approvedStaging": "34137b4ec5d07d2471d263435679ef588774cd3b",
+  "productionCommit": "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+  "productionDeployment": "dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu",
+  "stagingDeployment": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+  "migration": "20270101180000_kan161_invoice_year_end_guards.sql",
+  "permanentProductReference": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+  "referenceManifestSha256": "c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6",
+  "protectedFiles": 453,
+  "repositoryMigrations": 102,
+  "checkpointBeforeCloseout": "e79bc12239cf9aae0b0cf5f9b2bab946eaa57802",
+  "jira": {
+    "key": "KAN-161",
+    "issueId": "11273",
+    "status": "Done",
+    "statusId": "10007",
+    "resolution": "Done",
+    "resolutionId": "10000",
+    "transitionId": "41",
+    "commentId": "11815",
+    "commentUrl": "https://sololedger.atlassian.net/browse/KAN-161?focusedCommentId=11815",
+    "updated": "2027-01-01T23:12:57.265+0100"
+  },
+  "evidence": "Existing local, Staging, Production, integrity and visual/practical acceptance evidence preserved and reused",
+  "closeout": {
+    "newImplementation": false,
+    "newTests": false,
+    "newDatabaseOrDeploymentInspection": false,
+    "push": false,
+    "deployment": false,
+    "customerDataChanged": false,
+    "controlCenterChanged": false,
+    "realVatClosingAuthorized": false,
+    "realYearLockAuthorized": false
+  },
+  "next": "Uppdraget avslutat. Projektledaren väljer nästa avgränsade uppdrag och samma/ny chatt; ingen ny uppgift startas."
+}
