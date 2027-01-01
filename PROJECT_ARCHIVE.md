@@ -6,6 +6,12 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 ## Archived Workstreams
 
+## KAN-157 – slutgodkänd oberoende audit 2027-01-01
+
+Projektledaren har slutgodkänt auditen med **PASS inom verifierad granskningsomfattning**. Det innebär inte GO för verkligt bokslut 2026. [Godkännande och uppföljning](docs/reviews/KAN-157/ACCEPTANCE.md), [rapport](docs/reviews/KAN-157/REPORT.md) och [21 fynd](docs/reviews/KAN-157/FINDINGS.md) bevaras med sex granskningsskript och syntetiskt testunderlag. Verkligt lokalt syntetiskt 2026-lås och IB 2027 verifierades under auditen. Inga nya ekonomiska prov kördes i avslutet.
+
+Projektledaren har skapat KAN-158–KAN-167. Fynd 157-17 samordnas med KAN-79 och 157-19 med KAN-127. Produktmålet och arbetsprinciperna i AGENTS.md gäller. Uppföljningsarbetet ligger i Jira. Administrativt Jira-kvitto följer lokal checkpoint i ACCEPTANCE.md. Ingen produkt-, DB-, Kontrollcenter- eller driftsändring. Underlaget sparas lokalt utan push.
+
 Historiska lägen, versionsantal och instruktioner gäller angiven tidpunkt och dåvarande branch. De är inte aktuell driftstatus eller tillstånd att köra återställning, migration eller publicering. Aktuellt arbetsläge finns i [PROJECT_STATE.md](PROJECT_STATE.md). Historiska KAN-137-fixtures/kvitton ligger kvar på bevarad branch. Fyra verifieringsskript och körinstruktionen överfördes senare i steg D enligt nedan.
 
 ## KAN-156 – slutgodkänd och avslutad

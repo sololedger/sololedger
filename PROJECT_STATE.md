@@ -1,12 +1,14 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-156 slutgodkänd och avslutad
+## Aktuellt – KAN-157 slutgodkänd audit
 
-Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller: en enkel och tillförlitlig bokföringsprodukt för Jessika, med korrekt ekonomi, spårbarhet och användarisolering först. Återanvänd giltiga bevis och prioritera bekräftade behov.
+Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller. SoloLedger ska vara enkelt och tillförlitligt för Jessika, med korrekt ekonomi, spårbarhet och användarisolering först.
 
-**Projektledaren har slutgodkänt Production och hela KAN-155 med PASS. Produktägarens praktiska slutacceptans är godkänd. Jira Done / resolution Done är verifierat genom genomförd övergång.** [Slutacceptans](docs/reviews/KAN-155-G/final-acceptance.json), [leverans och tidigare verifieringsgränser](docs/reviews/KAN-155-G/README.md), [kompakt arkiv](PROJECT_ARCHIVE.md#kan-155--slutgodkänd-och-avslutad-2026-12-31). Inget arbete återstår inom KAN-155.
+KAN-157:s beslut och bevis finns i [slutgodkännandet](docs/reviews/KAN-157/ACCEPTANCE.md), [rapporten](docs/reviews/KAN-157/REPORT.md) och [21 fynd](docs/reviews/KAN-157/FINDINGS.md). Auditen är slutgodkänd med PASS inom verifierad granskningsomfattning. **Inget GO för verkligt bokslut 2026.** Administrativt Jira-avslut följer lokal checkpoint.
 
-**KAN-156 är slutgodkänt med PASS inom lokalt verifierad omfattning. Dokumenterade begränsningar är accepterade och Jira Done är verifierat genom genomförd övergång.** [Slutgodkännande, implementation och verifiering](docs/reviews/KAN-156/README.md) är beslutsunderlag; denna fil är enbart administrativ handoff. De nya arbetsreglerna gäller framöver. 266 tidigare redovisade mekanismprov samt strikt fil-/migrationslåskontroll, syntax/riktad lint och bevarande av äldre material återanvänds utan nya testkörningar. Inget återstår inom KAN-156.
+Projektledarens åtgärdsärenden KAN-158–KAN-167 samt samordning med KAN-79 och KAN-127 är verifierade i Jira och [kopplade till fynden](docs/reviews/KAN-157/ACCEPTANCE.md#uppföljning-som-projektledaren-har-skapat). De är uppföljning, inget nytt implementationsuppdrag.
+
+KAN-155 och KAN-156 är avslutade enligt [arkivet](PROJECT_ARCHIVE.md). KAN-156:s förenklade arbetsregler gäller fortsatt.
 
 ## Senast verifierad leverans
 
@@ -27,8 +29,8 @@ Detta avslut återanvänder releasebevisen; ingen ny drift-, databas- eller test
 
 ## Lokal checkpoint och nästa steg
 
-Endast aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch codex/KAN-156-simpler-development. Godkänd implementationscheckpoint: 9cea57ad2ae6ee84a30bcef61492e409b4c52987. Avslutscheckpointen är den opublicerade dokumentationscommit som innehåller denna status; exakt SHA redovisas i Git/slutrapport. Main/staging och KAN-155-branchen bevaras.
+Endast aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch codex/KAN-156-simpler-development. Utgångspunkt 440aceb575f77859cdb28332b79b2e32a7b2ff7c. KAN-157:s audit, sex skript och godkännande sparas i en opublicerad lokal checkpoint. Exakt SHA redovisas i slutrapport och Jira. Main/staging bevaras.
 
 252 äldre ospårade filer och ignorerat material bevaras; metadata sparad i coverage/kan156/preserved-untracked.json. Ingen worktree skapas, raderas eller arkiveras; inget verifierat skydd mot appens automatiska rensning finns. Ingen produkt-, DB-/miljö- eller Kontrollcenterändring, push eller deployment ingår.
 
-Nästa steg: invänta nytt separat avgränsat uppdrag. Projektledaren väljer samma eller ny chatt vid nästa uppdrag; valet är tills vidare öppet. Lokal checkpoint räcker för eventuell chattövergång. Ingen ny uppgift, publicering eller Jira-övergång startas automatiskt.
+Nästa steg är projektledarens val av avgränsat åtgärdsuppdrag och samma eller ny chatt. Läs ACCEPTANCE.md och återanvänd auditens bevis. Syntetiskt årslås och övrigt testunderlag bevaras. Ingen ny audit, regression, implementation eller publicering startas genom avslutet.

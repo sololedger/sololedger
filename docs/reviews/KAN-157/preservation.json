@@ -1,0 +1,41 @@
+{
+  "scope": "Original audit files before administrative closeout",
+  "files": [
+    {
+      "path": "docs/reviews/KAN-157/FINDINGS.md",
+      "sha256": "bc06774a252cb633219759cce97c4cd7f10d18201c76a1a52080e6f0e5fb27cc"
+    },
+    {
+      "path": "docs/reviews/KAN-157/README.md",
+      "sha256": "d8fc558f38ccadd4ccc4cd68db11a783d4b928221146d9c745faf6227b5dbfaf"
+    },
+    {
+      "path": "docs/reviews/KAN-157/REPORT.md",
+      "sha256": "b227950c8b93e42a212bb6ffe59c4648bfb0937da7e3d67a116f3903a0683b6b"
+    },
+    {
+      "path": "docs/reviews/KAN-157/faktura.mjs",
+      "sha256": "711622a06e3e30ccb87b6a3d93a4c0c26941b37139de0a4c4c38417f33396831"
+    },
+    {
+      "path": "docs/reviews/KAN-157/helar.mjs",
+      "sha256": "4c830d4eabddcc58add4799479f02a137928ff1e6ab1c69f888ccc8af44d4e5d"
+    },
+    {
+      "path": "docs/reviews/KAN-157/local.mjs",
+      "sha256": "eae7d22871afd9369a3895a8f80ccd59d0208dfe4e9bba12cba6e95a1bb79228"
+    },
+    {
+      "path": "docs/reviews/KAN-157/moms.mjs",
+      "sha256": "d742711b2bc7972472a1b4a4813158d8fe4968ede820e303bcbea0c75d4fabf0"
+    },
+    {
+      "path": "docs/reviews/KAN-157/session.mjs",
+      "sha256": "14846a242bb3fa152b00d3b11fcd34aade07f4c73d19757314cdfeadce15d630"
+    },
+    {
+      "path": "docs/reviews/KAN-157/sie.mjs",
+      "sha256": "574fb36335064784b58c5f125133d541cab77f5fbc0e9ecf95cb8edd4f246bfe"
+    }
+  ]
+}
