@@ -1,19 +1,32 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-158 permanent referens PASS, Staging förbereds
+## Aktuellt – KAN-158 Staging publicerad, verifiering stoppad
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt.
-Lokal implementation vid `60c997a` är accepterad. Exakt godkänd permanent
-referensövergång är genomförd: 449 skyddade filer och 100 migrationer,
-alla äldre migrationsbytes och KAN-122/124/145 bevarade. Registret är tomt.
-[Referens-/låsprov](docs/reviews/KAN-158/permanent-reference-result.json).
+Permanent referensövergång är genomförd och verifierad PASS: produktreferens
+`60c997a872d25edf352397faad9b77c45a10c024`, 449 skyddade filer och 100
+migrationer. [Referens-/låsprov](docs/reviews/KAN-158/permanent-reference-result.json).
+Registret är tomt; godkända lokala ekonomiska testresultat återanvänds.
 
-Projektledarens samlade villkorade Staging-GO omfattar exakt slutcheckpoint,
-endast migration `20270101103000_kan158_fixed_asset_rules_2027.sql`,
-staging-publicering och avgränsade syntetiska prov. Staging-identitet/TLS/
-sessionskontinuitet är skrivfritt verifierade; ingen hosted migration eller
-push har ännu utförts. Production och Kontrollcenter är orörda.
-Fortsätt i **samma chatt** från aktuell verifierad kontrollpunkt.
+Staging-checkpoint `7c1314b48891df124d501731fb4914682ea30522`, READY
+`dpl_E8qrEas58awwopgiSTmEX1RDRTou`, fast Staging-alias verifierat på denna
+deployment. Endast migration `20270101103000_kan158_fixed_asset_rules_2027.sql`
+är installerad i `fzxqiqenqjzhlyxxpvhg`; historik 100→101, äldre regler och
+rättigheter bevarade. [Faktiskt Staging-läge och stoppkvitto](docs/reviews/KAN-158/staging-result.json).
+
+**Slutverifieringen är stoppad enligt uppdragets stoppvillkor.** Extra
+klientkontroll hittade inte den nya feltexten i de JS-resurser som kontrollen
+läste. Inget bekräftat appfel; kodning/chunktäckning är inte klarlagd.
+Ekonomiska Staging-prov har inte startats och ingen syntetisk testkohort
+har skapats. Produktägarens visuella acceptans ska avvakta. Alla andra alias
+är oförändrade; Production och Kontrollcenter har inte ändrats.
+
+Arbetsbranch `codex/KAN-158-inventory-rules-2027`, referenscheckpoint
+`ff7d92a42f337b4ca7bc032f44d0bf1e9bc808b5`; separat releasebranch
+`codex/KAN-158-staging-release` bevaras. Lokalt stoppkvitto sparas separat och
+pushas inte. Fortsätt i **samma chatt** med avgränsad skrivfri klientdiagnos,
+därefter beslut om att återuppta återstående redan avgränsade Staging-prov.
+Återinstallera inte migrationen och skapa inte ny deployment för diagnosen.
 
 ## Aktuellt – KAN-157 slutgodkänd audit
 
