@@ -19,6 +19,7 @@ export interface DashboardData {
   utgaendeMoms: number
   ingaendeMoms: number
   momsNetto: number
+  momsAvrundning?: number
   momsManualReviewRequired: boolean
   momsManualReviewMessage: string | null
   skattReserv: number
@@ -115,6 +116,7 @@ export function calculateDashboard(
     ingaendeMoms,
     momsNetto,
     momsManualReviewRequired: manualReviewRequired === true,
+    momsAvrundning: momsBreakdown.momsAvrundning ?? 0,
     momsManualReviewMessage: manualReviewMessage ?? null,
     skattReserv,
     sakertUttag,

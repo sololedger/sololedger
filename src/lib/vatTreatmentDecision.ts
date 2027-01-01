@@ -1,3 +1,4 @@
+import { vatFromWholeOre } from './vatOre.ts'
 import type {
   CompanyVatProfile,
   CompanyVatProfileValidationErrorCode,
@@ -444,9 +445,7 @@ function decideEuServicePurchase(
   }
 
   const calculationRate = facts.calculationRate
-  const outputVatAmount = roundCurrency(
-    facts.amount * calculationRate / 100
-  )
+  const outputVatAmount = vatFromWholeOre(facts.amount, calculationRate)
   const deductibleInputVatAmount =
     facts.deductionEntitlement === 'full' ? outputVatAmount : 0
 

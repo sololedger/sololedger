@@ -1,5 +1,29 @@
 # SoloLedger Project State
 
+## Aktuellt – KAN-159/160 lokal rättning
+
+Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller:
+enkelt och tillförlitligt för Jessika, korrekt ekonomi, spårbarhet och isolering.
+Arbetet utgår från godkänd checkpoint 07b0051 på
+`codex/KAN-159-vat-rounding`. KAN-158 är avslutat och dess prov har inte gjorts om.
+
+Samtliga sex utpekade auditfynd är lokalt rättade och riktat verifierade.
+[Gemensamt gransknings-/återupptagningsunderlag](docs/reviews/KAN-159-160/README.md)
+anger ekonomiska facit, faktiskt verifieringsläge, bevarade gränser och
+kompatibilitet. Kontantbetalt EU-inköp med årsmoms och ingen avdragsrätt ingår
+i faktiska lokala journal-, moms-, NE- och uttagsprov. Befintlig manuell
+NE-granskning av 37xx/öresavrundning bevaras; ingen R1/R2-gissning införs.
+
+Ingen hosted migration, push, deployment, bestående lokal DB-installation,
+kunddata- eller Kontrollcenterändring. Historiska migrationer och äldre
+ospårat/ignorerat material bevaras. Permanent integritetsreferens 60c997a och
+godkännanderegistret är oförändrade; exakt kandidatgrind/permanent övergång
+och visuell produktägaracceptans återstår separat. Lokal checkpoint redovisas
+i slutkvittot. Jira båda In Progress; inget separat Jira-slutbeslut görs.
+
+Fortsätt i **samma chatt** vid nästa kontrollpunkt: projektledarens granskning
+av lokal leverans och förberett exakt V3-underlag. Ingen publicering ingår.
+
 ## Aktuellt – KAN-158 slutgodkänd och avslutad
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt:

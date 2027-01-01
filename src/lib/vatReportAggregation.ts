@@ -1,3 +1,4 @@
+import { vatFromWholeOre } from './vatOre.ts'
 import type { VatReturnField } from './vatDomain'
 import {
   isInputVatAccount,
@@ -69,6 +70,7 @@ export type VatReportAggregationErrorCode =
   | 'customer_invoice_vat_unsupported'
   | 'customer_invoice_voucher_inconsistent'
   | 'legacy_reverse_charge_ambiguous'
+  | 'legacy_sales_base_ambiguous'
   | 'fixed_asset_voucher_inconsistent'
   | 'supplier_invoice_voucher_inconsistent'
 
@@ -82,6 +84,7 @@ export interface VatReportAggregationError {
 export interface VatReportAggregation {
   historicalReviewRequired?: boolean
   closingReconciliationRequired?: boolean
+  closingRoundingAdjustment?: number
   fields: VatReportFields
   legacy: {
     outputVat25: number
@@ -333,7 +336,7 @@ function validateSupportedVatV2Snapshot(
   if (
     taxableBase !== null &&
     outputVatAmount !== null &&
-    outputVatAmount !== roundCurrency(taxableBase * 0.25)
+    outputVatAmount !== vatFromWholeOre(taxableBase, 25)
   ) {
     errors.push(error(
       'vat_v2_snapshot_inconsistent',
@@ -773,7 +776,7 @@ export function aggregateVatReport(input: {
 
   const legacyVatInferenceTransactionIds = new Set(
     input.transactions
-      .filter(tx => isLegacyVatInferenceTransaction({
+      .filter(tx => tx.source !== 'sie_opening_balance' && isLegacyVatInferenceTransaction({
         source: tx.source,
         importBatchStatus: tx.importBatchStatus,
       }))
@@ -870,16 +873,34 @@ export function aggregateVatReport(input: {
   let outputVat12 = 0
   let outputVat6 = 0
   let inputVat = 0
-  let customerInvoiceOutputVat25 = 0
-  let customerInvoiceOutputVat12 = 0
-  let customerInvoiceOutputVat6 = 0
   let customerInvoiceSalesBase25 = 0
   let customerInvoiceSalesBase12 = 0
   let customerInvoiceSalesBase6 = 0
+  const legacySalesBases = { 25: 0, 12: 0, 6: 0 }
 
-  for (const rows of rowsByTransaction.values()) {
+  for (const [transactionId, rows] of rowsByTransaction) {
     if (rows.some(row => isSettlementAccount(row.accountNumber))) {
       continue
+    }
+
+    const outputRows = rows.filter(row => row.inReportPeriod && isOutputVatAccount(row.accountNumber))
+    if (outputRows.length) {
+      const accounts = [...new Set(outputRows.map(row => row.accountNumber))]
+      const rate = accounts.length === 1 ? legacyVatRateForAccount(accounts[0]) : null
+      const salesRows = rows.filter(row => /^(30|31)\d{2}$/.test(row.accountNumber))
+      const salesBase = roundCurrency(salesRows.reduce((sum, row) => sum + row.credit - row.debit, 0))
+      const vat = roundCurrency(outputRows.reduce((sum, row) => sum + row.credit - row.debit, 0))
+      const valid = rate !== null && ['2611', '2621', '2631'].includes(accounts[0]) && salesRows.length > 0 &&
+        rows.every(row => row.inReportPeriod && isCurrencyAmount(row.debit) && isCurrencyAmount(row.credit) &&
+          row.debit >= 0 && row.credit >= 0 && !(row.debit > 0 && row.credit > 0) &&
+          /^(30\d{2}|31\d{2}|19\d{2}|1510|2018|2611|2621|2631)$/.test(row.accountNumber)) &&
+        roundCurrency(rows.reduce((sum, row) => sum + row.debit - row.credit, 0)) === 0 &&
+        vat === vatFromWholeOre(salesBase, rate)
+      if (!valid || rate === null) {
+        return { status: 'blocked', report: null, errors: [error('legacy_sales_base_ambiguous', transactionId,
+          'Försäljningsbasen kan inte styrkas från en balanserad verifikation med en momssats. Granska underlaget; SoloLedger räknar inte baklänges från avrundad moms.')] }
+      }
+      legacySalesBases[rate] = roundCurrency(legacySalesBases[rate] + salesBase)
     }
 
     for (const row of rows) {
@@ -914,20 +935,6 @@ export function aggregateVatReport(input: {
     outputVat12 = totals.outputVat12
     outputVat6 = totals.outputVat6
 
-    const customerVatTotals = {
-      outputVat25: customerInvoiceOutputVat25,
-      outputVat12: customerInvoiceOutputVat12,
-      outputVat6: customerInvoiceOutputVat6,
-    }
-    addDomesticOutputVat({
-      accountNumber: contribution.accountNumber,
-      amount: contribution.outputVat,
-      totals: customerVatTotals,
-    })
-    customerInvoiceOutputVat25 = customerVatTotals.outputVat25
-    customerInvoiceOutputVat12 = customerVatTotals.outputVat12
-    customerInvoiceOutputVat6 = customerVatTotals.outputVat6
-
     const rate = legacyVatRateForAccount(contribution.accountNumber)
     if (rate === 25) {
       customerInvoiceSalesBase25 = roundCurrency(
@@ -947,15 +954,15 @@ export function aggregateVatReport(input: {
   }
 
   const domesticSalesBase25 = roundCurrency(
-    roundCurrency((outputVat25 - customerInvoiceOutputVat25) / 0.25) +
+    legacySalesBases[25] +
       customerInvoiceSalesBase25
   )
   const domesticSalesBase12 = roundCurrency(
-    roundCurrency((outputVat12 - customerInvoiceOutputVat12) / 0.12) +
+    legacySalesBases[12] +
       customerInvoiceSalesBase12
   )
   const domesticSalesBase6 = roundCurrency(
-    roundCurrency((outputVat6 - customerInvoiceOutputVat6) / 0.06) +
+    legacySalesBases[6] +
       customerInvoiceSalesBase6
   )
   const domesticSalesBase = roundCurrency(
@@ -972,6 +979,9 @@ export function aggregateVatReport(input: {
   return {
     status: 'ready',
     report: {
+      historicalReviewRequired: input.journalRows.some(row => row.inReportPeriod &&
+        transactionById.get(row.transactionId)?.source === 'sie_opening_balance' &&
+        (isOutputVatAccount(row.accountNumber) || isInputVatAccount(row.accountNumber))),
       fields,
       legacy: {
         outputVat25,

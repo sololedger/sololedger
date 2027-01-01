@@ -149,8 +149,14 @@ const v1Only = readyPresentation(
     ],
     journalRows: [
       row({ transactionId: 'v1-sale-25', accountNumber: '2611', credit: 25 }),
+      row({ transactionId: 'v1-sale-25', accountNumber: '3010', credit: 100 }),
+      row({ transactionId: 'v1-sale-25', accountNumber: '1930', debit: 125 }),
       row({ transactionId: 'v1-sale-12', accountNumber: '2621', credit: 12 }),
+      row({ transactionId: 'v1-sale-12', accountNumber: '3010', credit: 100 }),
+      row({ transactionId: 'v1-sale-12', accountNumber: '1930', debit: 112 }),
       row({ transactionId: 'v1-sale-6', accountNumber: '2631', credit: 6 }),
+      row({ transactionId: 'v1-sale-6', accountNumber: '3010', credit: 100 }),
+      row({ transactionId: 'v1-sale-6', accountNumber: '1930', debit: 106 }),
       row({ transactionId: 'v1-purchase', accountNumber: '2641', debit: 30 }),
     ],
     vatV2Snapshots: [],
@@ -191,6 +197,8 @@ const mixed = readyPresentation(
     ],
     journalRows: [
       row({ transactionId: 'v1-sale', accountNumber: '2611', credit: 50 }),
+      row({ transactionId: 'v1-sale', accountNumber: '3010', credit: 200 }),
+      row({ transactionId: 'v1-sale', accountNumber: '1930', debit: 250 }),
       row({ transactionId: 'v1-purchase', accountNumber: '2641', debit: 20 }),
       ...vatV2JournalRows('v2-mixed'),
     ],

@@ -1,3 +1,26 @@
+## KAN-159/160 – lokal momsrättning
+
+Momsrapporten använder fullständiga, ägarbundna journalverifikationer för
+styrkt försäljningsbas; osäker bas stoppas. SIE:s ingående momsbalanser ingår
+inte i periodaktiviteten och kräver historikgranskning. `vatOre.ts` beräknar
+omvänd moms med hela ören som gemensam grund för beslut, journalplan, runtime
+och rapportvalidering. Historiska journaler/snapshots skrivs inte om.
+
+Ny migration `20270101130000_kan159_vat_closing_rounding.sql` har exakt
+funktionsförbildskontroll, privata läshjälpare för försäljningsbas/parvis noll
+och bevarad avslutskärna/låsordning. Nya avslut omför exakt moms från 261–264,
+lagrar deklarationens fältvisa hela kronor på 2650/closing_amount och bokför
+skillnaden på 3740 inom samma transaktion. Parvis avstämd nollaktivitet stängs
+utan fiktiv verifikation. Befintliga avslut och avräkningskontrakt bevaras.
+
+Avslutsavstämning kontrollerar även 3740-radens exakta differens. Dashboard
+och uttagsunderlag använder bokförd avrundning utan dubbel momsreserv.
+Uttags-RPC:n är oförändrad; dess signerade journal binder till en unik
+avslutstransaktion när closing_transaction_id saknas i det äldre läskontraktet.
+Befintlig NE-granskning av 37xx kvarstår. Endast lokalt verifierat, ingen
+bestående installation, integritetsaktivering eller publicering.
+[Gemensamt underlag och nästa kontrollpunkt](docs/reviews/KAN-159-160/README.md).
+
 ## Aktuell leveransstatus – KAN-153 etapp 1–8
 
 Projektledaren har slutgodkänt samtliga etapper 1–8, inklusive 8C.1, med PASS inom lokalt verifierad omfattning. Historiska väntetexter i delavsnitt nedan är ersatta av detta beslut; deras tekniska beskrivningar och bevisgränser bevaras. Ingen hosted publiceringsklarhet eller full gemensam slutregression påstås. [9A:s inventering och separata fortsättningsgrindar](docs/reviews/KAN-153-9A/README.md), [beroenden/kompatibilitet/publicering/återställning](docs/reviews/KAN-153-9A/PREPARATION.md). Adminverkställighet förblir avstängd; KAN-127 pausat.

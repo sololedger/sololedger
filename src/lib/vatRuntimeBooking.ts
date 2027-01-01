@@ -1,3 +1,4 @@
+import { vatFromWholeOre } from './vatOre.ts'
 import type { PaymentAccountRole } from './paymentAccountRoles'
 import { paymentAccountSemanticValidationMessage } from './accountingKnowledge.ts'
 import type { VatV2BookingReadiness } from './vatPaymentSource'
@@ -311,7 +312,7 @@ function validateRuntimeTreatment(
   treatment: VatTreatment
 ): VatV2RuntimeBookingError[] {
   const errors: VatV2RuntimeBookingError[] = []
-  const expectedVat = roundCurrency(treatment.taxableBase * 0.25)
+  const expectedVat = vatFromWholeOre(treatment.taxableBase, 25)
 
   if (treatment.code !== 'EU_SERVICE_REVERSE_CHARGE') {
     errors.push(error(

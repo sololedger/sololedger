@@ -299,7 +299,11 @@ const v1Only = assertReady(
     ],
     journalRows: [
       row({ transactionId: 'v1-sale-25', accountNumber: '2611', credit: 25 }),
+      row({ transactionId: 'v1-sale-25', accountNumber: '3010', credit: 100 }),
+      row({ transactionId: 'v1-sale-25', accountNumber: '1930', debit: 125 }),
       row({ transactionId: 'v1-sale-12', accountNumber: '2621', credit: 12 }),
+      row({ transactionId: 'v1-sale-12', accountNumber: '3010', credit: 100 }),
+      row({ transactionId: 'v1-sale-12', accountNumber: '1930', debit: 112 }),
       row({ transactionId: 'v1-purchase', accountNumber: '2641', debit: 30 }),
       row({ transactionId: 'closing', accountNumber: '2611', debit: 25 }),
       row({ transactionId: 'closing', accountNumber: '2650', credit: 25 }),
@@ -535,6 +539,8 @@ const mixed = assertReady(
     ],
     journalRows: [
       row({ transactionId: 'v1-sale', accountNumber: '2611', credit: 50 }),
+      row({ transactionId: 'v1-sale', accountNumber: '3010', credit: 200 }),
+      row({ transactionId: 'v1-sale', accountNumber: '1930', debit: 250 }),
       row({ transactionId: 'v1-purchase', accountNumber: '2641', debit: 20 }),
       ...vatV2JournalRows('v2-mixed'),
     ],
@@ -802,6 +808,8 @@ assertBlocked(
     ],
     journalRows: [
       row({ transactionId: 'v1-sale', accountNumber: '2611', credit: 25 }),
+      row({ transactionId: 'v1-sale', accountNumber: '3010', credit: 100 }),
+      row({ transactionId: 'v1-sale', accountNumber: '1930', debit: 125 }),
       row({
         transactionId: 'other-user-sale',
         accountNumber: '2611',
@@ -824,14 +832,18 @@ const manyVatRows = Array.from({ length: 1001 }, (_, index) => ({
   import_batch_id: null,
 }))
 
-const manyVatJournalRows = manyVatRows.map(transaction => ({
+const manyVatJournalRows = manyVatRows.flatMap(transaction => [{
   user_id: USER_ID,
   transaction_id: transaction.id,
   account_number: '2611',
   debit: 0,
   credit: 25,
   date: '2026-08-15',
-}))
+}, {
+  user_id: USER_ID, transaction_id: transaction.id, account_number: '3010', debit: 0, credit: 100, date: '2026-08-15',
+}, {
+  user_id: USER_ID, transaction_id: transaction.id, account_number: '1930', debit: 125, credit: 0, date: '2026-08-15',
+}])
 
 const manyVatReport = await getVatReportForPeriodFromDb(
   fakeDb({

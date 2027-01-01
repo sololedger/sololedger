@@ -1,0 +1,52 @@
+[
+  {
+    "test": "test-kan159-negative-vat.mjs",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-kan159-withdrawal.mjs",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-kan159-report.mjs",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-report-presentation.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-report-service.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-dashboard-vat.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-withdrawal.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-withdrawal-regressions.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-withdrawal-invoices.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-withdrawal-suppliers.ts",
+    "status": "PASS",
+    "exit": 0
+  }
+]
