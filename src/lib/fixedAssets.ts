@@ -1,5 +1,14 @@
 import type { PaymentAccountRole } from './paymentAccountRoles'
 
+export function fixedAssetPanelLoadError(error: unknown, taxYear: number): string {
+  if (error instanceof Error && error.message.includes(
+    `SoloLedger saknar verifierade skatteregler för år ${taxYear}.`
+  )) {
+    return `SoloLedger saknar verifierade inventarieregler för ${taxYear}. Inga belopp visas. Inköp och avskrivning är spärrade tills årsregeln har lagts till. Kontakta support.`
+  }
+  return `Kunde inte hämta inventarieuppgifter för ${taxYear}. Inga belopp visas. Försök igen.`
+}
+
 export type FixedAssetVatDeductionEntitlement = 'full' | 'none'
 export type FixedAssetVatRate = 0 | 6 | 12 | 25
 export type FixedAssetUsefulLifeAnswer =

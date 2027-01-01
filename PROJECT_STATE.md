@@ -1,5 +1,24 @@
 # SoloLedger Project State
 
+## Aktuellt – KAN-158 lokal rättning klar för granskning
+
+Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt.
+KAN-158 är In Progress enligt beställd Jira-övergång. Arbetsbranch
+`codex/KAN-158-inventory-rules-2027`, utgångspunkt `f3b0f931baee055a1be8855367ef8e80bd9248a5`.
+Lokal årsregel 2027 och begriplig saknad-regeltext är implementerade; riktade
+ekonomiska databas-/browserprov, TypeScript och riktad lint passerar inom
+rapporterad omfattning. [Resultat, officiella källor och begränsningar](docs/reviews/KAN-158/README.md).
+
+Ingen hosted migration, push, deployment, Kontrollcenterändring eller ändring
+av verkliga kunduppgifter. Lokal 9C-testdata återställd. Permanent referens
+och integritetsregister är orörda; exakt V3-förslag finns i
+`docs/reviews/KAN-158/candidate-manifest.json`, SHA-256
+`50f75b8ebd0baa8eb1c91f570c4b91349eedf8c5ba8895f6fca6c2bf6077c3a1`.
+Förberedelsekontrollen passerar; verkliga grinden nekar utan godkännande.
+Lokal checkpoint redovisas i slutrapport. Fortsätt i **samma chatt**
+vid integritetskontrollpunkten enligt KAN-158-underlaget. Driftläget nedan
+återanvänds; 2027-rättningen är ännu inte installerad där.
+
 ## Aktuellt – KAN-157 slutgodkänd audit
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller. SoloLedger ska vara enkelt och tillförlitligt för Jessika, med korrekt ekonomi, spårbarhet och användarisolering först.

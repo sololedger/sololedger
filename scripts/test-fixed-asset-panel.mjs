@@ -16,7 +16,7 @@ const rules = { taxYear: 2026, priceBaseAmount: 59200, halfPriceBaseAmount: 2960
 const entry = `import React from 'react'; import {createRoot} from 'react-dom/client';
 import Panel from './src/components/FixedAssetsPanel';import{beginProfileContext,acceptProfileContext}from'./src/lib/profileContext';
 const root=createRoot(document.getElementById('root'));let key=0;
-window.renderAssetPanel=()=>{const owner='00000000-0153-4000-8000-'+String(++key).padStart(12,'0');window.fixtureServiceOwner=owner;acceptProfileContext(beginProfileContext(owner),owner);root.render(<Panel key={key} owner={owner} onOpenForeignPurchase={()=>{throw Error('Unexpected foreign action')}} verifyProfile={async()=>owner} selectedYear={2026} isYearLocked={false}
+window.renderAssetPanel=()=>{const owner='00000000-0153-4000-8000-'+String(++key).padStart(12,'0');window.fixtureServiceOwner=owner;acceptProfileContext(beginProfileContext(owner),owner);root.render(<Panel key={key} owner={owner} onOpenForeignPurchase={()=>{throw Error('Unexpected foreign action')}} verifyProfile={async()=>owner} selectedYear={window.assetFixture.year||2026} isYearLocked={false}
 companyVatProfileResult={{profile:{defaultDeductionEntitlement:window.assetFixture.deduction || 'none'}}} paymentAccountRoles={[{role:'business_payment_account',accountNumber:'1930'},{role:'owner_private_payment',accountNumber:'2018'}]}
 paymentAccountRolesLoading={false} paymentAccountRolesLoaded={true} paymentAccountRolesError={null}
 onRefreshPaymentAccountRoles={()=>{}} onOpenPaymentAccountSettings={()=>{}} onBookkeepingChanged={()=>{}}/>)};
@@ -24,7 +24,7 @@ window.renderAssetPanel();`
 const service = currentServiceExports(["previewFixedAssetAcquisition","bookPurchaseBookingAttempt","closePurchaseBookingAttempt","buildFixedAssetAcquisitionPayload"])+`export async function getFixedAssets(){return window.assetFixture.assets}
 export async function getFixedAssetDepreciationRuns(){return window.assetFixture.runs || []}
 export async function getFixedAssetDepreciationPreview(){return window.assetFixture.preview || {status:'empty',book_value:0}}
-export async function getTaxRuleParametersForYear(){return window.assetFixture.rules}
+export async function getTaxRuleParametersForYear(){if(window.assetFixture.ruleError)throw Error(window.assetFixture.ruleError);return window.assetFixture.rules}
 export async function bookFixedAssetAcquisition(input){window.assetFixture.sent.push(input);throw Error('Synthetic transport stopped before booking')}
 export async function bookFixedAssetDepreciation(...args){window.assetFixture.annual=args;throw Error('Synthetic annual transport stopped')}
 export async function retireFixedAsset(...args){window.assetFixture.retireCalls=(window.assetFixture.retireCalls||0)+1;window.assetFixture.retired=args;await new Promise(r=>setTimeout(r,150));return {success:true}}`
@@ -155,6 +155,23 @@ try {
   assert.equal(await page.evaluate(()=>window.assetFixture.retired[1]),'2026-12-31');assert.equal(await page.evaluate(()=>window.assetFixture.retireCalls),1)
   assert.equal(await page.evaluate(()=>window.assetFixture.sent.length),sentCount)
   console.log('PASS register-only retirement label/help and unchanged acquisition write path')
+  // KAN-158: actual panel catch/render/retry, with no network or writes.
+  await page.evaluate(()=>{Object.assign(window.assetFixture,{year:2027,ruleError:'Skatteregeln för året saknas eller kunde inte hämtas: SoloLedger saknar verifierade skatteregler för år 2027. Bokningen stoppades.'});window.renderAssetPanel()})
+  await expect(page.getByRole('alert')).toContainText('saknar verifierade inventarieregler för 2027')
+  await expect(page.getByRole('alert')).toContainText('Inköp och avskrivning är spärrade tills årsregeln har lagts till')
+  await expect(page.getByRole('alert')).toContainText('Kontakta support')
+  await expect(page.getByRole('button',{name:'Granska inventarieköp',exact:true})).toHaveCount(0)
+  await page.screenshot({path:screenshots+'/missing-rule-2027-mobile.png',fullPage:true})
+  await page.evaluate(()=>{window.assetFixture.ruleError='Synthetic network failure';window.renderAssetPanel()})
+  await expect(page.getByRole('alert')).toContainText('Kunde inte hämta inventarieuppgifter för 2027')
+  await expect(page.getByRole('alert')).toContainText('Försök igen')
+  await expect(page.getByRole('alert')).not.toContainText('saknar verifierade inventarieregler')
+  await page.evaluate(()=>{Object.assign(window.assetFixture,{ruleError:null,assets:[],runs:[],preview:{status:'empty',book_value:0},rules:{...window.assetFixture.rules,taxYear:2027,priceBaseAmount:59600,halfPriceBaseAmount:29800}})})
+  await page.getByRole('button',{name:'Försök igen',exact:true}).click()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(page.locator('.asset-acquisition')).toBeVisible()
+  assert.equal(await page.evaluate(()=>window.assetFixture.sent.length),sentCount)
+  console.log('PASS KAN-158: 2027 missing-rule notice, fail-closed panel, network error and successful retry without booking')
   assert.deepEqual(errors, [])
   console.log('KAN-62 actual panel: gross/net preview, exact boundary, short life, complete group and year guard PASS (synthetic transport)')
 } finally { await browser.close() }

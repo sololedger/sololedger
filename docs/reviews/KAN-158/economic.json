@@ -1,0 +1,4232 @@
+{
+  "before": {
+    "rules": 0,
+    "assets": 0,
+    "journals": 26,
+    "functions": {
+      "close_year_atomic(integer)": "c281475f53a41af1dcedbb822d6ab466",
+      "inventory_depreciation_state(integer)": "501fe491d1dd4f4fdb140e745d91bd3b",
+      "fixed_asset_acquisition_plan_v1(jsonb)": "e1aaadf35e220361e4eb47561b2d4828",
+      "book_fixed_asset_acquisition_atomic(jsonb)": "66f2f091ce39ba15fbf47b6e059a30bf",
+      "book_fixed_asset_depreciation_checked(jsonb)": "b3e6f6505a481d38c9c9ab5f21db9467",
+      "get_fixed_asset_depreciation_preview(integer)": "b70c6b8af7c6aacd94730aeef7cfac1b",
+      "book_fixed_asset_acquisition_atomic_unchecked_kan54(jsonb)": "135fec32095f630aba285b4f4c7f1fc2"
+    }
+  },
+  "missing": {
+    "reason": "SoloLedger saknar verifierade skatteregler för år 2027. Bokningen stoppades.",
+    "status": "blocked"
+  },
+  "result": [
+    {
+      "deduction": "full",
+      "rate": 0,
+      "gross": 29799.99,
+      "net": 29799.99,
+      "expectedCost": 29799.99,
+      "expectedVat": 0,
+      "capital": false,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 29799.99,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -29799.99,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "5410",
+            "balance": 29799.99,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R6",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "R11": -29799.99,
+        "R12": -29799.99,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -29799.99,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": -29799.99,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 29799.99,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -29799.99,
+            "amount": 29799.99
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1930": -29799.99,
+            "5410": 29799.99
+          },
+          "cumulative": {
+            "1930": -29799.99,
+            "5410": 29799.99
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -29799.99,
+        "intakter": 0,
+        "kostnader": 29799.99,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -29799.99,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -29799.99
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 0,
+      "gross": 29800,
+      "net": 29800,
+      "expectedCost": 29800,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -29800,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 29800,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -29800,
+            "amount": 29800
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800,
+            "1930": -29800
+          },
+          "cumulative": {
+            "1220": 29800,
+            "1930": -29800
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -29800,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -29800
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 0,
+      "gross": 29800.01,
+      "net": 29800.01,
+      "expectedCost": 29800.01,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -29800.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 29800.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -29800.01,
+            "amount": 29800.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800.01,
+            "1930": -29800.01
+          },
+          "cumulative": {
+            "1220": 29800.01,
+            "1930": -29800.01
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -29800.01,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -29800.01
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 6,
+      "gross": 31587.99,
+      "net": 29799.99,
+      "expectedCost": 29799.99,
+      "expectedVat": 1788,
+      "capital": false,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 29799.99,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -31587.99,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 1788,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          },
+          {
+            "accountNumber": "5410",
+            "balance": 29799.99,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R6",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "R11": -29799.99,
+        "R12": -29799.99,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -29799.99,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 1788,
+        "B9": 0,
+        "B10_total": -29799.99,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 31587.99,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -31587.99,
+            "amount": 31587.99
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1930": -31587.99,
+            "2641": 1788,
+            "5410": 29799.99
+          },
+          "cumulative": {
+            "1930": -31587.99,
+            "2641": 1788,
+            "5410": 29799.99
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 1788,
+        "49": -1788,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -31587.99,
+        "intakter": 0,
+        "kostnader": 29799.99,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -29799.99,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 1788,
+        "momsNetto": -1788,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -31587.99
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 6,
+      "gross": 31588,
+      "net": 29800,
+      "expectedCost": 29800,
+      "expectedVat": 1788,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -31588,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 1788,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 1788,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 31588,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -31588,
+            "amount": 31588
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800,
+            "1930": -31588,
+            "2641": 1788
+          },
+          "cumulative": {
+            "1220": 29800,
+            "1930": -31588,
+            "2641": 1788
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 1788,
+        "49": -1788,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -31588,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 1788,
+        "momsNetto": -1788,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -31588
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 6,
+      "gross": 31588.01,
+      "net": 29800.01,
+      "expectedCost": 29800.01,
+      "expectedVat": 1788,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -31588.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 1788,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 1788,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 31588.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -31588.01,
+            "amount": 31588.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800.01,
+            "1930": -31588.01,
+            "2641": 1788
+          },
+          "cumulative": {
+            "1220": 29800.01,
+            "1930": -31588.01,
+            "2641": 1788
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 1788,
+        "49": -1788,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -31588.01,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 1788,
+        "momsNetto": -1788,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -31588.01
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 12,
+      "gross": 33375.99,
+      "net": 29799.99,
+      "expectedCost": 29799.99,
+      "expectedVat": 3576,
+      "capital": false,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 29799.99,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -33375.99,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 3576,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          },
+          {
+            "accountNumber": "5410",
+            "balance": 29799.99,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R6",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "R11": -29799.99,
+        "R12": -29799.99,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -29799.99,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 3576,
+        "B9": 0,
+        "B10_total": -29799.99,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 33375.99,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -33375.99,
+            "amount": 33375.99
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1930": -33375.99,
+            "2641": 3576,
+            "5410": 29799.99
+          },
+          "cumulative": {
+            "1930": -33375.99,
+            "2641": 3576,
+            "5410": 29799.99
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 3576,
+        "49": -3576,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -33375.99,
+        "intakter": 0,
+        "kostnader": 29799.99,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -29799.99,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 3576,
+        "momsNetto": -3576,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -33375.99
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 12,
+      "gross": 33376,
+      "net": 29800,
+      "expectedCost": 29800,
+      "expectedVat": 3576,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -33376,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 3576,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 3576,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 33376,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -33376,
+            "amount": 33376
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800,
+            "1930": -33376,
+            "2641": 3576
+          },
+          "cumulative": {
+            "1220": 29800,
+            "1930": -33376,
+            "2641": 3576
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 3576,
+        "49": -3576,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -33376,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 3576,
+        "momsNetto": -3576,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -33376
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 12,
+      "gross": 33376.01,
+      "net": 29800.01,
+      "expectedCost": 29800.01,
+      "expectedVat": 3576,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -33376.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 3576,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 3576,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 33376.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -33376.01,
+            "amount": 33376.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800.01,
+            "1930": -33376.01,
+            "2641": 3576
+          },
+          "cumulative": {
+            "1220": 29800.01,
+            "1930": -33376.01,
+            "2641": 3576
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 3576,
+        "49": -3576,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -33376.01,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 3576,
+        "momsNetto": -3576,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -33376.01
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 25,
+      "gross": 37249.99,
+      "net": 29799.99,
+      "expectedCost": 29799.99,
+      "expectedVat": 7450,
+      "capital": false,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 29799.99,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -37249.99,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 7450,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          },
+          {
+            "accountNumber": "5410",
+            "balance": 29799.99,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R6",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "R11": -29799.99,
+        "R12": -29799.99,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -29799.99,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 7450,
+        "B9": 0,
+        "B10_total": -29799.99,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 37249.99,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -37249.99,
+            "amount": 37249.99
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1930": -37249.99,
+            "2641": 7450,
+            "5410": 29799.99
+          },
+          "cumulative": {
+            "1930": -37249.99,
+            "2641": 7450,
+            "5410": 29799.99
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 7450,
+        "49": -7450,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -37249.99,
+        "intakter": 0,
+        "kostnader": 29799.99,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -29799.99,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 7450,
+        "momsNetto": -7450,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -37249.99
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 25,
+      "gross": 37250,
+      "net": 29800,
+      "expectedCost": 29800,
+      "expectedVat": 7450,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -37250,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 7450,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 7450,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 37250,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -37250,
+            "amount": 37250
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800,
+            "1930": -37250,
+            "2641": 7450
+          },
+          "cumulative": {
+            "1220": 29800,
+            "1930": -37250,
+            "2641": 7450
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 7450,
+        "49": -7450,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -37250,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 7450,
+        "momsNetto": -7450,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -37250
+      },
+      "pass": true
+    },
+    {
+      "deduction": "full",
+      "rate": 25,
+      "gross": 37250.01,
+      "net": 29800.01,
+      "expectedCost": 29800.01,
+      "expectedVat": 7450,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -37250.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 7450,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 7450,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 37250.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -37250.01,
+            "amount": 37250.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800.01,
+            "1930": -37250.01,
+            "2641": 7450
+          },
+          "cumulative": {
+            "1220": 29800.01,
+            "1930": -37250.01,
+            "2641": 7450
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 7450,
+        "49": -7450,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -37250.01,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 7450,
+        "momsNetto": -7450,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -37250.01
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 0,
+      "gross": 29799.99,
+      "net": 29799.99,
+      "expectedCost": 29799.99,
+      "expectedVat": 0,
+      "capital": false,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 29799.99,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -29799.99,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "5410",
+            "balance": 29799.99,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R6",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "R11": -29799.99,
+        "R12": -29799.99,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -29799.99,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": -29799.99,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 29799.99,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -29799.99,
+            "amount": 29799.99
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1930": -29799.99,
+            "5410": 29799.99
+          },
+          "cumulative": {
+            "1930": -29799.99,
+            "5410": 29799.99
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -29799.99,
+        "intakter": 0,
+        "kostnader": 29799.99,
+        "bokfortResultat": -29799.99,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -29799.99,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -29799.99
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 0,
+      "gross": 29800,
+      "net": 29800,
+      "expectedCost": 29800,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -29800,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 29800,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -29800,
+            "amount": 29800
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800,
+            "1930": -29800
+          },
+          "cumulative": {
+            "1220": 29800,
+            "1930": -29800
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -29800,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -29800
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 0,
+      "gross": 29800.01,
+      "net": 29800.01,
+      "expectedCost": 29800.01,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 29800.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -29800.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 29800.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 29800.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -29800.01,
+            "amount": 29800.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 29800.01,
+            "1930": -29800.01
+          },
+          "cumulative": {
+            "1220": 29800.01,
+            "1930": -29800.01
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -29800.01,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -29800.01
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 6,
+      "gross": 31587.99,
+      "net": 29799.99,
+      "expectedCost": 31587.99,
+      "expectedVat": 0,
+      "capital": false,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 31587.99,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -31587.99,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "5410",
+            "balance": 31587.99,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R6",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -31587.99,
+        "ejAvdragsgillt": 0,
+        "R11": -31587.99,
+        "R12": -31587.99,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -31587.99,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": -31587.99,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 31587.99,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -31587.99,
+            "amount": 31587.99
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1930": -31587.99,
+            "5410": 31587.99
+          },
+          "cumulative": {
+            "1930": -31587.99,
+            "5410": 31587.99
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -31587.99,
+        "intakter": 0,
+        "kostnader": 31587.99,
+        "bokfortResultat": -31587.99,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -31587.99,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -31587.99
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 6,
+      "gross": 31588,
+      "net": 29800,
+      "expectedCost": 31588,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 31588,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -31588,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 31588,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 31588,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -31588,
+            "amount": 31588
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 31588,
+            "1930": -31588
+          },
+          "cumulative": {
+            "1220": 31588,
+            "1930": -31588
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -31588,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -31588
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 6,
+      "gross": 31588.01,
+      "net": 29800.01,
+      "expectedCost": 31588.01,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 31588.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -31588.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 31588.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 31588.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -31588.01,
+            "amount": 31588.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 31588.01,
+            "1930": -31588.01
+          },
+          "cumulative": {
+            "1220": 31588.01,
+            "1930": -31588.01
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -31588.01,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -31588.01
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 12,
+      "gross": 33375.99,
+      "net": 29799.99,
+      "expectedCost": 33375.99,
+      "expectedVat": 0,
+      "capital": false,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 33375.99,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -33375.99,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "5410",
+            "balance": 33375.99,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R6",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -33375.99,
+        "ejAvdragsgillt": 0,
+        "R11": -33375.99,
+        "R12": -33375.99,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -33375.99,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": -33375.99,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 33375.99,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -33375.99,
+            "amount": 33375.99
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1930": -33375.99,
+            "5410": 33375.99
+          },
+          "cumulative": {
+            "1930": -33375.99,
+            "5410": 33375.99
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -33375.99,
+        "intakter": 0,
+        "kostnader": 33375.99,
+        "bokfortResultat": -33375.99,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -33375.99,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -33375.99
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 12,
+      "gross": 33376,
+      "net": 29800,
+      "expectedCost": 33376,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 33376,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -33376,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 33376,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 33376,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -33376,
+            "amount": 33376
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 33376,
+            "1930": -33376
+          },
+          "cumulative": {
+            "1220": 33376,
+            "1930": -33376
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -33376,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -33376
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 12,
+      "gross": 33376.01,
+      "net": 29800.01,
+      "expectedCost": 33376.01,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 33376.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -33376.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 33376.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 33376.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -33376.01,
+            "amount": 33376.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 33376.01,
+            "1930": -33376.01
+          },
+          "cumulative": {
+            "1220": 33376.01,
+            "1930": -33376.01
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -33376.01,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -33376.01
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 25,
+      "gross": 37249.99,
+      "net": 29799.99,
+      "expectedCost": 37249.99,
+      "expectedVat": 0,
+      "capital": false,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 37249.99,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -37249.99,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "5410",
+            "balance": 37249.99,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R6",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -37249.99,
+        "ejAvdragsgillt": 0,
+        "R11": -37249.99,
+        "R12": -37249.99,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -37249.99,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": -37249.99,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 37249.99,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -37249.99,
+            "amount": 37249.99
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1930": -37249.99,
+            "5410": 37249.99
+          },
+          "cumulative": {
+            "1930": -37249.99,
+            "5410": 37249.99
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -37249.99,
+        "intakter": 0,
+        "kostnader": 37249.99,
+        "bokfortResultat": -37249.99,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -37249.99,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -37249.99
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 25,
+      "gross": 37250,
+      "net": 29800,
+      "expectedCost": 37250,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 37250,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -37250,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 37250,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 37250,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -37250,
+            "amount": 37250
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 37250,
+            "1930": -37250
+          },
+          "cumulative": {
+            "1220": 37250,
+            "1930": -37250
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -37250,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -37250
+      },
+      "pass": true
+    },
+    {
+      "deduction": "none",
+      "rate": 25,
+      "gross": 37250.01,
+      "net": 29800.01,
+      "expectedCost": 37250.01,
+      "expectedVat": 0,
+      "capital": true,
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 37250.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -37250.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": 0,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 37250.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": 0,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 37250.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -37250.01,
+            "amount": 37250.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 37250.01,
+            "1930": -37250.01
+          },
+          "cumulative": {
+            "1220": 37250.01,
+            "1930": -37250.01
+          }
+        }
+      },
+      "vat": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -37250.01,
+        "intakter": 0,
+        "kostnader": 0,
+        "bokfortResultat": 0,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": 0,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -37250.01
+      },
+      "pass": true
+    }
+  ],
+  "depreciation": [
+    {
+      "gross": 29800,
+      "rate": 0,
+      "deduction": "none",
+      "basis": 29800,
+      "amount": 29800,
+      "out": {
+        "run": {
+          "id": "b63d6c02-728e-40df-9c19-db0d8f2213bd",
+          "method": "k1_half_pbb_full_writeoff",
+          "user_id": "cb513390-3f73-42de-9ab9-78dbd95b8fab",
+          "rule_year": 2027,
+          "created_at": "2027-01-01T10:30:03.629229+00:00",
+          "fiscal_year": 2027,
+          "basis_amount": 29800,
+          "rule_version": "k1-fixed-assets-pbb-v1-2027",
+          "audit_snapshot": {
+            "rule": {
+              "taxYear": 2027,
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+              "priceBaseAmount": 59600,
+              "halfPriceBaseAmount": 29800,
+              "ordinaryDecliningBalancePercent": 30,
+              "collectiveFullWriteoffComparison": "lte"
+            },
+            "journal": {
+              "verNr": 2,
+              "transactionId": "462cda38-0db7-4910-bae1-73ce5f11a0e2"
+            },
+            "contract": "inventory-k1-calendar-v1",
+            "calculation": {
+              "method": "k1_half_pbb_full_writeoff",
+              "basisAmount": 29800,
+              "depreciationAmount": 29800,
+              "fullWriteoffApplied": true
+            },
+            "schemaVersion": "fixed-asset-depreciation-v1",
+            "confirmedRequest": {
+              "year_end": "2027-12-31",
+              "year_start": "2027-01-01",
+              "fiscal_year": 2027,
+              "expected_amount": 29800,
+              "expected_signature": "986e809f626688337683cce497cda712",
+              "all_purchases_complete": true,
+              "normal_calendar_year_confirmed": true
+            }
+          },
+          "transaction_id": "462cda38-0db7-4910-bae1-73ce5f11a0e2",
+          "price_base_amount": 59600,
+          "depreciation_amount": 29800,
+          "full_writeoff_applied": true,
+          "half_price_base_amount": 29800
+        },
+        "journal": {
+          "7830": 29800
+        }
+      },
+      "vatReport": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -29800,
+        "intakter": 0,
+        "kostnader": 29800,
+        "bokfortResultat": -29800,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -29800,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -29800
+      },
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 29800,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -29800,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "7830",
+            "balance": 29800,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R10",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -29800,
+        "ejAvdragsgillt": 0,
+        "R11": -29800,
+        "R12": -29800,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -29800,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": -29800,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 29800,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -29800,
+            "amount": 29800
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 0,
+            "1930": -29800,
+            "7830": 29800
+          },
+          "cumulative": {
+            "1220": 0,
+            "1930": -29800,
+            "7830": 29800
+          }
+        }
+      }
+    },
+    {
+      "gross": 29800.01,
+      "rate": 0,
+      "deduction": "none",
+      "basis": 29800.01,
+      "amount": 8940,
+      "out": {
+        "run": {
+          "id": "65033244-f641-492d-8893-bfa53f688392",
+          "method": "k1_main_rule_30_percent",
+          "user_id": "46b7567a-0bba-4361-8f15-30f3a672cbe1",
+          "rule_year": 2027,
+          "created_at": "2027-01-01T10:30:04.017701+00:00",
+          "fiscal_year": 2027,
+          "basis_amount": 29800.01,
+          "rule_version": "k1-fixed-assets-pbb-v1-2027",
+          "audit_snapshot": {
+            "rule": {
+              "taxYear": 2027,
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+              "priceBaseAmount": 59600,
+              "halfPriceBaseAmount": 29800,
+              "ordinaryDecliningBalancePercent": 30,
+              "collectiveFullWriteoffComparison": "lte"
+            },
+            "journal": {
+              "verNr": 2,
+              "transactionId": "8facef27-9ee9-497d-89a7-72164bd41d87"
+            },
+            "contract": "inventory-k1-calendar-v1",
+            "calculation": {
+              "method": "k1_main_rule_30_percent",
+              "basisAmount": 29800.01,
+              "depreciationAmount": 8940,
+              "fullWriteoffApplied": false
+            },
+            "schemaVersion": "fixed-asset-depreciation-v1",
+            "confirmedRequest": {
+              "year_end": "2027-12-31",
+              "year_start": "2027-01-01",
+              "fiscal_year": 2027,
+              "expected_amount": 8940,
+              "expected_signature": "d4abaa42d18da64d6f964c541890b40b",
+              "all_purchases_complete": true,
+              "normal_calendar_year_confirmed": true
+            }
+          },
+          "transaction_id": "8facef27-9ee9-497d-89a7-72164bd41d87",
+          "price_base_amount": 59600,
+          "depreciation_amount": 8940,
+          "full_writeoff_applied": false,
+          "half_price_base_amount": 29800
+        },
+        "journal": {
+          "7830": 8940
+        }
+      },
+      "vatReport": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -29800.01,
+        "intakter": 0,
+        "kostnader": 8940,
+        "bokfortResultat": -8940,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -8940,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -29800.01
+      },
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 8940,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 20860.01,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -29800.01,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "7830",
+            "balance": 8940,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R10",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -8940,
+        "ejAvdragsgillt": 0,
+        "R11": -8940,
+        "R12": -8940,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -8940,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 20860.01,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": -8940,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 29800.01,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -29800.01,
+            "amount": 29800.01
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 20860.01,
+            "1930": -29800.01,
+            "7830": 8940
+          },
+          "cumulative": {
+            "1220": 20860.01,
+            "1930": -29800.01,
+            "7830": 8940
+          }
+        }
+      }
+    },
+    {
+      "gross": 37250,
+      "rate": 25,
+      "deduction": "full",
+      "basis": 29800,
+      "amount": 29800,
+      "out": {
+        "run": {
+          "id": "71de3821-783a-4d13-bd77-7c99b532a6fb",
+          "method": "k1_half_pbb_full_writeoff",
+          "user_id": "a2e1471f-8a4c-416b-8809-98c67c359a7e",
+          "rule_year": 2027,
+          "created_at": "2027-01-01T10:30:04.492205+00:00",
+          "fiscal_year": 2027,
+          "basis_amount": 29800,
+          "rule_version": "k1-fixed-assets-pbb-v1-2027",
+          "audit_snapshot": {
+            "rule": {
+              "taxYear": 2027,
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+              "priceBaseAmount": 59600,
+              "halfPriceBaseAmount": 29800,
+              "ordinaryDecliningBalancePercent": 30,
+              "collectiveFullWriteoffComparison": "lte"
+            },
+            "journal": {
+              "verNr": 2,
+              "transactionId": "5e00af0c-ce66-4d14-8931-fbab494f9486"
+            },
+            "contract": "inventory-k1-calendar-v1",
+            "calculation": {
+              "method": "k1_half_pbb_full_writeoff",
+              "basisAmount": 29800,
+              "depreciationAmount": 29800,
+              "fullWriteoffApplied": true
+            },
+            "schemaVersion": "fixed-asset-depreciation-v1",
+            "confirmedRequest": {
+              "year_end": "2027-12-31",
+              "year_start": "2027-01-01",
+              "fiscal_year": 2027,
+              "expected_amount": 29800,
+              "expected_signature": "560925650bd65f3325e3a5eb3a14a9bf",
+              "all_purchases_complete": true,
+              "normal_calendar_year_confirmed": true
+            }
+          },
+          "transaction_id": "5e00af0c-ce66-4d14-8931-fbab494f9486",
+          "price_base_amount": 59600,
+          "depreciation_amount": 29800,
+          "full_writeoff_applied": true,
+          "half_price_base_amount": 29800
+        },
+        "journal": {
+          "7830": 29800
+        }
+      },
+      "vatReport": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 7450,
+        "49": -7450,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -37250,
+        "intakter": 0,
+        "kostnader": 29800,
+        "bokfortResultat": -29800,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -29800,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 7450,
+        "momsNetto": -7450,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -37250
+      },
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 29800,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1930",
+            "balance": -37250,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "2641",
+            "balance": 7450,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B8/B14",
+            "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+          },
+          {
+            "accountNumber": "7830",
+            "balance": 29800,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R10",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -29800,
+        "ejAvdragsgillt": 0,
+        "R11": -29800,
+        "R12": -29800,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -29800,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 7450,
+        "B9": 0,
+        "B10_total": -29800,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 37250,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -37250,
+            "amount": 37250
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 0,
+            "1930": -37250,
+            "2641": 7450,
+            "7830": 29800
+          },
+          "cumulative": {
+            "1220": 0,
+            "1930": -37250,
+            "2641": 7450,
+            "7830": 29800
+          }
+        }
+      }
+    },
+    {
+      "gross": 37250,
+      "rate": 25,
+      "deduction": "none",
+      "basis": 37250,
+      "amount": 11175,
+      "out": {
+        "run": {
+          "id": "1462c6e5-cb88-438a-8357-d0117d33a60f",
+          "method": "k1_main_rule_30_percent",
+          "user_id": "31d54e1e-902c-451c-8523-f32bc0e228d6",
+          "rule_year": 2027,
+          "created_at": "2027-01-01T10:30:04.946831+00:00",
+          "fiscal_year": 2027,
+          "basis_amount": 37250,
+          "rule_version": "k1-fixed-assets-pbb-v1-2027",
+          "audit_snapshot": {
+            "rule": {
+              "taxYear": 2027,
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+              "priceBaseAmount": 59600,
+              "halfPriceBaseAmount": 29800,
+              "ordinaryDecliningBalancePercent": 30,
+              "collectiveFullWriteoffComparison": "lte"
+            },
+            "journal": {
+              "verNr": 2,
+              "transactionId": "6883ad25-e946-4c04-ac5b-bc77c1b96e6f"
+            },
+            "contract": "inventory-k1-calendar-v1",
+            "calculation": {
+              "method": "k1_main_rule_30_percent",
+              "basisAmount": 37250,
+              "depreciationAmount": 11175,
+              "fullWriteoffApplied": false
+            },
+            "schemaVersion": "fixed-asset-depreciation-v1",
+            "confirmedRequest": {
+              "year_end": "2027-12-31",
+              "year_start": "2027-01-01",
+              "fiscal_year": 2027,
+              "expected_amount": 11175,
+              "expected_signature": "b502666460ecc06ca00fb2c51f6b366c",
+              "all_purchases_complete": true,
+              "normal_calendar_year_confirmed": true
+            }
+          },
+          "transaction_id": "6883ad25-e946-4c04-ac5b-bc77c1b96e6f",
+          "price_base_amount": 59600,
+          "depreciation_amount": 11175,
+          "full_writeoff_applied": false,
+          "half_price_base_amount": 29800
+        },
+        "journal": {
+          "7830": 11175
+        }
+      },
+      "vatReport": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "05": 0
+      },
+      "dashboard": {
+        "bankSaldo": -37250,
+        "intakter": 0,
+        "kostnader": 11175,
+        "bokfortResultat": -11175,
+        "ejAvdragsgillt": 0,
+        "skattefriaIntakter": 0,
+        "taxReviewRequired": false,
+        "skattemassigVinst": -11175,
+        "utgaendeMoms": 0,
+        "ingaendeMoms": 0,
+        "momsNetto": 0,
+        "momsManualReviewRequired": false,
+        "momsManualReviewMessage": null,
+        "skattReserv": 0,
+        "sakertUttag": -37250
+      },
+      "ne": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 11175,
+        "neSalesClassification": {
+          "available": true,
+          "r2Reallocation": 0,
+          "unresolvedCount": 0,
+          "unresolvedAmount": 0,
+          "reviewRequired": false
+        },
+        "accountCoverage": [
+          {
+            "accountNumber": "1220",
+            "balance": 26075,
+            "period": "cumulative",
+            "status": "mapped",
+            "handling": "B4",
+            "reason": "Ingår enligt befintlig kontokoppling."
+          },
+          {
+            "accountNumber": "1930",
+            "balance": -37250,
+            "period": "cumulative",
+            "status": "review",
+            "handling": "B9",
+            "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+          },
+          {
+            "accountNumber": "7830",
+            "balance": 11175,
+            "period": "annual",
+            "status": "mapped",
+            "handling": "R10",
+            "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+          }
+        ],
+        "warnings": [],
+        "taxReviews": [],
+        "unresolvedResultEffect": 0,
+        "bokfortResultat": -11175,
+        "ejAvdragsgillt": 0,
+        "R11": -11175,
+        "R12": -11175,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0,
+        "R16": 0,
+        "R17": -11175,
+        "IB_kapital": 0,
+        "insattningar": 0,
+        "uttag": 0,
+        "bank": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 26075,
+        "B5": 0,
+        "B6": 0,
+        "B7": 0,
+        "B8": 0,
+        "B9": 0,
+        "B10_total": -11175,
+        "B13": 0,
+        "B14": 0,
+        "B15": 0,
+        "B16": 0,
+        "unclassifiedNegativeBankBalance": 37250,
+        "negativeBankBalances": [
+          {
+            "accountNumber": "1930",
+            "balance": -37250,
+            "amount": 37250
+          }
+        ],
+        "B13_forutbetalda": 0,
+        "reviewSources": {
+          "annual": {
+            "1220": 26075,
+            "1930": -37250,
+            "7830": 11175
+          },
+          "cumulative": {
+            "1220": 26075,
+            "1930": -37250,
+            "7830": 11175
+          }
+        }
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "name": "old rules, collision rejection, 2026 asset carry, 2028 fail closed, owner isolation",
+      "carry": {
+        "runs": [
+          {
+            "id": "9852d172-793a-4520-ace1-45fde8955905",
+            "method": "k1_main_rule_30_percent",
+            "user_id": "d6fbfa17-3344-466a-9675-f6800d3bb501",
+            "rule_year": 2026,
+            "created_at": "2027-01-01T10:30:05.337851+00:00",
+            "fiscal_year": 2026,
+            "basis_amount": 42500,
+            "rule_version": "k1-fixed-assets-pbb-v1-2026",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2026,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2026",
+                "priceBaseAmount": 59200,
+                "halfPriceBaseAmount": 29600,
+                "ordinaryDecliningBalancePercent": 30,
+                "collectiveFullWriteoffComparison": "lte"
+              },
+              "journal": {
+                "verNr": 2,
+                "transactionId": "6570986d-441c-4251-bc41-95dfd1b0b838"
+              },
+              "contract": "inventory-k1-calendar-v1",
+              "calculation": {
+                "method": "k1_main_rule_30_percent",
+                "basisAmount": 42500,
+                "depreciationAmount": 12750,
+                "fullWriteoffApplied": false
+              },
+              "schemaVersion": "fixed-asset-depreciation-v1",
+              "confirmedRequest": {
+                "year_end": "2026-12-31",
+                "year_start": "2026-01-01",
+                "fiscal_year": 2026,
+                "expected_amount": 12750,
+                "expected_signature": "150f3e2ffa21a237d960455e60120127",
+                "all_purchases_complete": true,
+                "normal_calendar_year_confirmed": true
+              }
+            },
+            "transaction_id": "6570986d-441c-4251-bc41-95dfd1b0b838",
+            "price_base_amount": 59200,
+            "depreciation_amount": 12750,
+            "full_writeoff_applied": false,
+            "half_price_base_amount": 29600
+          },
+          {
+            "id": "45a92d7d-eaf3-4901-999e-5addc8665296",
+            "method": "k1_half_pbb_full_writeoff",
+            "user_id": "d6fbfa17-3344-466a-9675-f6800d3bb501",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T10:30:05.337851+00:00",
+            "fiscal_year": 2027,
+            "basis_amount": 29750,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "halfPriceBaseAmount": 29800,
+                "ordinaryDecliningBalancePercent": 30,
+                "collectiveFullWriteoffComparison": "lte"
+              },
+              "journal": {
+                "verNr": 3,
+                "transactionId": "fbe46b2a-f89f-41e8-9b1f-36b435524e47"
+              },
+              "contract": "inventory-k1-calendar-v1",
+              "calculation": {
+                "method": "k1_half_pbb_full_writeoff",
+                "basisAmount": 29750,
+                "depreciationAmount": 29750,
+                "fullWriteoffApplied": true
+              },
+              "schemaVersion": "fixed-asset-depreciation-v1",
+              "confirmedRequest": {
+                "year_end": "2027-12-31",
+                "year_start": "2027-01-01",
+                "fiscal_year": 2027,
+                "expected_amount": 29750,
+                "expected_signature": "e906dc42149b2776ee0507f1ae98dacf",
+                "all_purchases_complete": true,
+                "normal_calendar_year_confirmed": true
+              }
+            },
+            "transaction_id": "fbe46b2a-f89f-41e8-9b1f-36b435524e47",
+            "price_base_amount": 59600,
+            "depreciation_amount": 29750,
+            "full_writeoff_applied": true,
+            "half_price_base_amount": 29800
+          }
+        ],
+        "asset": {
+          "id": "e23062b6-c399-44c3-83c6-5ea199b9ee77",
+          "name": "KAN158 synthetic equipment",
+          "status": "active",
+          "user_id": "d6fbfa17-3344-466a-9675-f6800d3bb501",
+          "rule_year": 2026,
+          "created_at": "2027-01-01T10:30:05.337851+00:00",
+          "retired_at": null,
+          "fiscal_year": 2026,
+          "rule_version": "k1-fixed-assets-pbb-v1-2026",
+          "decision_type": "capitalized",
+          "audit_snapshot": {
+            "rule": {
+              "taxYear": 2026,
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2026",
+              "priceBaseAmount": 59200,
+              "sourceVerifiedOn": "2026-10-07",
+              "halfPriceBaseAmount": 29600,
+              "smallValueComparison": "lt",
+              "thresholdBasisDefinition": "excluding_supplier_vat"
+            },
+            "facts": {
+              "vatRate": 25,
+              "grossAmount": 53125,
+              "linkedAssetIds": [],
+              "supplierCountry": "SE",
+              "usefulLifeAnswer": "more_than_three_years_or_unknown",
+              "supplierVatAmount": 10625,
+              "taxableBaseAmount": 42500,
+              "acquisitionGroupId": null,
+              "paymentAccountRole": "business_payment_account",
+              "deductibleVatAmount": 10625,
+              "connectionAssessment": "standalone",
+              "paymentAccountNumber": "1930",
+              "thresholdBasisAmount": 42500,
+              "acquisitionBasisAmount": 42500,
+              "nonDeductibleVatAmount": 0,
+              "plannedGroupBasisAmount": null,
+              "vatDeductionEntitlement": "full"
+            },
+            "journal": {
+              "verNr": 1,
+              "debitTotal": 53125,
+              "creditTotal": 53125,
+              "transactionId": "4da1f379-e49a-492f-8e06-d09513fb033e"
+            },
+            "decision": {
+              "type": "capitalized",
+              "expensedAmount": 0,
+              "capitalizedAmount": 42500
+            },
+            "schemaVersion": "fixed-asset-audit-v3"
+          },
+          "expensed_amount": 0,
+          "acquisition_date": "2026-01-01",
+          "supplier_country": "SE",
+          "price_base_amount": 59200,
+          "capitalized_amount": 42500,
+          "useful_life_answer": "more_than_three_years_or_unknown",
+          "naturally_connected": false,
+          "supplier_vat_amount": 10625,
+          "taxable_base_amount": 42500,
+          "acquisition_group_id": null,
+          "payment_account_role": "business_payment_account",
+          "connection_assessment": "standalone",
+          "deductible_vat_amount": 10625,
+          "half_price_base_amount": 29600,
+          "payment_account_number": "1930",
+          "threshold_basis_amount": 42500,
+          "connected_acquisition_key": null,
+          "non_deductible_vat_amount": 0,
+          "vat_deduction_entitlement": "full",
+          "acquisition_transaction_id": "4da1f379-e49a-492f-8e06-d09513fb033e"
+        }
+      },
+      "isolation": {
+        "runs": 0,
+        "assets": 0,
+        "journal": 0
+      }
+    },
+    {
+      "deduction": "full",
+      "group": {
+        "reclass": {
+          "1220": 14900,
+          "5410": -14900
+        },
+        "capitalized": 29800
+      },
+      "shortLife": {
+        "vat": 10000,
+        "cost": 40000,
+        "decision": "immediate_expense_short_life"
+      }
+    },
+    {
+      "deduction": "none",
+      "group": {
+        "reclass": {
+          "1220": 18625,
+          "5410": -18625
+        },
+        "capitalized": 37250
+      },
+      "shortLife": {
+        "vat": 0,
+        "cost": 50000,
+        "decision": "immediate_expense_short_life"
+      }
+    }
+  ],
+  "after": {
+    "rules": 0,
+    "assets": 0,
+    "journals": 26,
+    "functions": {
+      "close_year_atomic(integer)": "c281475f53a41af1dcedbb822d6ab466",
+      "inventory_depreciation_state(integer)": "501fe491d1dd4f4fdb140e745d91bd3b",
+      "fixed_asset_acquisition_plan_v1(jsonb)": "e1aaadf35e220361e4eb47561b2d4828",
+      "book_fixed_asset_acquisition_atomic(jsonb)": "66f2f091ce39ba15fbf47b6e059a30bf",
+      "book_fixed_asset_depreciation_checked(jsonb)": "b3e6f6505a481d38c9c9ab5f21db9467",
+      "get_fixed_asset_depreciation_preview(integer)": "b70c6b8af7c6aacd94730aeef7cfac1b",
+      "book_fixed_asset_acquisition_atomic_unchecked_kan54(jsonb)": "135fec32095f630aba285b4f4c7f1fc2"
+    }
+  }
+}

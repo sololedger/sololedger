@@ -33,6 +33,7 @@ import {
 } from '@/lib/accountingService'
 import {
   assessFixedAssetGroup,
+  fixedAssetPanelLoadError,
   calculateFixedAssetDecision,
   calculateFixedAssetInvoiceAmounts,
   isFixedAssetVatRate,
@@ -249,7 +250,7 @@ export default function FixedAssetsPanel({
       return true
     } catch (err) {
       if (!isCurrent()) return
-      setPanelLoadError(`Kunde inte hämta inventarieuppgifter för ${selectedYear}. Inga belopp visas. Försök igen.`)
+      setPanelLoadError(fixedAssetPanelLoadError(err, selectedYear))
       setTaxRules(null)
       setUnsupportedYear(
         err instanceof Error ? err.message : 'Skatteregeln för året saknas.'
