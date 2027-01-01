@@ -16,8 +16,12 @@ stoppmekanism under dokumenterade villkor: ensam användare, inga pågående
 ekonomiska åtgärder och alla appflikar stängda tills SQL, klient och verifiering
 är klara. Äldre token är inte fullständigt serverblockerade.
 
-Exakt Staging-förslag förbereds lokalt med befintliga Staging-workflows
-bevarade. Staging/main flyttas inte, ingen hosted-migration, push/deployment,
+Exakt [Staging-GO](docs/reviews/KAN-159-160/STAGING-GO.md) är förberett:
+klientcheckpoint ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a, lokal branch
+codex/KAN-159-160-staging-release och migration 20270101130000.
+Godkänt produktinnehåll och befintliga Staging-workflows är bevarade.
+Referens-/testcheckpoint: 85e5b0a2995238cce0af375acd77cc8e27d93c20.
+Staging/main har inte flyttats; ingen hosted-migration, push/deployment,
 kunddata-/Kontrollcenterändring eller ny implementation har gjorts.
 Produktmålet och arbetsprinciperna i AGENTS.md gäller. **Samma chatt** för
 separat exakt Staging-GO; Production förblir separat.
