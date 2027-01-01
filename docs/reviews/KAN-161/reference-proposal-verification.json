@@ -1,0 +1,15 @@
+{
+  "status": "PASS_READ_ONLY",
+  "proposalSha256": "c59d030d0be665557aae79bb2876d9933844711951c4b7c5178f3549cda06770",
+  "productCommit": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+  "productTree": "b8fa9ec29755a15260b9d8fbd140a3a4e9c17377",
+  "referenceManifestSha256": "c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6",
+  "protectedFiles": 453,
+  "migrations": 102,
+  "oldProtectedPathsPreserved": 452,
+  "oldMigrationsPreserved": 101,
+  "pinEdits": "EXACT_VIRTUAL_ONLY",
+  "negativeChecks": 6,
+  "permanentActivation": false,
+  "registry": "EMPTY"
+}

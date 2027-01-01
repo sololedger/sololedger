@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "ref": "fzxqiqenqjzhlyxxpvhg",
+  "cohort": "kan159-staging-e8c2f65a-7e9f-45f0-915d-0ffdb4ebdc7a",
+  "mode": "ROLLBACK_ONLY",
+  "cases": [
+    {
+      "case": "whole-krona closing/settlement",
+      "owner": "1644aa51-c98e-494d-b969-35796d9090c5",
+      "output": 25,
+      "input": 4.9,
+      "closing": 21,
+      "rounding": 0.9,
+      "neR11": 79.5,
+      "replay": "no duplicate",
+      "settled2650": 0
+    },
+    {
+      "case": "paired net-zero activity",
+      "owner": "4f3f9bc2-22db-4f79-a65e-4c8d4b58b7ca",
+      "closing": 0,
+      "newTransactions": 0,
+      "journalRows": 6,
+      "replay": true,
+      "otherOwnerPeriodVisible": false
+    },
+    {
+      "case": "cash/EU/year/no deduction",
+      "owner": "2294880b-45f2-44f1-87e2-04a36cdcafed",
+      "base": 128.14,
+      "outputVat": 32.04,
+      "deduction": 0,
+      "closing": 32,
+      "neR11": -160.14,
+      "bank": -128.14,
+      "customerReceivable": 0,
+      "withdrawalVatOre": 3200,
+      "replay": "no duplicate"
+    }
+  ],
+  "residual": {
+    "auth": 0,
+    "journal": 0,
+    "profiles": 0,
+    "transactions": 0
+  },
+  "hostedAuthHttpParity": "not newly tested"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS_READONLY",
+  "functionDefinitionsAndGrantsBefore": 218,
+  "functionDefinitionsAndGrantsAfter": 220,
+  "onlyApprovedFourFunctionsChanged": [
+    "vat_closing_facts_v1(vat_periods)",
+    "close_vat_period_atomic_core_kan153_5t(uuid)",
+    "vat_zero_activity_is_paired_v1(vat_periods)",
+    "vat_legacy_sales_bases_valid_v1(vat_periods)"
+  ],
+  "allOtherDefinitionsAndGrantsUnchanged": true,
+  "allPublicPoliciesUnchanged": true,
+  "kontrollcenterUnchanged": true,
+  "customerRowsRead": false
+}

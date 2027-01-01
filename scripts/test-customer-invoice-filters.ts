@@ -4,7 +4,7 @@ import {
   hasActiveCustomerInvoiceFilters,
   type CustomerInvoiceFilterState,
 } from '../src/lib/customerInvoiceFilters.ts'
-import { customerInvoiceYearEndLabel } from '../src/lib/customerInvoiceUi.ts'
+import { customerInvoiceYearEndLabel, customerInvoiceUnsupportedYearNotice, customerInvoiceNeedsYearEndBooking, customerInvoiceYearCloseBlockerFor } from '../src/lib/customerInvoiceUi.ts'
 import type { CustomerInvoice } from '../src/lib/accountingService.ts'
 
 function assertEqual<T>(actual: T, expected: T, message: string) {
@@ -237,3 +237,12 @@ assertDeepEqual(
 )
 
 console.log('\nAll customer invoice filter tests passed.\n')
+
+const advance = invoice({id:'advance',invoiceDate:'2026-12-10',serviceDate:'2027-01-15',grossAmount:7500})
+assertEqual(!!customerInvoiceUnsupportedYearNotice(advance),true,'cross-year advance requires separate handling')
+assertEqual(customerInvoiceNeedsYearEndBooking(advance,2027),false,'unsupported advance never becomes an automatic receivable')
+assertEqual(!!customerInvoiceYearCloseBlockerFor(advance,2026),true,'advance blocks invoice-year closing')
+assertEqual(!!customerInvoiceYearCloseBlockerFor({...advance,paymentStatus:'paid'},2026),true,'paid advance also blocks invoice-year closing')
+assertEqual(customerInvoiceYearEndLabel(advance,2026),'Årsskifte behöver separat hantering','advance shows understandable notice')
+assertEqual(customerInvoiceUnsupportedYearNotice({...advance,serviceDate:'2026-12-10'}),null,'ordinary December service remains supported')
+assertEqual(customerInvoiceYearCloseBlockerFor({...advance,paymentStatus:'cancelled'},2026),null,'cancelled invoice does not block closing')

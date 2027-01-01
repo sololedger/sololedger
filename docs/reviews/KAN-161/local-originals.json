@@ -1,0 +1,1063 @@
+{
+  "grants": [
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "INSERT",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "UPDATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "DELETE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRUNCATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "REFERENCES",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRIGGER",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "INSERT",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "UPDATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "DELETE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRUNCATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "REFERENCES",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRIGGER",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "authenticated",
+      "grantor": "postgres",
+      "table_name": "customer_invoices",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "INSERT",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "UPDATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "DELETE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRUNCATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "REFERENCES",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRIGGER",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "INSERT",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "UPDATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "DELETE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRUNCATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "REFERENCES",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRIGGER",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "authenticated",
+      "grantor": "postgres",
+      "table_name": "customer_invoice_bookings",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "INSERT",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "UPDATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "DELETE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRUNCATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "REFERENCES",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "YES",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRIGGER",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "INSERT",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "UPDATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "DELETE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRUNCATE",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "REFERENCES",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "TRIGGER",
+      "with_hierarchy": "NO"
+    },
+    {
+      "grantee": "authenticated",
+      "grantor": "postgres",
+      "table_name": "vat_periods",
+      "is_grantable": "NO",
+      "table_schema": "public",
+      "table_catalog": "sololedger_kan153_9c_20261229_0c4b6c76",
+      "privilege_type": "SELECT",
+      "with_hierarchy": "YES"
+    }
+  ],
+  "indexes": [
+    {
+      "indexdef": "CREATE UNIQUE INDEX customer_invoice_bookings_pkey ON public.customer_invoice_bookings USING btree (id)",
+      "indexname": "customer_invoice_bookings_pkey",
+      "tablename": "customer_invoice_bookings",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX customer_invoice_bookings_transaction_unique ON public.customer_invoice_bookings USING btree (transaction_id)",
+      "indexname": "customer_invoice_bookings_transaction_unique",
+      "tablename": "customer_invoice_bookings",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX customer_invoice_bookings_user_key_unique ON public.customer_invoice_bookings USING btree (user_id, idempotency_key)",
+      "indexname": "customer_invoice_bookings_user_key_unique",
+      "tablename": "customer_invoice_bookings",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX customer_invoice_bookings_reverses_unique ON public.customer_invoice_bookings USING btree (reverses_booking_id) WHERE (reverses_booking_id IS NOT NULL)",
+      "indexname": "customer_invoice_bookings_reverses_unique",
+      "tablename": "customer_invoice_bookings",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE INDEX customer_invoice_bookings_user_invoice_idx ON public.customer_invoice_bookings USING btree (user_id, invoice_id)",
+      "indexname": "customer_invoice_bookings_user_invoice_idx",
+      "tablename": "customer_invoice_bookings",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX customer_invoice_bookings_year_end_unique ON public.customer_invoice_bookings USING btree (invoice_id, fiscal_year) WHERE (booking_kind = 'year_end_receivable'::text)",
+      "indexname": "customer_invoice_bookings_year_end_unique",
+      "tablename": "customer_invoice_bookings",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX customer_invoices_pkey ON public.customer_invoices USING btree (id)",
+      "indexname": "customer_invoices_pkey",
+      "tablename": "customer_invoices",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX customer_invoices_user_invoice_unique ON public.customer_invoices USING btree (user_id, invoice_number)",
+      "indexname": "customer_invoices_user_invoice_unique",
+      "tablename": "customer_invoices",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE INDEX customer_invoices_user_invoice_date_idx ON public.customer_invoices USING btree (user_id, invoice_date)",
+      "indexname": "customer_invoices_user_invoice_date_idx",
+      "tablename": "customer_invoices",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE INDEX customer_invoices_user_status_due_idx ON public.customer_invoices USING btree (user_id, payment_status, due_date)",
+      "indexname": "customer_invoices_user_status_due_idx",
+      "tablename": "customer_invoices",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX vat_periods_pkey ON public.vat_periods USING btree (id)",
+      "indexname": "vat_periods_pkey",
+      "tablename": "vat_periods",
+      "schemaname": "public",
+      "tablespace": null
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX vat_periods_unique_period ON public.vat_periods USING btree (user_id, period_start, period_end)",
+      "indexname": "vat_periods_unique_period",
+      "tablename": "vat_periods",
+      "schemaname": "public",
+      "tablespace": null
+    }
+  ],
+  "policies": [
+    {
+      "cmd": "SELECT",
+      "qual": "(auth.uid() = user_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customer_invoice_bookings",
+      "permissive": "PERMISSIVE",
+      "policyname": "Users can read their own customer invoice bookings",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(auth.uid() = user_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customer_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "Users can read their own customer invoices",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(auth.uid() = user_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "vat_periods",
+      "permissive": "PERMISSIVE",
+      "policyname": "Users can view own VAT periods",
+      "schemaname": "public",
+      "with_check": null
+    }
+  ],
+  "triggers": [
+    {
+      "table": "customer_invoice_bookings",
+      "definition": "CREATE TRIGGER capture_ne_invoice_sale AFTER INSERT ON public.customer_invoice_bookings FOR EACH ROW EXECUTE FUNCTION capture_ne_invoice_sale()"
+    },
+    {
+      "table": "customer_invoice_bookings",
+      "definition": "CREATE TRIGGER prevent_customer_invoice_booking_mutation BEFORE DELETE OR UPDATE ON public.customer_invoice_bookings FOR EACH ROW EXECUTE FUNCTION prevent_customer_invoice_booking_mutation()"
+    },
+    {
+      "table": "customer_invoice_bookings",
+      "definition": "CREATE TRIGGER validate_customer_invoice_booking_consistency BEFORE INSERT OR UPDATE ON public.customer_invoice_bookings FOR EACH ROW EXECUTE FUNCTION validate_customer_invoice_booking_consistency()"
+    },
+    {
+      "table": "customer_invoices",
+      "definition": "CREATE TRIGGER record_customer_attachment AFTER INSERT OR UPDATE ON public.customer_invoices FOR EACH ROW EXECUTE FUNCTION record_accounting_attachment_reference('attachment_url', 'customer_invoice')"
+    },
+    {
+      "table": "customer_invoice_bookings",
+      "definition": "CREATE TRIGGER guard_attempt_receipt_kan153 BEFORE INSERT ON public.customer_invoice_bookings FOR EACH ROW EXECUTE FUNCTION guard_attempt_receipt_kan153()"
+    },
+    {
+      "table": "vat_periods",
+      "definition": "CREATE TRIGGER aa_correction_review_facts_v1 BEFORE INSERT OR DELETE OR UPDATE ON public.vat_periods FOR EACH ROW EXECUTE FUNCTION guard_correction_review_facts_v1()"
+    }
+  ],
+  "functions": [
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "name": "customer_invoice_booking_replay",
+      "owner": "postgres",
+      "signature": "customer_invoice_booking_replay(uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_booking_replay(p_user_id uuid, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_existing public.customer_invoice_bookings%ROWTYPE;\nBEGIN\n  SELECT *\n    INTO v_existing\n  FROM public.customer_invoice_bookings\n  WHERE user_id = p_user_id\n    AND idempotency_key = p_idempotency_key;\n\n  IF FOUND THEN\n    RETURN jsonb_build_object(\n      'success', true,\n      'idempotent_replay', true,\n      'invoice_id', v_existing.invoice_id,\n      'booking_id', v_existing.id,\n      'transaction_id', v_existing.transaction_id,\n      'booking_kind', v_existing.booking_kind\n    );\n  END IF;\n\n  RETURN NULL;\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "customer_invoice_year_end_fiscal_year",
+      "owner": "postgres",
+      "signature": "customer_invoice_year_end_fiscal_year(date,date)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_year_end_fiscal_year(p_invoice_date date, p_service_date date)\n RETURNS integer\n LANGUAGE sql\n IMMUTABLE\nAS $function$\n  SELECT greatest(\n    extract(year from p_invoice_date)::integer,\n    extract(year from p_service_date)::integer\n  );\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "name": "customer_invoice_output_vat_account",
+      "owner": "postgres",
+      "signature": "customer_invoice_output_vat_account(numeric)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_output_vat_account(p_vat_rate numeric)\n RETURNS text\n LANGUAGE sql\n IMMUTABLE PARALLEL SAFE\n SET search_path TO 'public'\nAS $function$\n  SELECT CASE p_vat_rate\n    WHEN 25 THEN '2611'\n    WHEN 12 THEN '2621'\n    WHEN 6 THEN '2631'\n    ELSE NULL\n  END;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "close_year_unchecked_inventory",
+      "owner": "postgres",
+      "signature": "close_year_unchecked_inventory(integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.close_year_unchecked_inventory(p_year integer)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_user_id uuid;\n  v_existing_closed_at timestamptz;\n  v_open_vat_period record;\n  v_unhandled_invoice record;\n  v_year_end date;\n  v_unhandled_fixed_asset_count integer := 0;\n  v_fixed_asset_basis numeric := 0;\n  v_unclassified_negative_bank numeric := 0;\n  v_balance_diff numeric := 0;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), true); -- KAN-75: first lock domain\n  v_user_id := auth.uid();\n\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Du måste vara inloggad för att låsa ett räkenskapsår.';\n  END IF;\n\n  IF p_year IS NULL OR p_year < 1900 OR p_year > 9999 THEN\n    RAISE EXCEPTION 'Ogiltigt räkenskapsår.';\n  END IF;\n\n  v_year_end := make_date(p_year, 12, 31);\n\n  SELECT cy.closed_at\n    INTO v_existing_closed_at\n  FROM public.closed_years cy\n  WHERE cy.user_id = v_user_id\n    AND cy.year = p_year\n  FOR UPDATE;\n\n  IF FOUND THEN\n    RAISE EXCEPTION 'År % är redan låst.', p_year;\n  END IF;\n\n  SELECT\n    vp.id,\n    vp.period_start,\n    vp.period_end,\n    vp.period_type\n    INTO v_open_vat_period\n  FROM public.vat_periods vp\n  WHERE vp.user_id = v_user_id\n    AND vp.source = 'sololedger'\n    AND vp.status = 'open'\n    AND vp.period_end >= make_date(p_year, 1, 1)\n    AND vp.period_end < make_date(p_year + 1, 1, 1)\n  ORDER BY vp.period_end\n  LIMIT 1;\n\n  IF FOUND THEN\n    RAISE EXCEPTION\n      'År % kan inte låsas eftersom momsperioden % – % fortfarande är öppen.',\n      p_year,\n      v_open_vat_period.period_start,\n      v_open_vat_period.period_end;\n  END IF;\n\n  SELECT\n    ci.id,\n    ci.invoice_number,\n    ci.vat_treatment\n    INTO v_unhandled_invoice\n  FROM public.customer_invoices ci\n  WHERE ci.user_id = v_user_id\n    AND ci.payment_status = 'unpaid'\n    AND public.customer_invoice_year_end_fiscal_year(ci.invoice_date, ci.service_date) = p_year\n    AND ci.invoice_date <= v_year_end\n    AND ci.service_date <= v_year_end\n    AND ci.vat_treatment = 'unknown'\n  ORDER BY ci.invoice_date, ci.invoice_number\n  LIMIT 1;\n\n  IF FOUND THEN\n    RAISE EXCEPTION\n      'År % kan inte låsas eftersom kundfaktura % har osäker momsstatus. Slutför momsfakta eller hantera fakturan innan årslås.',\n      p_year,\n      v_unhandled_invoice.invoice_number;\n  END IF;\n\n  SELECT\n    ci.id,\n    ci.invoice_number,\n    ci.vat_treatment\n    INTO v_unhandled_invoice\n  FROM public.customer_invoices ci\n  WHERE ci.user_id = v_user_id\n    AND ci.payment_status = 'unpaid'\n    AND public.customer_invoice_year_end_fiscal_year(ci.invoice_date, ci.service_date) = p_year\n    AND ci.invoice_date <= v_year_end\n    AND ci.service_date <= v_year_end\n    AND ci.vat_treatment <> 'unknown'\n    AND NOT EXISTS (\n      SELECT 1\n      FROM public.customer_invoice_bookings cib\n      WHERE cib.user_id = ci.user_id\n        AND cib.invoice_id = ci.id\n        AND cib.booking_kind = 'year_end_receivable'\n        AND cib.fiscal_year = p_year\n    )\n  ORDER BY ci.invoice_date, ci.invoice_number\n  LIMIT 1;\n\n  IF FOUND THEN\n    RAISE EXCEPTION\n      'År % kan inte låsas eftersom kundfaktura % är obetald och ännu inte bokförd som kundfordran per 31/12.',\n      p_year,\n      v_unhandled_invoice.invoice_number;\n  END IF;\n\n  SELECT count(*)::integer\n    INTO v_unhandled_fixed_asset_count\n  FROM public.fixed_assets fa\n  WHERE fa.user_id = v_user_id\n    AND fa.decision_type = 'capitalized'\n    AND fa.status = 'active'\n    AND fa.acquisition_date <= v_year_end;\n\n  SELECT round(coalesce(sum(coalesce(je.debit, 0) - coalesce(je.credit, 0)), 0), 2)\n    INTO v_fixed_asset_basis\n  FROM public.journal_entries je\n  WHERE je.user_id = v_user_id\n    AND je.date <= v_year_end\n    AND je.account_number BETWEEN '1220' AND '1249';\n\n  IF v_unhandled_fixed_asset_count > 0\n     AND coalesce(v_fixed_asset_basis, 0) > 0\n     AND NOT EXISTS (\n       SELECT 1\n       FROM public.fixed_asset_depreciation_runs r\n       WHERE r.user_id = v_user_id\n         AND r.fiscal_year = p_year\n     ) THEN\n    RAISE EXCEPTION\n      'År % kan inte låsas eftersom inventarier behöver årsavskrivning.',\n      p_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  WITH account_balances AS (\n    SELECT\n      je.account_number,\n      round(sum(coalesce(je.debit, 0) - coalesce(je.credit, 0)), 2)::numeric AS balance,\n      substring(je.account_number from 1 for 1) AS account_class,\n      CASE\n        WHEN je.account_number ~ '^[0-9]{4}$' THEN je.account_number::integer\n        ELSE NULL\n      END AS account_number_int\n    FROM public.journal_entries je\n    WHERE je.user_id = v_user_id\n      AND je.date <= v_year_end\n    GROUP BY je.account_number\n  ),\n  sums AS (\n    SELECT\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 1000 AND 1099), 0) AS raw_b1,\n      coalesce(sum(balance) FILTER (\n        WHERE account_number_int BETWEEN 1110 AND 1119\n           OR account_number_int BETWEEN 1150 AND 1159\n      ), 0) AS raw_b2,\n      coalesce(sum(balance) FILTER (\n        WHERE account_number_int BETWEEN 1130 AND 1139\n           OR account_number_int BETWEEN 1180 AND 1189\n      ), 0) AS raw_b3,\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 1220 AND 1249), 0) AS raw_b4,\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 1300 AND 1399), 0) AS raw_b5,\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 1400 AND 1499), 0) AS raw_b6,\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 1500 AND 1599), 0) AS raw_b7,\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 1600 AND 1899), 0) AS raw_b8,\n      coalesce(sum(greatest(balance, 0)) FILTER (WHERE account_number_int BETWEEN 1900 AND 1999), 0) AS b9,\n      coalesce(sum(-balance) FILTER (\n        WHERE account_number_int BETWEEN 1900 AND 1999\n          AND balance < -0.005\n      ), 0) AS unclassified_negative_bank,\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 2300 AND 2399), 0) AS raw_b13,\n      coalesce(sum(balance) FILTER (\n        WHERE account_number LIKE '261%'\n           OR account_number LIKE '262%'\n           OR account_number LIKE '263%'\n           OR account_number LIKE '264%'\n           OR account_number LIKE '265%'\n           OR account_number LIKE '266%'\n           OR account_number LIKE '271%'\n           OR account_number LIKE '273%'\n      ), 0) AS tax_raw,\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 2440 AND 2449), 0) AS raw_b15,\n      coalesce(sum(balance) FILTER (WHERE account_number_int BETWEEN 2900 AND 2999), 0) AS raw_b16,\n      coalesce(sum(balance) FILTER (WHERE account_number = '2010'), 0) AS balance_2010,\n      coalesce(sum(balance) FILTER (WHERE account_number = '2019'), 0) AS balance_2019,\n      coalesce(sum(balance) FILTER (WHERE account_number IN ('2011', '2012', '2013', '2014')), 0) AS withdrawals,\n      coalesce(sum(balance) FILTER (WHERE account_number IN ('2017', '2018')), 0) AS owner_deposits_raw,\n      coalesce(sum(-balance) FILTER (\n        WHERE account_class IN ('3', '4', '5', '6', '7', '8')\n      ), 0) AS cumulative_result\n    FROM account_balances\n  ),\n  ne_rows AS (\n    SELECT\n      round(greatest(raw_b1, 0), 2) AS b1,\n      round(greatest(raw_b2, 0), 2) AS b2,\n      round(greatest(raw_b3, 0), 2) AS b3,\n      round(greatest(raw_b4, 0), 2) AS b4,\n      round(greatest(raw_b5, 0), 2) AS b5,\n      round(greatest(raw_b6, 0), 2) AS b6,\n      round(greatest(raw_b7, 0), 2) AS b7,\n      round(greatest(raw_b8 + greatest(tax_raw, 0), 0), 2) AS b8,\n      round(greatest(b9, 0), 2) AS b9,\n      round(\n        (-balance_2010 - balance_2019)\n        + cumulative_result\n        + (-owner_deposits_raw)\n        - withdrawals,\n        2\n      ) AS b10_total,\n      round(greatest(-raw_b13, 0), 2) AS b13,\n      round(greatest(-tax_raw, 0), 2) AS b14,\n      round(greatest(-raw_b15, 0), 2) AS b15,\n      round(greatest(-raw_b16, 0), 2) AS b16,\n      round(unclassified_negative_bank, 2) AS unclassified_negative_bank\n    FROM sums\n  )\n  SELECT\n    coalesce(unclassified_negative_bank, 0),\n    round(\n      coalesce(b1, 0) + coalesce(b2, 0) + coalesce(b3, 0) + coalesce(b4, 0)\n      + coalesce(b5, 0) + coalesce(b6, 0) + coalesce(b7, 0)\n      + coalesce(b8, 0) + coalesce(b9, 0)\n      - (\n        coalesce(b10_total, 0) + coalesce(b13, 0) + coalesce(b14, 0)\n        + coalesce(b15, 0) + coalesce(b16, 0)\n      ),\n      2\n    )\n    INTO v_unclassified_negative_bank, v_balance_diff\n  FROM ne_rows;\n\n  IF coalesce(v_unclassified_negative_bank, 0) > 0 THEN\n    RAISE EXCEPTION\n      'År % kan inte låsas eftersom ett eller flera 19xx-konton har negativt saldo som inte kan placeras säkert i förenklat årsbokslut.',\n      p_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF abs(coalesce(v_balance_diff, 0)) > 0.01 THEN\n    RAISE EXCEPTION\n      'År % kan inte låsas eftersom förenklat årsbokslut inte balanserar (diff % kr).',\n      p_year,\n      v_balance_diff\n      USING ERRCODE = '23514';\n  END IF;\n\n  BEGIN\n    INSERT INTO public.closed_years (\n      user_id,\n      year\n    ) VALUES (\n      v_user_id,\n      p_year\n    );\n  EXCEPTION WHEN unique_violation THEN\n    RAISE EXCEPTION 'År % är redan låst.', p_year;\n  END;\n\n  RETURN jsonb_build_object(\n    'success', true,\n    'year', p_year,\n    'closed_at', now()\n  );\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "close_vat_period_atomic",
+      "owner": "postgres",
+      "signature": "close_vat_period_atomic(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.close_vat_period_atomic(p_vat_period_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nBEGIN RETURN public.close_vat_period_atomic_core_kan153_5t(p_vat_period_id);END $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "name": "prevent_customer_invoice_booking_mutation",
+      "owner": "postgres",
+      "signature": "prevent_customer_invoice_booking_mutation()",
+      "definition": "CREATE OR REPLACE FUNCTION public.prevent_customer_invoice_booking_mutation()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nBEGIN\n  IF TG_OP = 'DELETE'\n     AND EXISTS (\n       SELECT 1\n       FROM public.delete_user_data_atomic_lifecycle_context ctx\n       WHERE ctx.backend_pid = pg_backend_pid()\n         AND ctx.user_id = OLD.user_id\n     ) THEN\n    RETURN OLD;\n  END IF;\n\n  RAISE EXCEPTION 'Kundfakturabokningar är låsta historikposter och kan inte ändras eller raderas.'\n    USING ERRCODE = '23514';\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "name": "assert_customer_invoice_booking_vat_policy_snapshot",
+      "owner": "postgres",
+      "signature": "assert_customer_invoice_booking_vat_policy_snapshot(customer_invoices,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.assert_customer_invoice_booking_vat_policy_snapshot(p_invoice customer_invoices, p_booking_kind text)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nBEGIN\r\n  IF p_booking_kind NOT IN ('payment_same_year', 'year_end_receivable') THEN\r\n    RETURN;\r\n  END IF;\r\n\r\n  IF p_invoice.vat_treatment <> 'taxable' THEN\r\n    RETURN;\r\n  END IF;\r\n\r\n  IF p_invoice.vat_policy_snapshot_status = 'captured'\r\n     AND p_invoice.vat_policy_vat_status = 'registered'\r\n     AND p_invoice.vat_policy_domestic_sales_vat_treatment = 'taxable'\r\n     AND p_invoice.vat_policy_captured_at IS NOT NULL\r\n     AND p_invoice.vat_policy_source IN ('create', 'vat_edit') THEN\r\n    RETURN;\r\n  END IF;\r\n\r\n  RAISE EXCEPTION 'Fakturan saknar sparat momsbeslut för svensk moms. Kontrollera fakturans momsfakta innan bokning.'\r\n    USING ERRCODE = '23514';\r\nEND;\r\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "name": "validate_customer_invoice_vat_policy_snapshot",
+      "owner": "postgres",
+      "signature": "validate_customer_invoice_vat_policy_snapshot(uuid,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.validate_customer_invoice_vat_policy_snapshot(p_user_id uuid, p_vat_treatment text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nDECLARE\r\n  v_vat_status text;\r\n  v_domestic_sales_vat_treatment text;\r\nBEGIN\r\n  SELECT\r\n    p.vat_status,\r\n    p.domestic_sales_vat_treatment\r\n  INTO\r\n    v_vat_status,\r\n    v_domestic_sales_vat_treatment\r\n  FROM public.profiles p\r\n  WHERE p.id = p_user_id;\r\n\r\n  IF NOT FOUND THEN\r\n    RAISE EXCEPTION 'Företagsprofil saknas. Kundfakturans moms kan inte bedömas säkert.'\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  IF p_vat_treatment = 'taxable' THEN\r\n    IF v_vat_status IS DISTINCT FROM 'registered' THEN\r\n      RAISE EXCEPTION 'Företagsprofilen tillåter inte svensk momspliktig kundfaktura. Uppdatera Profil om förhållandena har ändrats.'\r\n        USING ERRCODE = '23514';\r\n    END IF;\r\n\r\n    IF v_domestic_sales_vat_treatment = 'taxable' THEN\r\n      RETURN jsonb_build_object(\r\n        'snapshot_status', 'captured',\r\n        'vat_status', v_vat_status,\r\n        'domestic_sales_vat_treatment', v_domestic_sales_vat_treatment,\r\n        'captured_at', now()\r\n      );\r\n    END IF;\r\n\r\n    IF v_domestic_sales_vat_treatment = 'small_business_exempt' THEN\r\n      RAISE EXCEPTION 'Företagsprofilen säger att svensk försäljning är momsbefriad enligt småföretagarregeln. Vanlig svensk kundfaktura måste vara momsfri.'\r\n        USING ERRCODE = '23514';\r\n    END IF;\r\n\r\n    IF v_domestic_sales_vat_treatment = 'exempt_other' THEN\r\n      RAISE EXCEPTION 'Företagsprofilen säger att svensk försäljning är momsfri. Vanlig svensk kundfaktura måste vara momsfri.'\r\n        USING ERRCODE = '23514';\r\n    END IF;\r\n\r\n    IF v_domestic_sales_vat_treatment IS NULL\r\n       OR v_domestic_sales_vat_treatment IN ('unknown', 'mixed') THEN\r\n      RAISE EXCEPTION 'Företagsprofilen saknar säker momsregel för vanlig svensk kundfaktura. SoloLedger gissar inte moms.'\r\n        USING ERRCODE = '23514';\r\n    END IF;\r\n\r\n    RAISE EXCEPTION 'Företagsprofilen har en okänd momsstatus för vanlig svensk kundfaktura.'\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  RETURN jsonb_build_object(\r\n    'snapshot_status', 'captured',\r\n    'vat_status', v_vat_status,\r\n    'domestic_sales_vat_treatment', v_domestic_sales_vat_treatment,\r\n    'captured_at', now()\r\n  );\r\nEND;\r\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "name": "insert_customer_invoice_transaction",
+      "owner": "postgres",
+      "signature": "insert_customer_invoice_transaction(uuid,customer_invoices,text,date,integer,uuid,text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.insert_customer_invoice_transaction(p_user_id uuid, p_invoice customer_invoices, p_booking_kind text, p_booking_date date, p_fiscal_year integer, p_idempotency_key uuid, p_description text, p_journal_rows jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nDECLARE\r\n  v_ver_nr integer;\r\n  v_tx_id uuid;\r\n  v_booking_id uuid;\r\n  v_row jsonb;\r\nBEGIN\r\n  IF p_booking_kind IN ('payment_same_year', 'year_end_receivable') THEN\r\n    PERFORM public.assert_customer_invoice_booking_vat_policy_snapshot(\r\n      p_invoice,\r\n      p_booking_kind\r\n    );\r\n  END IF;\r\n\r\n  SELECT public.get_next_ver_nr(p_user_id) INTO v_ver_nr;\r\n\r\n  IF v_ver_nr IS NULL THEN\r\n    RAISE EXCEPTION 'Kunde inte generera verifikationsnummer.';\r\n  END IF;\r\n\r\n  INSERT INTO public.transactions (\r\n    user_id,\r\n    date,\r\n    description,\r\n    amount,\r\n    type,\r\n    vat_rate,\r\n    file_url,\r\n    booked,\r\n    source\r\n  ) VALUES (\r\n    p_user_id,\r\n    p_booking_date,\r\n    p_description,\r\n    p_invoice.gross_amount,\r\n    'customer_invoice',\r\n    coalesce(p_invoice.vat_rate, 0),\r\n    p_invoice.attachment_url,\r\n    true,\r\n    'customer_invoice'\r\n  )\r\n  RETURNING id INTO v_tx_id;\r\n\r\n  FOR v_row IN SELECT * FROM jsonb_array_elements(p_journal_rows)\r\n  LOOP\r\n    INSERT INTO public.journal_entries (\r\n      transaction_id,\r\n      ver_nr,\r\n      account_number,\r\n      debit,\r\n      credit,\r\n      description,\r\n      date,\r\n      user_id\r\n    ) VALUES (\r\n      v_tx_id,\r\n      v_ver_nr,\r\n      v_row->>'account_number',\r\n      coalesce((v_row->>'debit')::numeric, 0),\r\n      coalesce((v_row->>'credit')::numeric, 0),\r\n      v_row->>'description',\r\n      p_booking_date,\r\n      p_user_id\r\n    );\r\n  END LOOP;\r\n\r\n  INSERT INTO public.customer_invoice_bookings (\r\n    user_id,\r\n    invoice_id,\r\n    transaction_id,\r\n    booking_kind,\r\n    booking_date,\r\n    fiscal_year,\r\n    gross_amount,\r\n    net_amount,\r\n    vat_amount,\r\n    idempotency_key\r\n  ) VALUES (\r\n    p_user_id,\r\n    p_invoice.id,\r\n    v_tx_id,\r\n    p_booking_kind,\r\n    p_booking_date,\r\n    p_fiscal_year,\r\n    p_invoice.gross_amount,\r\n    p_invoice.net_amount,\r\n    p_invoice.vat_amount,\r\n    p_idempotency_key\r\n  )\r\n  RETURNING id INTO v_booking_id;\r\n\r\n  RETURN jsonb_build_object(\r\n    'success', true,\r\n    'idempotent_replay', false,\r\n    'invoice_id', p_invoice.id,\r\n    'booking_id', v_booking_id,\r\n    'transaction_id', v_tx_id,\r\n    'ver_nr', v_ver_nr,\r\n    'booking_kind', p_booking_kind\r\n  );\r\nEND;\r\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "lock_accounting_year_boundary",
+      "owner": "postgres",
+      "signature": "lock_accounting_year_boundary(uuid,boolean)",
+      "definition": "CREATE OR REPLACE FUNCTION public.lock_accounting_year_boundary(p_user_id uuid, p_exclusive boolean)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_key bigint;\nBEGIN\n  IF p_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen giltig användarkontext för årslåset.' USING ERRCODE = '28000';\n  END IF;\n  -- Following SQL commands must get a fresh snapshot after any lock wait.\n  IF current_setting('transaction_isolation') <> 'read committed' THEN\n    RAISE EXCEPTION 'Årslåsskyddet kräver read committed. Starta om transaktionen.' USING ERRCODE = '25001';\n  END IF;\n  v_key := hashtextextended('sololedger:accounting_year_boundary:' || p_user_id::text, 0);\n  -- Avoid shared-to-exclusive upgrade deadlocks in multi-RPC SQL transactions.\n  -- Normal API calls each have their own transaction. Nested shared calls are safe.\n  IF p_exclusive AND EXISTS (\n    SELECT 1 FROM pg_locks\n    WHERE locktype = 'advisory' AND pid = pg_backend_pid() AND granted\n      AND classid = ((v_key >> 32) & 4294967295)::oid\n      AND objid = (v_key & 4294967295)::oid AND objsubid = 1 AND mode = 'ShareLock'\n  ) THEN\n    RAISE EXCEPTION 'Årslås eller radering måste köras i en egen transaktion efter bokföringsskrivningen.' USING ERRCODE = '25001';\n  END IF;\n  IF p_exclusive THEN\n    PERFORM pg_advisory_xact_lock(v_key);\n  ELSE\n    PERFORM pg_advisory_xact_lock_shared(v_key);\n  END IF;\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "name": "lock_vat_months",
+      "owner": "postgres",
+      "signature": "lock_vat_months(uuid,date[])",
+      "definition": "CREATE OR REPLACE FUNCTION public.lock_vat_months(p_user_id uuid, p_dates date[])\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nDECLARE\r\n  v_month date;\r\nBEGIN\r\n  IF auth.uid() IS NULL THEN\r\n    RAISE EXCEPTION 'Inte autentiserad.'\r\n      USING ERRCODE = '42501';\r\n  END IF;\r\n\r\n  IF p_user_id IS DISTINCT FROM auth.uid() THEN\r\n    RAISE EXCEPTION\r\n      'Otillåtet: p_user_id matchar inte inloggad användare.'\r\n      USING ERRCODE = '42501';\r\n  END IF;\r\n\r\n  IF p_dates IS NULL\r\n     OR cardinality(p_dates) = 0 THEN\r\n    RETURN;\r\n  END IF;\r\n\r\n  /*\r\n   * GLOBAL VAT LOCK ORDER:\r\n   * Distinct calendar months are always acquired chronologically.\r\n   *\r\n   * Never acquire vat_periods FOR UPDATE or another advisory-lock\r\n   * domain before these VAT month locks in a transaction that needs both.\r\n   */\r\n  FOR v_month IN\r\n    SELECT DISTINCT date_trunc('month', d)::date\r\n    FROM unnest(p_dates) AS x(d)\r\n    WHERE d IS NOT NULL\r\n    ORDER BY 1\r\n  LOOP\r\n    PERFORM pg_advisory_xact_lock(\r\n      public.vat_month_lock_key(p_user_id, v_month)\r\n    );\r\n  END LOOP;\r\nEND;\r\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "name": "validate_customer_invoice_booking_consistency",
+      "owner": "postgres",
+      "signature": "validate_customer_invoice_booking_consistency()",
+      "definition": "CREATE OR REPLACE FUNCTION public.validate_customer_invoice_booking_consistency()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_tx public.transactions%ROWTYPE;\n  v_reversed public.customer_invoice_bookings%ROWTYPE;\n  v_historical_1930_net numeric := 0;\n  v_historical_3010_net numeric := 0;\n  v_historical_other_count integer := 0;\nBEGIN\n  SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = NEW.invoice_id\n    AND user_id = NEW.user_id;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  SELECT *\n    INTO v_tx\n  FROM public.transactions\n  WHERE id = NEW.transaction_id\n    AND user_id = NEW.user_id;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Bokföringstransaktionen saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF NEW.booking_kind = 'historical_payment_same_year' THEN\n    IF v_tx.source <> 'manual' THEN\n      RAISE EXCEPTION 'Historisk kundfakturalänk måste peka på en befintlig manuell betalningsverifikation.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF coalesce(v_tx.is_correction, false)\n       OR coalesce(v_tx.is_periodized, false)\n       OR coalesce(v_tx.is_periodized_reversal, false)\n       OR v_tx.corrects_ver_nr IS NOT NULL\n       OR v_tx.import_batch_id IS NOT NULL\n       OR v_tx.periodization_group_id IS NOT NULL THEN\n      RAISE EXCEPTION 'Historisk kundfakturalänk får bara peka på en enkel okorrigerad manuell verifikation.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF v_invoice.payment_status <> 'paid'\n       OR v_invoice.paid_at IS NULL\n       OR v_invoice.paid_at <> NEW.booking_date THEN\n      RAISE EXCEPTION 'Historisk kundfakturalänk kräver att fakturan redan är markerad betald på samma datum.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF v_invoice.vat_treatment <> 'exempt'\n       OR round(v_invoice.vat_amount, 2) <> 0\n       OR round(v_invoice.vat_rate, 2) <> 0 THEN\n      RAISE EXCEPTION 'Historisk kundfakturalänk stöder bara verifierad ej momspliktig försäljning i detta steg.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF v_tx.date <> NEW.booking_date\n       OR round(v_tx.amount, 2) <> round(NEW.gross_amount, 2)\n       OR coalesce(v_tx.vat_rate, 0) <> 0\n       OR v_tx.type <> 'försäljning' THEN\n      RAISE EXCEPTION 'Historisk kundfakturalänk matchar inte transaktionens datum, belopp, typ eller moms.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    SELECT\n      coalesce(sum(coalesce(je.debit, 0) - coalesce(je.credit, 0)) FILTER (WHERE je.account_number = '1930'), 0),\n      coalesce(sum(coalesce(je.debit, 0) - coalesce(je.credit, 0)) FILTER (WHERE je.account_number = '3010'), 0),\n      count(*) FILTER (WHERE je.account_number NOT IN ('1930', '3010'))\n      INTO v_historical_1930_net, v_historical_3010_net, v_historical_other_count\n    FROM public.journal_entries je\n    WHERE je.user_id = NEW.user_id\n      AND je.transaction_id = NEW.transaction_id;\n\n    IF round(v_historical_1930_net, 2) <> round(NEW.gross_amount, 2)\n       OR round(v_historical_3010_net, 2) <> -round(NEW.net_amount, 2)\n       OR v_historical_other_count <> 0 THEN\n      RAISE EXCEPTION 'Historisk kundfakturalänk kräver journalen 1930 debet och 3010 kredit utan extra rader.'\n        USING ERRCODE = '23514';\n    END IF;\n  ELSIF v_tx.source <> 'customer_invoice' THEN\n    RAISE EXCEPTION 'Kundfakturabokningar måste länka till source=customer_invoice.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF round(NEW.gross_amount, 2) <> round(v_invoice.gross_amount, 2)\n     OR round(NEW.net_amount, 2) <> round(v_invoice.net_amount, 2)\n     OR round(NEW.vat_amount, 2) <> round(v_invoice.vat_amount, 2) THEN\n    RAISE EXCEPTION 'Kundfakturabokningens belopp matchar inte fakturan.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF NEW.booking_kind IN ('payment_same_year_reversal', 'receivable_settlement_reversal') THEN\n    IF NEW.reverses_booking_id IS NULL THEN\n      RAISE EXCEPTION 'Ångerbokning måste peka ut betalningen som ångras.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    SELECT *\n      INTO v_reversed\n    FROM public.customer_invoice_bookings\n    WHERE id = NEW.reverses_booking_id\n      AND user_id = NEW.user_id\n      AND invoice_id = NEW.invoice_id;\n\n    IF NOT FOUND THEN\n      RAISE EXCEPTION 'Betalningsbokningen som ska ångras saknas eller tillhör inte fakturan.'\n        USING ERRCODE = '23503';\n    END IF;\n\n    IF NEW.booking_kind = 'payment_same_year_reversal'\n       AND v_reversed.booking_kind <> 'payment_same_year' THEN\n      RAISE EXCEPTION 'Ångerbokningen matchar inte den ursprungliga betalningstypen.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF NEW.booking_kind = 'receivable_settlement_reversal'\n       AND v_reversed.booking_kind <> 'receivable_settlement' THEN\n      RAISE EXCEPTION 'Ångerbokningen matchar inte den ursprungliga betalningstypen.'\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF coalesce(v_tx.is_correction, false) IS DISTINCT FROM true THEN\n      RAISE EXCEPTION 'Ångerbokningen måste länka till en korrigeringsverifikation.'\n        USING ERRCODE = '23514';\n    END IF;\n  ELSIF NEW.reverses_booking_id IS NOT NULL THEN\n    RAISE EXCEPTION 'Endast ångerbokningar får peka ut en tidigare betalning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "book_customer_invoice_year_end_receivable_atomic_core_kan153_3e",
+      "owner": "postgres",
+      "signature": "book_customer_invoice_year_end_receivable_atomic_core_kan153_3e(uuid,integer,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.book_customer_invoice_year_end_receivable_atomic_core_kan153_3e(p_invoice_id uuid, p_fiscal_year integer, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_existing jsonb;\n  v_year_end date;\n  v_invoice_fiscal_year integer;\n  v_output_vat_account text;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), false); -- KAN-75: first lock domain\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE = '28000';\n  END IF;\n  IF p_idempotency_key IS NULL THEN\n    RAISE EXCEPTION 'Idempotency-nyckel saknas.' USING ERRCODE = '22023';\n  END IF;\n  IF p_fiscal_year IS NULL OR p_fiscal_year < 1900 OR p_fiscal_year > 9999 THEN\n    RAISE EXCEPTION 'Ogiltigt räkenskapsår.' USING ERRCODE = '22023';\n  END IF;\n\n  -- Replay belongs to the locked exact-request wrapper.\n\n  v_year_end := make_date(p_fiscal_year, 12, 31);\n\n  SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = p_invoice_id\n    AND user_id = v_user_id\n  FOR UPDATE;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  v_invoice_fiscal_year := public.customer_invoice_year_end_fiscal_year(\n    v_invoice.invoice_date,\n    v_invoice.service_date\n  );\n\n  IF v_invoice.payment_status <> 'unpaid' THEN\n    RAISE EXCEPTION 'Endast obetalda fakturor kan bokföras som kundfordran.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.vat_treatment = 'unknown' THEN\n    RAISE EXCEPTION 'Momsstatus är osäker. SoloLedger kan inte bokföra kundfordran vid årsskifte förrän momsfakta är klara.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice_fiscal_year <> p_fiscal_year THEN\n    RAISE EXCEPTION 'Fakturan hör till bokslut %, inte %.',\n      v_invoice_fiscal_year,\n      p_fiscal_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.invoice_date > v_year_end OR v_invoice.service_date > v_year_end THEN\n    RAISE EXCEPTION 'Fakturan hör inte till räkenskapsår %.',\n      p_fiscal_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = p_fiscal_year\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\n      p_fiscal_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.vat_amount > 0 THEN\n    PERFORM public.lock_vat_months(v_user_id, ARRAY[v_year_end]::date[]);\n    IF EXISTS (\n      SELECT 1\n      FROM public.vat_periods vp\n      WHERE vp.user_id = v_user_id\n        AND vp.source = 'sololedger'\n        AND v_year_end BETWEEN vp.period_start AND vp.period_end\n        AND vp.status IN ('closed', 'declared')\n    ) THEN\n      RAISE EXCEPTION 'Årets sista momsperiod är redan stängd eller deklarerad. Kundfordran kan inte bokföras automatiskt.'\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  v_output_vat_account := public.customer_invoice_output_vat_account(v_invoice.vat_rate);\n  IF v_invoice.vat_treatment = 'taxable' AND v_output_vat_account IS NULL THEN\n    RAISE EXCEPTION 'Kundfakturans momssats stöds inte för svensk försäljning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  RETURN public.insert_customer_invoice_transaction(\n    v_user_id,\n    v_invoice,\n    'year_end_receivable',\n    v_year_end,\n    p_fiscal_year,\n    p_idempotency_key,\n    'Kundfordran vid bokslut: ' || v_invoice.invoice_number || ' - ' || v_invoice.customer_name,\n    public.customer_invoice_receivable_rows_v1(v_invoice)\n  );\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "book_customer_invoice_year_end_receivable_atomic",
+      "owner": "postgres",
+      "signature": "book_customer_invoice_year_end_receivable_atomic(uuid,integer,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.book_customer_invoice_year_end_receivable_atomic(p_invoice_id uuid, p_fiscal_year integer, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE v_user uuid:=auth.uid(); v_key uuid; v_request jsonb; v_result jsonb;\n v_saved public.standard_booking_idempotency%ROWTYPE;\nBEGIN\n PERFORM public.lock_accounting_year_boundary(v_user,false);\n IF v_user IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n v_key:=p_idempotency_key;\n IF v_key IS NULL THEN RAISE EXCEPTION 'Försöksnyckel saknas. Läs in fakturaformuläret igen.' USING ERRCODE='22023'; END IF;\n v_request:=jsonb_build_object('action','book_customer_invoice_year_end_receivable_atomic','p_invoice_id',p_invoice_id,'p_fiscal_year',p_fiscal_year,'p_idempotency_key',p_idempotency_key);\n PERFORM pg_advisory_xact_lock(hashtextextended('standard_booking:'||v_user::text||':'||v_key::text,0));\n SELECT * INTO v_saved FROM public.standard_booking_idempotency WHERE user_id=v_user AND idempotency_key=v_key;\n IF FOUND THEN\n  IF v_saved.booking_kind<>'customer_invoice' OR v_saved.request_payload IS DISTINCT FROM v_request THEN\n   RAISE EXCEPTION 'Försöksnyckeln hör till ett annat fakturaunderlag eller en annan åtgärd.' USING ERRCODE='23505'; END IF;\n  RETURN v_saved.result || jsonb_build_object('idempotent_replay',true);\n END IF;\n -- Old booking receipts cannot prove the original action/complete request. Never rebook or guess.\n IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n  RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Ingen ny bokning skickas.' USING ERRCODE='23514'; END IF;\n BEGIN\n  v_result:=public.book_customer_invoice_year_end_receivable_atomic_core_kan153_3e(p_invoice_id,p_fiscal_year,p_idempotency_key);\n EXCEPTION WHEN SQLSTATE '22023' OR SQLSTATE '22P02' OR SQLSTATE '22007' OR SQLSTATE '22008'\n  OR SQLSTATE '23514' OR SQLSTATE '23503' OR SQLSTATE '23505' THEN\n  -- The complete core subtransaction has rolled back; the key lock remains held.\n  IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n   RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Inget avslag är bekräftat.' USING ERRCODE='P0001'; END IF;\n  v_result:=jsonb_build_object('success',false,'outcome','rejected','attempt_closed',true,'message',SQLERRM);\n END;\n v_result:=v_result || jsonb_build_object('attempt_user',v_user,'attempt_key',v_key,'attempt_request',v_request);\n INSERT INTO public.standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result)\n VALUES(v_user,v_key,'customer_invoice',v_request,v_result);\n RETURN v_result;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "create_customer_invoice_atomic_core_kan153_3e",
+      "owner": "postgres",
+      "signature": "create_customer_invoice_atomic_core_kan153_3e(jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.create_customer_invoice_atomic_core_kan153_3e(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice_number text;\n  v_customer_name text;\n  v_invoice_date date;\n  v_service_date date;\n  v_due_date date;\n  v_gross_amount numeric;\n  v_vat_treatment text;\n  v_vat_rate numeric;\n  v_net_amount numeric;\n  v_vat_amount numeric;\n  v_attachment_url text;\n  v_invoice_id uuid;\n  v_vat_policy jsonb; v_plan jsonb;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), false); -- KAN-75: first lock domain\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE = '28000';\n  END IF;\n\n  v_plan:=public.customer_invoice_registration_plan_v1(p_payload);\n  SELECT invoice_number,customer_name,invoice_date,service_date,due_date,gross_amount,net_amount,vat_amount,vat_rate,vat_treatment,attachment_url INTO v_invoice_number,v_customer_name,v_invoice_date,v_service_date,v_due_date,v_gross_amount,v_net_amount,v_vat_amount,v_vat_rate,v_vat_treatment,v_attachment_url FROM jsonb_populate_record(NULL::public.customer_invoices,v_plan);\n  v_vat_policy:=v_plan->'vat_policy'||jsonb_build_object('captured_at',now());\n  INSERT INTO public.customer_invoices (\n    user_id,\n    invoice_number,\n    customer_name,\n    customer_country,\n    currency,\n    invoice_date,\n    service_date,\n    due_date,\n    gross_amount,\n    net_amount,\n    vat_amount,\n    vat_rate,\n    vat_treatment,\n    attachment_url,\n    vat_policy_snapshot_status,\n    vat_policy_vat_status,\n    vat_policy_domestic_sales_vat_treatment,\n    vat_policy_captured_at,\n    vat_policy_source\n  ) VALUES (\n    v_user_id,\n    v_invoice_number,\n    v_customer_name,\n    'SE',\n    'SEK',\n    v_invoice_date,\n    v_service_date,\n    v_due_date,\n    v_gross_amount,\n    v_net_amount,\n    v_vat_amount,\n    v_vat_rate,\n    v_vat_treatment,\n    v_attachment_url,\n    v_vat_policy->>'snapshot_status',\n    v_vat_policy->>'vat_status',\n    v_vat_policy->>'domestic_sales_vat_treatment',\n    (v_vat_policy->>'captured_at')::timestamptz,\n    'create'\n  )\n  RETURNING id INTO v_invoice_id;\n\n  RETURN jsonb_build_object(\n    'success', true,\n    'invoice_id', v_invoice_id,\n    'payment_status', 'unpaid'\n  );\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "create_customer_invoice_atomic",
+      "owner": "postgres",
+      "signature": "create_customer_invoice_atomic(jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.create_customer_invoice_atomic(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE v_user uuid:=auth.uid(); v_key uuid; v_request jsonb; v_result jsonb;\n v_saved public.standard_booking_idempotency%ROWTYPE;\nBEGIN\n PERFORM public.lock_accounting_year_boundary(v_user,false);\n IF v_user IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n v_key:=(p_payload->>'idempotency_key')::uuid;\n IF v_key IS NULL THEN RAISE EXCEPTION 'Försöksnyckel saknas. Läs in fakturaformuläret igen.' USING ERRCODE='22023'; END IF;\n v_request:=jsonb_build_object('action','create_customer_invoice_atomic','p_payload',p_payload);\n PERFORM pg_advisory_xact_lock(hashtextextended('standard_booking:'||v_user::text||':'||v_key::text,0));\n SELECT * INTO v_saved FROM public.standard_booking_idempotency WHERE user_id=v_user AND idempotency_key=v_key;\n IF FOUND THEN\n  IF v_saved.booking_kind<>'customer_invoice' OR v_saved.request_payload IS DISTINCT FROM v_request THEN\n   RAISE EXCEPTION 'Försöksnyckeln hör till ett annat fakturaunderlag eller en annan åtgärd.' USING ERRCODE='23505'; END IF;\n  RETURN v_saved.result || jsonb_build_object('idempotent_replay',true);\n END IF;\n -- Old booking receipts cannot prove the original action/complete request. Never rebook or guess.\n IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n  RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Ingen ny bokning skickas.' USING ERRCODE='23514'; END IF;\n BEGIN\n  v_result:=public.create_customer_invoice_atomic_core_kan153_3e(p_payload);\n EXCEPTION WHEN SQLSTATE '22023' OR SQLSTATE '22P02' OR SQLSTATE '22007' OR SQLSTATE '22008'\n  OR SQLSTATE '23514' OR SQLSTATE '23503' OR SQLSTATE '23505' THEN\n  -- The complete core subtransaction has rolled back; the key lock remains held.\n  IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n   RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Inget avslag är bekräftat.' USING ERRCODE='P0001'; END IF;\n  v_result:=jsonb_build_object('success',false,'outcome','rejected','attempt_closed',true,'message',SQLERRM);\n END;\n v_result:=v_result || jsonb_build_object('attempt_user',v_user,'attempt_key',v_key,'attempt_request',v_request);\n INSERT INTO public.standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result)\n VALUES(v_user,v_key,'customer_invoice',v_request,v_result);\n RETURN v_result;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "record_customer_invoice_payment_atomic_core_kan153_3e",
+      "owner": "postgres",
+      "signature": "record_customer_invoice_payment_atomic_core_kan153_3e(uuid,date,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.record_customer_invoice_payment_atomic_core_kan153_3e(p_invoice_id uuid, p_payment_date date, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_existing jsonb;\n  v_year_end_receivable_count integer := 0;\n  v_output_vat_account text;\n  v_result jsonb;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), false); -- KAN-75: first lock domain\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE = '28000';\n  END IF;\n  IF p_idempotency_key IS NULL THEN\n    RAISE EXCEPTION 'Idempotency-nyckel saknas.' USING ERRCODE = '22023';\n  END IF;\n\n  -- Replay belongs to the locked exact-request wrapper.\n\n  SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = p_invoice_id\n    AND user_id = v_user_id\n  FOR UPDATE;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF v_invoice.payment_status <> 'unpaid' THEN\n    RAISE EXCEPTION 'Kundfakturan är inte obetald.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.vat_treatment = 'unknown' THEN\n    RAISE EXCEPTION 'Momsstatus är osäker. SoloLedger kan inte bokföra betalningen förrän momsfakta är klara.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = extract(year from p_payment_date)::int\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\n      extract(year from p_payment_date)::int\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT count(*)::integer\n    INTO v_year_end_receivable_count\n  FROM public.customer_invoice_bookings\n  WHERE invoice_id = v_invoice.id\n    AND user_id = v_user_id\n    AND booking_kind = 'year_end_receivable';\n\n  IF v_year_end_receivable_count > 0 THEN\n    RAISE EXCEPTION 'Kundfakturan är redan bokförd som kundfordran. Använd reglering mot 1510 när betalningen kommer.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF extract(year from p_payment_date)::int <> extract(year from v_invoice.invoice_date)::int THEN\n    RAISE EXCEPTION 'Betalning utanför fakturaåret kräver årsskiftesbokning av kundfordran först.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.vat_amount > 0 THEN\n    PERFORM public.lock_vat_months(v_user_id, ARRAY[p_payment_date]::date[]);\n    IF EXISTS (\n      SELECT 1\n      FROM public.vat_periods vp\n      WHERE vp.user_id = v_user_id\n        AND vp.source = 'sololedger'\n        AND p_payment_date BETWEEN vp.period_start AND vp.period_end\n        AND vp.status IN ('closed', 'declared')\n    ) THEN\n      RAISE EXCEPTION 'Momsperioden för betalningsdatum % är redan stängd eller deklarerad. Bokningen kan inte genomföras.',\n        p_payment_date\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  v_output_vat_account := public.customer_invoice_output_vat_account(v_invoice.vat_rate);\n  IF v_invoice.vat_treatment = 'taxable' AND v_output_vat_account IS NULL THEN\n    RAISE EXCEPTION 'Kundfakturans momssats stöds inte för svensk försäljning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_result := public.insert_customer_invoice_transaction(\n    v_user_id,\n    v_invoice,\n    'payment_same_year',\n    p_payment_date,\n    extract(year from p_payment_date)::int,\n    p_idempotency_key,\n    'Kundfaktura betald: ' || v_invoice.invoice_number || ' - ' || v_invoice.customer_name,\n    public.customer_invoice_payment_rows_v1(v_invoice,'record_customer_invoice_payment_atomic')\n  );\n\n  UPDATE public.customer_invoices\n  SET payment_status = 'paid',\n      paid_at = p_payment_date,\n      updated_at = now()\n  WHERE id = v_invoice.id\n    AND user_id = v_user_id;\n\n  RETURN v_result;\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "record_customer_invoice_payment_atomic",
+      "owner": "postgres",
+      "signature": "record_customer_invoice_payment_atomic(uuid,date,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.record_customer_invoice_payment_atomic(p_invoice_id uuid, p_payment_date date, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE v_user uuid:=auth.uid(); v_key uuid; v_request jsonb; v_result jsonb;\n v_saved public.standard_booking_idempotency%ROWTYPE;\nBEGIN\n PERFORM public.lock_accounting_year_boundary(v_user,false);\n IF v_user IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n v_key:=p_idempotency_key;\n IF v_key IS NULL THEN RAISE EXCEPTION 'Försöksnyckel saknas. Läs in fakturaformuläret igen.' USING ERRCODE='22023'; END IF;\n v_request:=jsonb_build_object('action','record_customer_invoice_payment_atomic','p_invoice_id',p_invoice_id,'p_payment_date',p_payment_date,'p_idempotency_key',p_idempotency_key);\n PERFORM pg_advisory_xact_lock(hashtextextended('standard_booking:'||v_user::text||':'||v_key::text,0));\n SELECT * INTO v_saved FROM public.standard_booking_idempotency WHERE user_id=v_user AND idempotency_key=v_key;\n IF FOUND THEN\n  IF v_saved.booking_kind<>'customer_invoice' OR v_saved.request_payload IS DISTINCT FROM v_request THEN\n   RAISE EXCEPTION 'Försöksnyckeln hör till ett annat fakturaunderlag eller en annan åtgärd.' USING ERRCODE='23505'; END IF;\n  RETURN v_saved.result || jsonb_build_object('idempotent_replay',true);\n END IF;\n -- Old booking receipts cannot prove the original action/complete request. Never rebook or guess.\n IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n  RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Ingen ny bokning skickas.' USING ERRCODE='23514'; END IF;\n BEGIN\n  v_result:=public.record_customer_invoice_payment_atomic_core_kan153_3e(p_invoice_id,p_payment_date,p_idempotency_key);\n EXCEPTION WHEN SQLSTATE '22023' OR SQLSTATE '22P02' OR SQLSTATE '22007' OR SQLSTATE '22008'\n  OR SQLSTATE '23514' OR SQLSTATE '23503' OR SQLSTATE '23505' THEN\n  -- The complete core subtransaction has rolled back; the key lock remains held.\n  IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n   RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Inget avslag är bekräftat.' USING ERRCODE='P0001'; END IF;\n  v_result:=jsonb_build_object('success',false,'outcome','rejected','attempt_closed',true,'message',SQLERRM);\n END;\n v_result:=v_result || jsonb_build_object('attempt_user',v_user,'attempt_key',v_key,'attempt_request',v_request);\n INSERT INTO public.standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result)\n VALUES(v_user,v_key,'customer_invoice',v_request,v_result);\n RETURN v_result;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "settle_customer_invoice_receivable_atomic",
+      "owner": "postgres",
+      "signature": "settle_customer_invoice_receivable_atomic(uuid,date,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.settle_customer_invoice_receivable_atomic(p_invoice_id uuid, p_payment_date date, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE v_user uuid:=auth.uid(); v_key uuid; v_request jsonb; v_result jsonb;\n v_saved public.standard_booking_idempotency%ROWTYPE;\nBEGIN\n PERFORM public.lock_accounting_year_boundary(v_user,false);\n IF v_user IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n v_key:=p_idempotency_key;\n IF v_key IS NULL THEN RAISE EXCEPTION 'Försöksnyckel saknas. Läs in fakturaformuläret igen.' USING ERRCODE='22023'; END IF;\n v_request:=jsonb_build_object('action','settle_customer_invoice_receivable_atomic','p_invoice_id',p_invoice_id,'p_payment_date',p_payment_date,'p_idempotency_key',p_idempotency_key);\n PERFORM pg_advisory_xact_lock(hashtextextended('standard_booking:'||v_user::text||':'||v_key::text,0));\n SELECT * INTO v_saved FROM public.standard_booking_idempotency WHERE user_id=v_user AND idempotency_key=v_key;\n IF FOUND THEN\n  IF v_saved.booking_kind<>'customer_invoice' OR v_saved.request_payload IS DISTINCT FROM v_request THEN\n   RAISE EXCEPTION 'Försöksnyckeln hör till ett annat fakturaunderlag eller en annan åtgärd.' USING ERRCODE='23505'; END IF;\n  RETURN v_saved.result || jsonb_build_object('idempotent_replay',true);\n END IF;\n -- Old booking receipts cannot prove the original action/complete request. Never rebook or guess.\n IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n  RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Ingen ny bokning skickas.' USING ERRCODE='23514'; END IF;\n BEGIN\n  v_result:=public.settle_customer_invoice_receivable_atomic_core_kan153_3e(p_invoice_id,p_payment_date,p_idempotency_key);\n EXCEPTION WHEN SQLSTATE '22023' OR SQLSTATE '22P02' OR SQLSTATE '22007' OR SQLSTATE '22008'\n  OR SQLSTATE '23514' OR SQLSTATE '23503' OR SQLSTATE '23505' THEN\n  -- The complete core subtransaction has rolled back; the key lock remains held.\n  IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n   RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Inget avslag är bekräftat.' USING ERRCODE='P0001'; END IF;\n  v_result:=jsonb_build_object('success',false,'outcome','rejected','attempt_closed',true,'message',SQLERRM);\n END;\n v_result:=v_result || jsonb_build_object('attempt_user',v_user,'attempt_key',v_key,'attempt_request',v_request);\n INSERT INTO public.standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result)\n VALUES(v_user,v_key,'customer_invoice',v_request,v_result);\n RETURN v_result;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "settle_customer_invoice_receivable_atomic_core_kan153_3e",
+      "owner": "postgres",
+      "signature": "settle_customer_invoice_receivable_atomic_core_kan153_3e(uuid,date,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.settle_customer_invoice_receivable_atomic_core_kan153_3e(p_invoice_id uuid, p_payment_date date, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_existing jsonb;\n  v_receivable public.customer_invoice_bookings%ROWTYPE;\n  v_result jsonb;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), false); -- KAN-75: first lock domain\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE = '28000';\n  END IF;\n  IF p_idempotency_key IS NULL THEN\n    RAISE EXCEPTION 'Idempotency-nyckel saknas.' USING ERRCODE = '22023';\n  END IF;\n\n  -- Replay belongs to the locked exact-request wrapper.\n\n  SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = p_invoice_id\n    AND user_id = v_user_id\n  FOR UPDATE;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF v_invoice.payment_status <> 'unpaid' THEN\n    RAISE EXCEPTION 'Kundfakturan är inte obetald.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT *\n    INTO v_receivable\n  FROM public.customer_invoice_bookings\n  WHERE invoice_id = v_invoice.id\n    AND user_id = v_user_id\n    AND booking_kind = 'year_end_receivable'\n  ORDER BY booking_date DESC\n  LIMIT 1;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan är inte bokförd som kundfordran. Använd vanlig betalningsbokning om betalningen sker samma år.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF p_payment_date <= v_receivable.booking_date THEN\n    RAISE EXCEPTION 'Betalningsdatumet måste ligga efter bokslutsbokningen.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = extract(year from p_payment_date)::int\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\n      extract(year from p_payment_date)::int\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_result := public.insert_customer_invoice_transaction(\n    v_user_id,\n    v_invoice,\n    'receivable_settlement',\n    p_payment_date,\n    extract(year from p_payment_date)::int,\n    p_idempotency_key,\n    'Betalning av bokslutsförd kundfordran: ' || v_invoice.invoice_number || ' - ' || v_invoice.customer_name,\n    public.customer_invoice_payment_rows_v1(v_invoice,'settle_customer_invoice_receivable_atomic')\n  );\n\n  UPDATE public.customer_invoices\n  SET payment_status = 'paid',\n      paid_at = p_payment_date,\n      updated_at = now()\n  WHERE id = v_invoice.id\n    AND user_id = v_user_id;\n\n  RETURN v_result;\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "undo_customer_invoice_payment_atomic_core_kan153_3e",
+      "owner": "postgres",
+      "signature": "undo_customer_invoice_payment_atomic_core_kan153_3e(uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.undo_customer_invoice_payment_atomic_core_kan153_3e(p_invoice_id uuid, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_existing jsonb;\n  v_historical_payment public.customer_invoice_bookings%ROWTYPE;\n  v_payment public.customer_invoice_bookings%ROWTYPE;\n  v_original_tx public.transactions%ROWTYPE;\n  v_reversal_kind text;\n  v_reversal_date date;\n  v_original_ver_nr integer;\n  v_reversal_ver_nr integer;\n  v_reversal_tx_id uuid;\n  v_reversal_booking_id uuid;\n  v_entry_count integer;\n  v_distinct_ver_count integer;\n  v_vat_relevant boolean := false;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), false); -- KAN-75: first lock domain\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE = '28000';\n  END IF;\n  IF p_idempotency_key IS NULL THEN\n    RAISE EXCEPTION 'Idempotency-nyckel saknas.' USING ERRCODE = '22023';\n  END IF;\n\n  -- Replay belongs to the locked exact-request wrapper.\n\n  SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = p_invoice_id\n    AND user_id = v_user_id\n  FOR UPDATE;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF v_invoice.payment_status <> 'paid' THEN\n    RAISE EXCEPTION 'Endast en betald kundfaktura kan ångra betalning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT *\n    INTO v_historical_payment\n  FROM public.customer_invoice_bookings cib\n  WHERE cib.user_id = v_user_id\n    AND cib.invoice_id = v_invoice.id\n    AND cib.booking_kind = 'historical_payment_same_year'\n  LIMIT 1;\n\n  IF FOUND THEN\n    RAISE EXCEPTION 'Historiskt inlyft kundfakturabetalning kan inte ångras med den vanliga KAN-46-åtgärden.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT *\n    INTO v_payment\n  FROM public.customer_invoice_bookings cib\n  WHERE cib.user_id = v_user_id\n    AND cib.invoice_id = v_invoice.id\n    AND cib.booking_kind IN ('payment_same_year', 'receivable_settlement')\n    AND NOT EXISTS (\n      SELECT 1\n      FROM public.customer_invoice_bookings reversal\n      WHERE reversal.user_id = cib.user_id\n        AND reversal.invoice_id = cib.invoice_id\n        AND reversal.reverses_booking_id = cib.id\n    )\n  ORDER BY cib.booking_date DESC, cib.created_at DESC\n  LIMIT 1\n  FOR UPDATE;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Det finns ingen registrerad betalning att ångra, eller betalningen är redan ångrad.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT *\n    INTO v_original_tx\n  FROM public.transactions\n  WHERE id = v_payment.transaction_id\n    AND user_id = v_user_id\n  FOR UPDATE;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Betalningens verifikation saknas.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  v_reversal_date := greatest(current_date, v_payment.booking_date);\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year IN (\n        extract(year from v_payment.booking_date)::int,\n        extract(year from v_reversal_date)::int\n      )\n  ) THEN\n    RAISE EXCEPTION 'Betalningen ligger i ett låst räkenskapsår och kan inte ångras automatiskt.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT EXISTS (\n    SELECT 1\n    FROM public.journal_entries je\n    WHERE je.user_id = v_user_id\n      AND je.transaction_id = v_payment.transaction_id\n      AND public.vat_concurrency_account(je.account_number)\n  )\n  INTO v_vat_relevant;\n\n  IF v_vat_relevant THEN\n    PERFORM public.lock_vat_months(\n      v_user_id,\n      ARRAY[v_payment.booking_date, v_reversal_date]::date[]\n    );\n\n    IF EXISTS (\n      SELECT 1\n      FROM public.vat_periods vp\n      WHERE vp.user_id = v_user_id\n        AND vp.source = 'sololedger'\n        AND vp.status IN ('closed', 'declared')\n        AND (\n          v_payment.booking_date BETWEEN vp.period_start AND vp.period_end\n          OR v_reversal_date BETWEEN vp.period_start AND vp.period_end\n        )\n    ) THEN\n      RAISE EXCEPTION 'Momsperioden för betalningen eller korrigeringen är redan stängd eller deklarerad. Betalningen kan inte ångras automatiskt.'\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  SELECT\n    count(*),\n    count(DISTINCT ver_nr),\n    min(ver_nr)\n    INTO v_entry_count, v_distinct_ver_count, v_original_ver_nr\n  FROM public.journal_entries\n  WHERE transaction_id = v_payment.transaction_id\n    AND user_id = v_user_id;\n\n  IF v_entry_count = 0 OR v_original_ver_nr IS NULL THEN\n    RAISE EXCEPTION 'Kunde inte hämta betalningens journalposter.'\n      USING ERRCODE = 'P0002';\n  END IF;\n\n  IF v_distinct_ver_count <> 1 THEN\n    RAISE EXCEPTION 'Betalningen har inkonsekventa verifikationsnummer och kan inte ångras.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT public.get_next_ver_nr(v_user_id) INTO v_reversal_ver_nr;\n  IF v_reversal_ver_nr IS NULL THEN\n    RAISE EXCEPTION 'Kunde inte generera verifikationsnummer.';\n  END IF;\n\n  INSERT INTO public.transactions (\n    user_id,\n    date,\n    description,\n    amount,\n    type,\n    vat_rate,\n    file_url,\n    booked,\n    source,\n    is_correction,\n    corrects_ver_nr\n  ) VALUES (\n    v_user_id,\n    v_reversal_date,\n    'Ångrad betalning kundfaktura ' || v_invoice.invoice_number,\n    v_invoice.gross_amount,\n    'customer_invoice',\n    coalesce(v_invoice.vat_rate, 0),\n    v_invoice.attachment_url,\n    true,\n    'customer_invoice',\n    true,\n    v_original_ver_nr\n  )\n  RETURNING id INTO v_reversal_tx_id;\n\n  INSERT INTO public.journal_entries (\n    transaction_id,\n    ver_nr,\n    account_number,\n    debit,\n    credit,\n    description,\n    date,\n    user_id\n  )\n  SELECT v_reversal_tx_id,v_reversal_ver_nr,x.account_number,x.debit,x.credit,x.description,v_reversal_date,v_user_id\n  FROM jsonb_to_recordset(public.customer_invoice_reversal_rows_v1(v_invoice,v_payment.transaction_id)) x(account_number text,debit numeric,credit numeric,description text);\n\n  v_reversal_kind := CASE v_payment.booking_kind\n    WHEN 'payment_same_year' THEN 'payment_same_year_reversal'\n    ELSE 'receivable_settlement_reversal'\n  END;\n\n  INSERT INTO public.customer_invoice_bookings (\n    user_id,\n    invoice_id,\n    transaction_id,\n    booking_kind,\n    booking_date,\n    fiscal_year,\n    gross_amount,\n    net_amount,\n    vat_amount,\n    idempotency_key,\n    reverses_booking_id\n  ) VALUES (\n    v_user_id,\n    v_invoice.id,\n    v_reversal_tx_id,\n    v_reversal_kind,\n    v_reversal_date,\n    extract(year from v_reversal_date)::int,\n    v_invoice.gross_amount,\n    v_invoice.net_amount,\n    v_invoice.vat_amount,\n    p_idempotency_key,\n    v_payment.id\n  )\n  RETURNING id INTO v_reversal_booking_id;\n\n  UPDATE public.customer_invoices\n  SET payment_status = 'unpaid',\n      paid_at = NULL,\n      updated_at = now()\n  WHERE id = v_invoice.id\n    AND user_id = v_user_id;\n\n  RETURN jsonb_build_object(\n    'success', true,\n    'idempotent_replay', false,\n    'invoice_id', v_invoice.id,\n    'booking_id', v_reversal_booking_id,\n    'transaction_id', v_reversal_tx_id,\n    'ver_nr', v_reversal_ver_nr,\n    'booking_kind', v_reversal_kind,\n    'payment_status', 'unpaid'\n  );\nEND;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "undo_customer_invoice_payment_atomic",
+      "owner": "postgres",
+      "signature": "undo_customer_invoice_payment_atomic(uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.undo_customer_invoice_payment_atomic(p_invoice_id uuid, p_idempotency_key uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE v_user uuid:=auth.uid(); v_key uuid; v_request jsonb; v_result jsonb;\n v_saved public.standard_booking_idempotency%ROWTYPE;\nBEGIN\n PERFORM public.lock_accounting_year_boundary(v_user,false);\n IF v_user IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n v_key:=p_idempotency_key;\n IF v_key IS NULL THEN RAISE EXCEPTION 'Försöksnyckel saknas. Läs in fakturaformuläret igen.' USING ERRCODE='22023'; END IF;\n v_request:=jsonb_build_object('action','undo_customer_invoice_payment_atomic','p_invoice_id',p_invoice_id,'p_idempotency_key',p_idempotency_key);\n PERFORM pg_advisory_xact_lock(hashtextextended('standard_booking:'||v_user::text||':'||v_key::text,0));\n SELECT * INTO v_saved FROM public.standard_booking_idempotency WHERE user_id=v_user AND idempotency_key=v_key;\n IF FOUND THEN\n  IF v_saved.booking_kind<>'customer_invoice' OR v_saved.request_payload IS DISTINCT FROM v_request THEN\n   RAISE EXCEPTION 'Försöksnyckeln hör till ett annat fakturaunderlag eller en annan åtgärd.' USING ERRCODE='23505'; END IF;\n  RETURN v_saved.result || jsonb_build_object('idempotent_replay',true);\n END IF;\n -- Old booking receipts cannot prove the original action/complete request. Never rebook or guess.\n IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n  RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Ingen ny bokning skickas.' USING ERRCODE='23514'; END IF;\n BEGIN\n  v_result:=public.undo_customer_invoice_payment_atomic_core_kan153_3e(p_invoice_id,p_idempotency_key);\n EXCEPTION WHEN SQLSTATE '22023' OR SQLSTATE '22P02' OR SQLSTATE '22007' OR SQLSTATE '22008'\n  OR SQLSTATE '23514' OR SQLSTATE '23503' OR SQLSTATE '23505' THEN\n  -- The complete core subtransaction has rolled back; the key lock remains held.\n  IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n   RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Inget avslag är bekräftat.' USING ERRCODE='P0001'; END IF;\n  v_result:=jsonb_build_object('success',false,'outcome','rejected','attempt_closed',true,'message',SQLERRM);\n END;\n v_result:=v_result || jsonb_build_object('attempt_user',v_user,'attempt_key',v_key,'attempt_request',v_request);\n INSERT INTO public.standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result)\n VALUES(v_user,v_key,'customer_invoice',v_request,v_result);\n RETURN v_result;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "update_customer_invoice_unbooked_atomic_core_kan153_3e",
+      "owner": "postgres",
+      "signature": "update_customer_invoice_unbooked_atomic_core_kan153_3e(uuid,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.update_customer_invoice_unbooked_atomic_core_kan153_3e(p_invoice_id uuid, p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nDECLARE\r\n  v_user_id uuid := auth.uid();\r\n  v_invoice public.customer_invoices%ROWTYPE;\r\n  v_invoice_number text;\r\n  v_customer_name text;\r\n  v_invoice_date date;\r\n  v_service_date date;\r\n  v_due_date date;\r\n  v_gross_amount numeric;\r\n  v_vat_treatment text;\r\n  v_vat_rate numeric;\r\n  v_net_amount numeric;\r\n  v_vat_amount numeric;\r\n  v_attachment_url text;\r\n  v_target_year integer;\r\n  v_vat_policy jsonb;\r\n  v_vat_relevant_changed boolean;\r\nBEGIN\r\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), false); -- KAN-75: first lock domain\n  IF v_user_id IS NULL THEN\r\n    RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE = '28000';\r\n  END IF;\r\n\r\n  IF p_invoice_id IS NULL THEN\r\n    RAISE EXCEPTION 'Kundfaktura saknas.' USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF p_payload IS NULL OR jsonb_typeof(p_payload) <> 'object' THEN\r\n    RAISE EXCEPTION 'Ogiltig fakturadata.' USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  SELECT *\r\n    INTO v_invoice\r\n  FROM public.customer_invoices\r\n  WHERE id = p_invoice_id\r\n    AND user_id = v_user_id\r\n  FOR UPDATE;\r\n\r\n  IF NOT FOUND THEN\r\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\r\n      USING ERRCODE = '23503';\r\n  END IF;\r\n\r\n  IF v_invoice.payment_status <> 'unpaid' THEN\r\n    RAISE EXCEPTION 'Endast obetalda fakturor kan redigeras direkt.'\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  IF EXISTS (\r\n    SELECT 1\r\n    FROM public.customer_invoice_bookings cib\r\n    WHERE cib.user_id = v_user_id\r\n      AND cib.invoice_id = v_invoice.id\r\n  ) THEN\r\n    RAISE EXCEPTION 'Fakturan är redan bokförd. Uppgifter som påverkar bokföringen kan inte ändras direkt.'\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  v_invoice_number := btrim(coalesce(p_payload->>'invoice_number', v_invoice.invoice_number));\r\n  v_customer_name := btrim(coalesce(p_payload->>'customer_name', v_invoice.customer_name));\r\n  v_vat_treatment := coalesce(nullif(p_payload->>'vat_treatment', ''), v_invoice.vat_treatment);\r\n  v_attachment_url := nullif(coalesce(p_payload->>'attachment_url', v_invoice.attachment_url), '');\r\n\r\n  IF v_invoice_number = '' THEN\r\n    RAISE EXCEPTION 'Fakturanummer saknas.' USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF v_customer_name = '' THEN\r\n    RAISE EXCEPTION 'Kundnamn saknas.' USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF v_attachment_url IS NULL THEN\r\n    RAISE EXCEPTION 'Fakturaunderlag krävs för kundfaktura.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  IF v_vat_treatment NOT IN ('taxable', 'exempt', 'unknown') THEN\r\n    RAISE EXCEPTION 'Ogiltig momsstatus för kundfaktura.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n  v_invoice_date := coalesce((p_payload->>'invoice_date')::date, v_invoice.invoice_date);\r\n  v_service_date := coalesce((p_payload->>'service_date')::date, v_invoice.service_date);\r\n  v_due_date := coalesce((p_payload->>'due_date')::date, v_invoice.due_date);\r\n  v_gross_amount := round(coalesce((p_payload->>'gross_amount')::numeric, v_invoice.gross_amount), 2);\r\n\r\n  IF v_gross_amount <= 0 THEN\r\n    RAISE EXCEPTION 'Fakturabeloppet måste vara större än 0.'\r\n      USING ERRCODE = '22023';\r\n  END IF;\r\n\r\n\n  IF EXISTS (\n    SELECT 1 FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = public.customer_invoice_year_end_fiscal_year(v_invoice.invoice_date, v_invoice.service_date)\n  ) THEN\n    RAISE EXCEPTION 'Kundfakturans ursprungliga räkenskapsår är låst för ändringar.' USING ERRCODE = '23514';\n  END IF;\n\n  v_target_year := public.customer_invoice_year_end_fiscal_year(v_invoice_date, v_service_date);\r\n  IF EXISTS (\r\n    SELECT 1\r\n    FROM public.closed_years\r\n    WHERE user_id = v_user_id\r\n      AND year = v_target_year\r\n  ) THEN\r\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\r\n      v_target_year\r\n      USING ERRCODE = '23514';\r\n  END IF;\r\n\r\n  IF v_vat_treatment = 'unknown' THEN\r\n    v_vat_rate := NULL;\r\n    v_net_amount := NULL;\r\n    v_vat_amount := NULL;\r\n  ELSIF v_vat_treatment = 'exempt' THEN\r\n    v_vat_rate := 0;\r\n    v_net_amount := v_gross_amount;\r\n    v_vat_amount := 0;\r\n  ELSE\r\n    v_vat_rate := coalesce((p_payload->>'vat_rate')::numeric, v_invoice.vat_rate);\r\n    IF v_vat_rate NOT IN (6, 12, 25) THEN\r\n      RAISE EXCEPTION 'Momspliktig kundfaktura kräver momssats 6, 12 eller 25 procent.'\r\n        USING ERRCODE = '22023';\r\n    END IF;\r\n    v_vat_amount := round((v_gross_amount - (v_gross_amount / (1 + v_vat_rate / 100)))::numeric, 2);\r\n    v_net_amount := round((v_gross_amount - v_vat_amount)::numeric, 2);\r\n  END IF;\r\n\r\n  v_vat_relevant_changed :=\r\n    v_vat_treatment IS DISTINCT FROM v_invoice.vat_treatment\r\n    OR v_vat_rate IS DISTINCT FROM v_invoice.vat_rate\r\n    OR v_gross_amount IS DISTINCT FROM v_invoice.gross_amount\r\n    OR v_invoice_date IS DISTINCT FROM v_invoice.invoice_date\r\n    OR v_service_date IS DISTINCT FROM v_invoice.service_date\r\n    OR v_attachment_url IS DISTINCT FROM v_invoice.attachment_url;\r\n\r\n  IF v_vat_relevant_changed THEN\r\n    v_vat_policy := public.validate_customer_invoice_vat_policy_snapshot(\r\n      v_user_id,\r\n      v_vat_treatment\r\n    );\r\n  END IF;\r\n\r\n  UPDATE public.customer_invoices\r\n  SET invoice_number = v_invoice_number,\r\n      customer_name = v_customer_name,\r\n      invoice_date = v_invoice_date,\r\n      service_date = v_service_date,\r\n      due_date = v_due_date,\r\n      gross_amount = v_gross_amount,\r\n      net_amount = v_net_amount,\r\n      vat_amount = v_vat_amount,\r\n      vat_rate = v_vat_rate,\r\n      vat_treatment = v_vat_treatment,\r\n      attachment_url = v_attachment_url,\r\n      vat_policy_snapshot_status = CASE\r\n        WHEN v_vat_relevant_changed THEN v_vat_policy->>'snapshot_status'\r\n        ELSE vat_policy_snapshot_status\r\n      END,\r\n      vat_policy_vat_status = CASE\r\n        WHEN v_vat_relevant_changed THEN v_vat_policy->>'vat_status'\r\n        ELSE vat_policy_vat_status\r\n      END,\r\n      vat_policy_domestic_sales_vat_treatment = CASE\r\n        WHEN v_vat_relevant_changed THEN v_vat_policy->>'domestic_sales_vat_treatment'\r\n        ELSE vat_policy_domestic_sales_vat_treatment\r\n      END,\r\n      vat_policy_captured_at = CASE\r\n        WHEN v_vat_relevant_changed THEN (v_vat_policy->>'captured_at')::timestamptz\r\n        ELSE vat_policy_captured_at\r\n      END,\r\n      vat_policy_source = CASE\r\n        WHEN v_vat_relevant_changed THEN 'vat_edit'\r\n        ELSE vat_policy_source\r\n      END,\r\n      updated_at = now()\r\n  WHERE id = v_invoice.id\r\n    AND user_id = v_user_id;\r\n\r\n  RETURN jsonb_build_object(\r\n    'success', true,\r\n    'invoice_id', v_invoice.id,\r\n    'payment_status', 'unpaid'\r\n  );\r\nEND;\r\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "update_customer_invoice_unbooked_atomic",
+      "owner": "postgres",
+      "signature": "update_customer_invoice_unbooked_atomic(uuid,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.update_customer_invoice_unbooked_atomic(p_invoice_id uuid, p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE v_user uuid:=auth.uid(); v_key uuid; v_request jsonb; v_result jsonb;\n v_saved public.standard_booking_idempotency%ROWTYPE;\nBEGIN\n PERFORM public.lock_accounting_year_boundary(v_user,false);\n IF v_user IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n v_key:=(p_payload->>'idempotency_key')::uuid;\n IF v_key IS NULL THEN RAISE EXCEPTION 'Försöksnyckel saknas. Läs in fakturaformuläret igen.' USING ERRCODE='22023'; END IF;\n v_request:=jsonb_build_object('action','update_customer_invoice_unbooked_atomic','p_invoice_id',p_invoice_id,'p_payload',p_payload);\n PERFORM pg_advisory_xact_lock(hashtextextended('standard_booking:'||v_user::text||':'||v_key::text,0));\n SELECT * INTO v_saved FROM public.standard_booking_idempotency WHERE user_id=v_user AND idempotency_key=v_key;\n IF FOUND THEN\n  IF v_saved.booking_kind<>'customer_invoice' OR v_saved.request_payload IS DISTINCT FROM v_request THEN\n   RAISE EXCEPTION 'Försöksnyckeln hör till ett annat fakturaunderlag eller en annan åtgärd.' USING ERRCODE='23505'; END IF;\n  RETURN v_saved.result || jsonb_build_object('idempotent_replay',true);\n END IF;\n -- Old booking receipts cannot prove the original action/complete request. Never rebook or guess.\n IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n  RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Ingen ny bokning skickas.' USING ERRCODE='23514'; END IF;\n BEGIN\n  v_result:=public.update_customer_invoice_unbooked_atomic_core_kan153_3e(p_invoice_id,p_payload);\n EXCEPTION WHEN SQLSTATE '22023' OR SQLSTATE '22P02' OR SQLSTATE '22007' OR SQLSTATE '22008'\n  OR SQLSTATE '23514' OR SQLSTATE '23503' OR SQLSTATE '23505' THEN\n  -- The complete core subtransaction has rolled back; the key lock remains held.\n  IF EXISTS(SELECT 1 FROM public.customer_invoice_bookings WHERE user_id=v_user AND idempotency_key=v_key) THEN\n   RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas. Inget avslag är bekräftat.' USING ERRCODE='P0001'; END IF;\n  v_result:=jsonb_build_object('success',false,'outcome','rejected','attempt_closed',true,'message',SQLERRM);\n END;\n v_result:=v_result || jsonb_build_object('attempt_user',v_user,'attempt_key',v_key,'attempt_request',v_request);\n INSERT INTO public.standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result)\n VALUES(v_user,v_key,'customer_invoice',v_request,v_result);\n RETURN v_result;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_action_facts_2_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_action_facts_2_v1(uuid,date)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_action_facts_2_v1(p_invoice_id uuid, p_payment_date date DEFAULT NULL::date)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n DECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_existing jsonb;\n  v_receivable public.customer_invoice_bookings%ROWTYPE;\n  v_result jsonb;\nBEGIN\n IF v_user_id IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n   SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = p_invoice_id\n    AND user_id = v_user_id;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF v_invoice.payment_status <> 'unpaid' THEN\n    RAISE EXCEPTION 'Kundfakturan är inte obetald.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT *\n    INTO v_receivable\n  FROM public.customer_invoice_bookings\n  WHERE invoice_id = v_invoice.id\n    AND user_id = v_user_id\n    AND booking_kind = 'year_end_receivable'\n  ORDER BY booking_date DESC\n  LIMIT 1;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan är inte bokförd som kundfordran. Använd vanlig betalningsbokning om betalningen sker samma år.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF p_payment_date <= v_receivable.booking_date THEN\n    RAISE EXCEPTION 'Betalningsdatumet måste ligga efter bokslutsbokningen.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = extract(year from p_payment_date)::int\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\n      extract(year from p_payment_date)::int\n      USING ERRCODE = '23514';\n  END IF;\n\n\n \n RETURN jsonb_build_object('invoice',to_jsonb(v_invoice),'date',p_payment_date,'rows',public.customer_invoice_payment_rows_v1(v_invoice,'settle_customer_invoice_receivable_atomic'),'original_ver_nr',NULL,'original_booking',NULL);\n END $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "preview_customer_invoice_receivables",
+      "owner": "postgres",
+      "signature": "preview_customer_invoice_receivables(uuid[],integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.preview_customer_invoice_receivables(p_invoice_ids uuid[], p_fiscal_year integer)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE u uuid:=auth.uid();i uuid;r jsonb;items jsonb:='[]';gross numeric:=0;net numeric:=0;vat numeric:=0;debit numeric:=0;credit numeric:=0;\nBEGIN\n IF u IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n IF cardinality(p_invoice_ids) IS NULL OR cardinality(p_invoice_ids)<1 OR cardinality(p_invoice_ids)>200 OR array_position(p_invoice_ids,NULL) IS NOT NULL OR (SELECT count(DISTINCT x) FROM unnest(p_invoice_ids)x)<>cardinality(p_invoice_ids) THEN RAISE EXCEPTION 'Fakturalistan är ogiltig. Granska igen.' USING ERRCODE='22023'; END IF;\n FOREACH i IN ARRAY p_invoice_ids LOOP\n  r:=public.customer_invoice_review_plan_v1('book_customer_invoice_year_end_receivable_atomic',jsonb_build_object('p_invoice_id',i,'p_fiscal_year',p_fiscal_year));items:=items||jsonb_build_array(r);\n  gross:=gross+(r#>>'{invoice,gross_amount}')::numeric;net:=net+(r#>>'{invoice,net_amount}')::numeric;vat:=vat+(r#>>'{invoice,vat_amount}')::numeric;debit:=debit+(r->>'total_debit')::numeric;credit:=credit+(r->>'total_credit')::numeric;\n END LOOP;\n RETURN jsonb_build_object('contract','customer-invoice-receivables-review-v1','version',1,'user_id',u,'input',jsonb_build_object('p_invoice_ids',p_invoice_ids,'p_fiscal_year',p_fiscal_year),'items',items,'totals',jsonb_build_object('gross',gross,'net',net,'vat',vat,'debit',debit,'credit',credit));\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "get_customer_invoice_review_receipt",
+      "owner": "postgres",
+      "signature": "get_customer_invoice_review_receipt(text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_customer_invoice_review_receipt(p_action text, p_args jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE u uuid:=auth.uid();k uuid;s public.standard_booking_idempotency%ROWTYPE;req jsonb;\nBEGIN\n IF u IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n IF p_action<>'book_customer_invoice_year_end_receivable_atomic' THEN RAISE EXCEPTION 'Åtgärden stöds inte.' USING ERRCODE='22023'; END IF;\n k:=(p_args->>'p_idempotency_key')::uuid;req:=jsonb_build_object('action',p_action)||p_args;\n SELECT * INTO s FROM standard_booking_idempotency WHERE user_id=u AND idempotency_key=k;\n IF NOT FOUND THEN RETURN NULL;END IF;\n IF s.booking_kind<>'customer_invoice' OR s.request_payload IS DISTINCT FROM req THEN RAISE EXCEPTION 'Försöksnyckeln hör till annat underlag.' USING ERRCODE='23505';END IF;\n RETURN s.result;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_registration_plan_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_registration_plan_v1(jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_registration_plan_v1(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice_number text;\n  v_customer_name text;\n  v_invoice_date date;\n  v_service_date date;\n  v_due_date date;\n  v_gross_amount numeric;\n  v_vat_treatment text;\n  v_vat_rate numeric;\n  v_net_amount numeric;\n  v_vat_amount numeric;\n  v_attachment_url text;\n  v_invoice_id uuid;\n  v_vat_policy jsonb;\nBEGIN\n IF v_user_id IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n   v_invoice_number := btrim(coalesce(p_payload->>'invoice_number', ''));\n  v_customer_name := btrim(coalesce(p_payload->>'customer_name', ''));\n  v_vat_treatment := coalesce(nullif(p_payload->>'vat_treatment', ''), 'unknown');\n  v_attachment_url := nullif(p_payload->>'attachment_url', '');\n\n  IF v_invoice_number = '' THEN\n    RAISE EXCEPTION 'Fakturanummer saknas.' USING ERRCODE = '22023';\n  END IF;\n\n  IF v_customer_name = '' THEN\n    RAISE EXCEPTION 'Kundnamn saknas.' USING ERRCODE = '22023';\n  END IF;\n\n  IF coalesce(p_payload->>'customer_country', 'SE') <> 'SE' THEN\n    RAISE EXCEPTION 'KAN-46 stöder bara svensk kund i första versionen.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF coalesce(p_payload->>'currency', 'SEK') <> 'SEK' THEN\n    RAISE EXCEPTION 'KAN-46 stöder bara SEK i första versionen.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_vat_treatment NOT IN ('taxable', 'exempt', 'unknown') THEN\n    RAISE EXCEPTION 'Ogiltig momsstatus för kundfaktura.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  v_vat_policy := public.validate_customer_invoice_vat_policy_snapshot(\n    v_user_id,\n    v_vat_treatment\n  );\n\n  v_invoice_date := (p_payload->>'invoice_date')::date;\n  v_service_date := (p_payload->>'service_date')::date;\n  v_due_date := (p_payload->>'due_date')::date;\n  v_gross_amount := round((p_payload->>'gross_amount')::numeric, 2);\n\n  IF v_gross_amount <= 0 THEN\n    RAISE EXCEPTION 'Fakturabeloppet måste vara större än 0.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF v_vat_treatment = 'unknown' THEN\n    v_vat_rate := NULL;\n    v_net_amount := NULL;\n    v_vat_amount := NULL;\n  ELSIF v_vat_treatment = 'exempt' THEN\n    v_vat_rate := 0;\n    v_net_amount := v_gross_amount;\n    v_vat_amount := 0;\n  ELSE\n    v_vat_rate := (p_payload->>'vat_rate')::numeric;\n    IF v_vat_rate NOT IN (6, 12, 25) THEN\n      RAISE EXCEPTION 'Momspliktig kundfaktura kräver momssats 6, 12 eller 25 procent.'\n        USING ERRCODE = '22023';\n    END IF;\n    v_vat_amount := round((v_gross_amount - (v_gross_amount / (1 + v_vat_rate / 100)))::numeric, 2);\n    v_net_amount := round((v_gross_amount - v_vat_amount)::numeric, 2);\n  END IF;\n\n\n  IF EXISTS (\n    SELECT 1 FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = public.customer_invoice_year_end_fiscal_year(v_invoice_date, v_service_date)\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsåret för kundfakturan är låst för ändringar.' USING ERRCODE = '23514';\n  END IF;\n\n\n RETURN jsonb_build_object('invoice_number',v_invoice_number,'customer_name',v_customer_name,'customer_country','SE','currency','SEK','invoice_date',v_invoice_date,'service_date',v_service_date,'due_date',v_due_date,'gross_amount',v_gross_amount,'net_amount',v_net_amount,'vat_amount',v_vat_amount,'vat_rate',v_vat_rate,'vat_treatment',v_vat_treatment,'attachment_url',v_attachment_url,'vat_policy',v_vat_policy-'captured_at');\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_payment_rows_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_payment_rows_v1(customer_invoices,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_payment_rows_v1(v_invoice customer_invoices, p_action text)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE v_output_vat_account text:=public.customer_invoice_output_vat_account(v_invoice.vat_rate);\nBEGIN\n IF p_action='record_customer_invoice_payment_atomic' THEN RETURN     jsonb_build_array(\n      jsonb_build_object(\n        'account_number', '1930',\n        'debit', v_invoice.gross_amount,\n        'credit', 0,\n        'description', 'Betalning kundfaktura ' || v_invoice.invoice_number\n      ),\n      jsonb_build_object(\n        'account_number', '3010',\n        'debit', 0,\n        'credit', v_invoice.net_amount,\n        'description', 'Försäljning kundfaktura ' || v_invoice.invoice_number\n      )\n    )\n    ||\n    CASE\n      WHEN v_invoice.vat_amount > 0 THEN jsonb_build_array(\n        jsonb_build_object(\n          'account_number', v_output_vat_account,\n          'debit', 0,\n          'credit', v_invoice.vat_amount,\n          'description', 'Utgående moms kundfaktura ' || v_invoice.invoice_number\n        )\n      )\n      ELSE '[]'::jsonb\n    END;\n ELSIF p_action='settle_customer_invoice_receivable_atomic' THEN RETURN     jsonb_build_array(\n      jsonb_build_object(\n        'account_number', '1930',\n        'debit', v_invoice.gross_amount,\n        'credit', 0,\n        'description', 'Betalning kundfordran ' || v_invoice.invoice_number\n      ),\n      jsonb_build_object(\n        'account_number', '1510',\n        'debit', 0,\n        'credit', v_invoice.gross_amount,\n        'description', 'Reglerad kundfordran ' || v_invoice.invoice_number\n      )\n    );\n ELSE RAISE EXCEPTION 'Ogiltig betalningsåtgärd.' USING ERRCODE='22023'; END IF;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_reversal_rows_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_reversal_rows_v1(customer_invoices,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_reversal_rows_v1(p_invoice customer_invoices, p_transaction uuid)\n RETURNS jsonb\n LANGUAGE sql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n SELECT coalesce(jsonb_agg(jsonb_build_object('account_number',je.account_number,'debit',je.credit,'credit',je.debit,'description','Ångrad betalning kundfaktura '||p_invoice.invoice_number||': '||coalesce(je.description,'')) ORDER BY je.id),'[]') FROM public.journal_entries je WHERE je.user_id=auth.uid() AND je.user_id=p_invoice.user_id AND je.transaction_id=p_transaction;\n$function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_action_facts_1_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_action_facts_1_v1(uuid,date)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_action_facts_1_v1(p_invoice_id uuid, p_payment_date date DEFAULT NULL::date)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n DECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_existing jsonb;\n  v_year_end_receivable_count integer := 0;\n  v_output_vat_account text;\n  v_result jsonb;\nBEGIN\n IF v_user_id IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n   SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = p_invoice_id\n    AND user_id = v_user_id;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF v_invoice.payment_status <> 'unpaid' THEN\n    RAISE EXCEPTION 'Kundfakturan är inte obetald.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.vat_treatment = 'unknown' THEN\n    RAISE EXCEPTION 'Momsstatus är osäker. SoloLedger kan inte bokföra betalningen förrän momsfakta är klara.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = extract(year from p_payment_date)::int\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\n      extract(year from p_payment_date)::int\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT count(*)::integer\n    INTO v_year_end_receivable_count\n  FROM public.customer_invoice_bookings\n  WHERE invoice_id = v_invoice.id\n    AND user_id = v_user_id\n    AND booking_kind = 'year_end_receivable';\n\n  IF v_year_end_receivable_count > 0 THEN\n    RAISE EXCEPTION 'Kundfakturan är redan bokförd som kundfordran. Använd reglering mot 1510 när betalningen kommer.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF extract(year from p_payment_date)::int <> extract(year from v_invoice.invoice_date)::int THEN\n    RAISE EXCEPTION 'Betalning utanför fakturaåret kräver årsskiftesbokning av kundfordran först.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.vat_amount > 0 THEN\n  \n    IF EXISTS (\n      SELECT 1\n      FROM public.vat_periods vp\n      WHERE vp.user_id = v_user_id\n        AND vp.source = 'sololedger'\n        AND p_payment_date BETWEEN vp.period_start AND vp.period_end\n        AND vp.status IN ('closed', 'declared')\n    ) THEN\n      RAISE EXCEPTION 'Momsperioden för betalningsdatum % är redan stängd eller deklarerad. Bokningen kan inte genomföras.',\n        p_payment_date\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  v_output_vat_account := public.customer_invoice_output_vat_account(v_invoice.vat_rate);\n  IF v_invoice.vat_treatment = 'taxable' AND v_output_vat_account IS NULL THEN\n    RAISE EXCEPTION 'Kundfakturans momssats stöds inte för svensk försäljning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n\n PERFORM public.assert_customer_invoice_booking_vat_policy_snapshot(v_invoice,'payment_same_year');\n RETURN jsonb_build_object('invoice',to_jsonb(v_invoice),'date',p_payment_date,'rows',public.customer_invoice_payment_rows_v1(v_invoice,'record_customer_invoice_payment_atomic'),'original_ver_nr',NULL,'original_booking',NULL);\n END $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_action_facts_3_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_action_facts_3_v1(uuid,date)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_action_facts_3_v1(p_invoice_id uuid, p_payment_date date DEFAULT NULL::date)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n DECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_existing jsonb;\n  v_historical_payment public.customer_invoice_bookings%ROWTYPE;\n  v_payment public.customer_invoice_bookings%ROWTYPE;\n  v_original_tx public.transactions%ROWTYPE;\n  v_reversal_kind text;\n  v_reversal_date date;\n  v_original_ver_nr integer;\n  v_reversal_ver_nr integer;\n  v_reversal_tx_id uuid;\n  v_reversal_booking_id uuid;\n  v_entry_count integer;\n  v_distinct_ver_count integer;\n  v_vat_relevant boolean := false;\nBEGIN\n IF v_user_id IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n   SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = p_invoice_id\n    AND user_id = v_user_id;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF v_invoice.payment_status <> 'paid' THEN\n    RAISE EXCEPTION 'Endast en betald kundfaktura kan ångra betalning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT *\n    INTO v_historical_payment\n  FROM public.customer_invoice_bookings cib\n  WHERE cib.user_id = v_user_id\n    AND cib.invoice_id = v_invoice.id\n    AND cib.booking_kind = 'historical_payment_same_year'\n  LIMIT 1;\n\n  IF FOUND THEN\n    RAISE EXCEPTION 'Historiskt inlyft kundfakturabetalning kan inte ångras med den vanliga KAN-46-åtgärden.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT *\n    INTO v_payment\n  FROM public.customer_invoice_bookings cib\n  WHERE cib.user_id = v_user_id\n    AND cib.invoice_id = v_invoice.id\n    AND cib.booking_kind IN ('payment_same_year', 'receivable_settlement')\n    AND NOT EXISTS (\n      SELECT 1\n      FROM public.customer_invoice_bookings reversal\n      WHERE reversal.user_id = cib.user_id\n        AND reversal.invoice_id = cib.invoice_id\n        AND reversal.reverses_booking_id = cib.id\n    )\n  ORDER BY cib.booking_date DESC, cib.created_at DESC\n  LIMIT 1;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Det finns ingen registrerad betalning att ångra, eller betalningen är redan ångrad.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT *\n    INTO v_original_tx\n  FROM public.transactions\n  WHERE id = v_payment.transaction_id\n    AND user_id = v_user_id;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Betalningens verifikation saknas.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  v_reversal_date := greatest(current_date, v_payment.booking_date);\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year IN (\n        extract(year from v_payment.booking_date)::int,\n        extract(year from v_reversal_date)::int\n      )\n  ) THEN\n    RAISE EXCEPTION 'Betalningen ligger i ett låst räkenskapsår och kan inte ångras automatiskt.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  SELECT EXISTS (\n    SELECT 1\n    FROM public.journal_entries je\n    WHERE je.user_id = v_user_id\n      AND je.transaction_id = v_payment.transaction_id\n      AND public.vat_concurrency_account(je.account_number)\n  )\n  INTO v_vat_relevant;\n\n  IF v_vat_relevant THEN\n  \n\n    IF EXISTS (\n      SELECT 1\n      FROM public.vat_periods vp\n      WHERE vp.user_id = v_user_id\n        AND vp.source = 'sololedger'\n        AND vp.status IN ('closed', 'declared')\n        AND (\n          v_payment.booking_date BETWEEN vp.period_start AND vp.period_end\n          OR v_reversal_date BETWEEN vp.period_start AND vp.period_end\n        )\n    ) THEN\n      RAISE EXCEPTION 'Momsperioden för betalningen eller korrigeringen är redan stängd eller deklarerad. Betalningen kan inte ångras automatiskt.'\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  SELECT\n    count(*),\n    count(DISTINCT ver_nr),\n    min(ver_nr)\n    INTO v_entry_count, v_distinct_ver_count, v_original_ver_nr\n  FROM public.journal_entries\n  WHERE transaction_id = v_payment.transaction_id\n    AND user_id = v_user_id;\n\n  IF v_entry_count = 0 OR v_original_ver_nr IS NULL THEN\n    RAISE EXCEPTION 'Kunde inte hämta betalningens journalposter.'\n      USING ERRCODE = 'P0002';\n  END IF;\n\n  IF v_distinct_ver_count <> 1 THEN\n    RAISE EXCEPTION 'Betalningen har inkonsekventa verifikationsnummer och kan inte ångras.'\n      USING ERRCODE = '23514';\n  END IF;\n\n\n \n RETURN jsonb_build_object('invoice',to_jsonb(v_invoice),'date',v_reversal_date,'rows',public.customer_invoice_reversal_rows_v1(v_invoice,v_payment.transaction_id),'original_ver_nr',v_original_ver_nr,'original_booking',to_jsonb(v_payment));\n END $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "preview_customer_invoice_review",
+      "owner": "postgres",
+      "signature": "preview_customer_invoice_review(text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.preview_customer_invoice_review(p_action text, p_args jsonb)\n RETURNS jsonb\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$ SELECT public.customer_invoice_review_plan_v1(p_action,p_args); $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_review_plan_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_review_plan_v1(text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_review_plan_v1(p_action text, p_args jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE u uuid:=auth.uid();v_facts jsonb;v_invoice jsonb;v_date date;v_rows jsonb;v_context jsonb;\nBEGIN\n IF u IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n IF jsonb_typeof(p_args) IS DISTINCT FROM 'object' OR p_args ?| ARRAY['p_idempotency_key','p_expected_review','p_review_version'] OR coalesce(p_args->'p_payload','{}') ?| ARRAY['idempotency_key','review_version','expected_review'] THEN RAISE EXCEPTION 'Ogiltigt granskningsunderlag.' USING ERRCODE='22023'; END IF;\n CASE p_action\n WHEN 'create_customer_invoice_atomic' THEN v_facts:=jsonb_build_object('invoice',public.customer_invoice_registration_plan_v1(p_args->'p_payload'),'date',NULL,'rows','[]'::jsonb,'original_ver_nr',NULL,'original_booking',NULL);\n  WHEN 'record_customer_invoice_payment_atomic' THEN v_facts:=public.customer_invoice_action_facts_1_v1((p_args->>'p_invoice_id')::uuid,(p_args->>'p_payment_date')::date);\n WHEN 'settle_customer_invoice_receivable_atomic' THEN v_facts:=public.customer_invoice_action_facts_2_v1((p_args->>'p_invoice_id')::uuid,(p_args->>'p_payment_date')::date);\n WHEN 'undo_customer_invoice_payment_atomic' THEN v_facts:=public.customer_invoice_action_facts_3_v1((p_args->>'p_invoice_id')::uuid,(p_args->>'p_payment_date')::date);\n\n WHEN 'book_customer_invoice_year_end_receivable_atomic' THEN v_facts:=public.customer_invoice_receivable_facts_v1((p_args->>'p_invoice_id')::uuid,(p_args->>'p_fiscal_year')::integer);\n ELSE RAISE EXCEPTION 'Åtgärden stöds inte av fakturagranskningen.' USING ERRCODE='22023'; END CASE;\n v_invoice:=v_facts->'invoice';v_date:=(v_facts->>'date')::date;v_rows:=v_facts->'rows';\n SELECT jsonb_build_object('user_id',u,'profile',(SELECT jsonb_build_object('vat_status',vat_status,'domestic_sales_vat_treatment',domestic_sales_vat_treatment,'vat_period_type',vat_period_type,'vat_management_from',vat_management_from) FROM profiles WHERE id=u),\n 'last_closed_year',(SELECT max(year) FROM closed_years WHERE user_id=u),\n 'bookings',(SELECT coalesce(jsonb_agg(to_jsonb(b) ORDER BY b.id),'[]') FROM customer_invoice_bookings b WHERE b.user_id=u AND b.invoice_id=(v_invoice->>'id')::uuid),\n 'original_journal',(SELECT coalesce(jsonb_agg(to_jsonb(e) ORDER BY e.id),'[]') FROM journal_entries e WHERE e.user_id=u AND e.transaction_id=(v_facts#>>'{original_booking,transaction_id}')::uuid),\n 'vat_periods',(SELECT coalesce(jsonb_agg(to_jsonb(p) ORDER BY p.id),'[]') FROM vat_periods p WHERE p.user_id=u AND p.source='sololedger' AND (v_date BETWEEN period_start AND period_end OR (v_facts#>>'{original_booking,booking_date}')::date BETWEEN period_start AND period_end))) INTO v_context;\n RETURN jsonb_build_object('contract','customer-invoice-review-v1','version',1,'action',p_action,'input',p_args,'context',v_context,'invoice',v_invoice,'date',v_date,'journal_rows',v_rows,'original_ver_nr',v_facts->'original_ver_nr','total_debit',(SELECT coalesce(sum((x->>'debit')::numeric),0) FROM jsonb_array_elements(v_rows)x),'total_credit',(SELECT coalesce(sum((x->>'credit')::numeric),0) FROM jsonb_array_elements(v_rows)x));\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "confirm_customer_invoice_review",
+      "owner": "postgres",
+      "signature": "confirm_customer_invoice_review(text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.confirm_customer_invoice_review(p_action text, p_args jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE u uuid:=auth.uid();k uuid;req jsonb;old public.standard_booking_idempotency%ROWTYPE;actual jsonb;expected jsonb;args jsonb;result jsonb;target_invoice uuid;dt date;original_dt date;\nBEGIN\n PERFORM public.lock_accounting_year_boundary(u,false);\n IF u IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n IF p_action NOT IN ('create_customer_invoice_atomic','record_customer_invoice_payment_atomic','settle_customer_invoice_receivable_atomic','undo_customer_invoice_payment_atomic','book_customer_invoice_year_end_receivable_atomic') THEN RAISE EXCEPTION 'Ogiltig fakturaåtgärd.' USING ERRCODE='22023'; END IF;\n k:=coalesce(p_args#>>'{p_payload,idempotency_key}',p_args->>'p_idempotency_key')::uuid;\n IF k IS NULL THEN RAISE EXCEPTION 'Försöksnyckel saknas.' USING ERRCODE='22023'; END IF;\n req:=jsonb_build_object('action',p_action)||p_args;\n PERFORM pg_advisory_xact_lock(hashtextextended('standard_booking:'||u::text||':'||k::text,0));\n SELECT * INTO old FROM standard_booking_idempotency WHERE user_id=u AND idempotency_key=k;\n IF FOUND THEN\n  IF old.booking_kind<>'customer_invoice' OR old.request_payload IS DISTINCT FROM req THEN RAISE EXCEPTION 'Försöksnyckeln hör till annat underlag.' USING ERRCODE='23505'; END IF;\n  RETURN old.result||jsonb_build_object('idempotent_replay',true);\n END IF;\n IF EXISTS(SELECT 1 FROM customer_invoice_bookings WHERE user_id=u AND idempotency_key=k) THEN RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas.' USING ERRCODE='23514'; END IF;\n BEGIN\n  expected:=CASE WHEN p_action='create_customer_invoice_atomic' THEN p_args#>'{p_payload,expected_review}' ELSE p_args->'p_expected_review' END;\n  IF (CASE WHEN p_action='create_customer_invoice_atomic' THEN p_args#>'{p_payload,review_version}' ELSE p_args->'p_review_version' END) IS DISTINCT FROM '1'::jsonb OR jsonb_typeof(expected) IS DISTINCT FROM 'object' THEN RAISE EXCEPTION 'Granskningsversionen stöds inte. Granska igen.' USING ERRCODE='22023'; END IF;\n  args:=CASE WHEN p_action='create_customer_invoice_atomic' THEN jsonb_build_object('p_payload',(p_args->'p_payload')-'idempotency_key'-'review_version'-'expected_review') ELSE p_args-'p_idempotency_key'-'p_review_version'-'p_expected_review' END;\n  target_invoice:=(args->>'p_invoice_id')::uuid;\n  PERFORM 1 FROM customer_invoices WHERE user_id=u AND id=target_invoice FOR UPDATE;\n  PERFORM 1 FROM customer_invoice_bookings WHERE user_id=u AND customer_invoice_bookings.invoice_id=target_invoice ORDER BY id FOR UPDATE;\n  PERFORM 1 FROM profiles WHERE id=u FOR SHARE;\n  dt:=CASE WHEN p_action='book_customer_invoice_year_end_receivable_atomic' THEN make_date((args->>'p_fiscal_year')::integer,12,31) WHEN p_action='undo_customer_invoice_payment_atomic' THEN greatest(current_date,(SELECT paid_at FROM customer_invoices WHERE id=target_invoice AND user_id=u)) ELSE (args->>'p_payment_date')::date END;\n  SELECT paid_at INTO original_dt FROM customer_invoices WHERE id=target_invoice AND user_id=u;\n  PERFORM 1 FROM transactions t WHERE t.user_id=u AND t.id IN(SELECT transaction_id FROM customer_invoice_bookings b WHERE b.user_id=u AND b.invoice_id=target_invoice) ORDER BY t.id FOR UPDATE;\n  PERFORM 1 FROM journal_entries e WHERE e.user_id=u AND e.transaction_id IN(SELECT transaction_id FROM customer_invoice_bookings b WHERE b.user_id=u AND b.invoice_id=target_invoice) ORDER BY e.id FOR SHARE;\n  IF dt IS NOT NULL THEN PERFORM public.lock_vat_months(u,array_remove(ARRAY[dt,original_dt],NULL)); END IF;\n  PERFORM 1 FROM vat_periods WHERE user_id=u AND source='sololedger' AND (dt BETWEEN period_start AND period_end OR original_dt BETWEEN period_start AND period_end) ORDER BY id FOR SHARE;\n  actual:=public.customer_invoice_review_plan_v1(p_action,args);\n  IF actual IS DISTINCT FROM expected THEN RAISE EXCEPTION 'Fakturaunderlaget har ändrats. Uppdatera och granska igen.' USING ERRCODE='23514'; END IF;\n  CASE p_action\n   WHEN 'create_customer_invoice_atomic' THEN result:=public.create_customer_invoice_atomic_core_kan153_3e(p_args->'p_payload');\n   WHEN 'record_customer_invoice_payment_atomic' THEN result:=public.record_customer_invoice_payment_atomic_core_kan153_3e(target_invoice,dt,k);\n   WHEN 'settle_customer_invoice_receivable_atomic' THEN result:=public.settle_customer_invoice_receivable_atomic_core_kan153_3e(target_invoice,dt,k);\n   WHEN 'book_customer_invoice_year_end_receivable_atomic' THEN result:=public.book_customer_invoice_year_end_receivable_atomic_core_kan153_3e(target_invoice,(args->>'p_fiscal_year')::integer,k);\n   WHEN 'undo_customer_invoice_payment_atomic' THEN result:=public.undo_customer_invoice_payment_atomic_core_kan153_3e(target_invoice,k);\n  END CASE;\n EXCEPTION WHEN SQLSTATE '22023' OR SQLSTATE '22P02' OR SQLSTATE '22007' OR SQLSTATE '22008' OR SQLSTATE '23514' OR SQLSTATE '23503' OR SQLSTATE '23505' THEN\n  IF EXISTS(SELECT 1 FROM customer_invoice_bookings WHERE user_id=u AND idempotency_key=k) THEN RAISE EXCEPTION 'Ett äldre fakturaförsök behöver granskas.'; END IF;\n  result:=jsonb_build_object('success',false,'outcome','rejected','attempt_closed',true,'review_required',true,'message',SQLERRM,'error_code',SQLSTATE);\n END;\n result:=result||jsonb_build_object('review_contract','customer-invoice-review-v1','attempt_user',u,'attempt_key',k,'attempt_request',req);\n INSERT INTO standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result) VALUES(u,k,'customer_invoice',req,result);\n RETURN result;\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_receivable_rows_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_receivable_rows_v1(customer_invoices)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_receivable_rows_v1(v_invoice customer_invoices)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE v_output_vat_account text:=public.customer_invoice_output_vat_account(v_invoice.vat_rate);\nBEGIN RETURN     jsonb_build_array(\n      jsonb_build_object(\n        'account_number', '1510',\n        'debit', v_invoice.gross_amount,\n        'credit', 0,\n        'description', 'Kundfordran ' || v_invoice.invoice_number\n      ),\n      jsonb_build_object(\n        'account_number', '3010',\n        'debit', 0,\n        'credit', v_invoice.net_amount,\n        'description', 'Försäljning kundfaktura ' || v_invoice.invoice_number\n      )\n    )\n    ||\n    CASE\n      WHEN v_invoice.vat_amount > 0 THEN jsonb_build_array(\n        jsonb_build_object(\n          'account_number', v_output_vat_account,\n          'debit', 0,\n          'credit', v_invoice.vat_amount,\n          'description', 'Utgående moms kundfaktura ' || v_invoice.invoice_number\n        )\n      )\n      ELSE '[]'::jsonb\n    END; END $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "customer_invoice_receivable_facts_v1",
+      "owner": "postgres",
+      "signature": "customer_invoice_receivable_facts_v1(uuid,integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.customer_invoice_receivable_facts_v1(p_invoice_id uuid, p_fiscal_year integer)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_invoice public.customer_invoices%ROWTYPE;\n  v_existing jsonb;\n  v_year_end date;\n  v_invoice_fiscal_year integer;\n  v_output_vat_account text;\nBEGIN\n IF v_user_id IS NULL THEN RAISE EXCEPTION 'Ingen inloggad användare.' USING ERRCODE='28000'; END IF;\n IF p_fiscal_year IS NULL OR p_fiscal_year<1900 OR p_fiscal_year>9999 THEN RAISE EXCEPTION 'Ogiltigt räkenskapsår.' USING ERRCODE='22023'; END IF;\n   v_year_end := make_date(p_fiscal_year, 12, 31);\n\n  SELECT *\n    INTO v_invoice\n  FROM public.customer_invoices\n  WHERE id = p_invoice_id\n    AND user_id = v_user_id;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Kundfakturan saknas eller tillhör inte användaren.'\n      USING ERRCODE = '23503';\n  END IF;\n\n  v_invoice_fiscal_year := public.customer_invoice_year_end_fiscal_year(\n    v_invoice.invoice_date,\n    v_invoice.service_date\n  );\n\n  IF v_invoice.payment_status <> 'unpaid' THEN\n    RAISE EXCEPTION 'Endast obetalda fakturor kan bokföras som kundfordran.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.vat_treatment = 'unknown' THEN\n    RAISE EXCEPTION 'Momsstatus är osäker. SoloLedger kan inte bokföra kundfordran vid årsskifte förrän momsfakta är klara.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice_fiscal_year <> p_fiscal_year THEN\n    RAISE EXCEPTION 'Fakturan hör till bokslut %, inte %.',\n      v_invoice_fiscal_year,\n      p_fiscal_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.invoice_date > v_year_end OR v_invoice.service_date > v_year_end THEN\n    RAISE EXCEPTION 'Fakturan hör inte till räkenskapsår %.',\n      p_fiscal_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = p_fiscal_year\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\n      p_fiscal_year\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_invoice.vat_amount > 0 THEN\n  \n    IF EXISTS (\n      SELECT 1\n      FROM public.vat_periods vp\n      WHERE vp.user_id = v_user_id\n        AND vp.source = 'sololedger'\n        AND v_year_end BETWEEN vp.period_start AND vp.period_end\n        AND vp.status IN ('closed', 'declared')\n    ) THEN\n      RAISE EXCEPTION 'Årets sista momsperiod är redan stängd eller deklarerad. Kundfordran kan inte bokföras automatiskt.'\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  v_output_vat_account := public.customer_invoice_output_vat_account(v_invoice.vat_rate);\n  IF v_invoice.vat_treatment = 'taxable' AND v_output_vat_account IS NULL THEN\n    RAISE EXCEPTION 'Kundfakturans momssats stöds inte för svensk försäljning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n\n PERFORM public.assert_customer_invoice_booking_vat_policy_snapshot(v_invoice,'year_end_receivable');\n IF EXISTS(SELECT 1 FROM customer_invoice_bookings WHERE user_id=v_user_id AND invoice_id=v_invoice.id AND fiscal_year=p_fiscal_year AND booking_kind='year_end_receivable') THEN RAISE EXCEPTION 'Kundfordran är redan bokförd för fakturan och året.' USING ERRCODE='23505'; END IF;\n RETURN jsonb_build_object('invoice',to_jsonb(v_invoice),'date',v_year_end,'rows',public.customer_invoice_receivable_rows_v1(v_invoice),'original_ver_nr',NULL,'original_booking',NULL);\nEND $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "name": "vat_closing_facts_v1",
+      "owner": "postgres",
+      "signature": "vat_closing_facts_v1(vat_periods)",
+      "definition": "CREATE OR REPLACE FUNCTION public.vat_closing_facts_v1(v_period vat_periods)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n\n  -- Read-only lock-domain discovery before any advisory lock.\n  v_pre_user_id uuid;\n  v_pre_period_start date;\n  v_pre_period_end date;\n  v_lock_dates date[] := ARRAY[]::date[];\n\n  -- Authoritative row state after VAT advisory locks.\n\n\n  -- Protected activity/balance state.\n  v_has_265_activity boolean := false;\n  v_closing_scope_row_count integer := 0;\n  v_nonzero_balance_count integer := 0;\n  v_closing_amount numeric := 0;\n  v_total_debit numeric := 0;\n  v_total_credit numeric := 0;\n\n  -- Closing write state.\n  v_ver_nr integer;\n  v_tx_id uuid;\n  v_inserted_vat_rows integer := 0;\n  v_inserted_total_rows integer := 0;\n  v_written_debit numeric := 0;\n  v_written_credit numeric := 0;\nrows jsonb;BEGIN IF v_user_id IS NULL OR v_period.user_id IS DISTINCT FROM v_user_id THEN RAISE EXCEPTION 'Momsperioden hittades inte eller tillhör inte dig.' USING ERRCODE='42501'; END IF;\n  IF v_period.source = 'imported_history' THEN\n    RAISE EXCEPTION 'Importerad historik kan inte stängas som en normal SoloLedger-momsperiod.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.source <> 'sololedger' THEN\n    RAISE EXCEPTION 'Endast SoloLedger-hanterade momsperioder kan stängas.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.status = 'declared' THEN\n    RAISE EXCEPTION 'Momsperioden är redan deklarerad och kan inte stängas igen.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.status='closed' THEN RAISE EXCEPTION 'Momsperioden är redan stängd. Läs det befintliga avslutet.' USING ERRCODE='23514'; END IF;\n  IF v_period.status <> 'open' THEN\n    RAISE EXCEPTION 'Momsperioden har en okänd status: %.', v_period.status\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.period_end > current_date THEN\n    RAISE EXCEPTION 'Framtida momsperioder kan inte stängas.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years cy\n    WHERE cy.user_id = v_user_id\n      AND cy.year = extract(year from v_period.period_end)::integer\n  ) THEN\n    RAISE EXCEPTION 'Momsperioden kan inte stängas eftersom räkenskapsår % är låst.',\n      extract(year from v_period.period_end)::integer\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- KAN-71: legacy cross-period undo is reconciliation evidence, not an\n  -- automatic decision to move VAT between declarations. Closed periods\n  -- returned above remain untouched. Block only new closing decisions.\n  IF EXISTS (\n    SELECT 1 FROM public.journal_entries je\n    JOIN public.transactions tx ON tx.id = je.transaction_id AND tx.user_id = je.user_id\n    JOIN public.import_batches b ON b.id = tx.import_batch_id AND b.user_id = v_user_id\n    WHERE je.user_id = v_user_id AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND je.account_number LIKE '26%' AND b.status = 'undone'\n      AND (\n        NOT EXISTS (SELECT 1 FROM public.transactions c\n          WHERE c.user_id = v_user_id AND c.import_batch_id = b.id AND c.source = 'sie_import_undo')\n        OR EXISTS (\n          SELECT 1 FROM public.transactions related\n          JOIN public.journal_entries other_row ON other_row.transaction_id = related.id AND other_row.user_id = v_user_id\n          WHERE related.user_id = v_user_id AND related.import_batch_id = b.id\n            AND other_row.account_number LIKE '26%'\n            AND (other_row.date IS NULL OR other_row.date NOT BETWEEN v_period.period_start AND v_period.period_end)\n        )\n      )\n  ) THEN\n    RAISE EXCEPTION 'En tidigare SIE-återställning berör olika momsperioder. Historiska momsperioder kräver separat hantering innan ett nytt momsavslut kan göras.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1 FROM public.journal_entries je\n    JOIN public.transactions tx ON tx.id = je.transaction_id AND tx.user_id = je.user_id\n    WHERE je.user_id = v_user_id AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND tx.source IN ('sie_import', 'sie_opening_balance', 'sie_import_undo')\n      AND je.account_number IN ('2614', '2624', '2634', '2645')\n  ) THEN\n    RAISE EXCEPTION 'SIE-underlaget innehåller osäker omvänd moms. Kontrollera momsunderlaget före momsavslut; historiska momsperioder kräver separat hantering.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- Existing month locks serialize this read with undo/correction writes.\n  -- Already closed/declared periods return/reject above, without recalculation.\n  IF public.sie_vat_history_requires_review(v_user_id, v_period.period_start, v_period.period_end) THEN\n    RAISE EXCEPTION 'Tidigare återställningar eller rättelser har osäker momshistorik. Historiska momsperioder och deklarationer kräver separat hantering före nytt momsavslut.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- ------------------------------------------------------------\n  -- Protected activity/balance reads.\n  --\n  -- Period membership is based on journal_entries.date.\n  -- 265x blocks normal auto-close/manual review, but never enters\n  -- closing_amount.\n  -- ------------------------------------------------------------\n  SELECT EXISTS (\n    SELECT 1\n    FROM public.journal_entries je\n    JOIN public.transactions tx\n      ON tx.id = je.transaction_id\n     AND tx.user_id = je.user_id\n    WHERE je.user_id = v_user_id\n      AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND public.transaction_source_is_ordinary_vat_guard_activity(tx.source)\n      AND public.vat_account_requires_close_manual_review(je.account_number)\n  )\n  INTO v_has_265_activity;\n\n  IF v_has_265_activity THEN\n    RAISE EXCEPTION 'Momsperioden innehåller aktivitet på 265x och behöver manuell kontroll före stängning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  WITH per_account AS (\n    SELECT\n      je.account_number,\n      sum(coalesce(je.debit, 0) - coalesce(je.credit, 0))::numeric AS balance,\n      count(*)::integer AS row_count\n    FROM public.journal_entries je\n    WHERE je.user_id = v_user_id\n      AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND public.vat_account_is_close_balance_participant(je.account_number)\n    GROUP BY je.account_number\n  )\n  SELECT\n    coalesce(sum(row_count), 0)::integer,\n    coalesce(count(*) FILTER (WHERE balance <> 0), 0)::integer,\n    coalesce(-sum(balance), 0)::numeric,\n    coalesce(sum(CASE WHEN balance < 0 THEN -balance ELSE 0 END), 0)::numeric\n      + greatest(-coalesce(-sum(balance), 0)::numeric, 0),\n    coalesce(sum(CASE WHEN balance > 0 THEN balance ELSE 0 END), 0)::numeric\n      + greatest(coalesce(-sum(balance), 0)::numeric, 0)\n  INTO\n    v_closing_scope_row_count,\n    v_nonzero_balance_count,\n    v_closing_amount,\n    v_total_debit,\n    v_total_credit\n  FROM per_account;\n\n\n IF v_closing_scope_row_count>0 THEN   -- Activity exists, but all relevant account balances are already zero.\n  -- This is not a normal closing candidate: creating fabricated 0/0 rows\n  -- would hide the real history instead of documenting a closing.\n  IF v_nonzero_balance_count = 0 THEN\n    RAISE EXCEPTION 'Momsperioden har momsaktivitet men alla relevanta momskonton är redan noll. Kontrollera perioden manuellt.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- Internal accounting assertion before any ver_nr/write.\n  IF v_total_debit IS DISTINCT FROM v_total_credit THEN\n    RAISE EXCEPTION 'Momsavslutet balanserar inte (debet %, kredit %).',\n      v_total_debit, v_total_credit\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- ------------------------------------------------------------\n END IF;\n WITH per_account AS (SELECT account_number,sum(coalesce(debit,0)-coalesce(credit,0))::numeric balance FROM journal_entries WHERE user_id=v_user_id AND date BETWEEN v_period.period_start AND v_period.period_end AND public.vat_account_is_close_balance_participant(account_number) GROUP BY account_number)\n SELECT coalesce(jsonb_agg(jsonb_build_object('account_number',account_number,'debit',CASE WHEN balance<0 THEN -balance ELSE 0 END,'credit',CASE WHEN balance>0 THEN balance ELSE 0 END,'description','Momsavslut '||v_period.period_start::text||' - '||v_period.period_end::text) ORDER BY account_number),'[]') INTO rows FROM per_account WHERE balance<>0;\n IF v_closing_amount<>0 THEN rows:=rows||jsonb_build_array(jsonb_build_object('account_number','2650','debit',greatest(-v_closing_amount,0),'credit',greatest(v_closing_amount,0),'description','Momsavslut '||v_period.period_start::text||' - '||v_period.period_end::text)); END IF;\n RETURN jsonb_build_object('period',to_jsonb(v_period),'date',v_period.period_end,'amount',v_closing_amount,'rows',rows,'debit',v_total_debit,'credit',v_total_credit,'row_count',v_closing_scope_row_count,'nonzero_count',v_nonzero_balance_count,'transaction_created',v_closing_scope_row_count>0);END $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "preview_vat_action_review",
+      "owner": "postgres",
+      "signature": "preview_vat_action_review(text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.preview_vat_action_review(p_action text, p_args jsonb)\n RETURNS jsonb\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$ SELECT public.vat_review_plan_v1(p_action,p_args); $function$\n"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "name": "confirm_vat_action_review",
+      "owner": "postgres",
+      "signature": "confirm_vat_action_review(text,jsonb,uuid,integer,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.confirm_vat_action_review(p_action text, p_args jsonb, p_key uuid, p_review_version integer, p_expected_review jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE u uuid:=auth.uid();old public.standard_booking_idempotency;req jsonb;actual jsonb;r jsonb;p public.vat_periods;role_name text;account text;BEGIN\n PERFORM public.vat_review_locks_v1(p_action,p_args,p_key);\n req:=jsonb_build_object('action',p_action,'args',p_args,'review_version',p_review_version,'expected_review',p_expected_review);\n SELECT * INTO old FROM standard_booking_idempotency WHERE user_id=u AND idempotency_key=p_key;\n IF FOUND THEN IF old.booking_kind<>'vat_action_review' OR old.request_payload IS DISTINCT FROM req THEN RAISE EXCEPTION 'Försöksnyckeln hör till annat underlag.' USING ERRCODE='23505'; END IF;RETURN old.result||jsonb_build_object('idempotent_replay',true);END IF;\n IF (p_action='settle' AND EXISTS(SELECT 1 FROM tax_account_events WHERE user_id=u AND idempotency_key=p_key)) OR (p_action='move' AND EXISTS(SELECT 1 FROM tax_account_movements WHERE user_id=u AND idempotency_key=p_key)) THEN RAISE EXCEPTION 'Nyckeln har ett äldre kvitto. Kontrollera det äldre försöket utan ny bokföring.' USING ERRCODE='23514'; END IF;\n BEGIN\n  IF p_review_version IS DISTINCT FROM 1 OR jsonb_typeof(p_expected_review) IS DISTINCT FROM 'object' THEN RAISE EXCEPTION 'Granskningsversionen stöds inte.' USING ERRCODE='22023'; END IF;\n  IF p_action='move' THEN\n   role_name:=CASE WHEN p_args->>'p_movement_kind' IN ('business_to_tax_account','tax_account_to_business') THEN 'business_payment_account' WHEN p_args->>'p_movement_kind'='owner_private_to_tax_account' THEN 'owner_private_payment' END;\n   IF role_name IS NOT NULL THEN SELECT account_number INTO account FROM company_payment_account_roles WHERE user_id=u AND role=role_name FOR SHARE;IF NOT FOUND THEN RAISE EXCEPTION 'Betalningskontot kunde inte låsas. Granska igen.' USING ERRCODE='23514'; END IF;PERFORM 1 FROM accounts WHERE user_id=u AND (debit_account=account OR credit_account=account) ORDER BY id FOR SHARE;IF NOT FOUND THEN RAISE EXCEPTION 'Betalningskontot saknas i kontoplanen.' USING ERRCODE='23514'; END IF;END IF;\n  END IF;\n  SELECT * INTO p FROM vat_periods WHERE user_id=u AND id=(p_args->>'p_vat_period_id')::uuid FOR UPDATE;\n  IF p_action='close' THEN\n   PERFORM 1 FROM import_batches WHERE user_id=u AND id IN(SELECT t.import_batch_id FROM transactions t JOIN journal_entries j ON j.transaction_id=t.id AND j.user_id=u WHERE t.user_id=u AND j.date BETWEEN p.period_start AND p.period_end) ORDER BY id FOR SHARE;\n   PERFORM 1 FROM transactions t WHERE t.user_id=u AND (t.id IN(SELECT transaction_id FROM journal_entries WHERE user_id=u AND date BETWEEN p.period_start AND p.period_end) OR t.import_batch_id IN(SELECT t2.import_batch_id FROM transactions t2 JOIN journal_entries j ON j.transaction_id=t2.id AND j.user_id=u WHERE t2.user_id=u AND j.date BETWEEN p.period_start AND p.period_end)) ORDER BY id FOR SHARE;\n   PERFORM 1 FROM journal_entries e WHERE e.user_id=u AND (e.date BETWEEN p.period_start AND p.period_end OR e.transaction_id IN(SELECT t.id FROM transactions t WHERE t.user_id=u AND t.import_batch_id IN(SELECT t2.import_batch_id FROM transactions t2 JOIN journal_entries j ON j.transaction_id=t2.id AND j.user_id=u WHERE t2.user_id=u AND j.date BETWEEN p.period_start AND p.period_end))) ORDER BY id FOR SHARE;\n  END IF;\n  actual:=public.vat_review_plan_v1(p_action,p_args);\n  IF actual-'information' IS DISTINCT FROM p_expected_review-'information' THEN RAISE EXCEPTION 'Momsunderlaget har ändrats. Uppdatera och granska igen.' USING ERRCODE='23514'; END IF;\n  IF p_action='close' THEN r:=public.close_vat_period_atomic_core_kan153_5t((p_args->>'p_vat_period_id')::uuid);\n  ELSIF p_action='settle' THEN r:=public.record_vat_settlement_atomic_core_kan153_5t((p_args->>'p_vat_period_id')::uuid,(p_args->>'p_event_date')::date,(p_args->>'p_amount')::numeric,p_key);\n  ELSE r:=public.record_tax_account_movement_atomic_core_kan153_5t(p_args->>'p_movement_kind',(p_args->>'p_movement_date')::date,(p_args->>'p_amount')::numeric,(p_args->>'p_vat_period_id')::uuid,p_key);END IF;\n EXCEPTION WHEN SQLSTATE '22023' OR SQLSTATE '22P02' OR SQLSTATE '22007' OR SQLSTATE '22008' OR SQLSTATE '23514' OR SQLSTATE '23503' OR SQLSTATE '23505' OR SQLSTATE '42501' THEN r:=jsonb_build_object('success',false,'outcome','rejected','attempt_closed',true,'message',SQLERRM,'error_code',SQLSTATE);\n END;\n r:=r||jsonb_build_object('review_contract','vat-action-review-v1','attempt_user',u,'attempt_key',p_key,'attempt_request',req);\n INSERT INTO standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result) VALUES(u,p_key,'vat_action_review',req,r);RETURN r;END $function$\n"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "customer_invoices_country_supported",
+      "table": "customer_invoices",
+      "definition": "CHECK ((customer_country = 'SE'::text))"
+    },
+    {
+      "name": "customer_invoices_currency_supported",
+      "table": "customer_invoices",
+      "definition": "CHECK ((currency = 'SEK'::text))"
+    },
+    {
+      "name": "customer_invoices_customer_name_not_blank",
+      "table": "customer_invoices",
+      "definition": "CHECK ((btrim(customer_name) <> ''::text))"
+    },
+    {
+      "name": "customer_invoices_gross_positive",
+      "table": "customer_invoices",
+      "definition": "CHECK ((gross_amount > (0)::numeric))"
+    },
+    {
+      "name": "customer_invoices_invoice_number_not_blank",
+      "table": "customer_invoices",
+      "definition": "CHECK ((btrim(invoice_number) <> ''::text))"
+    },
+    {
+      "name": "customer_invoices_known_vat_consistency",
+      "table": "customer_invoices",
+      "definition": "CHECK ((((vat_treatment = 'unknown'::text) AND (net_amount IS NULL) AND (vat_amount IS NULL) AND (vat_rate IS NULL)) OR ((vat_treatment = 'exempt'::text) AND (vat_rate = (0)::numeric) AND (vat_amount = (0)::numeric) AND (net_amount = gross_amount)) OR ((vat_treatment = 'taxable'::text) AND (vat_rate = ANY (ARRAY[(6)::numeric, (12)::numeric, (25)::numeric])) AND (vat_amount > (0)::numeric) AND (net_amount > (0)::numeric) AND (gross_amount = round((net_amount + vat_amount), 2)))))"
+    },
+    {
+      "name": "customer_invoices_paid_at_status_consistency",
+      "table": "customer_invoices",
+      "definition": "CHECK ((((payment_status = 'paid'::text) AND (paid_at IS NOT NULL)) OR ((payment_status <> 'paid'::text) AND (paid_at IS NULL))))"
+    },
+    {
+      "name": "customer_invoices_payment_status_check",
+      "table": "customer_invoices",
+      "definition": "CHECK ((payment_status = ANY (ARRAY['unpaid'::text, 'paid'::text, 'cancelled'::text])))"
+    },
+    {
+      "name": "customer_invoices_vat_policy_domestic_treatment_check",
+      "table": "customer_invoices",
+      "definition": "CHECK (((vat_policy_domestic_sales_vat_treatment IS NULL) OR (vat_policy_domestic_sales_vat_treatment = ANY (ARRAY['taxable'::text, 'small_business_exempt'::text, 'mixed'::text, 'exempt_other'::text, 'unknown'::text]))))"
+    },
+    {
+      "name": "customer_invoices_vat_policy_snapshot_consistency_check",
+      "table": "customer_invoices",
+      "definition": "CHECK ((((vat_policy_snapshot_status = 'missing'::text) AND (vat_policy_vat_status IS NULL) AND (vat_policy_domestic_sales_vat_treatment IS NULL) AND (vat_policy_captured_at IS NULL) AND (vat_policy_source = 'legacy'::text)) OR ((vat_policy_snapshot_status = 'captured'::text) AND (vat_policy_vat_status IS NOT NULL) AND (vat_policy_domestic_sales_vat_treatment IS NOT NULL) AND (vat_policy_captured_at IS NOT NULL) AND (vat_policy_source = ANY (ARRAY['create'::text, 'vat_edit'::text])) AND ((vat_treatment <> 'taxable'::text) OR ((vat_policy_vat_status = 'registered'::text) AND (vat_policy_domestic_sales_vat_treatment = 'taxable'::text)))) OR ((vat_policy_snapshot_status = 'manually_verified'::text) AND (vat_policy_vat_status IS NULL) AND (vat_policy_domestic_sales_vat_treatment IS NULL) AND (vat_policy_captured_at IS NOT NULL) AND (vat_policy_source = 'manual_legacy_verification'::text))))"
+    },
+    {
+      "name": "customer_invoices_vat_policy_snapshot_status_check",
+      "table": "customer_invoices",
+      "definition": "CHECK ((vat_policy_snapshot_status = ANY (ARRAY['captured'::text, 'missing'::text, 'manually_verified'::text])))"
+    },
+    {
+      "name": "customer_invoices_vat_policy_source_check",
+      "table": "customer_invoices",
+      "definition": "CHECK ((vat_policy_source = ANY (ARRAY['create'::text, 'vat_edit'::text, 'manual_legacy_verification'::text, 'legacy'::text])))"
+    },
+    {
+      "name": "customer_invoices_vat_policy_vat_status_check",
+      "table": "customer_invoices",
+      "definition": "CHECK (((vat_policy_vat_status IS NULL) OR (vat_policy_vat_status = ANY (ARRAY['registered'::text, 'not_registered'::text, 'unknown'::text]))))"
+    },
+    {
+      "name": "customer_invoices_vat_treatment_check",
+      "table": "customer_invoices",
+      "definition": "CHECK ((vat_treatment = ANY (ARRAY['taxable'::text, 'exempt'::text, 'unknown'::text])))"
+    },
+    {
+      "name": "customer_invoice_bookings_amounts_check",
+      "table": "customer_invoice_bookings",
+      "definition": "CHECK (((gross_amount > (0)::numeric) AND (net_amount > (0)::numeric) AND (vat_amount >= (0)::numeric) AND (gross_amount = round((net_amount + vat_amount), 2))))"
+    },
+    {
+      "name": "customer_invoice_bookings_kind_check",
+      "table": "customer_invoice_bookings",
+      "definition": "CHECK ((booking_kind = ANY (ARRAY['payment_same_year'::text, 'year_end_receivable'::text, 'receivable_settlement'::text, 'payment_same_year_reversal'::text, 'receivable_settlement_reversal'::text, 'historical_payment_same_year'::text])))"
+    },
+    {
+      "name": "vat_periods_period_type_check",
+      "table": "vat_periods",
+      "definition": "CHECK ((period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text])))"
+    },
+    {
+      "name": "vat_periods_source_check",
+      "table": "vat_periods",
+      "definition": "CHECK ((source = ANY (ARRAY['sololedger'::text, 'imported_history'::text])))"
+    },
+    {
+      "name": "vat_periods_status_check",
+      "table": "vat_periods",
+      "definition": "CHECK ((status = ANY (ARRAY['open'::text, 'closed'::text, 'declared'::text])))"
+    },
+    {
+      "name": "vat_periods_status_consistency",
+      "table": "vat_periods",
+      "definition": "CHECK ((((status = 'open'::text) AND (closing_amount IS NULL) AND (closing_transaction_id IS NULL) AND (declared_at IS NULL)) OR ((status = 'closed'::text) AND (closing_amount IS NOT NULL) AND (declared_at IS NULL)) OR ((status = 'declared'::text) AND (closing_amount IS NOT NULL) AND (declared_at IS NOT NULL))))"
+    },
+    {
+      "name": "vat_periods_valid_date_range",
+      "table": "vat_periods",
+      "definition": "CHECK ((period_end >= period_start))"
+    },
+    {
+      "name": "customer_invoice_bookings_pkey",
+      "table": "customer_invoice_bookings",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "customer_invoice_bookings_transaction_unique",
+      "table": "customer_invoice_bookings",
+      "definition": "UNIQUE (transaction_id)"
+    },
+    {
+      "name": "customer_invoice_bookings_user_key_unique",
+      "table": "customer_invoice_bookings",
+      "definition": "UNIQUE (user_id, idempotency_key)"
+    },
+    {
+      "name": "customer_invoices_pkey",
+      "table": "customer_invoices",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "customer_invoices_user_invoice_unique",
+      "table": "customer_invoices",
+      "definition": "UNIQUE (user_id, invoice_number)"
+    },
+    {
+      "name": "vat_periods_pkey",
+      "table": "vat_periods",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "vat_periods_unique_period",
+      "table": "vat_periods",
+      "definition": "UNIQUE (user_id, period_start, period_end)"
+    },
+    {
+      "name": "customer_invoice_bookings_invoice_id_fkey",
+      "table": "customer_invoice_bookings",
+      "definition": "FOREIGN KEY (invoice_id) REFERENCES customer_invoices(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "customer_invoice_bookings_reverses_booking_id_fkey",
+      "table": "customer_invoice_bookings",
+      "definition": "FOREIGN KEY (reverses_booking_id) REFERENCES customer_invoice_bookings(id)"
+    },
+    {
+      "name": "customer_invoice_bookings_transaction_id_fkey",
+      "table": "customer_invoice_bookings",
+      "definition": "FOREIGN KEY (transaction_id) REFERENCES transactions(id)"
+    },
+    {
+      "name": "customer_invoice_bookings_user_id_fkey",
+      "table": "customer_invoice_bookings",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "customer_invoices_user_id_fkey",
+      "table": "customer_invoices",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "vat_periods_closing_transaction_id_fkey",
+      "table": "vat_periods",
+      "definition": "FOREIGN KEY (closing_transaction_id) REFERENCES transactions(id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "vat_periods_user_id_fkey",
+      "table": "vat_periods",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "coverage/kan159-staging/smoke.config.mjs"
+    ],
+    "configFile": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\coverage\\kan159-staging\\smoke.config.mjs",
+    "rootDir": "C:/Users/Familjedator/Desktop/Sololedger-NY/coverage/kan159-staging",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Familjedator/Desktop/Sololedger-NY/coverage/kan159-staging/smoke-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/Familjedator/Desktop/Sololedger-NY/coverage/kan159-staging",
+        "testIgnore": [],
+        "testMatch": [
+          "public-auth.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\coverage\\kan159-staging/smoke-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "SyntaxError: Cannot use 'import.meta' outside a module",
+      "stack": "SyntaxError: Cannot use 'import.meta' outside a module\n    at Object.<anonymous> (C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\coverage\\kan159-staging\\public-auth.spec.ts:45:1)",
+      "location": {
+        "file": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\coverage\\kan159-staging\\public-auth.spec.ts",
+        "column": 1,
+        "line": 45
+      },
+      "snippet": "\u001b[90m   at \u001b[39mpublic-auth.spec.ts:45\n\n  43 | })\n  44 |\n> 45 | import {readResponse} from '../kan155-e/vercel-verify.mjs'\n     | ^\n  46 | const responseCache=new Map()\n  47 | test.beforeEach(async({page})=>{await page.route('**/*',async route=>{const request=route.request(),u=new URL(request.url());if(request.method()!=='GET')throw Error('Read-only smoke refused non-GET');if(u.hostname==='wbaxmuvudpnkvuliicuy.supabase.co'||u.hostname==='sololedger.vercel.app')throw Error('Production denied');if(u.hostname!=='sololedger-git-staging-sololedger1.vercel.app')return route.abort();const path=u.pathname+u.search;let r=responseCache.get(path);if(!r){r=readResponse(u.hostname,path);responseCache.set(path,r)}return route.fulfill({body:r.body,contentType:r.contentType})})})\n  48 |"
+    },
+    {
+      "message": "Error: No tests found",
+      "stack": "Error: No tests found"
+    }
+  ],
+  "stats": {
+    "startTime": "2027-01-01T17:05:27.151Z",
+    "duration": 201.33699999999988,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

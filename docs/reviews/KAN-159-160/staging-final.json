@@ -1,0 +1,28 @@
+{
+  "status": "PASS_TECHNICAL_AWAITING_OWNER_VISUAL",
+  "recordedAt": "2027-01-01T17:08:44.183Z",
+  "client": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+  "migration": "20270101130000_kan159_vat_closing_rounding.sql",
+  "migrationSha256": "99f359c299d1c9dc488d9670c44af1c55c43dbf9f77ff704d8703d5408eba1c6",
+  "supabase": "fzxqiqenqjzhlyxxpvhg",
+  "deployment": "dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK",
+  "alias": "https://sololedger-git-staging-sololedger1.vercel.app/",
+  "ledgerBefore": 101,
+  "ledgerAfter": 102,
+  "oldLedgerPreserved": true,
+  "economic": "3 PASS; ROLLBACK; residual auth/profiles/transactions/journal=0",
+  "publicSmoke": {
+    "passed": 3,
+    "unexpected": 0,
+    "transport": "Actual delivered Preview resources via official Vercel CLI GET proxy; external/non-GET requests blocked",
+    "limitation": "No new authenticated hosted Auth HTTP/session lifecycle parity test",
+    "initialHarnessLoaderFailure": "Resolved by coverage-only ESM package scope; no product change"
+  },
+  "localEvidence": "Previously accepted six-finding economic PASS reused; no full regression",
+  "productionMain": "c48150afc989c5bd53736053b161f09f88c8870b",
+  "productionDeployment": "dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C",
+  "productionUnchanged": true,
+  "customerDataUnchanged": true,
+  "kontrollcenterUnchanged": true,
+  "next": "Owner visual acceptance in same chat; Production requires separate exact GO"
+}

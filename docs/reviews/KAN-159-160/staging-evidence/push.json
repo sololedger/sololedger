@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "sha": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+  "before": {
+    "refs/heads/main": "c48150afc989c5bd53736053b161f09f88c8870b",
+    "refs/heads/staging": "7c1314b48891df124d501731fb4914682ea30522"
+  },
+  "after": {
+    "refs/heads/main": "c48150afc989c5bd53736053b161f09f88c8870b",
+    "refs/heads/staging": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a"
+  },
+  "onlyStaging": true,
+  "force": false,
+  "output": ""
+}

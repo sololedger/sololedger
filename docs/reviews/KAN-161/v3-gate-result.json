@@ -1,0 +1,58 @@
+{
+  "manifestSha256": "bceee057be3d6b17c54ce44e9715b37f00e0aea8c9e049f67507cddd3964f316",
+  "productCheckpoint": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+  "approval": {
+    "manifestSha256": "bceee057be3d6b17c54ce44e9715b37f00e0aea8c9e049f67507cddd3964f316",
+    "approvedAt": "2027-01-01T20:26:31.000Z",
+    "expiresAt": "2027-01-02T19:26:31.000Z"
+  },
+  "startedAt": "2027-01-01T20:29:18.108Z",
+  "execution": "established local PowerShell outside sandbox; existing Playwright installation",
+  "initialInfrastructureFailure": "coverage/kan161-v3/result.json",
+  "tests": [
+    {
+      "name": "kan141-client",
+      "exitCode": 0,
+      "log": "coverage/kan161-v3/verified/kan141-client.log",
+      "error": null
+    },
+    {
+      "name": "ne-navigation",
+      "exitCode": 0,
+      "log": "coverage/kan161-v3/verified/ne-navigation.log",
+      "error": null
+    },
+    {
+      "name": "ne-ux",
+      "exitCode": 0,
+      "log": "coverage/kan161-v3/verified/ne-ux.log",
+      "error": null
+    }
+  ],
+  "positiveGate": {
+    "productionRevision": "faddc5b23997cec968a7fbb4192442934cbc5939",
+    "productionTree": "241d760c538fedfe11707f860d6415e120e0da70",
+    "manifestHash": "9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8",
+    "protectedFiles": 453,
+    "approvedChanges": [
+      "src/components/CustomerInvoicesPanel.tsx",
+      "src/lib/customerInvoiceUi.ts",
+      "supabase/migrations/20270101180000_kan161_invoice_year_end_guards.sql"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-161",
+    "manifestSha256": "bceee057be3d6b17c54ce44e9715b37f00e0aea8c9e049f67507cddd3964f316",
+    "expiresAt": "2027-01-02T19:26:31.000Z"
+  },
+  "status": "PASS_ACTIVATE_VERIFY_REVOKE_DENY",
+  "revokedGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "ordinaryGate": "DENIED_PRODUCT_CHANGE",
+  "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+  "finishedAt": "2027-01-01T20:32:23.226Z"
+}

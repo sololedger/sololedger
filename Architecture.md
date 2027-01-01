@@ -741,3 +741,19 @@ Kandidat och testgränser: docs/reviews/KAN-112-LOCAL-IMPLEMENTATION-20261026.md
 
 KAN-112/KAN-113 publicerade i Production 2026-10-26: e992e4f, ledger64 och
 delete-user v17/verify_jwt=true. Se docs/reviews/KAN-112-KAN-113-PRODUCTION-RELEASE-20261026.md.
+## KAN-161 – kundfakturor vid årsskifte, lokal kandidat
+
+Automatisk betalningsångring över ett räkenskapsår stoppas i granskning och
+skrivkärna. Befintliga sådana återföringar kräver separat avstämning före
+ny kundfordran, momsavslut och årslås. Faktura-/tjänstedatum i olika år
+stoppas konservativt eftersom start på arbetet inte kan styrkas av registret.
+Ingen automatisk historikrättelse eller ny förskottsbokföring införs.
+
+Sista momsperiodens läsplan kräver hanterade kända kundfordringar.
+Registrering/redigering och båda publika avslutsvägarna samordnas genom
+ägarbunden advisory lock `sololedger:invoice_vat_close`, efter befintlig
+årslåsgräns och före relevanta rad-/momslås. Nyregistrering/redigering bakom
+stängd sista momsperiod stoppas. Journalformat, customer_invoice-källa,
+atomiska kvitton/replay, ACL/RLS och KAN-159/160:s beloppsregler bevaras.
+Publika KAN-122-årslåset är orört; dess privata befintliga kärna får avgränsade
+fakturakontroller. [Status, bevis och gränser](docs/reviews/KAN-161/README.md).
