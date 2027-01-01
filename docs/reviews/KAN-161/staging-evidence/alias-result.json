@@ -1,0 +1,11 @@
+{
+  "sha": "34137b4ec5d07d2471d263435679ef588774cd3b",
+  "deployment": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+  "alias": {
+    "changed": true,
+    "previous": "dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK",
+    "deployment": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+    "sha": "34137b4ec5d07d2471d263435679ef588774cd3b",
+    "production": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx"
+  }
+}

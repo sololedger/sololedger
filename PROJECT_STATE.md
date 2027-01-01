@@ -1,18 +1,20 @@
-# Pågående – KAN-161: permanent referens klar
+# Pågående – KAN-161: Staging tekniskt PASS, acceptans återstår
 
-Visuell acceptans, V3 och exakt permanent referensövergång godkända och genomförda.
-Produktreferens b389bdd03d48516ac117f5b64995ca0fa8adb564, 453 skyddade filer/102 migrationer.
-Ordinarie grind/självtest och V2/V3-prov PASS; historiska migrationslås bevarade,
-kandidatregister exakt tomt. Ingen produktlogik eller ekonomiska prov ändrades/kördes om.
-[Aktuellt kvitto och Staging-plan](docs/reviews/KAN-161/REFERENCE-AND-STAGING.md).
-Aktiv branch codex/KAN-161-invoice-year-end; referenscheckpoint a81b6f4.
-Exakt lokal Staging-kandidat 34137b4ec5d07d2471d263435679ef588774cd3b är förberedd,
-på codex/KAN-161-staging-release, ännu inte publicerad. [Samlat GO](docs/reviews/KAN-161/STAGING-GO.md).
-Jira kvar In Progress; ingen ny Jira-mutation. Ingen hosted migration, push eller deployment.
-Kunduppgifter och Kontrollcenter orörda. Befintliga syntetiska kohorter, äldre ospårat/
-ignorerat material och worktrees bevaras. Produktmål/prioriteringar enligt AGENTS.md gäller.
-Nästa kontrollpunkt i samma chatt: separat exakt Staging-GO; appen kan hållas stängd.
-Föregående godkända driftleverans nedan är fortfarande aktuell.
+Staging publicerat på exakt klient 34137b4ec5d07d2471d263435679ef588774cd3b,
+READY dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu. Fast Staging-alias verifierat/korrigerat.
+Supabase Staging fzxqiqenqjzhlyxxpvhg: migration 20270101180000 installerad och verifierad.
+Alla 13 funktioner/ACL och äldre historik bevarade. Tre ekonomiska ROLLBACK-prov
+med noll testrester och tre skrivfria röktester PASS. Giltiga lokala prov återanvänds.
+[Staging-kvitto, länk och acceptanssteg](docs/reviews/KAN-161/STAGING.md).
+Permanent produktreferens b389bdd, 453 skyddade filer/102 repomigrationer; register tomt.
+Appstängning bekräftades före SQL; produktägaren kan nu öppna Staging i ny privat session.
+Aktiv lokal branch codex/KAN-161-invoice-year-end; lokal staging pekar på publicerad kandidat.
+Production/main 3e009223bc3584b3aa20da4cd089fe7aaf0b08fc och dess alias är oförändrade.
+Jira kvar In Progress; ingen ny Jira-mutation. Kunduppgifter och Kontrollcenter orörda.
+Inga worktrees skapade/raderade; äldre ospårat/ignorerat material och syntetiska kohorter bevaras.
+Produktmål/prioriteringar enligt AGENTS.md gäller. Nästa: produktägarens Staging-acceptans
+eller avvikelse i samma chatt. Production kräver separat exakt GO; inget sådant är givet.
+Föregående godkända Production-leverans nedan är fortfarande aktuell.
 
 # SoloLedger Project State
 
