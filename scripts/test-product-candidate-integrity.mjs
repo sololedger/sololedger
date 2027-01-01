@@ -6,8 +6,11 @@ import path from 'node:path'
 import ts from 'typescript'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {loadIntegrityContext,verifyProductIntegrity,verifyCandidateIntegrity,productionRevision} from './check-kan124-product-integrity.mjs'
+import {loadIntegrityContext,verifyProductIntegrity,verifyCandidateIntegrity,productionRevision,bindCandidateReview,verifyCandidateReview} from './check-kan124-product-integrity.mjs'
 
+const group=process.argv[2]??'all'
+assert(process.argv.length<=3&&['all','logical','physical'].includes(group),'Use [all|logical|physical]')
+let passed=0
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const original=loadIntegrityContext()
 const required='supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql'
@@ -28,16 +31,24 @@ const working={...context,readWorkingFile:p=>{assert(changed.has(p),'Missing pro
 const source=fs.readFileSync('scripts/check-kan124-product-integrity.mjs','utf8')
 const registryImport="const readCandidateApprovals=()=>JSON.parse(readRegularFile(fs.realpathSync(process.cwd()),'scripts/product-candidate-approvals.json').toString('utf8'))"
 assert(source.includes(registryImport))
-const future=new Date(Date.now()+3600_000).toISOString()
-const approvedAt=new Date(Date.now()-60_000).toISOString()
-let moduleId=0,passed=0
+const testNow=Date.now()
+const future=new Date(testNow+3600_000).toISOString()
+const approvedAt=new Date(testNow-60_000).toISOString()
+const frozenClock='const Date=class extends globalThis.Date{static now(){return '+testNow+'}};'
+let moduleId=0
 async function checker(c=candidate,approval={manifestSha256:hash(encode(c)),approvedAt,expiresAt:future}){
  const registry=approval?{[c.issue]:approval}:{}
- return import('data:text/javascript;base64,'+Buffer.from(source.replace(registryImport,'const readCandidateApprovals=()=>('+JSON.stringify(registry)+')')+'\n// synthetic module '+moduleId++).toString('base64'))
+ return import('data:text/javascript;base64,'+Buffer.from(source.replace(registryImport,frozenClock+'const readCandidateApprovals=()=>('+JSON.stringify(registry)+')')+'\n// synthetic module '+moduleId++).toString('base64'))
 }
 async function rejected(label,c=candidate,ctx=working,approval){
  const api=await checker(c,approval)
  assert.throws(()=>api.verifyCandidateIntegrity(ctx,encode(c)),undefined,label);passed++
+}
+if(group==='physical'){
+ await physicalChecks()
+ assert.deepEqual(JSON.parse(fs.readFileSync('scripts/product-candidate-approvals.json','utf8')),{})
+ console.log(JSON.stringify({status:'PASS',group,candidateChecks:passed,realApprovalCreated:false,network:false}))
+ process.exit(0)
 }
 const api=await checker()
 assert.deepEqual(api.verifyCandidateIntegrity(working,encode(candidate)).approvedChanges,files);passed++
@@ -93,21 +104,44 @@ v2Bytes.set(added,Buffer.from('export default function Example(){return null}\n'
 v2Bytes.set(addedCss,Buffer.from('.example{color:green}\n'))
 const v2Support=new Map(support)
 for(const p of ['scripts/test-product-candidate-integrity.mjs','scripts/synthetic-integrity-input.ts','tests/fixtures/syntheticIntegrity.tsx','tests/fixtures/syntheticIntegrity.mjs'])v2Support.set(p,Buffer.from('synthetic '+p))
-const v2={version:2,issue:'SYNTHETIC-152',baseRevision:productionRevision,integrityRevision:productionRevision,
+const reviewBytes=new Map(['AGENTS.md','docs/PRODUCT-INTEGRITY.md','docs/reviews/synthetic/acceptance.json','coverage/synthetic/result.json'].map(p=>[p,Buffer.from('synthetic decision input '+p)]))
+const reviewPaths=[...reviewBytes.keys(),'PROJECT_STATE.md']
+const v2={reviewFiles:bindCandidateReview(reviewPaths,p=>reviewBytes.get(p)),version:2,issue:'SYNTHETIC-152',baseRevision:productionRevision,integrityRevision:productionRevision,
  files:[...files,css,pkg].map(path=>({path,operation:'modify',beforeSha256:hash(bytes.get(path)),afterSha256:hash(v2Bytes.get(path))})).concat([added,addedCss].map(path=>({path,operation:'add',beforeSha256:null,afterSha256:hash(v2Bytes.get(path))}))),
  supportFiles:[...v2Support].map(([path,b])=>({path,sha256:hash(b)}))}
-const v2Context={...context,currentFiles:new Set(v2Bytes.keys()),supportPaths:new Set(v2Support.keys()),readWorkingFile:p=>{assert(v2Bytes.has(p),'Missing protected file');return v2Bytes.get(p)},readSupportFile:p=>v2Support.get(p)}
+const v2Context={...context,currentFiles:new Set(v2Bytes.keys()),supportPaths:new Set(v2Support.keys()),readWorkingFile:p=>{assert(v2Bytes.has(p),'Missing protected file');return v2Bytes.get(p)},readSupportFile:p=>v2Support.get(p)??reviewBytes.get(p)}
 const v2Api=await checker(v2)
 assert.deepEqual(v2Api.verifyCandidateIntegrity(v2Context,encode(v2)).approvedChanges,v2.files.map(f=>f.path));passed++
 assert.throws(()=>verifyProductIntegrity(v2Context),/Unapproved new protected file/);passed++
 assert.throws(()=>verifyCandidateIntegrity(v2Context,encode(v2)),/no project-owner approval/);passed++
+// The same approved manifest survives administrative handoff updates, while
+// rules, acceptance and test evidence remain exact inputs to the REAL gate.
+for(const status of ['work started','local complete; awaiting review']){
+ const read=p=>p==='PROJECT_STATE.md'?Buffer.from(status):reviewBytes.get(p)
+ assert.deepEqual(bindCandidateReview(reviewPaths,read),v2.reviewFiles)
+ assert.equal(v2Api.verifyCandidateIntegrity({...v2Context,readSupportFile:p=>v2Support.get(p)??read(p)},encode(v2)).mode,'candidate');passed++
+}
+assert.equal(verifyCandidateReview(v2.reviewFiles,p=>reviewBytes.get(p)),4);passed++
+for(const p of reviewBytes.keys()){
+ assert.throws(()=>v2Api.verifyCandidateIntegrity({...v2Context,readSupportFile:q=>v2Support.get(q)??(q===p?Buffer.from('changed'):reviewBytes.get(q))},encode(v2)),/decision-input inventory or raw bytes changed/);passed++
+ assert.throws(()=>v2Api.verifyCandidateIntegrity({...v2Context,readSupportFile:q=>{if(q===p)throw Error('missing decision input');return v2Support.get(q)??reviewBytes.get(q)}},encode(v2)),/missing decision input/);passed++
+}
+await rejected('decision binding mandatory',{...v2,reviewFiles:undefined},v2Context)
+for(const p of ['AGENTS.md','docs/PRODUCT-INTEGRITY.md'])await rejected('rules cannot be excluded '+p,{...v2,reviewFiles:v2.reviewFiles.filter(f=>f.path!==p)},v2Context)
+await rejected('administrative input cannot carry decision evidence',{...v2,reviewFiles:[...v2.reviewFiles,{path:'PROJECT_STATE.md',sha256:hash(Buffer.from('status'))}]},v2Context)
+for(const p of ['project_state.md','docs/../AGENTS.md','docs/.env.local','coverage/credentials.json','docs/reviews/acceptance.json:stream']){
+ assert.throws(()=>bindCandidateReview([...reviewBytes.keys(),p],()=>{assert.fail('Invalid path must fail before reading')}),/Invalid decision-input path/);passed++
+}
+assert.throws(()=>bindCandidateReview([...reviewPaths,'agents.md'],p=>reviewBytes.get(p)),/Duplicate or case-aliased/);passed++
+await rejected('decision inventory duplicate',{...v2,reviewFiles:[...v2.reviewFiles,v2.reviewFiles[0]]},v2Context)
+await rejected('new decision input requires new approval',{...v2,reviewFiles:[...v2.reviewFiles,{path:'docs/new-decision.md',sha256:hash(Buffer.from('new'))}]},v2Context,{manifestSha256:hash(encode(v2)),approvedAt,expiresAt:future})
 const clone=()=>structuredClone(v2)
 const badFile=async(label,change,ctx=v2Context)=>{const c=clone();change(c.files);await rejected(label,c,ctx)}
 await rejected('v2 revoked',v2,v2Context,null)
 for(const [label,extra]of [
  ['missing approvedAt',{expiresAt:future}],
  ['more than 24h',{approvedAt,expiresAt:new Date(Date.parse(approvedAt)+86400001).toISOString()}],
- ['approval starts in future',{approvedAt:new Date(Date.now()+60000).toISOString(),expiresAt:future}],
+ ['approval starts in future',{approvedAt:new Date(testNow+60000).toISOString(),expiresAt:future}],
  ['expired',{approvedAt,expiresAt:approvedAt}],
  ['non UTC',{approvedAt:approvedAt.replace('Z','+00:00'),expiresAt:future}],
  ['invalid time',{approvedAt:'invalid',expiresAt:future}],
@@ -143,7 +177,7 @@ await rejected('v2 exact KAN145 LF required',v2,{...v2Context,readWorkingFile:p=
 for(const p of [css,pkg,added])await rejected('v1 still narrow '+p,{...candidate,files:[{path:p,beforeSha256:hash(bytes.get(css)),afterSha256:hash(v2Bytes.get(p))}]},v2Context)
 // Separate permanent-reference transition, simulated only in an isolated module.
 const newManifest=[...v2Bytes].sort(([a],[b])=>Buffer.compare(Buffer.from(a),Buffer.from(b))).map(([p,b])=>p+'\0'+hash(b)+'\n').join('')
-const transitioned=source.replace(productionRevision,'1'.repeat(40)).replace("const protectedFileCount=448",'const protectedFileCount='+v2Bytes.size).replace("const manifestHash='7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3'","const manifestHash='"+hash(Buffer.from(newManifest))+"'").replace(registryImport,'const readCandidateApprovals=()=>('+JSON.stringify({[v2.issue]:{manifestSha256:hash(encode(v2)),approvedAt,expiresAt:future}})+')')
+const transitioned=source.replace(productionRevision,'1'.repeat(40)).replace("const protectedFileCount=449",'const protectedFileCount='+v2Bytes.size).replace("const manifestHash='a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a'","const manifestHash='"+hash(Buffer.from(newManifest))+"'").replace(registryImport,'const readCandidateApprovals=()=>('+JSON.stringify({[v2.issue]:{manifestSha256:hash(encode(v2)),approvedAt,expiresAt:future}})+')')
 const transitionApi=await import('data:text/javascript;base64,'+Buffer.from(transitioned).toString('base64'))
 assert.equal(transitionApi.verifyProductIntegrity({...v2Context,baselineFiles:v2Bytes}).protectedFiles,v2Bytes.size);passed++
 assert.throws(()=>transitionApi.verifyCandidateIntegrity({...v2Context,baselineFiles:v2Bytes},encode(v2)),/integrity reference changed/);passed++
@@ -153,27 +187,18 @@ const revocableSource=source.replace(registryImport,'let syntheticRegistry='+JSO
 const revocable=await import('data:text/javascript;base64,'+Buffer.from(revocableSource).toString('base64'))
 revocable.verifyCandidateIntegrity(v2Context,encode(v2));revocable.revokeSynthetic()
 assert.throws(()=>revocable.verifyCandidateIntegrity(v2Context,encode(v2)),/no project-owner approval/);passed++
-// Inspect regular paths physically, using disposable synthetic files only.
-const physical=path.resolve('coverage/kan152-integrity-9A2/physical-'+Date.now())
-fs.mkdirSync(path.join(physical,'Source'),{recursive:true});fs.writeFileSync(path.join(physical,'Source','fixture.ts'),'synthetic only')
-const physicalApi=await import('data:text/javascript;base64,'+Buffer.from(source.replace(registryImport,'const readCandidateApprovals=()=>({})')+'\nexport const inspectSyntheticFile=readRegularFile').toString('base64'))
-assert.equal(physicalApi.inspectSyntheticFile(physical,'Source/fixture.ts').toString(),'synthetic only');passed++
-for(const p of ['source/fixture.ts','Source/Fixture.ts','../Source/fixture.ts','Source/../fixture.ts','Source\\fixture.ts','Source/fixture.ts:stream']){assert.throws(()=>physicalApi.inspectSyntheticFile(physical,p));passed++}
-fs.symlinkSync(path.join(physical,'Source'),path.join(physical,'linked'),'junction')
-assert.throws(()=>physicalApi.inspectSyntheticFile(physical,'linked/fixture.ts'),/without links/);passed++
-assert.throws(()=>physicalApi.inspectSyntheticFile(physical,'linked'),/without links/);passed++
-assert.throws(()=>physicalApi.inspectSyntheticFile(physical,'Source'),/must be regular/);passed++
+if(group==='all')await physicalChecks()
 // Exercise the real loader with immutable, synthetic Git responses. No .git writes.
 function mockedGitSource(moduleSource,treeFiles,treeId,{ignored=null,baseExtra=[]}={}){
  const list=[...treeFiles.keys()],batch=Buffer.concat(list.flatMap(p=>{const b=treeFiles.get(p);return[Buffer.from('0'.repeat(40)+' blob '+b.length+'\n'),b,Buffer.from('\n')]}))
  const adapter=`const gitPaths=${JSON.stringify(list)},gitBatch=Buffer.from('${batch.toString('base64')}','base64');const execFileSync=(_bin,args)=>{if(args[0]==='rev-parse')return '${treeId}';if(args[0]==='cat-file'&&args[1]==='-t')return 'commit';if(args[0]==='ls-tree')return Buffer.from([...gitPaths,...${JSON.stringify(baseExtra)}].join(String.fromCharCode(0))+String.fromCharCode(0));if(args[0]==='ls-files')return Buffer.from((args.includes('scripts')?${JSON.stringify([...v2Support.keys()])}:[...gitPaths,...(!args.includes('--exclude-standard')&&${JSON.stringify(ignored)}?[${JSON.stringify(ignored)}]:[])]).join(String.fromCharCode(0))+String.fromCharCode(0));throw Error('Unexpected synthetic Git call')};const spawnSync=()=>({status:0,stdout:gitBatch})`
  return moduleSource.replace("import {execFileSync,spawnSync} from 'node:child_process'",adapter)
 }
-const oldTree='fda59ad500f1bd76a88e95577e13c37ec2303a25'
+const oldTree='60746206e372e0e7d776e8c0680b8087824888ad'
 const baseOnly='src/components/ExistingOnlyInWorkBase.tsx'
 const addOnly={...v2,files:[{path:baseOnly,operation:'add',beforeSha256:null,afterSha256:hash(Buffer.from('synthetic'))}]}
 const baseOnlyRegistry={[addOnly.issue]:{manifestSha256:hash(encode(addOnly)),approvedAt,expiresAt:future}}
-const baseOnlySource=mockedGitSource(source.replace(registryImport,'const readCandidateApprovals=()=>('+JSON.stringify(baseOnlyRegistry)+')'),bytes,oldTree,{baseExtra:[baseOnly]})
+const baseOnlySource=mockedGitSource(source.replace(registryImport,frozenClock+'const readCandidateApprovals=()=>('+JSON.stringify(baseOnlyRegistry)+')'),bytes,oldTree,{baseExtra:[baseOnly]})
 const baseOnlyApi=await import('data:text/javascript;base64,'+Buffer.from(baseOnlySource).toString('base64'))
 assert.throws(()=>baseOnlyApi.verifyCandidateIntegrity({...v2Context,currentFiles:new Set([...v2Context.currentFiles,baseOnly])},encode(addOnly)),/Added file already exists in a base/);passed++
 const ignoredSource=mockedGitSource(source.replace(registryImport,'const readCandidateApprovals=()=>({})'),bytes,oldTree,{ignored:'src/hidden-by-ignore.ts'})
@@ -185,7 +210,7 @@ const loadTransitionApi=await import('data:text/javascript;base64,'+Buffer.from(
 const loaded=loadTransitionApi.loadIntegrityContext();assert(loaded.baselineFiles.has(added));assert.equal(loaded.baselineFiles.size,v2Bytes.size)
 assert.equal(loadTransitionApi.verifyProductIntegrity({...loaded,readWorkingFile:v2Context.readWorkingFile}).protectedFiles,v2Bytes.size);passed++
 // Bad pins must fail even when a caller offers matching synthetic working bytes.
-for(const [pin,replacement]of [[oldTree,'3'.repeat(40)],['7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3','0'.repeat(64)]]){
+for(const [pin,replacement]of [[oldTree,'3'.repeat(40)],['a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a','0'.repeat(64)]]){
  const wrong=await import('data:text/javascript;base64,'+Buffer.from(mockedGitSource(source.replace(registryImport,'const readCandidateApprovals=()=>({})').replace(pin,replacement),bytes,oldTree)).toString('base64'))
  assert.throws(()=>wrong.loadIntegrityContext());passed++
 }
@@ -203,7 +228,32 @@ function inspectReadOnlyCalls(node){
  ts.forEachChild(node,inspectReadOnlyCalls)
 }
 inspectReadOnlyCalls(controlTree);assert(readCommands>=6);passed++
-assert.equal(original.baselineFiles.size,448)
+assert.equal(original.baselineFiles.size,449)
 // No approval is persisted, and none of these calls run a product regression.
 assert.deepEqual(JSON.parse(fs.readFileSync('scripts/product-candidate-approvals.json','utf8')),{})
-console.log(JSON.stringify({status:'PASS',candidateChecks:passed,versions:[1,2],strictChangedAndMissingRejected:original.baselineFiles.size,strictCrLfPreserved:true,permanentTransitionSimulated:true,physicalCanonicalAndJunctionChecks:true,ignoredSourceDetected:true,realCandidateExecuted:false,realApprovalCreated:false,network:false,syntheticFileWritesOnly:true}))
+console.log(JSON.stringify({status:'PASS',group,candidateChecks:passed,versions:[1,2],strictChangedAndMissingRejected:original.baselineFiles.size,strictCrLfPreserved:true,permanentTransitionSimulated:true,physicalCanonicalAndJunctionChecks:group==='all',ignoredSourceDetected:true,realCandidateExecuted:false,realApprovalCreated:false,network:false,syntheticFileWritesOnly:true}))
+
+async function physicalChecks(){
+// Inspect regular paths physically, using disposable synthetic files only.
+const physical=path.resolve('coverage/kan152-integrity-9A2/physical-'+Date.now())
+fs.mkdirSync(path.join(physical,'Source'),{recursive:true});fs.writeFileSync(path.join(physical,'Source','fixture.ts'),'synthetic only')
+const physicalApi=await import('data:text/javascript;base64,'+Buffer.from(source.replace(registryImport,'const readCandidateApprovals=()=>({})')+'\nexport const inspectSyntheticFile=readRegularFile').toString('base64'))
+assert.equal(physicalApi.inspectSyntheticFile(physical,'Source/fixture.ts').toString(),'synthetic only');passed++
+for(const p of ['source/fixture.ts','Source/Fixture.ts','../Source/fixture.ts','Source/../fixture.ts','Source\\fixture.ts','Source/fixture.ts:stream']){assert.throws(()=>physicalApi.inspectSyntheticFile(physical,p));passed++}
+fs.symlinkSync(path.join(physical,'Source'),path.join(physical,'linked'),'junction')
+assert.throws(()=>physicalApi.inspectSyntheticFile(physical,'linked/fixture.ts'),/without links/);passed++
+assert.throws(()=>physicalApi.inspectSyntheticFile(physical,'linked'),/without links/);passed++
+assert.throws(()=>physicalApi.inspectSyntheticFile(physical,'Source'),/must be regular/);passed++
+// Review binding shares the physical guard; status is never read or hashed.
+fs.mkdirSync(path.join(physical,'docs'),{recursive:true})
+fs.writeFileSync(path.join(physical,'AGENTS.md'),'synthetic rules')
+fs.writeFileSync(path.join(physical,'docs/PRODUCT-INTEGRITY.md'),'synthetic integrity rules')
+const read=p=>{assert.notEqual(p,'PROJECT_STATE.md');return physicalApi.inspectSyntheticFile(physical,p)}
+const reviews=['AGENTS.md','docs/PRODUCT-INTEGRITY.md','PROJECT_STATE.md']
+const binding=physicalApi.bindCandidateReview(reviews,read)
+assert.equal(physicalApi.verifyCandidateReview(binding,read),2);passed++
+fs.symlinkSync(path.join(physical,'Source'),path.join(physical,'docs/linked'),'junction')
+assert.throws(()=>physicalApi.bindCandidateReview([...reviews,'docs/linked/fixture.ts'],read),/without links/);passed++
+fs.writeFileSync(path.join(physical,'docs/Evidence.json'),'synthetic evidence')
+assert.throws(()=>physicalApi.bindCandidateReview([...reviews,'docs/evidence.json'],read),/Non-canonical/);passed++
+}

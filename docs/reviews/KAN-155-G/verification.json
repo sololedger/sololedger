@@ -1,0 +1,231 @@
+{
+  "status": "PASS_TECHNICAL_PRODUCTION_AWAIT_OWNER_FINAL_ACCEPTANCE",
+  "completedAt": "2026-12-31T10:50:05.454Z",
+  "approvedCommit": "f1d2b0bdc7965314c976eff78b7a7623bced67a8",
+  "release": {
+    "status": "PASS_LOCAL_PRODUCTION_RELEASE_PREPARATION",
+    "commit": "f1d2b0bdc7965314c976eff78b7a7623bced67a8",
+    "tree": "95f745b78f06147de131b4d861af43f597fecd03",
+    "branch": "codex/KAN-155-production-release",
+    "parents": [
+      "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+      "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8"
+    ],
+    "acceptedStaging": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8",
+    "mainBase": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+    "environmentDeltaOnly": [
+      ".github/workflows/kan126-isolated-schema-replay.yml",
+      ".github/workflows/npm-security-audit.yml"
+    ],
+    "protectedDelta": [
+      "src/app/globals.css",
+      "src/components/Layout.tsx"
+    ],
+    "allStagingProductTestAndReferenceBytesPreserved": true,
+    "productionWorkflowsPreserved": true,
+    "protectedFiles": 448,
+    "unchangedMigrations": 99,
+    "preservedOlderUntrackedFiles": 252,
+    "reusedVerifications": true,
+    "newFullRegression": false,
+    "databaseVerification": false,
+    "mainAndStagingRefsUnchanged": true,
+    "workingBranchUnchanged": true,
+    "push": false,
+    "deployment": false
+  },
+  "push": {
+    "status": "PASS",
+    "approvedCommit": "f1d2b0bdc7965314c976eff78b7a7623bced67a8",
+    "before": {
+      "refs/heads/main": "c0edc0d6193af03005977204feb7e1cbfee87b5c",
+      "refs/heads/staging": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8"
+    },
+    "after": {
+      "refs/heads/main": "f1d2b0bdc7965314c976eff78b7a7623bced67a8",
+      "refs/heads/staging": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8"
+    },
+    "onlyMain": true,
+    "force": false,
+    "output": ""
+  },
+  "productionDeployment": {
+    "status": "PASS",
+    "id": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn",
+    "sha": "f1d2b0bdc7965314c976eff78b7a7623bced67a8",
+    "jsHashes": [
+      {
+        "path": "/_next/static/immutable/chunks/015sl44ysm24g.js",
+        "sha256": "efcc48d9545422b50e7e91a0c91d1d0c1c0e4e5acd97c11b7c2f01097bb2a4df",
+        "bytes": 22332
+      },
+      {
+        "path": "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+        "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+        "bytes": 112594
+      },
+      {
+        "path": "/_next/static/immutable/chunks/1ekenir_5b6-i.js",
+        "sha256": "136119b0715ec955547a5fb32945849d9ad80a51b727db08867d789c3536e216",
+        "bytes": 134812
+      },
+      {
+        "path": "/_next/static/immutable/chunks/1rgh21s5h5ufl.js",
+        "sha256": "77a1c428aec91f9054b9d0af4b52e04a5d688cd6cb55d4679354fac8ec4d7db7",
+        "bytes": 181713
+      },
+      {
+        "path": "/_next/static/immutable/chunks/31yqo86pww814.js",
+        "sha256": "f941695101604dd1afd56353ad3ba6cd553d3c21fb28a665a8dd5d3bf58a8081",
+        "bytes": 224100
+      },
+      {
+        "path": "/_next/static/immutable/chunks/37irihu-l563g.js",
+        "sha256": "8dc0b63675076c87d41b2fb9724b7b0c0fd11e02e0a47f37c353773a939fa6d0",
+        "bytes": 229544
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3kzahiplzooq6.js",
+        "sha256": "cc63c63a578ac9b6e96d59072bdc425f6b41d2df7d7a0eba33258b719964a532",
+        "bytes": 1085828
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3sav3yefleyvp.js",
+        "sha256": "0f13eecc75702fa059f047636cf8814acbb7acaf3702e75d5835ef85a49528b1",
+        "bytes": 13994
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3xpio18arg8jt.js",
+        "sha256": "c224fa7c6d92d9f8a28cab20011c089caf7e0ab2fe521fb48e17a3c316e680cb",
+        "bytes": 6934
+      },
+      {
+        "path": "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+        "sha256": "439be7f075d69bbf510ceca09cbc0856956be6f1268f40948a2566148e13de07",
+        "bytes": 9974
+      }
+    ],
+    "cssHashes": [
+      {
+        "path": "/_next/static/immutable/chunks/18c61ulh2b5r5.css",
+        "sha256": "a315514a519130ce56a559141d1ada86b33faa43f871269a7f1a8de650937c7c",
+        "bytes": 3609
+      },
+      {
+        "path": "/_next/static/immutable/chunks/44vgezes00kp7.css",
+        "sha256": "fcfc1129d311bf53ecb91cb38713e53a8b93f1d7f8a440c7a1bdcae53108eebc",
+        "bytes": 154327
+      }
+    ],
+    "menuGrouping": true,
+    "interactiveCursors": true,
+    "url": "sololedger-idx7fc6vr-sololedger1.vercel.app",
+    "target": "production",
+    "aliases": {
+      "sololedger-git-codex-kan-134-first-year-tax-help-sololedger1.vercel.app": "dpl_Dh22r5gzPcKWfg5DGspDcm2CqosH",
+      "sololedger-git-codex-kan-143-git-verification-sololedger1.vercel.app": "dpl_3NsQ3b1CAdSCFGnzzuqHkqpF3Jhn",
+      "sololedger-git-codex-kan-62-fixed-asset-vat-sololedger1.vercel.app": "dpl_WRLFQCJLpXWuFeKfDR142bi1qwxT",
+      "sololedger-git-codex-staging-alias-release-helper-sololedger1.vercel.app": "dpl_7JAdAmDq1agMjmRjGXPy5AcsgKrP",
+      "sololedger-git-main-sololedger1.vercel.app": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn",
+      "sololedger-git-staging-sololedger1.vercel.app": "dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS",
+      "sololedger-sololedger1.vercel.app": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn",
+      "sololedger.vercel.app": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn"
+    },
+    "allOtherAliasesUnchanged": true,
+    "assets": [
+      "/_next/static/immutable/chunks/015sl44ysm24g.js",
+      "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+      "/_next/static/immutable/chunks/1ekenir_5b6-i.js",
+      "/_next/static/immutable/chunks/1rgh21s5h5ufl.js",
+      "/_next/static/immutable/chunks/31yqo86pww814.js",
+      "/_next/static/immutable/chunks/37irihu-l563g.js",
+      "/_next/static/immutable/chunks/3kzahiplzooq6.js",
+      "/_next/static/immutable/chunks/3sav3yefleyvp.js",
+      "/_next/static/immutable/chunks/3xpio18arg8jt.js",
+      "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js"
+    ],
+    "productionSupabaseOnly": true
+  },
+  "aliases": {
+    "status": "PASS",
+    "aliases": {
+      "sololedger-git-codex-kan-134-first-year-tax-help-sololedger1.vercel.app": "dpl_Dh22r5gzPcKWfg5DGspDcm2CqosH",
+      "sololedger-git-codex-kan-143-git-verification-sololedger1.vercel.app": "dpl_3NsQ3b1CAdSCFGnzzuqHkqpF3Jhn",
+      "sololedger-git-codex-kan-62-fixed-asset-vat-sololedger1.vercel.app": "dpl_WRLFQCJLpXWuFeKfDR142bi1qwxT",
+      "sololedger-git-codex-staging-alias-release-helper-sololedger1.vercel.app": "dpl_7JAdAmDq1agMjmRjGXPy5AcsgKrP",
+      "sololedger-git-main-sololedger1.vercel.app": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn",
+      "sololedger-git-staging-sololedger1.vercel.app": "dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS",
+      "sololedger-sololedger1.vercel.app": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn",
+      "sololedger.vercel.app": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn"
+    },
+    "onlyExpectedProductionAliasesChanged": true,
+    "productionAliases": [
+      "sololedger.vercel.app",
+      "sololedger-sololedger1.vercel.app",
+      "sololedger-git-main-sololedger1.vercel.app"
+    ],
+    "productionDeployment": "dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn",
+    "productionCommit": "f1d2b0bdc7965314c976eff78b7a7623bced67a8",
+    "staging": {
+      "id": "dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS",
+      "sha": "eb580ae145ddfe88fcedf1df4ac730a29a2e90b8",
+      "state": "READY",
+      "environment": "preview"
+    },
+    "stagingUnchanged": true
+  },
+  "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+  "teamId": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+  "metadataVerified": {
+    "gitSource": "main",
+    "repoId": 1244768485,
+    "ready": true,
+    "productionTarget": true,
+    "productionOIDC": true
+  },
+  "publicURLConfiguration": {
+    "type": "sensitive",
+    "updatedAt": 1791721679537,
+    "unchangedSincePreviousVerifiedProduction": true,
+    "valueNotReturned": true,
+    "actualClientTargetMustBeVerifiedAfterBuild": true
+  },
+  "actualClientProductionSupabase": "wbaxmuvudpnkvuliicuy",
+  "smoke": {
+    "status": "PASS",
+    "passed": 3,
+    "unexpected": 0,
+    "skipped": 0,
+    "attempts": 1,
+    "evidence": "coverage/kan155-g/smoke-results.json",
+    "assertionsUnchanged": true,
+    "productionOnlyGetHead": true,
+    "writesAndOtherHostsBlocked": true,
+    "recordingsDisabled": true,
+    "specSha256": "e42746cff9e75475f9718df1c66ac295b43bfcaa3597a5735f81872a6cd42871",
+    "transportSha256": "4d4d3aa3658fcfed9c7a017d884306586f4a75e8a381e8be2dbbafa5c9b44d14"
+  },
+  "integrity": {
+    "productionRevision": "2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef",
+    "productionTree": "fda59ad500f1bd76a88e95577e13c37ec2303a25",
+    "manifestHash": "7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3",
+    "protectedFiles": 448,
+    "approvedChanges": [],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    }
+  },
+  "preservedOlderUntrackedFiles": 252,
+  "registry": "EMPTY",
+  "productCodeChanged": false,
+  "newFullRegression": false,
+  "databaseVerification": false,
+  "environmentConfigurationChanged": false,
+  "productionWorkflowsPreserved": true,
+  "stagingPushOrDeployment": false,
+  "practicalFinalAcceptance": "PENDING",
+  "jiraMutated": false
+}
