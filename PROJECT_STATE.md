@@ -1,5 +1,29 @@
 # SoloLedger Project State
 
+## Senaste kontrollpunkt – KAN-159/160 V3 godkänd och återkallad
+
+Projektledaren har accepterat lokal implementation och samtliga sex fynd
+med PASS inom verifierad omfattning. Äldre öresavslut/NE-granskning av 3740
+accepteras för leveransen och följs upp inför slutlig bokslutsverifiering.
+
+Exakt V3 963553ffe73535f17a3a4f4f8fa5e83f9e46f97e49543b3112597f09fb3bc653
+aktiverades inom godkänt UTC-fönster och passerade verklig kandidatgrind.
+Godkännandet är återkallat, registret åter exakt tomt, avslag verifierat.
+Permanent referens 60c997a och produktcheckpoint faddc5b är oförändrade.
+Referensförslaget e38cf3f450abc7ee962beb75fba520408cad6c10d15912bbf00d00bc0f8e8a0a
+är läsande verifierat och fortfarande exakt giltigt; inget referensbyte utfört.
+
+[Kvitto, kompatibilitetsbedömning och kontrollerad publiceringsväg](docs/reviews/KAN-159-160/V3-AND-ROLLOUT.md).
+Ensam produktägare kan hålla alla flikar stängda: rekommendationen är
+SQL först, därefter exakt klient, verifiering och ny privat session före
+återupptagen användning. Ingen ny stoppmekanism behövs under dessa uttryckliga
+förutsättningar. Detta är inte ett fullständigt serverstopp för äldre token.
+
+Ingen ny ekonomisk regression eller produktimplementation, hosted-migration,
+push/deployment eller kunddata-/Kontrollcenterändring. Produktmålet och
+prioriteringarna i AGENTS.md gäller. **Samma chatt** för separat exakt
+referens-GO; eventuell Staging/Production-publicering kräver senare exakta GO.
+
 ## Aktuellt – KAN-159/160 lokal rättning
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller:
