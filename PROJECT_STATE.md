@@ -1,32 +1,34 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-158 Staging publicerad, verifiering stoppad
+## Aktuellt – KAN-158 Staging tekniskt PASS, visuell acceptans återstår
 
-Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt.
-Permanent referensövergång är genomförd och verifierad PASS: produktreferens
-`60c997a872d25edf352397faad9b77c45a10c024`, 449 skyddade filer och 100
-migrationer. [Referens-/låsprov](docs/reviews/KAN-158/permanent-reference-result.json).
-Registret är tomt; godkända lokala ekonomiska testresultat återanvänds.
+Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt:
+enkelt och tillförlitligt för Jessika, korrekt ekonomi, spårbarhet och isolering.
 
 Staging-checkpoint `7c1314b48891df124d501731fb4914682ea30522`, READY
-`dpl_E8qrEas58awwopgiSTmEX1RDRTou`, fast Staging-alias verifierat på denna
-deployment. Endast migration `20270101103000_kan158_fixed_asset_rules_2027.sql`
-är installerad i `fzxqiqenqjzhlyxxpvhg`; historik 100→101, äldre regler och
-rättigheter bevarade. [Faktiskt Staging-läge och stoppkvitto](docs/reviews/KAN-158/staging-result.json).
+`dpl_E8qrEas58awwopgiSTmEX1RDRTou`, fast adress
+https://sololedger-git-staging-sololedger1.vercel.app/.
+[Slutrapport och provgränser](docs/reviews/KAN-158/STAGING.md),
+[maskinkvitto](docs/reviews/KAN-158/staging-final.json).
+Endast 2027-migrationen är installerad i `fzxqiqenqjzhlyxxpvhg`; äldre
+regelrader, historik och rättigheter är bevarade. Godkända tidigare kontroller
+återanvänds. Permanent referens `60c997a`, 449 skyddade filer och 100
+migrationer är verifierad; registret är tomt.
 
-**Slutverifieringen är stoppad enligt uppdragets stoppvillkor.** Extra
-klientkontroll hittade inte den nya feltexten i de JS-resurser som kontrollen
-läste. Inget bekräftat appfel; kodning/chunktäckning är inte klarlagd.
-Ekonomiska Staging-prov har inte startats och ingen syntetisk testkohort
-har skapats. Produktägarens visuella acceptans ska avvakta. Alla andra alias
-är oförändrade; Production och Kontrollcenter har inte ändrats.
+Klientavvikelsen är klarlagd som kontrollmetod: svensk text är giltigt
+hexadecimalt escaped i levererad JavaScript. Avkodade literalvärden och
+byteparitet med godkänd unik deployment är verifierade. Inget produktfel
+eller miljöfel har bekräftats; ingen ny deployment eller produktändring.
+Sex avgränsade ekonomiska Staging-fall och fyra granskade årsavskrivningar
+med journal/moms/NE/dashboard/replay och isolering PASS. Den separata
+syntetiska kohorten `kan158-20270101-32f3b3f2` bevaras; ingen kunddata berördes.
+Äldre stoppkvitto lämnas som historiskt bevis och ersätts i aktuell status av
+staging-final.json. Production och Kontrollcenter har inte ändrats.
 
-Arbetsbranch `codex/KAN-158-inventory-rules-2027`, referenscheckpoint
-`ff7d92a42f337b4ca7bc032f44d0bf1e9bc808b5`; separat releasebranch
-`codex/KAN-158-staging-release` bevaras. Lokalt stoppkvitto sparas separat och
-pushas inte. Fortsätt i **samma chatt** med avgränsad skrivfri klientdiagnos,
-därefter beslut om att återuppta återstående redan avgränsade Staging-prov.
-Återinstallera inte migrationen och skapa inte ny deployment för diagnosen.
+**Inväntar Pontus visuella Staging-acceptans i samma chatt.** Prova 2027 års
+inventarievy och granskning utan att bekräfta bokning. Production kräver
+separat exakt release-GO. Arbetsbranch `codex/KAN-158-inventory-rules-2027`;
+Staging-releasebranch bevaras. Lokalt slutkvitto publiceras inte.
 
 ## Aktuellt – KAN-157 slutgodkänd audit
 
@@ -43,8 +45,8 @@ KAN-155 och KAN-156 är avslutade enligt [arkivet](PROJECT_ARCHIVE.md). KAN-156:
 Detta avslut återanvänder releasebevisen; ingen ny drift-, databas- eller testkontroll har körts.
 
 - Production/main: **f1d2b0bdc7965314c976eff78b7a7623bced67a8**, READY **dpl_FX3TShWg8fZkCFapSpyEVc8RUkNn**, https://sololedger.vercel.app/. [Production-kvitto](docs/reviews/KAN-155-G/verification.json): rätt SHA/projekt/team/miljö/alias/klient/Supabase och 3/3 skrivfria röktester PASS.
-- Staging: **eb580ae145ddfe88fcedf1df4ac730a29a2e90b8**, READY **dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS**. [Staging-kvitto](docs/reviews/KAN-155-E/verification.json). Samma godkända produktbytes; Productions två workflows finns fortsatt bara på main. Miljöspecifik historik bevarad; ingen synkpush behövs för samma produktbytes.
-- Permanent integritetsreferens **2ef5b15bc9aeb0915a23eae248c1f89d73dc72ef**, träd **fda59ad500f1bd76a88e95577e13c37ec2303a25**, manifest **7d5446ecfd5f3f90e94638ffb1d7444d709507cff9912e2a713c192a26c009b3**. 448 skyddade filer och 99 migrationer, KAN-122/124/145 bevarade. Registret exakt tomt enligt senaste verifiering; ingen aktivering. [Referens-/låsprov](docs/reviews/KAN-155-D/permanent-reference.json).
+- Staging: **7c1314b48891df124d501731fb4914682ea30522**, READY **dpl_E8qrEas58awwopgiSTmEX1RDRTou**. [Aktuellt KAN-158-kvitto](docs/reviews/KAN-158/staging-final.json). Tekniskt PASS, visuell acceptans återstår.
+- Permanent integritetsreferens **60c997a872d25edf352397faad9b77c45a10c024**, träd **60746206e372e0e7d776e8c0680b8087824888ad**, manifest **a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a**. 449 skyddade filer och 100 migrationer. [Referens-/låsprov](docs/reviews/KAN-158/permanent-reference-result.json).
 - Föregående Production-klient som referens vid eventuell separat beslutad återställning: **c0edc0d6193af03005977204feb7e1cbfee87b5c / dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1**. Ingen återställning utförd eller godkänd.
 
 ## Kvarstående gränser och separata behov

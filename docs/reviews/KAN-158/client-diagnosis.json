@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "sha": "7c1314b48891df124d501731fb4914682ea30522",
+  "stagingSupabase": "fzxqiqenqjzhlyxxpvhg",
+  "deployment": {
+    "id": "dpl_E8qrEas58awwopgiSTmEX1RDRTou",
+    "url": "sololedger-cz046ecbl-sololedger1.vercel.app",
+    "state": "READY",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "environment": "preview",
+    "gitSource": {
+      "ref": "staging",
+      "repoId": 1244768485,
+      "sha": "7c1314b48891df124d501731fb4914682ea30522",
+      "type": "github",
+      "prId": null
+    }
+  },
+  "alias": {
+    "host": "sololedger-git-staging-sololedger1.vercel.app",
+    "previous": "dpl_FmEFdX76iHkaU76qqJJRpzv1VgZS",
+    "current": "dpl_E8qrEas58awwopgiSTmEX1RDRTou",
+    "changed": true,
+    "allOtherMappingsUnchanged": true
+  },
+  "diagnosis": {
+    "cause": "Original extra probe searched for literal UTF-8 Swedish text; the delivered JavaScript encodes ö/å/ä as hexadecimal escapes such as \\xf6. Module was present in one of 10 initial Next.js chunks.",
+    "productDefect": false,
+    "codeSplittingConsidered": true,
+    "initialChunkCount": 10,
+    "foundInInitialChunk": true,
+    "rawOriginalProbeMatched": false,
+    "decodedJavaScriptLiteralsMatch": true,
+    "parser": "TypeScript JavaScript AST; no fetched code execution",
+    "resource": "/_next/static/immutable/chunks/3a1nxg4juo4eo.js",
+    "sha256": "5d3fa2576b19c1dc49a3383f61093fd5c7b14e4dfe2b0a469d4a605f09bbab4e",
+    "bytes": 135214,
+    "aliasUniqueDeploymentByteParity": true
+  },
+  "approvedIdentityAndSupabaseChecksReused": true,
+  "newDeployment": false,
+  "productChanged": false,
+  "databaseWrites": 0
+}
