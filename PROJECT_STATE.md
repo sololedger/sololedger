@@ -5,7 +5,9 @@ Produktreferens b389bdd03d48516ac117f5b64995ca0fa8adb564, 453 skyddade filer/102
 Ordinarie grind/självtest och V2/V3-prov PASS; historiska migrationslås bevarade,
 kandidatregister exakt tomt. Ingen produktlogik eller ekonomiska prov ändrades/kördes om.
 [Aktuellt kvitto och Staging-plan](docs/reviews/KAN-161/REFERENCE-AND-STAGING.md).
-Aktiv branch codex/KAN-161-invoice-year-end; separat lokal Staging-kandidat förbereds.
+Aktiv branch codex/KAN-161-invoice-year-end; referenscheckpoint a81b6f4.
+Exakt lokal Staging-kandidat 34137b4ec5d07d2471d263435679ef588774cd3b är förberedd,
+på codex/KAN-161-staging-release, ännu inte publicerad. [Samlat GO](docs/reviews/KAN-161/STAGING-GO.md).
 Jira kvar In Progress; ingen ny Jira-mutation. Ingen hosted migration, push eller deployment.
 Kunduppgifter och Kontrollcenter orörda. Befintliga syntetiska kohorter, äldre ospårat/
 ignorerat material och worktrees bevaras. Produktmål/prioriteringar enligt AGENTS.md gäller.
