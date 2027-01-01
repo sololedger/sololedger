@@ -1,5 +1,23 @@
 # SoloLedger Project State
 
+## Riktad uppföljning – profilspärr i Säkert uttag
+
+Produktägaren rapporterar normal bokföringssida/momsrapport, men profilspärr
+vid första inloggningen; annan testanvändare visar normalt kontrollmeddelande.
+Läsande jämförelse visar oförändrad Auth/profil-/uttagskedja mot föregående
+Staging. Nätverksfritt prov av faktisk hook/service/guard: profilacceptans ensam
+utlöser inte ny uttagsläsning; Försök igen efter verifierad profil återhämtar
+normalt, även efter suspenderad profilkontroll. Exakt händelseförlopp i den
+rapporterade sessionen är inte observerat och återhämtningen för just den
+användaren är inte live-verifierad. Underlag: coverage/kan159-profile-check/
+(result.json, unchanged.json, check.mjs). Ingen implementation/hosted-skrivning.
+Tidigare godkända 1280/390-px-prov för deklarationsbelopp i hela kronor och
+momsavslutets review-body återanvänds enligt verification.json. Full app/Auth-
+paritet ingår inte. Nästa steg i samma chatt: bekräfta återhämtning för första
+användaren med Försök igen efter laddad profil. Separat GO krävs för rättning
+av automatisk återladdning eller Production. AGENTS.md gäller oförändrat.
+
+
 ## Aktuell kontrollpunkt – KAN-159/160 Staging tekniskt PASS
 
 Godkänt Staging-GO genomfört: migration 20270101130000 och exakt klient
