@@ -1,5 +1,27 @@
 # SoloLedger Project State
 
+## Senaste kontrollpunkt – KAN-159/160 permanent referens aktiverad
+
+Exakt referens-GO e38cf3f450abc7ee962beb75fba520408cad6c10d15912bbf00d00bc0f8e8a0a
+är genomfört: produktreferens faddc5b23997cec968a7fbb4192442934cbc5939,
+452 skyddade filer och 101 migrationer. Tio godkända radslutsnormaliseringar,
+tre pin-/testfiler och exakt dokumenttillägg har applicerats utan logikändring.
+Permanent grind/självprov samt V2/V3 logiska och fysiska prov PASS.
+Historiska migrationslås KAN-122/124/145 och kandidatregistrets tomhet bevaras;
+historiska kandidater nekas. Ekonomiska PASS återanvänds.
+[Referenskvittot](docs/reviews/KAN-159-160/permanent-reference-result.json).
+
+Produktägaren/projektledaren accepterar kontrollerad publicering utan ny
+stoppmekanism under dokumenterade villkor: ensam användare, inga pågående
+ekonomiska åtgärder och alla appflikar stängda tills SQL, klient och verifiering
+är klara. Äldre token är inte fullständigt serverblockerade.
+
+Exakt Staging-förslag förbereds lokalt med befintliga Staging-workflows
+bevarade. Staging/main flyttas inte, ingen hosted-migration, push/deployment,
+kunddata-/Kontrollcenterändring eller ny implementation har gjorts.
+Produktmålet och arbetsprinciperna i AGENTS.md gäller. **Samma chatt** för
+separat exakt Staging-GO; Production förblir separat.
+
 ## Senaste kontrollpunkt – KAN-159/160 V3 godkänd och återkallad
 
 Projektledaren har accepterat lokal implementation och samtliga sex fynd
