@@ -1,34 +1,26 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-158 Production tekniskt PASS, praktisk acceptans återstår
+## Aktuellt – KAN-158 slutgodkänd och avslutad
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller fortsatt:
 enkelt och tillförlitligt för Jessika, korrekt ekonomi, spårbarhet och isolering.
 
-Projektledarens Staging-PASS och produktägarens visuella acceptans på dator
-är godkända. Exakt accepterad Staging `7c1314b48891df124d501731fb4914682ea30522`
-är nu publicerad till Production med bevarade Production-workflows.
-Production/main **`c48150afc989c5bd53736053b161f09f88c8870b`**, READY
-**`dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C`**, https://sololedger.vercel.app/.
-[Production-rapport](docs/reviews/KAN-158/PRODUCTION.md),
-[slutkvitto](docs/reviews/KAN-158/production-final.json).
+Projektledaren har godkänt Production och hela KAN-158 med PASS inom
+verifierad omfattning. Produktägarens praktiska visuella acceptans är godkänd.
+Jira **Done / resolution Done** och [slutkommentar 11812](https://sololedger.atlassian.net/browse/KAN-158?focusedCommentId=11812) är verifierade.
+[Slutacceptans](docs/reviews/KAN-158/final-acceptance.json),
+[kompakt arkiv](PROJECT_ARCHIVE.md#kan-158--inventarieregler-2027-slutgodkända-2027-01-01),
+[Production-rapport](docs/reviews/KAN-158/PRODUCTION.md).
 
-Endast godkänd migration `20270101103000_kan158_fixed_asset_rules_2027.sql`
-installerades via officiell CLI i `wbaxmuvudpnkvuliicuy`; historik 98→99,
-årsregel 59 600 / 29 800 kr. Äldre regler, accepterad historik och rättigheter
-bevarades. Exakt SHA/projekt/team/main/Production, alias, klient och
-Production-Supabase är verifierade. 3/3 skrivfria röktester PASS.
-Godkända lokala/Staging-baserade ekonomiska prov återanvänds; inga syntetiska
-skrivprov, kunddataläsningar eller kunddataändringar gjordes i Production.
-Kontrollcenter är orört. Permanent referens `60c997a`, 449 skyddade filer och
-100 repomigrationer bevaras; registret är tomt. Staging ligger kvar på 7c1314b
-med samma produktbytes och sin befintliga miljöspecifika historik.
+Godkända checkpoints, integritetsreferens, migreringar och verifieringsunderlag
+bevaras. Befintliga lokala/Staging-/Production-resultat återanvänds; inga nya
+tester, drift-/DB-kontroller eller publiceringar görs i avslutet. Kontrollcenter
+är orört. Arbetsbranch `codex/KAN-158-inventory-rules-2027`; administrativ
+slutcheckpoint skapas från `80cf6ba` och redovisas i slutkvittot, utan push.
+Äldre ospårat/ignorerat material och alla arbetskopior lämnas kvar.
 
-**Inväntar endast Pontus praktiska Production-acceptans i samma chatt.**
-Öppna 2027 → Inventarier och kontrollera att vyn laddas. Administrativt
-avslut och Jira Done ska invänta detta besked. Ingen ny publicering eller
-ändringsomfattning startas genom tekniskt PASS. Lokal arbetsbranch och alla
-bevarade arbetskopior/testbevis lämnas kvar; slutrapporten pushas inte.
+KAN-158 är avslutat. **Ny chatt för nästa avgränsade uppdrag** från
+projektledaren; inga ytterligare åtgärder startas genom detta avslut.
 
 ## Aktuellt – KAN-157 slutgodkänd audit
 
@@ -44,7 +36,7 @@ KAN-155 och KAN-156 är avslutade enligt [arkivet](PROJECT_ARCHIVE.md). KAN-156:
 
 Detta avslut återanvänder releasebevisen; ingen ny drift-, databas- eller testkontroll har körts.
 
-- Production/main: **c48150afc989c5bd53736053b161f09f88c8870b**, READY **dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C**, https://sololedger.vercel.app/. [Aktuellt KAN-158-kvitto](docs/reviews/KAN-158/production-final.json). Tekniskt PASS; praktisk Production-acceptans återstår.
+- Production/main: **c48150afc989c5bd53736053b161f09f88c8870b**, READY **dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C**, https://sololedger.vercel.app/. [Aktuellt KAN-158-kvitto](docs/reviews/KAN-158/production-final.json). Production och hela KAN-158 är slutgodkända med PASS; praktisk visuell acceptans är godkänd.
 - Staging: **7c1314b48891df124d501731fb4914682ea30522**, READY **dpl_E8qrEas58awwopgiSTmEX1RDRTou**. [Aktuellt KAN-158-kvitto](docs/reviews/KAN-158/staging-final.json). Staging-PASS och produktägarens praktiska visuella acceptans på dator är godkända.
 - Permanent integritetsreferens **60c997a872d25edf352397faad9b77c45a10c024**, träd **60746206e372e0e7d776e8c0680b8087824888ad**, manifest **a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a**. 449 skyddade filer och 100 migrationer. [Referens-/låsprov](docs/reviews/KAN-158/permanent-reference-result.json).
 - Föregående Production-klient som referens vid eventuell separat beslutad återställning: **c0edc0d6193af03005977204feb7e1cbfee87b5c / dpl_3vLp6uJjsu3DvScHwwXaLvnQEey1**. Ingen återställning utförd eller godkänd.
