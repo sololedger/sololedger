@@ -1,6 +1,6 @@
 # KAN-157 · oberoende granskning 2026-12-31 – 2027-01-01
 
-**Slutförd. NO-GO för verkligt bokslut utan avstämning av identifierade risker.** [Rapport](REPORT.md) · [21 fynd](FINDINGS.md). Projektledaren har slutgodkänt auditen med PASS inom verifierad omfattning. [Godkännande och åtgärdsärenden](ACCEPTANCE.md). Administrativt Jira-avslut följer lokal checkpoint. Arbetsloggen är kronologisk. De senare punkterna ersätter tidigare mellanlägen.
+**Slutförd. NO-GO för verkligt bokslut utan avstämning av identifierade risker.** [Rapport](REPORT.md) · [21 fynd](FINDINGS.md). Projektledaren har slutgodkänt auditen med PASS inom verifierad omfattning. [Godkännande och åtgärdsärenden](ACCEPTANCE.md). Jira Done och resolution Done är verifierade. [Slutkommentar 11811](https://sololedger.atlassian.net/browse/KAN-157?focusedCommentId=11811). Lokal auditcheckpoint 8f1669d350db555e9604334835661e1171f386de följs av separat slutkvitto. Arbetsloggen är kronologisk. De senare punkterna ersätter tidigare mellanlägen.
 
 ## Återupptagning
 

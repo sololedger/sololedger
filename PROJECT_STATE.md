@@ -4,7 +4,7 @@
 
 Produktmålet och arbetsprinciperna i [AGENTS.md](AGENTS.md) gäller. SoloLedger ska vara enkelt och tillförlitligt för Jessika, med korrekt ekonomi, spårbarhet och användarisolering först.
 
-KAN-157:s beslut och bevis finns i [slutgodkännandet](docs/reviews/KAN-157/ACCEPTANCE.md), [rapporten](docs/reviews/KAN-157/REPORT.md) och [21 fynd](docs/reviews/KAN-157/FINDINGS.md). Auditen är slutgodkänd med PASS inom verifierad granskningsomfattning. **Inget GO för verkligt bokslut 2026.** Administrativt Jira-avslut följer lokal checkpoint.
+KAN-157:s beslut och bevis finns i [slutgodkännandet](docs/reviews/KAN-157/ACCEPTANCE.md), [rapporten](docs/reviews/KAN-157/REPORT.md) och [21 fynd](docs/reviews/KAN-157/FINDINGS.md). Auditen är slutgodkänd med PASS inom verifierad granskningsomfattning. **Inget GO för verkligt bokslut 2026.** Jira Done och resolution Done är verifierade. [Slutkommentar 11811](https://sololedger.atlassian.net/browse/KAN-157?focusedCommentId=11811).
 
 Projektledarens åtgärdsärenden KAN-158–KAN-167 samt samordning med KAN-79 och KAN-127 är verifierade i Jira och [kopplade till fynden](docs/reviews/KAN-157/ACCEPTANCE.md#uppföljning-som-projektledaren-har-skapat). De är uppföljning, inget nytt implementationsuppdrag.
 
@@ -29,7 +29,7 @@ Detta avslut återanvänder releasebevisen; ingen ny drift-, databas- eller test
 
 ## Lokal checkpoint och nästa steg
 
-Endast aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch codex/KAN-156-simpler-development. Utgångspunkt 440aceb575f77859cdb28332b79b2e32a7b2ff7c. KAN-157:s audit, sex skript och godkännande sparas i en opublicerad lokal checkpoint. Exakt SHA redovisas i slutrapport och Jira. Main/staging bevaras.
+Endast aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch codex/KAN-156-simpler-development. Utgångspunkt 440aceb575f77859cdb28332b79b2e32a7b2ff7c. Auditcheckpoint 8f1669d350db555e9604334835661e1171f386de bevarar KAN-157:s rapporter, sex skript och godkännande. Separat lokal kvittocommit innehåller denna slutstatus. Båda är opublicerade, exakt slut-SHA redovisas i slutrapport. Main/staging bevaras.
 
 252 äldre ospårade filer och ignorerat material bevaras; metadata sparad i coverage/kan156/preserved-untracked.json. Ingen worktree skapas, raderas eller arkiveras; inget verifierat skydd mot appens automatiska rensning finns. Ingen produkt-, DB-/miljö- eller Kontrollcenterändring, push eller deployment ingår.
 

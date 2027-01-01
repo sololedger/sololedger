@@ -36,3 +36,9 @@ Ordinarie produktintegritetskontroll PASS för 448 skyddade filer och KAN-122/12
 ## Jira och checkpoint
 
 Första lokala checkpoint sparar audit och godkännande före Jira-avslutet. Slutligt Jira-kvitto sparas därefter separat. Nästa uppdrag och val av samma eller ny chatt beslutas av projektledaren. Ingen implementation startar genom avslutet.
+
+## Verifierat avslut
+
+Första lokala checkpoint **8f1669d350db555e9604334835661e1171f386de** bevarar hela auditen och godkännandet. [Jira-slutkommentar 11811](https://sololedger.atlassian.net/browse/KAN-157?focusedCommentId=11811) sparad. Övergång 41 gav **Done**, status-id 10007 och resolution **Done**, id 10000, verifierat i övergångens svar 2027-01-01. Inget återstår inom auditärendet.
+
+Detta kvitto och slutstatus sparas i en separat lokal dokumentationscommit. Båda commits är opublicerade. Projektledaren väljer nästa avgränsade uppdrag och samma eller ny chatt. **LOCAL HANDOFF READY** efter verifierad slutcheckpoint.
