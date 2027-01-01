@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "sha": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+  "deployment": {
+    "id": "dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK",
+    "url": "sololedger-isll66ung-sololedger1.vercel.app",
+    "state": "READY",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "source": "git",
+    "gitSource": {
+      "ref": "staging",
+      "repoId": 1244768485,
+      "sha": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+      "type": "github",
+      "prId": null
+    },
+    "environment": "preview"
+  },
+  "alias": {
+    "changed": true,
+    "previous": "dpl_E8qrEas58awwopgiSTmEX1RDRTou",
+    "deployment": "dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK",
+    "sha": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+    "production": "dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C"
+  },
+  "aliasesAfter": [
+    {
+      "alias": "sololedger-git-codex-kan-134-first-year-tax-help-sololedger1.vercel.app",
+      "deploymentId": "dpl_Dh22r5gzPcKWfg5DGspDcm2CqosH"
+    },
+    {
+      "alias": "sololedger-git-codex-kan-143-git-verification-sololedger1.vercel.app",
+      "deploymentId": "dpl_3NsQ3b1CAdSCFGnzzuqHkqpF3Jhn"
+    },
+    {
+      "alias": "sololedger-git-codex-kan-62-fixed-asset-vat-sololedger1.vercel.app",
+      "deploymentId": "dpl_WRLFQCJLpXWuFeKfDR142bi1qwxT"
+    },
+    {
+      "alias": "sololedger-git-codex-staging-alias-release-helper-sololedger1.vercel.app",
+      "deploymentId": "dpl_7JAdAmDq1agMjmRjGXPy5AcsgKrP"
+    },
+    {
+      "alias": "sololedger-git-main-sololedger1.vercel.app",
+      "deploymentId": "dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C"
+    },
+    {
+      "alias": "sololedger-git-staging-sololedger1.vercel.app",
+      "deploymentId": "dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK"
+    },
+    {
+      "alias": "sololedger-sololedger1.vercel.app",
+      "deploymentId": "dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C"
+    },
+    {
+      "alias": "sololedger.vercel.app",
+      "deploymentId": "dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C"
+    }
+  ],
+  "allOtherAliasesUnchanged": true,
+  "stagingSupabase": "fzxqiqenqjzhlyxxpvhg",
+  "clientMarkers": [
+    {
+      "text": "Till momsdeklarationen – hela kronor",
+      "found": true
+    },
+    {
+      "text": "Journalens momsnetto före öresavrundning",
+      "found": true
+    },
+    {
+      "text": "Minskat avdrag",
+      "found": true
+    },
+    {
+      "text": "Bokförd öresavrundning från momsavslut:",
+      "found": true
+    },
+    {
+      "text": "parvis",
+      "found": true
+    }
+  ],
+  "javascript": [
+    {
+      "path": "/_next/static/immutable/chunks/015sl44ysm24g.js",
+      "sha256": "efcc48d9545422b50e7e91a0c91d1d0c1c0e4e5acd97c11b7c2f01097bb2a4df",
+      "bytes": 22332
+    },
+    {
+      "path": "/_next/static/immutable/chunks/05e-h1k3g80fv.js",
+      "sha256": "0786ab9922215b76538ea632421a6c5d407dc58c4bc50fd01c0e03e7cef0c358",
+      "bytes": 135521
+    },
+    {
+      "path": "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+      "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "bytes": 112594
+    },
+    {
+      "path": "/_next/static/immutable/chunks/1rgh21s5h5ufl.js",
+      "sha256": "77a1c428aec91f9054b9d0af4b52e04a5d688cd6cb55d4679354fac8ec4d7db7",
+      "bytes": 181713
+    },
+    {
+      "path": "/_next/static/immutable/chunks/2oaurxpagzi6g.js",
+      "sha256": "c7e632bc0139a02e7aeeda10abb2e7caeab5c945e40d5bcfa9beb333cb447b43",
+      "bytes": 229359
+    },
+    {
+      "path": "/_next/static/immutable/chunks/3bmq58c4v--al.js",
+      "sha256": "3943aaf5ff1768e476032606da78f9c1abb4f1802da0baa003f07fa6e196033c",
+      "bytes": 1090390
+    },
+    {
+      "path": "/_next/static/immutable/chunks/3sav3yefleyvp.js",
+      "sha256": "0f13eecc75702fa059f047636cf8814acbb7acaf3702e75d5835ef85a49528b1",
+      "bytes": 13994
+    },
+    {
+      "path": "/_next/static/immutable/chunks/3tb_lnx8zg7yj.js",
+      "sha256": "4801c6f9715b855a1d4696fd8e3ae7b27f16c09e2ca87daf80e70b662f8e2fb1",
+      "bytes": 223938
+    },
+    {
+      "path": "/_next/static/immutable/chunks/3xpio18arg8jt.js",
+      "sha256": "c224fa7c6d92d9f8a28cab20011c089caf7e0ab2fe521fb48e17a3c316e680cb",
+      "bytes": 6934
+    },
+    {
+      "path": "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+      "sha256": "439be7f075d69bbf510ceca09cbc0856956be6f1268f40948a2566148e13de07",
+      "bytes": 9974
+    }
+  ]
+}

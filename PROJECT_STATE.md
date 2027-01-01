@@ -1,5 +1,20 @@
 # SoloLedger Project State
 
+## Aktuell kontrollpunkt – KAN-159/160 Staging tekniskt PASS
+
+Godkänt Staging-GO genomfört: migration 20270101130000 och exakt klient
+ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a. Supabase fzxqiqenqjzhlyxxpvhg,
+Vercel Preview dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK och ordinarie Staging-alias
+är verifierade. Tre rollback-baserade ekonomiska fall och tre skrivfria
+publika browserprov PASS. Giltiga lokala ekonomiska PASS återanvända.
+[Publiceringskvitto, begränsningar och visuell acceptans](docs/reviews/KAN-159-160/STAGING.md).
+
+Nästa steg: produktägarens visuella acceptans i **samma chatt**. Ingen
+Production-publicering är godkänd. Production/main, verkliga kunduppgifter
+och Kontrollcenter är orörda. AGENTS.md:s produktmål och arbetsprinciper
+gäller fortsatt. Nedanstående kontrollpunkter är historik.
+
+
 ## Senaste kontrollpunkt – KAN-159/160 permanent referens aktiverad
 
 Exakt referens-GO e38cf3f450abc7ee962beb75fba520408cad6c10d15912bbf00d00bc0f8e8a0a
