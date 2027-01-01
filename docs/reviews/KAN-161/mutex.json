@@ -1,0 +1,6 @@
+{
+  "actualCandidateEntryPoints": 4,
+  "competingSession": "same owner blocked",
+  "otherOwner": "unaffected",
+  "ddlAndRows": "rollback only"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "viewports": [
+    1280,
+    390
+  ],
+  "scope": "actual create form/availability and visible notice",
+  "blockedBeforeUploadReviewAndAttempt": true,
+  "validDraftRecovery": true,
+  "authAndTransport": "synthetic; edit/year-end preview restrictions unchanged"
+}

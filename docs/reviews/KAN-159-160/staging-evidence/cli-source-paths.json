@@ -1,0 +1,14 @@
+[
+  "apps/cli-go/internal/migration/apply/apply.go",
+  "apps/cli-go/internal/migration/down/down.go",
+  "apps/cli-go/internal/migration/list/list.go",
+  "apps/cli-go/internal/migration/new/new.go",
+  "apps/cli-go/internal/migration/repair/repair.go",
+  "apps/cli-go/pkg/migration/apply.go",
+  "apps/cli-go/pkg/migration/drop.go",
+  "apps/cli-go/pkg/migration/dump.go",
+  "apps/cli-go/pkg/migration/file.go",
+  "apps/cli-go/pkg/migration/history.go",
+  "apps/cli-go/pkg/migration/list.go",
+  "apps/cli-go/pkg/migration/seed.go"
+]

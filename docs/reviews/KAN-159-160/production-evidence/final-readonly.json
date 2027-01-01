@@ -1,0 +1,10 @@
+{
+  "status": "PASS_READONLY",
+  "at": "2027-01-01T17:41:55.666Z",
+  "ref": "wbaxmuvudpnkvuliicuy",
+  "migration": "20270101130000",
+  "postPublicationDefinitionsGrantsTablesAndLedgerUnchanged": true,
+  "customerRowsRead": false,
+  "syntheticBookings": 0,
+  "customerWrites": 0
+}

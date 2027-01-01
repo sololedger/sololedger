@@ -1,0 +1,737 @@
+{
+  "status": "PASS",
+  "ref": "fzxqiqenqjzhlyxxpvhg",
+  "at": "2027-01-01T16:58:54.000Z",
+  "migration": "20270101130000_kan159_vat_closing_rounding.sql",
+  "migrationSha256": "99f359c299d1c9dc488d9670c44af1c55c43dbf9f77ff704d8703d5408eba1c6",
+  "cliVersion": "2.120.0",
+  "installedVia": "official CLI db push; exact Session Pooler URL; PGPASSFILE; skip-vault",
+  "ledgerBefore": 101,
+  "ledgerAfter": 102,
+  "oldLedgerPreserved": true,
+  "tablesConstraintsIndexesPreserved": true,
+  "functionBodiesAndRegisteredSqlMatch": true,
+  "privateExecuteDenied": true,
+  "privileges": [
+    {
+      "role": "authenticated",
+      "execute": false,
+      "function": "close_vat_period_atomic_core_kan153_5t"
+    },
+    {
+      "role": "anon",
+      "execute": false,
+      "function": "close_vat_period_atomic_core_kan153_5t"
+    },
+    {
+      "role": "service_role",
+      "execute": false,
+      "function": "close_vat_period_atomic_core_kan153_5t"
+    },
+    {
+      "role": "authenticated",
+      "execute": false,
+      "function": "vat_closing_facts_v1"
+    },
+    {
+      "role": "anon",
+      "execute": false,
+      "function": "vat_closing_facts_v1"
+    },
+    {
+      "role": "service_role",
+      "execute": false,
+      "function": "vat_closing_facts_v1"
+    },
+    {
+      "role": "authenticated",
+      "execute": false,
+      "function": "vat_legacy_sales_bases_valid_v1"
+    },
+    {
+      "role": "anon",
+      "execute": false,
+      "function": "vat_legacy_sales_bases_valid_v1"
+    },
+    {
+      "role": "service_role",
+      "execute": false,
+      "function": "vat_legacy_sales_bases_valid_v1"
+    },
+    {
+      "role": "authenticated",
+      "execute": false,
+      "function": "vat_zero_activity_is_paired_v1"
+    },
+    {
+      "role": "anon",
+      "execute": false,
+      "function": "vat_zero_activity_is_paired_v1"
+    },
+    {
+      "role": "service_role",
+      "execute": false,
+      "function": "vat_zero_activity_is_paired_v1"
+    }
+  ],
+  "after": {
+    "user": "postgres",
+    "ledger": [
+      {
+        "name": "pre_kan17_cli_baseline",
+        "version": "20260925000000",
+        "statements_md5": "0074b1eb59054a1b234c87b33b4ffb66"
+      },
+      {
+        "name": "20260925_add_vat_account_classification",
+        "version": "20260925050113",
+        "statements_md5": "96351d2e35a7a6b222df333635ccc9e0"
+      },
+      {
+        "name": "20260925_delegate_vat_concurrency_account",
+        "version": "20260925070346",
+        "statements_md5": "c8fa85150be61ff398fb01f131cb02c8"
+      },
+      {
+        "name": "delegate_vat_close_account_classification",
+        "version": "20260925124023",
+        "statements_md5": "097c523ef40ede909e5a5a4075939dd2"
+      },
+      {
+        "name": "add_2645_vat_account_classification",
+        "version": "20260926132107",
+        "statements_md5": "2f1fbc7fc462c02330e665cf557b649d"
+      },
+      {
+        "name": "add_vat_v2_reverse_charge_booking",
+        "version": "20260926174535",
+        "statements_md5": "da682d1bafdd451ae5ba62aceee82ae0"
+      },
+      {
+        "name": "add_vat_profile_runtime_fields",
+        "version": "20260927070224",
+        "statements_md5": "ad21559de33bddf1d29b82e5fbf10d22"
+      },
+      {
+        "name": "add_payment_account_roles",
+        "version": "20260927151231",
+        "statements_md5": "f195af0e9cae1ed78c9dc47d9f4152a5"
+      },
+      {
+        "name": "harden_payment_account_roles_acl",
+        "version": "20260927174627",
+        "statements_md5": "071bdc24f0658d2de7e7accbd9bf260c"
+      },
+      {
+        "name": "add_vat_declaration_submission_date",
+        "version": "20260928193000",
+        "statements_md5": "c9e486d06df589a739ac3f54388a402a"
+      },
+      {
+        "name": "add_vat_lifecycle_source_taxonomy",
+        "version": "20260929101500",
+        "statements_md5": "9cb503fa6943f0484ae4e9621e26a77d"
+      },
+      {
+        "name": "add_vat_settlement_foundation",
+        "version": "20260929143000",
+        "statements_md5": "f504335904c6df6c08072c08eac38a25"
+      },
+      {
+        "name": "add_tax_account_movement",
+        "version": "20260929183000",
+        "statements_md5": "c98ad3057bd7f44757f2b8aa32455c88"
+      },
+      {
+        "name": "audit1_p0_vat_lifecycle_semantics",
+        "version": "20260930120000",
+        "statements_md5": "0f9875cbe4bad1760624feb70b9a2214"
+      },
+      {
+        "name": "kan30_delete_user_data_vat_lifecycle",
+        "version": "20260930163000",
+        "statements_md5": "b4239dda3a46c39f64a9c7a4afb5983e"
+      },
+      {
+        "name": "kan31_idempotency_replay",
+        "version": "20260930190000",
+        "statements_md5": "125f2884530a541ca82ca09ad51a5745"
+      },
+      {
+        "name": "kan31_vat_v2_idempotency_acl_fix",
+        "version": "20261001060000",
+        "statements_md5": "b0768dc94d84d6d3e607ee33ce3dc222"
+      },
+      {
+        "name": "kan33_account_balance_rpcs",
+        "version": "20261001120000",
+        "statements_md5": "ca2b4d5f6584446a96b6114226205dc7"
+      },
+      {
+        "name": "kan38_vat_v2_payment_role_enforcement",
+        "version": "20261004152057",
+        "statements_md5": "e76c0f9d52c0b6f3b867e5d2e29e0fa5"
+      },
+      {
+        "name": "kan42_close_year_ne_guard",
+        "version": "20261005105538",
+        "statements_md5": "022607d0723672c9337426b8594546d3"
+      },
+      {
+        "name": "kan46_customer_invoice_lifecycle",
+        "version": "20261005193000",
+        "statements_md5": "fd50333b96547d56747b48766a3f985f"
+      },
+      {
+        "name": "ensure_attachments_storage_bucket",
+        "version": "20261005203000",
+        "statements_md5": "9472835b999da16eae1320a7e9687001"
+      },
+      {
+        "name": "fix_customer_invoice_year_end_scope",
+        "version": "20261005210000",
+        "statements_md5": "a745fe4793a5ba2a8fb20c8e1280979c"
+      },
+      {
+        "name": "allow_customer_invoice_controlled_reversal",
+        "version": "20261005213000",
+        "statements_md5": "dd8ad6c4dc297b6b74c58ec23b02b4a5"
+      },
+      {
+        "name": "kan14_vat_v2_no_deduction",
+        "version": "20261006120000",
+        "statements_md5": "ae44a90436f4b5a9774227083e4447cf"
+      },
+      {
+        "name": "add_profile_vat_number",
+        "version": "20261006143000",
+        "statements_md5": "bf0add74e7d99f5986614f31e7af91f1"
+      },
+      {
+        "name": "kan51_historical_customer_invoice_linkage",
+        "version": "20261007110000",
+        "statements_md5": "c3eca87baff5045aba4dd708eebba353"
+      },
+      {
+        "name": "kan22_vat_v2_business_facts",
+        "version": "20261007130000",
+        "statements_md5": "da5f4443c2f0c3463d9e6e71a243f340"
+      },
+      {
+        "name": "kan36_fixed_assets",
+        "version": "20261007160000",
+        "statements_md5": "30dac690e3ef5f4dba5f07aa1151a9c9"
+      },
+      {
+        "name": "kan36_redirect_manual_equipment_purchases",
+        "version": "20261008110000",
+        "statements_md5": "f0edf234db9c79dd59c6383630af7274"
+      },
+      {
+        "name": "kan54_fixed_asset_vat_deduction_guard",
+        "version": "20261008170000",
+        "statements_md5": "f708336125e997325370562cd8b3bbf9"
+      },
+      {
+        "name": "kan54_revoke_internal_delegate_service_role",
+        "version": "20261008173000",
+        "statements_md5": "5655774cc4cffe7b4eec608829a51e6c"
+      },
+      {
+        "name": "kan55_purchase_input_vat_deduction",
+        "version": "20261008175927",
+        "statements_md5": "f4fac2030e14dee4b94db0dc66290d6e"
+      },
+      {
+        "name": "kan56_kan57_db_regression_repair",
+        "version": "20261009203900",
+        "statements_md5": "a7920d83a8a790a61a78895ade13565a"
+      },
+      {
+        "name": "kan56_customer_invoice_booking_delete_context",
+        "version": "20261009220552",
+        "statements_md5": "77794d08b7ef30aea1b4ce2535a63b45"
+      },
+      {
+        "name": "kan62_fixed_asset_gross_vat_rate",
+        "version": "20261012123000",
+        "statements_md5": "c6a55a841cd9ad47d6826c71cabaf7b3"
+      },
+      {
+        "name": "kan62_fixed_asset_group_locking",
+        "version": "20261012153000",
+        "statements_md5": "fdc33c457fc1ba1c6d4a4d59adc6f428"
+      },
+      {
+        "name": "kan63_customer_invoice_vat_guard",
+        "version": "20261013103000",
+        "statements_md5": "04b5782f7af7d950b2fa0fb6f5a3db46"
+      },
+      {
+        "name": "kan72_standard_booking_integrity",
+        "version": "20261014100000",
+        "statements_md5": "efd1ff0ac74ab4dd046d1f8f95afe084"
+      },
+      {
+        "name": "kan72_journal_user_ver_index",
+        "version": "20261014123000",
+        "statements_md5": "19f1f2884472ad92423f852bc06f1a35"
+      },
+      {
+        "name": "kan71_sie_undo_vat_period_guard",
+        "version": "20261014162850",
+        "statements_md5": "1811b6258c20c9d6501a11881d6fb2ab"
+      },
+      {
+        "name": "kan71_sie_correction_period_guard",
+        "version": "20261014171038",
+        "statements_md5": "ee3693d1de60ec48dffcdad6b2c725fb"
+      },
+      {
+        "name": "kan71_legacy_sie_correction_history_guard",
+        "version": "20261014174218",
+        "statements_md5": "f1ac4bcd1fbb2f5fdf007be3afe4190f"
+      },
+      {
+        "name": "kan74_sie_verified_inputs",
+        "version": "20261015115900",
+        "statements_md5": "118f0b2fb20665a4ace9fff28f8d6d1f"
+      },
+      {
+        "name": "kan74_sie_opening_balance_guard",
+        "version": "20261015120000",
+        "statements_md5": "d5f128d540ac17871040e1b53b4435a3"
+      },
+      {
+        "name": "kan74_sie_receipt_deletion",
+        "version": "20261015121000",
+        "statements_md5": "838f239672566e10a104daeef528d527"
+      },
+      {
+        "name": "kan84_explicit_first_vat_year_period",
+        "version": "20261015180458",
+        "statements_md5": "ed6607751f0fa61f0d84a4814d4b970f"
+      },
+      {
+        "name": "kan88_ne_sales_classification",
+        "version": "20261017122027",
+        "statements_md5": "bcf909c06ba98861b08024cfb4d95d38"
+      },
+      {
+        "name": "kan89_category_visibility",
+        "version": "20261017164431",
+        "statements_md5": "c617b4c1132ac7e8d8397014ab879121"
+      },
+      {
+        "name": "kan80_standard_booking_idempotency",
+        "version": "20261017190000",
+        "statements_md5": "7786e301a4428d5edd09e91c3abea269"
+      },
+      {
+        "name": "kan93_ne_equity_transfers",
+        "version": "20261018190000",
+        "statements_md5": "9eef8ee1fa328e34eaae0da78eeb9a63"
+      },
+      {
+        "name": "kan75_year_close_concurrency",
+        "version": "20261019120000",
+        "statements_md5": "b505fa2fa3075a349a1849f8e9db7827"
+      },
+      {
+        "name": "kan97_withdrawal_assessments",
+        "version": "20261019200000",
+        "statements_md5": "15db359f9a6902d6ee75c93003d33008"
+      },
+      {
+        "name": "kan97_withdrawal_invoice_context",
+        "version": "20261020130000",
+        "statements_md5": "5e97c0b8f1804631a72a3403969df296"
+      },
+      {
+        "name": "kan62_rule_contract",
+        "version": "20261020233000",
+        "statements_md5": "7ebb02752264e54e093679ef9d29bc35"
+      },
+      {
+        "name": "inventory_k1_depreciation_contract",
+        "version": "20261021120000",
+        "statements_md5": "b0c0dc309afa6d4e8229727ab5ce13ba"
+      },
+      {
+        "name": "inventory_journal_boundary",
+        "version": "20261021123000",
+        "statements_md5": "afe6c5fc12d0fd0673ce1a483354c531"
+      },
+      {
+        "name": "inventory_prior_year_validation",
+        "version": "20261021130000",
+        "statements_md5": "186f9d1454bb7075eed8a3e9686313ff"
+      },
+      {
+        "name": "kan98_supplier_year_end",
+        "version": "20261022120000",
+        "statements_md5": "179f97506f44c217334e455e68ce77c2"
+      },
+      {
+        "name": "kan100_declaration_archive",
+        "version": "20261023205734",
+        "statements_md5": "729dc216c9798765b3a57b9ce195c39b"
+      },
+      {
+        "name": "kan100_archive_conflict_sqlstate",
+        "version": "20261025093000",
+        "statements_md5": "8088246f805f5eeb0896ca398bef458b"
+      },
+      {
+        "name": "kan110_vat_year_coverage",
+        "version": "20261026090000",
+        "statements_md5": "41e904b263ae34fa82deddb73e03ecf4"
+      },
+      {
+        "name": "kan111_explicit_vat_period_generation",
+        "version": "20261026091000",
+        "statements_md5": "4ea90f4ecf0e319a4594d6c8e986c20a"
+      },
+      {
+        "name": "kan112_year_end_checklist",
+        "version": "20261026092741",
+        "statements_md5": "3e2cfeed2808e792136a9c6377cd3ba9"
+      },
+      {
+        "name": "kan112_conflict_and_profile_scope",
+        "version": "20261026110015",
+        "statements_md5": "691b3151d787d7731e33930bdacab12b"
+      },
+      {
+        "name": "kan113_calendar_year_close_guard",
+        "version": "20261026162305",
+        "statements_md5": "8d595889661fa0134cb8d7871aa76ae4"
+      },
+      {
+        "name": "kan117_vat_period_preview",
+        "version": "20261026210000",
+        "statements_md5": "d303baffd3ba95144f13b55514001f97"
+      },
+      {
+        "name": "kan117_cross_year_profile_guard",
+        "version": "20261026220000",
+        "statements_md5": "c58ad87a4d38490741fee2c5b9ad6c5a"
+      },
+      {
+        "name": "kan117_final_rejection_and_plan_revision",
+        "version": "20261026230000",
+        "statements_md5": "39acbaea1428d71e34638caf7e966174"
+      },
+      {
+        "name": "kan96_result_closing_safety",
+        "version": "20261028125031",
+        "statements_md5": "41c78d284e4ab31742fcc7e699dfdd3e"
+      },
+      {
+        "name": "kan122_closed_year_boundary",
+        "version": "20261031133758",
+        "statements_md5": "6446259dd08253d09e4c7f6a54f108d1"
+      },
+      {
+        "name": "kan124_generic_vat_correction_guard",
+        "version": "20261031204304",
+        "statements_md5": "34df605e47312e952b6edd237bf7b63b"
+      },
+      {
+        "name": "kan128_attachment_history",
+        "version": "20261101213818",
+        "statements_md5": "974487d41fbd8408b3369448dc630ec9"
+      },
+      {
+        "name": "kan123_restrict_ver_number_execute",
+        "version": "20261103090840",
+        "statements_md5": "2ec4623cc6f90b67e2034ee476aedeef"
+      },
+      {
+        "name": "kan133_withdrawal_conflict_sqlstate",
+        "version": "20261104190000",
+        "statements_md5": "6aac8ca3e023fce5b7f8bf083ffc107a"
+      },
+      {
+        "name": "kan135_auth_profile_trigger",
+        "version": "20261108161158",
+        "statements_md5": "5953363a3d880e286319b7f35acce07e"
+      },
+      {
+        "name": "kan145_revoke_public_execute_metadata_dependencies",
+        "version": "20261201072934",
+        "statements_md5": "f80281104b032590a2667d3869f03d7b"
+      },
+      {
+        "name": "kan145_business_report_staging_nologin",
+        "version": "20261205074651",
+        "statements_md5": "25fecbed8af222d7b2aadd00fe30c060"
+      },
+      {
+        "name": "kan153_admin_delete_protocol",
+        "version": "20261222144535",
+        "statements_md5": "9c2edcb8769aa11158aebb3e57f3af5a"
+      },
+      {
+        "name": "kan153_invoice_receipts_and_purchase_close",
+        "version": "20261222194017",
+        "statements_md5": "13249a324d4b6d1c75707fe7c33c1dbe"
+      },
+      {
+        "name": "kan153_correction_year_receipts",
+        "version": "20261223072138",
+        "statements_md5": "3772b7d7670b96a889cd2c1deb8460b0"
+      },
+      {
+        "name": "kan153_ordinary_booking_review",
+        "version": "20261223185830",
+        "statements_md5": "11597d1c6fcb66d7c78cad5b51312dc6"
+      },
+      {
+        "name": "kan153_periodized_booking_review",
+        "version": "20261224103112",
+        "statements_md5": "4e43ec67431c98c20f520d892d8b1ec1"
+      },
+      {
+        "name": "kan153_foreign_core_exact_preimage",
+        "version": "20261224110000",
+        "statements_md5": "29cd6ed9f5b4a35ab93ad7db6765412c"
+      },
+      {
+        "name": "kan153_foreign_booking_review",
+        "version": "20261224110914",
+        "statements_md5": "d93f739df27aee1a55c0c41fb9210415"
+      },
+      {
+        "name": "kan153_fixed_asset_review",
+        "version": "20261224120220",
+        "statements_md5": "5b8e38ca8856a828b0f58fcd66387740"
+      },
+      {
+        "name": "kan153_invoice_registration_lf_preimage",
+        "version": "20261225000000",
+        "statements_md5": "8a30b721bb97cf29fca28f4ec6a183db"
+      },
+      {
+        "name": "kan153_invoice_review",
+        "version": "20261227070314",
+        "statements_md5": "cb00cd117f756a07ecbf4c5b08d1b321"
+      },
+      {
+        "name": "kan153_receivable_review",
+        "version": "20261227075807",
+        "statements_md5": "788eb821662995c32c03e2a23c9554bf"
+      },
+      {
+        "name": "kan153_supplier_review",
+        "version": "20261227173022",
+        "statements_md5": "8a4cff4481292f7dfdac01116f0779ad"
+      },
+      {
+        "name": "kan153_supplier_review_event_binding",
+        "version": "20261227175040",
+        "statements_md5": "6923a48478fdd55f7a6e769a640e010f"
+      },
+      {
+        "name": "kan153_vat_action_review",
+        "version": "20261227204232",
+        "statements_md5": "f7a0a4b8dc2915f3a90d4c7b91a48a86"
+      },
+      {
+        "name": "kan153_vat_review_native_receipt_guard",
+        "version": "20261227204921",
+        "statements_md5": "d33ca2ed55c649cde5c430ebf53c4e3c"
+      },
+      {
+        "name": "kan153_correction_review",
+        "version": "20261227223312",
+        "statements_md5": "e672ec894a8522b670ee607f055be739"
+      },
+      {
+        "name": "kan153_correction_preview_source_guard",
+        "version": "20261227224243",
+        "statements_md5": "e48dde700ebf692baa5478837c2a1b9d"
+      },
+      {
+        "name": "kan153_sie_undo_review",
+        "version": "20261228082131",
+        "statements_md5": "0cbd477d8d23b866d36fdcb7b3ec5e68"
+      },
+      {
+        "name": "kan153_sie_undo_plan_aliases",
+        "version": "20261228082406",
+        "statements_md5": "db02f04312464f4c4a1c7dc2821a5a22"
+      },
+      {
+        "name": "kan153_annual_depreciation_review",
+        "version": "20261228110000",
+        "statements_md5": "8c624841f6321c4eb01fa07d97ce3775"
+      },
+      {
+        "name": "kan153_fixed_asset_status",
+        "version": "20261228230316",
+        "statements_md5": "142b1bb913841615c3ba6f9e7ab0bd0b"
+      },
+      {
+        "name": "kan153_asset_status_profile_context",
+        "version": "20261228231525",
+        "statements_md5": "d4c583481504b57eaf8bba37ee777109"
+      },
+      {
+        "name": "kan158_fixed_asset_rules_2027",
+        "version": "20270101103000",
+        "statements_md5": "3a5858b8d8ff3454dbde74a3fef87a18"
+      },
+      {
+        "name": "kan159_vat_closing_rounding",
+        "version": "20270101130000",
+        "statements_md5": "4f98545d2ca4b0a833404c0505991e0a"
+      }
+    ],
+    "tables": {
+      "vat_periods": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "transactions": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=rm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "journal_entries": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=rm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      }
+    },
+    "indexes": [
+      [
+        "idx_journal_entries_account_number",
+        "CREATE INDEX idx_journal_entries_account_number ON public.journal_entries USING btree (account_number)"
+      ],
+      [
+        "idx_journal_entries_transaction_id",
+        "CREATE INDEX idx_journal_entries_transaction_id ON public.journal_entries USING btree (transaction_id)"
+      ],
+      [
+        "idx_journal_entries_user_id",
+        "CREATE INDEX idx_journal_entries_user_id ON public.journal_entries USING btree (user_id)"
+      ],
+      [
+        "idx_journal_entries_user_id_ver_nr",
+        "CREATE INDEX idx_journal_entries_user_id_ver_nr ON public.journal_entries USING btree (user_id, ver_nr)"
+      ],
+      [
+        "idx_transactions_user_date",
+        "CREATE INDEX idx_transactions_user_date ON public.transactions USING btree (user_id, date)"
+      ],
+      [
+        "journal_entries_pkey",
+        "CREATE UNIQUE INDEX journal_entries_pkey ON public.journal_entries USING btree (id)"
+      ],
+      [
+        "transactions_one_correction_per_original",
+        "CREATE UNIQUE INDEX transactions_one_correction_per_original ON public.transactions USING btree (user_id, corrects_ver_nr) WHERE ((is_correction = true) AND (corrects_ver_nr IS NOT NULL))"
+      ],
+      [
+        "transactions_pkey",
+        "CREATE UNIQUE INDEX transactions_pkey ON public.transactions USING btree (id)"
+      ],
+      [
+        "vat_periods_pkey",
+        "CREATE UNIQUE INDEX vat_periods_pkey ON public.vat_periods USING btree (id)"
+      ],
+      [
+        "vat_periods_unique_period",
+        "CREATE UNIQUE INDEX vat_periods_unique_period ON public.vat_periods USING btree (user_id, period_start, period_end)"
+      ]
+    ],
+    "database": "postgres",
+    "functions": {
+      "vat_closing_facts_v1": {
+        "acl": "{postgres=X/postgres}",
+        "sha256": "58f889e62aa10f66c02a3a00ec965e27d51b1cb7e4e571d0c398e40e1a2781e8",
+        "definition": "CREATE OR REPLACE FUNCTION public.vat_closing_facts_v1(v_period vat_periods)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n\n  -- Read-only lock-domain discovery before any advisory lock.\n  v_pre_user_id uuid;\n  v_pre_period_start date;\n  v_pre_period_end date;\n  v_lock_dates date[] := ARRAY[]::date[];\n\n  -- Authoritative row state after VAT advisory locks.\n\n\n  -- Protected activity/balance state.\n  v_has_265_activity boolean := false;\n  v_closing_scope_row_count integer := 0;\n  v_nonzero_balance_count integer := 0;\n  v_closing_amount numeric := 0;\n  v_exact_amount numeric := 0;\n  v_rounding numeric := 0;\n  v_total_debit numeric := 0;\n  v_total_credit numeric := 0;\n\n  -- Closing write state.\n  v_ver_nr integer;\n  v_tx_id uuid;\n  v_inserted_vat_rows integer := 0;\n  v_inserted_total_rows integer := 0;\n  v_written_debit numeric := 0;\n  v_written_credit numeric := 0;\nrows jsonb;BEGIN IF v_user_id IS NULL OR v_period.user_id IS DISTINCT FROM v_user_id THEN RAISE EXCEPTION 'Momsperioden hittades inte eller tillhör inte dig.' USING ERRCODE='42501'; END IF;\n  IF v_period.source = 'imported_history' THEN\n    RAISE EXCEPTION 'Importerad historik kan inte stängas som en normal SoloLedger-momsperiod.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.source <> 'sololedger' THEN\n    RAISE EXCEPTION 'Endast SoloLedger-hanterade momsperioder kan stängas.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.status = 'declared' THEN\n    RAISE EXCEPTION 'Momsperioden är redan deklarerad och kan inte stängas igen.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.status='closed' THEN RAISE EXCEPTION 'Momsperioden är redan stängd. Läs det befintliga avslutet.' USING ERRCODE='23514'; END IF;\n  IF v_period.status <> 'open' THEN\n    RAISE EXCEPTION 'Momsperioden har en okänd status: %.', v_period.status\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.period_end > current_date THEN\n    RAISE EXCEPTION 'Framtida momsperioder kan inte stängas.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years cy\n    WHERE cy.user_id = v_user_id\n      AND cy.year = extract(year from v_period.period_end)::integer\n  ) THEN\n    RAISE EXCEPTION 'Momsperioden kan inte stängas eftersom räkenskapsår % är låst.',\n      extract(year from v_period.period_end)::integer\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- KAN-159: opening balances remain ledger balances, never new VAT.\n  IF EXISTS (SELECT 1 FROM public.journal_entries e JOIN public.transactions t\n    ON t.id=e.transaction_id AND t.user_id=e.user_id\n    WHERE e.user_id=v_user_id AND e.date BETWEEN v_period.period_start AND v_period.period_end\n      AND t.source='sie_opening_balance' AND public.vat_account_is_close_balance_participant(e.account_number)) THEN\n    RAISE EXCEPTION 'Ingående momsbalanser är inte periodens moms. Tidigare redovisning måste utredas innan momsavslut.' USING ERRCODE='23514';\n  END IF;\n\n  IF NOT public.vat_legacy_sales_bases_valid_v1(v_period) THEN\n    RAISE EXCEPTION 'Försäljningsbasen kan inte styrkas från fullständiga verifikationer med en momssats. Granska underlaget före momsavslut.' USING ERRCODE='23514';\n  END IF;\n\n  -- KAN-71: legacy cross-period undo is reconciliation evidence, not an\n  -- automatic decision to move VAT between declarations. Closed periods\n  -- returned above remain untouched. Block only new closing decisions.\n  IF EXISTS (\n    SELECT 1 FROM public.journal_entries je\n    JOIN public.transactions tx ON tx.id = je.transaction_id AND tx.user_id = je.user_id\n    JOIN public.import_batches b ON b.id = tx.import_batch_id AND b.user_id = v_user_id\n    WHERE je.user_id = v_user_id AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND je.account_number LIKE '26%' AND b.status = 'undone'\n      AND (\n        NOT EXISTS (SELECT 1 FROM public.transactions c\n          WHERE c.user_id = v_user_id AND c.import_batch_id = b.id AND c.source = 'sie_import_undo')\n        OR EXISTS (\n          SELECT 1 FROM public.transactions related\n          JOIN public.journal_entries other_row ON other_row.transaction_id = related.id AND other_row.user_id = v_user_id\n          WHERE related.user_id = v_user_id AND related.import_batch_id = b.id\n            AND other_row.account_number LIKE '26%'\n            AND (other_row.date IS NULL OR other_row.date NOT BETWEEN v_period.period_start AND v_period.period_end)\n        )\n      )\n  ) THEN\n    RAISE EXCEPTION 'En tidigare SIE-återställning berör olika momsperioder. Historiska momsperioder kräver separat hantering innan ett nytt momsavslut kan göras.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1 FROM public.journal_entries je\n    JOIN public.transactions tx ON tx.id = je.transaction_id AND tx.user_id = je.user_id\n    WHERE je.user_id = v_user_id AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND tx.source IN ('sie_import', 'sie_opening_balance', 'sie_import_undo')\n      AND je.account_number IN ('2614', '2624', '2634', '2645')\n  ) THEN\n    RAISE EXCEPTION 'SIE-underlaget innehåller osäker omvänd moms. Kontrollera momsunderlaget före momsavslut; historiska momsperioder kräver separat hantering.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- Existing month locks serialize this read with undo/correction writes.\n  -- Already closed/declared periods return/reject above, without recalculation.\n  IF public.sie_vat_history_requires_review(v_user_id, v_period.period_start, v_period.period_end) THEN\n    RAISE EXCEPTION 'Tidigare återställningar eller rättelser har osäker momshistorik. Historiska momsperioder och deklarationer kräver separat hantering före nytt momsavslut.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- ------------------------------------------------------------\n  -- Protected activity/balance reads.\n  --\n  -- Period membership is based on journal_entries.date.\n  -- 265x blocks normal auto-close/manual review, but never enters\n  -- closing_amount.\n  -- ------------------------------------------------------------\n  SELECT EXISTS (\n    SELECT 1\n    FROM public.journal_entries je\n    JOIN public.transactions tx\n      ON tx.id = je.transaction_id\n     AND tx.user_id = je.user_id\n    WHERE je.user_id = v_user_id\n      AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND public.transaction_source_is_ordinary_vat_guard_activity(tx.source)\n      AND public.vat_account_requires_close_manual_review(je.account_number)\n  )\n  INTO v_has_265_activity;\n\n  IF v_has_265_activity THEN\n    RAISE EXCEPTION 'Momsperioden innehåller aktivitet på 265x och behöver manuell kontroll före stängning.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  WITH per_account AS (\n    SELECT\n      je.account_number,\n      sum(coalesce(je.debit, 0) - coalesce(je.credit, 0))::numeric AS balance,\n      count(*)::integer AS row_count\n    FROM public.journal_entries je\n    WHERE je.user_id = v_user_id\n      AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND public.vat_account_is_close_balance_participant(je.account_number)\n    GROUP BY je.account_number\n  )\n  SELECT\n    coalesce(sum(row_count), 0)::integer,\n    coalesce(count(*) FILTER (WHERE balance <> 0), 0)::integer,\n    coalesce(-sum(balance), 0)::numeric,\n    coalesce(sum(CASE WHEN balance < 0 THEN -balance ELSE 0 END), 0)::numeric\n      + greatest(-coalesce(-sum(balance), 0)::numeric, 0),\n    coalesce(sum(CASE WHEN balance > 0 THEN balance ELSE 0 END), 0)::numeric\n      + greatest(coalesce(-sum(balance), 0)::numeric, 0)\n  INTO\n    v_closing_scope_row_count,\n    v_nonzero_balance_count,\n    v_closing_amount,\n    v_total_debit,\n    v_total_credit\n  FROM per_account;\n\n\n IF v_closing_scope_row_count>0 THEN   -- Activity exists, but all relevant account balances are already zero.\n  -- This is not a normal closing candidate: creating fabricated 0/0 rows\n  -- would hide the real history instead of documenting a closing.\n  IF v_nonzero_balance_count = 0 AND NOT public.vat_zero_activity_is_paired_v1(v_period) THEN\n    RAISE EXCEPTION 'Nollsaldo med momsaktivitet kräver parvis avstämda, fullständiga verifikationer i samma period.' USING ERRCODE='23514';\n  END IF;\n\n  -- Internal accounting assertion before any ver_nr/write.\n  IF v_total_debit IS DISTINCT FROM v_total_credit THEN\n    RAISE EXCEPTION 'Momsavslutet balanserar inte (debet %, kredit %).',\n      v_total_debit, v_total_credit\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- ------------------------------------------------------------\n END IF;\n WITH per_account AS (SELECT account_number,sum(coalesce(debit,0)-coalesce(credit,0))::numeric balance FROM journal_entries WHERE user_id=v_user_id AND date BETWEEN v_period.period_start AND v_period.period_end AND public.vat_account_is_close_balance_participant(account_number) GROUP BY account_number)\n SELECT coalesce(jsonb_agg(jsonb_build_object('account_number',account_number,'debit',CASE WHEN balance<0 THEN -balance ELSE 0 END,'credit',CASE WHEN balance>0 THEN balance ELSE 0 END,'description','Momsavslut '||v_period.period_start::text||' - '||v_period.period_end::text) ORDER BY account_number),'[]') INTO rows FROM per_account WHERE balance<>0;\n v_exact_amount:=v_closing_amount;\n SELECT coalesce(sum(CASE WHEN field='48' THEN -trunc(amount) ELSE trunc(amount) END),0)\n INTO v_closing_amount FROM (\n   SELECT CASE WHEN account_number LIKE '264%' THEN '48'\n     WHEN account_number IN ('2614','2624','2634') THEN account_number\n     ELSE left(account_number,3) END field,\n     sum(CASE WHEN account_number LIKE '264%' THEN debit-credit ELSE credit-debit END)::numeric amount\n   FROM public.journal_entries WHERE user_id=v_user_id\n     AND date BETWEEN v_period.period_start AND v_period.period_end\n     AND public.vat_account_is_close_balance_participant(account_number)\n   GROUP BY 1\n ) declaration_fields;\n v_rounding:=v_closing_amount-v_exact_amount;\n IF v_rounding<>0 THEN\n   rows:=rows||jsonb_build_array(jsonb_build_object('account_number','3740','debit',greatest(v_rounding,0),'credit',greatest(-v_rounding,0),'description','Öresavrundning momsdeklaration '||v_period.period_start::text||' - '||v_period.period_end::text));\n END IF;\n IF v_closing_amount<>0 THEN rows:=rows||jsonb_build_array(jsonb_build_object('account_number','2650','debit',greatest(-v_closing_amount,0),'credit',greatest(v_closing_amount,0),'description','Momsavslut '||v_period.period_start::text||' - '||v_period.period_end::text)); END IF;\n SELECT coalesce(sum((x->>'debit')::numeric),0),coalesce(sum((x->>'credit')::numeric),0)\n INTO v_total_debit,v_total_credit FROM jsonb_array_elements(rows) x;\n IF v_total_debit IS DISTINCT FROM v_total_credit THEN\n   RAISE EXCEPTION 'Avrundat momsavslut balanserar inte.' USING ERRCODE='23514';\n END IF;\n RETURN jsonb_build_object('information',jsonb_build_object('total',v_exact_amount,'registered',v_closing_amount,'remaining',v_rounding),'period',to_jsonb(v_period),'date',v_period.period_end,'amount',v_closing_amount,'rows',rows,'debit',v_total_debit,'credit',v_total_credit,'row_count',v_closing_scope_row_count,'nonzero_count',v_nonzero_balance_count,'transaction_created',v_nonzero_balance_count>0);END $function$\n"
+      },
+      "vat_zero_activity_is_paired_v1": {
+        "acl": "{postgres=X/postgres}",
+        "sha256": "1eae7948d89d3136b9ab58aefb83279f40c797e3dd11516edac96430b660d1df",
+        "definition": "CREATE OR REPLACE FUNCTION public.vat_zero_activity_is_paired_v1(p vat_periods)\n RETURNS boolean\n LANGUAGE sql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n WITH candidates AS (\n   SELECT DISTINCT t.id,t.source,t.booked FROM transactions t JOIN journal_entries e\n     ON e.transaction_id=t.id AND e.user_id=t.user_id\n   WHERE t.user_id=auth.uid() AND t.user_id=p.user_id AND e.date BETWEEN p.period_start AND p.period_end\n     AND public.vat_account_is_close_balance_participant(e.account_number)\n ), entries AS (\n   SELECT e.* FROM journal_entries e JOIN candidates c ON c.id=e.transaction_id WHERE e.user_id=auth.uid()\n ), checks AS (\n   SELECT c.id,coalesce(c.booked,false) AND c.source IN ('manual','sie_import','sie_import_undo','customer_invoice','supplier_invoice')\n     AND coalesce(bool_and(coalesce(e.date BETWEEN p.period_start AND p.period_end,false)\n       AND e.debit>=0 AND e.credit>=0 AND NOT(e.debit>0 AND e.credit>0)),false)\n     AND sum(e.debit-e.credit)=0 valid\n   FROM candidates c JOIN entries e ON e.transaction_id=c.id GROUP BY c.id,c.source,c.booked\n ), balances AS (\n   SELECT transaction_id,account_number,sum(debit-credit)::numeric balance FROM entries GROUP BY 1,2 HAVING sum(debit-credit)<>0\n ), signatures AS (\n   SELECT transaction_id,jsonb_agg(jsonb_build_array(account_number,balance) ORDER BY account_number) forward,\n     jsonb_agg(jsonb_build_array(account_number,-balance) ORDER BY account_number) inverse\n   FROM balances GROUP BY 1\n ), counts AS (SELECT forward,inverse,count(*) n FROM signatures GROUP BY 1,2)\n SELECT auth.uid() IS NOT NULL AND p.user_id=auth.uid() AND EXISTS(SELECT 1 FROM candidates)\n   AND NOT EXISTS(SELECT 1 FROM checks WHERE valid IS NOT TRUE)\n   AND (SELECT count(*) FROM candidates)=(SELECT count(*) FROM signatures)\n   AND NOT EXISTS(SELECT 1 FROM counts a LEFT JOIN counts b ON b.forward=a.inverse WHERE b.n IS DISTINCT FROM a.n);\n$function$\n"
+      },
+      "vat_legacy_sales_bases_valid_v1": {
+        "acl": "{postgres=X/postgres}",
+        "sha256": "fc21527085e1133eff8730d6ab2e03d4d76fa8676701d66d9254b3bbf2284dd3",
+        "definition": "CREATE OR REPLACE FUNCTION public.vat_legacy_sales_bases_valid_v1(p vat_periods)\n RETURNS boolean\n LANGUAGE sql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n WITH candidates AS (\n   SELECT DISTINCT t.id FROM transactions t JOIN journal_entries e ON e.transaction_id=t.id AND e.user_id=t.user_id\n   WHERE t.user_id=auth.uid() AND t.user_id=p.user_id AND (t.source IS NULL OR t.source IN ('manual','sie_import','sie_import_undo'))\n     AND e.date BETWEEN p.period_start AND p.period_end AND left(e.account_number,3) IN ('261','262','263')\n     AND NOT EXISTS(SELECT 1 FROM journal_entries other WHERE other.transaction_id=t.id AND other.user_id=t.user_id AND other.account_number LIKE '265%')\n ), checked AS (\n   SELECT e.transaction_id,\n     coalesce(bool_and(coalesce(e.date BETWEEN p.period_start AND p.period_end,false)\n       AND e.debit>=0 AND e.credit>=0 AND NOT(e.debit>0 AND e.credit>0)\n       AND e.account_number ~ '^(30[0-9]{2}|31[0-9]{2}|19[0-9]{2}|1510|2018|2611|2621|2631)$'),false)\n     AND sum(e.debit-e.credit)=0\n     AND count(*) FILTER(WHERE e.account_number ~ '^(30|31)[0-9]{2}$')>0\n     AND count(DISTINCT e.account_number) FILTER(WHERE left(e.account_number,3) IN ('261','262','263'))=1\n     AND sum(CASE WHEN left(e.account_number,3) IN ('261','262','263') THEN e.credit-e.debit ELSE 0 END)\n       =round(sum(CASE WHEN e.account_number ~ '^(30|31)[0-9]{2}$' THEN e.credit-e.debit ELSE 0 END)\n         *max(CASE e.account_number WHEN '2611' THEN 0.25 WHEN '2621' THEN 0.12 WHEN '2631' THEN 0.06 ELSE 0 END),2) valid\n   FROM journal_entries e JOIN candidates c ON c.id=e.transaction_id WHERE e.user_id=auth.uid() GROUP BY e.transaction_id\n ) SELECT auth.uid() IS NOT NULL AND p.user_id=auth.uid() AND NOT EXISTS(SELECT 1 FROM checked WHERE valid IS NOT TRUE);\n$function$\n"
+      },
+      "close_vat_period_atomic_core_kan153_5t": {
+        "acl": "{postgres=X/postgres}",
+        "sha256": "284245897cb5eb5939da1a603db8b0a2d3f33acf38e4d77ef8133bd8f08d30c5",
+        "definition": "CREATE OR REPLACE FUNCTION public.close_vat_period_atomic_core_kan153_5t(p_vat_period_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n\n  -- Read-only lock-domain discovery before any advisory lock.\n  v_pre_user_id uuid;\n  v_pre_period_start date;\n  v_pre_period_end date;\n  v_lock_dates date[] := ARRAY[]::date[];\n\n  -- Authoritative row state after VAT advisory locks.\n  v_period public.vat_periods%ROWTYPE;\n\n  -- Protected activity/balance state.\n  v_has_265_activity boolean := false;\n  v_closing_scope_row_count integer := 0;\n  v_nonzero_balance_count integer := 0;\n  v_closing_amount numeric := 0;\n  v_total_debit numeric := 0;\n  v_total_credit numeric := 0;\n\n  -- Closing write state.\n  v_ver_nr integer;\n  v_tx_id uuid;\n  v_inserted_vat_rows integer := 0;\n  v_inserted_total_rows integer := 0;\n  v_written_debit numeric := 0;\n  v_written_credit numeric := 0; f jsonb;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), false); -- KAN-75: first lock domain\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen inloggad användare.'\n      USING ERRCODE = '28000';\n  END IF;\n\n  IF p_vat_period_id IS NULL THEN\n    RAISE EXCEPTION 'Momsperiod saknas.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  -- ------------------------------------------------------------\n  -- Read-only lock-domain discovery.\n  --\n  -- We must know the calendar months to lock before taking any\n  -- vat_periods row lock. The row is revalidated after locks.\n  -- ------------------------------------------------------------\n  SELECT\n    vp.user_id,\n    vp.period_start,\n    vp.period_end\n  INTO\n    v_pre_user_id,\n    v_pre_period_start,\n    v_pre_period_end\n  FROM public.vat_periods vp\n  WHERE vp.id = p_vat_period_id\n    AND vp.user_id = v_user_id;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Momsperioden hittades inte eller tillhör inte dig.'\n      USING ERRCODE = '42501';\n  END IF;\n\n  SELECT coalesce(array_agg(month_start::date ORDER BY month_start), ARRAY[]::date[])\n    INTO v_lock_dates\n  FROM generate_series(\n    date_trunc('month', v_pre_period_start)::date,\n    date_trunc('month', v_pre_period_end)::date,\n    interval '1 month'\n  ) AS month_start;\n\n  -- Global lock order:\n  -- 1. All VAT month advisory locks, chronologically inside lock_vat_months().\n  -- 2. Any other advisory locks.\n  -- 3. Row locks.\n  -- 4. Protected reads/writes and get_next_ver_nr().\n  PERFORM public.lock_vat_months(v_user_id, v_lock_dates);\n\n  -- ------------------------------------------------------------\n  -- Authoritative row lock + lock-domain revalidation.\n  -- ------------------------------------------------------------\n  SELECT *\n    INTO v_period\n  FROM public.vat_periods vp\n  WHERE vp.id = p_vat_period_id\n    AND vp.user_id = v_user_id\n  FOR UPDATE;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Momsperioden ändrades under stängningen. Försök igen.'\n      USING ERRCODE = '40001';\n  END IF;\n\n  IF v_period.user_id IS DISTINCT FROM v_pre_user_id\n     OR v_period.period_start IS DISTINCT FROM v_pre_period_start\n     OR v_period.period_end IS DISTINCT FROM v_pre_period_end THEN\n    RAISE EXCEPTION 'Momsperiodens datum ändrades under stängningen. Försök igen.'\n      USING ERRCODE = '40001';\n  END IF;\n\n  -- ------------------------------------------------------------\n  -- State and scope guards.\n  -- ------------------------------------------------------------\n  IF v_period.source = 'imported_history' THEN\n    RAISE EXCEPTION 'Importerad historik kan inte stängas som en normal SoloLedger-momsperiod.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.source <> 'sololedger' THEN\n    RAISE EXCEPTION 'Endast SoloLedger-hanterade momsperioder kan stängas.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.status = 'declared' THEN\n    RAISE EXCEPTION 'Momsperioden är redan deklarerad och kan inte stängas igen.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.status = 'closed' THEN\n    RETURN jsonb_build_object(\n      'success', true,\n      'already_closed', true,\n      'vat_period_id', v_period.id,\n      'status', v_period.status,\n      'closing_amount', v_period.closing_amount,\n      'closing_transaction_id', v_period.closing_transaction_id\n    );\n  END IF;\n\n  IF v_period.status <> 'open' THEN\n    RAISE EXCEPTION 'Momsperioden har en okänd status: %.', v_period.status\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_period.period_end > current_date THEN\n    RAISE EXCEPTION 'Framtida momsperioder kan inte stängas.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years cy\n    WHERE cy.user_id = v_user_id\n      AND cy.year = extract(year from v_period.period_end)::integer\n  ) THEN\n    RAISE EXCEPTION 'Momsperioden kan inte stängas eftersom räkenskapsår % är låst.',\n      extract(year from v_period.period_end)::integer\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- KAN-71: legacy cross-period undo is reconciliation evidence, not an\n  -- automatic decision to move VAT between declarations. Closed periods\n  -- returned above remain untouched. Block only new closing decisions.\n  IF EXISTS (\n    SELECT 1 FROM public.journal_entries je\n    JOIN public.transactions tx ON tx.id = je.transaction_id AND tx.user_id = je.user_id\n    JOIN public.import_batches b ON b.id = tx.import_batch_id AND b.user_id = v_user_id\n    WHERE je.user_id = v_user_id AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND je.account_number LIKE '26%' AND b.status = 'undone'\n      AND (\n        NOT EXISTS (SELECT 1 FROM public.transactions c\n          WHERE c.user_id = v_user_id AND c.import_batch_id = b.id AND c.source = 'sie_import_undo')\n        OR EXISTS (\n          SELECT 1 FROM public.transactions related\n          JOIN public.journal_entries other_row ON other_row.transaction_id = related.id AND other_row.user_id = v_user_id\n          WHERE related.user_id = v_user_id AND related.import_batch_id = b.id\n            AND other_row.account_number LIKE '26%'\n            AND (other_row.date IS NULL OR other_row.date NOT BETWEEN v_period.period_start AND v_period.period_end)\n        )\n      )\n  ) THEN\n    RAISE EXCEPTION 'En tidigare SIE-återställning berör olika momsperioder. Historiska momsperioder kräver separat hantering innan ett nytt momsavslut kan göras.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1 FROM public.journal_entries je\n    JOIN public.transactions tx ON tx.id = je.transaction_id AND tx.user_id = je.user_id\n    WHERE je.user_id = v_user_id AND je.date BETWEEN v_period.period_start AND v_period.period_end\n      AND tx.source IN ('sie_import', 'sie_opening_balance', 'sie_import_undo')\n      AND je.account_number IN ('2614', '2624', '2634', '2645')\n  ) THEN\n    RAISE EXCEPTION 'SIE-underlaget innehåller osäker omvänd moms. Kontrollera momsunderlaget före momsavslut; historiska momsperioder kräver separat hantering.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- Existing month locks serialize this read with undo/correction writes.\n  -- Already closed/declared periods return/reject above, without recalculation.\n  IF public.sie_vat_history_requires_review(v_user_id, v_period.period_start, v_period.period_end) THEN\n    RAISE EXCEPTION 'Tidigare återställningar eller rättelser har osäker momshistorik. Historiska momsperioder och deklarationer kräver separat hantering före nytt momsavslut.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- ------------------------------------------------------------\n  f:=public.vat_closing_facts_v1(v_period);v_closing_scope_row_count:=(f->>'row_count')::integer;v_nonzero_balance_count:=(f->>'nonzero_count')::integer;v_closing_amount:=(f->>'amount')::numeric;v_total_debit:=(f->>'debit')::numeric;v_total_credit:=(f->>'credit')::numeric;\n  -- No closing-scope activity: close the state only. No transaction and no\n  -- ver_nr consumption.\n  IF v_closing_scope_row_count = 0 OR v_nonzero_balance_count = 0 THEN\n    UPDATE public.vat_periods\n    SET status = 'closed',\n        closing_amount = 0,\n        closing_transaction_id = NULL,\n        updated_at = now()\n    WHERE id = v_period.id\n      AND user_id = v_user_id;\n\n    RETURN jsonb_build_object(\n      'success', true,\n      'already_closed', false,\n      'vat_period_id', v_period.id,\n      'status', 'closed',\n      'closing_amount', 0,\n      'closing_transaction_id', NULL,\n      'transaction_created', false\n    );\n  END IF;\n\n  -- Activity exists, but all relevant account balances are already zero.\n  -- This is not a normal closing candidate: creating fabricated 0/0 rows\n  -- would hide the real history instead of documenting a closing.\n  -- Zero activity has already been checked by the shared read-only facts.\n\n\n  -- Internal accounting assertion before any ver_nr/write.\n  IF v_total_debit IS DISTINCT FROM v_total_credit THEN\n    RAISE EXCEPTION 'Momsavslutet balanserar inte (debet %, kredit %).',\n      v_total_debit, v_total_credit\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- ------------------------------------------------------------\n  -- Real VAT closing transaction.\n  --\n  -- transactions.amount follows the existing verification-summary\n  -- pattern used by SIE import: total debit in the verification.\n  -- ------------------------------------------------------------\n  SELECT public.get_next_ver_nr(v_user_id)\n    INTO v_ver_nr;\n\n  IF v_ver_nr IS NULL THEN\n    RAISE EXCEPTION 'Kunde inte generera verifikationsnummer för momsavslutet.';\n  END IF;\n\n  INSERT INTO public.transactions (\n    user_id,\n    date,\n    description,\n    amount,\n    type,\n    vat_rate,\n    booked,\n    source\n  ) VALUES (\n    v_user_id,\n    v_period.period_end,\n    'Momsavslut ' || v_period.period_start::text || ' - ' || v_period.period_end::text,\n    v_total_debit,\n    NULL,\n    NULL,\n    true,\n    'vat_closing'\n  )\n  RETURNING id INTO v_tx_id;\n\n  INSERT INTO public.journal_entries(transaction_id,ver_nr,account_number,debit,credit,description,date,user_id) SELECT v_tx_id,v_ver_nr,x.account_number,x.debit,x.credit,x.description,v_period.period_end,v_user_id FROM jsonb_to_recordset(f->'rows') x(account_number text,debit numeric,credit numeric,description text) WHERE account_number NOT IN ('2650','3740');\n  GET DIAGNOSTICS v_inserted_vat_rows = ROW_COUNT;\n\n  IF v_inserted_vat_rows <> v_nonzero_balance_count THEN\n    RAISE EXCEPTION 'Momsavslutet kunde inte skapa förväntade momsrader.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  INSERT INTO public.journal_entries(transaction_id,ver_nr,account_number,debit,credit,description,date,user_id) SELECT v_tx_id,v_ver_nr,x.account_number,x.debit,x.credit,x.description,v_period.period_end,v_user_id FROM jsonb_to_recordset(f->'rows') x(account_number text,debit numeric,credit numeric,description text) WHERE account_number IN ('2650','3740');\n  SELECT\n    count(*)::integer,\n    coalesce(sum(coalesce(je.debit, 0)), 0)::numeric,\n    coalesce(sum(coalesce(je.credit, 0)), 0)::numeric\n  INTO\n    v_inserted_total_rows,\n    v_written_debit,\n    v_written_credit\n  FROM public.journal_entries je\n  WHERE je.transaction_id = v_tx_id\n    AND je.user_id = v_user_id;\n\n  IF v_inserted_total_rows = 0 THEN\n    RAISE EXCEPTION 'Momsavslutet skapade inga journalrader.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_written_debit IS DISTINCT FROM v_written_credit THEN\n    RAISE EXCEPTION 'Momsavslutets journalrader balanserar inte (debet %, kredit %).',\n      v_written_debit, v_written_credit\n      USING ERRCODE = '23514';\n  END IF;\n\n  UPDATE public.vat_periods\n  SET status = 'closed',\n      closing_amount = v_closing_amount,\n      closing_transaction_id = v_tx_id,\n      updated_at = now()\n  WHERE id = v_period.id\n    AND user_id = v_user_id;\n\n  RETURN jsonb_build_object(\n    'success', true,\n    'already_closed', false,\n    'vat_period_id', v_period.id,\n    'status', 'closed',\n    'closing_amount', v_closing_amount,\n    'closing_transaction_id', v_tx_id,\n    'transaction_created', true,\n    'ver_nr', v_ver_nr\n  );\nEND;\n$function$\n"
+      }
+    },
+    "constraints": [
+      [
+        "journal_entries_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "journal_entries_transaction_id_fkey",
+        "FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE CASCADE"
+      ],
+      [
+        "journal_entries_user_id_fkey",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "transactions_import_batch_id_fkey",
+        "FOREIGN KEY (import_batch_id) REFERENCES import_batches(id) ON DELETE CASCADE"
+      ],
+      [
+        "transactions_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "transactions_source_check",
+        "CHECK ((source = ANY (ARRAY['manual'::text, 'sie_import'::text, 'sie_opening_balance'::text, 'sie_import_undo'::text, 'vat_closing'::text, 'vat_v2'::text, 'vat_settlement'::text, 'tax_account_movement'::text, 'customer_invoice'::text, 'fixed_asset'::text, 'fixed_asset_reclassification'::text, 'fixed_asset_depreciation'::text, 'supplier_invoice'::text])))"
+      ],
+      [
+        "transactions_user_id_fkey",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "vat_periods_closing_transaction_id_fkey",
+        "FOREIGN KEY (closing_transaction_id) REFERENCES transactions(id) ON DELETE RESTRICT"
+      ],
+      [
+        "vat_periods_period_type_check",
+        "CHECK ((period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text])))"
+      ],
+      [
+        "vat_periods_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "vat_periods_source_check",
+        "CHECK ((source = ANY (ARRAY['sololedger'::text, 'imported_history'::text])))"
+      ],
+      [
+        "vat_periods_status_check",
+        "CHECK ((status = ANY (ARRAY['open'::text, 'closed'::text, 'declared'::text])))"
+      ],
+      [
+        "vat_periods_status_consistency",
+        "CHECK ((((status = 'open'::text) AND (closing_amount IS NULL) AND (closing_transaction_id IS NULL) AND (declared_at IS NULL)) OR ((status = 'closed'::text) AND (closing_amount IS NOT NULL) AND (declared_at IS NULL)) OR ((status = 'declared'::text) AND (closing_amount IS NOT NULL) AND (declared_at IS NOT NULL))))"
+      ],
+      [
+        "vat_periods_unique_period",
+        "UNIQUE (user_id, period_start, period_end)"
+      ],
+      [
+        "vat_periods_user_id_fkey",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "vat_periods_valid_date_range",
+        "CHECK ((period_end >= period_start))"
+      ]
+    ]
+  }
+}

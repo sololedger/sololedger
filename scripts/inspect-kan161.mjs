@@ -1,0 +1,14 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {spawnSync} from 'node:child_process'
+import {env,bin,parse} from './kan153-5d-db.mjs'
+import {read} from '../docs/reviews/KAN-157/local.mjs'
+const sql=`SELECT jsonb_build_object('functions',(SELECT jsonb_agg(jsonb_build_object('name',proname,'signature',oid::regprocedure::text,'definition',pg_get_functiondef(oid),'acl',proacl::text,'owner',pg_get_userbyid(proowner))) FROM pg_proc WHERE pronamespace='public'::regnamespace AND (proname LIKE '%customer_invoice%' OR proname IN ('vat_closing_facts_v1','confirm_vat_action_review','preview_vat_action_review','close_vat_period_atomic','close_vat_period_atomic_core_kan153_3e','lock_accounting_year_boundary','lock_vat_months'))),'constraints',(SELECT jsonb_agg(jsonb_build_object('table',conrelid::regclass::text,'name',conname,'definition',pg_get_constraintdef(oid))) FROM pg_constraint WHERE conrelid IN ('customer_invoices'::regclass,'customer_invoice_bookings'::regclass,'vat_periods'::regclass)),'indexes',(SELECT jsonb_agg(to_jsonb(i)) FROM pg_indexes i WHERE schemaname='public' AND tablename IN ('customer_invoices','customer_invoice_bookings','vat_periods')),'policies',(SELECT jsonb_agg(to_jsonb(p)) FROM pg_policies p WHERE schemaname='public' AND tablename IN ('customer_invoices','customer_invoice_bookings','vat_periods')),'grants',(SELECT jsonb_agg(to_jsonb(g)) FROM information_schema.role_table_grants g WHERE table_schema='public' AND table_name IN ('customer_invoices','customer_invoice_bookings','vat_periods')),'triggers',(SELECT jsonb_agg(jsonb_build_object('table',tgrelid::regclass::text,'definition',pg_get_triggerdef(oid))) FROM pg_trigger WHERE NOT tgisinternal AND tgrelid IN ('customer_invoices'::regclass,'customer_invoice_bookings'::regclass,'vat_periods'::regclass)));`
+const inspectedSql=sql.replace("'lock_vat_months'","'lock_vat_months','close_year_unchecked_inventory'")
+const local=read(inspectedSql)[0]
+const r=spawnSync(bin+'psql.exe',['-w','-X','-Atq','-v','ON_ERROR_STOP=1','-h','aws-1-eu-central-1.pooler.supabase.com','-p','5432','-U','postgres.fzxqiqenqjzhlyxxpvhg','-d','postgres'],{env:{...env,PGHOSTADDR:undefined,PGPASSFILE:'C:/SoloLedger/LocalTest/pgpass_staging_supabase.conf',PGSSLMODE:'require',PGOPTIONS:'-c default_transaction_read_only=on -c statement_timeout=30000'},input:inspectedSql,encoding:'utf8',windowsHide:true,timeout:45000,maxBuffer:5e6})
+assert.equal(r.status,0,r.stderr)
+const live=parse(r.stdout)[0]
+fs.writeFileSync('docs/reviews/KAN-161/live-originals.json',JSON.stringify(live,null,2)+'\n')
+fs.writeFileSync('docs/reviews/KAN-161/local-originals.json',JSON.stringify(local,null,2)+'\n')
+console.log(JSON.stringify({liveFunctions:live.functions.length,localFunctions:local.functions.length,differ:live.functions.filter(f=>!local.functions.some(l=>l.signature===f.signature&&l.definition===f.definition)).map(f=>f.signature)}))

@@ -100,6 +100,11 @@ function isoYear(isoDate: string) {
   return Number(isoDate.slice(0, 4))
 }
 
+export function customerInvoiceUnsupportedYearNotice(invoice: { invoiceDate: string; serviceDate: string }) {
+  if (!invoice.invoiceDate || !invoice.serviceDate || isoYear(invoice.invoiceDate) === isoYear(invoice.serviceDate)) return null
+  return 'Kundfaktura med fakturadatum och tjänstedatum i olika år stöds inte. Förskott för arbete som inte har påbörjats kan kräva skuld i stället för intäkt. Hantera fakturan med redovisningshjälp; ändra inte datumen för att komma förbi spärren.'
+}
+
 export function customerInvoiceYearEndFiscalYear(invoice: CustomerInvoice) {
   return Math.max(isoYear(invoice.invoiceDate), isoYear(invoice.serviceDate))
 }
@@ -140,6 +145,7 @@ export function customerInvoicePaymentLabel(invoice: CustomerInvoice) {
 }
 
 export function customerInvoiceYearEndLabel(invoice: CustomerInvoice, fiscalYear: number) {
+  if (invoice.paymentStatus !== 'cancelled' && customerInvoiceUnsupportedYearNotice(invoice)) return 'Årsskifte behöver separat hantering'
   const targetFiscalYear = customerInvoiceYearEndFiscalYear(invoice)
   if (hasCustomerInvoiceYearEndBooking(invoice, targetFiscalYear)) {
     return `Kundfordran vid bokslut ${targetFiscalYear}`
@@ -160,6 +166,10 @@ export function customerInvoiceYearCloseBlockerFor(
   invoice: CustomerInvoice,
   fiscalYear: number
 ) {
+  if (invoice.paymentStatus !== 'cancelled' && Math.min(isoYear(invoice.invoiceDate), isoYear(invoice.serviceDate)) <= fiscalYear && Math.max(isoYear(invoice.invoiceDate), isoYear(invoice.serviceDate)) >= fiscalYear) {
+    const notice = customerInvoiceUnsupportedYearNotice(invoice)
+    if (notice) return `Faktura ${invoice.invoiceNumber}: ${notice}`
+  }
   const targetFiscalYear = customerInvoiceYearEndFiscalYear(invoice)
   const yearEnd = `${fiscalYear}-12-31`
   if (
@@ -189,6 +199,7 @@ export function customerInvoiceNeedsYearEndBooking(
   const targetFiscalYear = customerInvoiceYearEndFiscalYear(invoice)
   const yearEnd = `${fiscalYear}-12-31`
   return (
+    !customerInvoiceUnsupportedYearNotice(invoice) &&
     invoice.paymentStatus === 'unpaid' &&
     targetFiscalYear === fiscalYear &&
     invoice.invoiceDate <= yearEnd &&

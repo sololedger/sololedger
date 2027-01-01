@@ -1,0 +1,29 @@
+{
+  "status": "REUSED_VERIFIED_PASS",
+  "economic": "Existing accepted KAN-161 economic/yearlock/mutex/browser evidence, exact manifest bindings unchanged",
+  "mechanism": [
+    {
+      "file": "coverage/kan159-reference/v2-logical.log",
+      "sha256": "d55443001049b4cde6626279a81dc3a39f17fb4a1de44bbef3e86f90423ba571",
+      "status": "PASS"
+    },
+    {
+      "file": "coverage/kan159-reference/v2-physical.log",
+      "sha256": "05065c4bdcb5f18c28780714dd6fc10ad3021fc90f2268da6944fd0ab66128d6",
+      "status": "PASS"
+    },
+    {
+      "file": "coverage/kan159-reference/v3-logical.log",
+      "sha256": "aeb7b1d6f365ca21a78c6e8881633442160ddd01538460e620f2d731f3bcd6a0",
+      "status": "PASS"
+    },
+    {
+      "file": "coverage/kan159-reference/v3-physical.log",
+      "sha256": "265622d0dc589726ac2acc353ac71974aeb513a254a1de9b0e9aeda4a58ab349",
+      "status": "PASS"
+    }
+  ],
+  "reason": "Exact control/test bytes match previous verified hashes; baseline, Node/dependencies and local environment unchanged. No mechanism changes in KAN-161.",
+  "newMechanismRuns": 0,
+  "permanentReferenceChanged": false
+}

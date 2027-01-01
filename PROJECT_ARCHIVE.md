@@ -6,6 +6,34 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 ## Archived Workstreams
 
+## KAN-159/160 – Momshantering och avrundning slutgodkända 2027-01-01
+
+Båda ärendena och samtliga sex auditfynd 157-06/10/11/12/13/14 slutgodkända
+med **PASS inom verifierad omfattning**, inklusive praktisk Production-acceptans.
+Jessikas momsrapport 2026 visar förväntade belopp, rätt period och hela kronor.
+Jira verifierat Done / resolution Done; slutkommentarer KAN-159: 11813,
+KAN-160: 11814. [Slutacceptans](docs/reviews/KAN-159-160/final-acceptance.json),
+[publiceringsbevis](docs/reviews/KAN-159-160/PRODUCTION.md).
+
+Levererad produktversion ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a,
+Production/main 3e009223bc3584b3aa20da4cd089fe7aaf0b08fc,
+READY dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx. Samma godkända produktbytes som
+Staging; Productions två befintliga GitHub-workflows bevarade. Migration
+20270101130000_kan159_vat_closing_rounding.sql installerad/verifierad i båda
+miljöerna, med historiska migrationsundantag/lås och rättigheter bevarade.
+Permanent produktreferens faddc5b, 452 skyddade filer och 101 repomigrationer.
+
+Godkända lokala ekonomiska prov, tre Staging-ROLLBACK-fall, presentation på
+1280/390 px och tre skrivfria Production-röktester återanvänds. Kontantmetod,
+årsmoms, EU-inköp och ingen avdragsrätt ingår. Alla bevis bevaras i respektive
+review-underlag och befintligt coverage-material. Profilmeddelandet är ingen
+påvisad KAN-159/160-regression; förnyad inloggning fungerar enligt produktägaren.
+
+Accepterade begränsningar om äldre öresavslut och NE-granskning av konto 3740
+bevaras inför slutlig bokslutsverifiering. **Inget GO för verkligt momsavslut
+eller årslåsning.** Ingen ny implementation, testkörning, DB-/driftkontroll,
+push eller deployment vid avslutet. Kunduppgifter och Kontrollcenter orörda.
+
 ## KAN-158 – Inventarieregler 2027 slutgodkända 2027-01-01
 
 Projektledaren har slutgodkänt Production och hela KAN-158 med **PASS inom
