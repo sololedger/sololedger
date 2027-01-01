@@ -18,8 +18,12 @@ Ingen hosted migration, push, deployment, bestående lokal DB-installation,
 kunddata- eller Kontrollcenterändring. Historiska migrationer och äldre
 ospårat/ignorerat material bevaras. Permanent integritetsreferens 60c997a och
 godkännanderegistret är oförändrade; exakt kandidatgrind/permanent övergång
-och visuell produktägaracceptans återstår separat. Lokal checkpoint redovisas
-i slutkvittot. Jira båda In Progress; inget separat Jira-slutbeslut görs.
+och visuell produktägaracceptans återstår separat. Lokal produkt-/testcheckpoint
+**faddc5b23997cec968a7fbb4192442934cbc5939** är sparad utan push.
+Förberett V3-manifest: **963553ffe73535f17a3a4f4f8fa5e83f9e46f97e49543b3112597f09fb3bc653**,
+18 produktfiler, 452 skyddade sökvägar och 101 migrationer. Både ordinarie
+grind och kandidatgrind nekar korrekt; inget exakt kandidatgodkännande är
+givet eller registrerat. Jira båda In Progress; inget Jira-slutbeslut görs.
 
 Fortsätt i **samma chatt** vid nästa kontrollpunkt: projektledarens granskning
 av lokal leverans och förberett exakt V3-underlag. Ingen publicering ingår.
