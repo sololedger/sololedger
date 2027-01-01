@@ -1,0 +1,96 @@
+{
+  "status": "PASS_TECHNICAL_PRODUCTION_AWAIT_OWNER_PRACTICAL_ACCEPTANCE",
+  "at": "2027-01-01T11:19:57.501Z",
+  "approvedStaging": "7c1314b48891df124d501731fb4914682ea30522",
+  "stagingAcceptance": "Project leader PASS and owner practical visual acceptance on desktop, explicit Production GO in this chat",
+  "productionCommit": "c48150afc989c5bd53736053b161f09f88c8870b",
+  "productionTree": "6104ad32b4897f156b1ce37bbd0d09f13f78a240",
+  "releaseParents": [
+    "f1d2b0bdc7965314c976eff78b7a7623bced67a8",
+    "7c1314b48891df124d501731fb4914682ea30522"
+  ],
+  "productionUrl": "https://sololedger.vercel.app/",
+  "deployment": {
+    "id": "dpl_5cC31BiAiYqftzgCYh6hZJmU6z3C",
+    "url": "sololedger-cnmj5w4ir-sololedger1.vercel.app",
+    "state": "READY",
+    "target": "production",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "source": "git",
+    "gitSource": {
+      "ref": "main",
+      "repoId": 1244768485,
+      "sha": "c48150afc989c5bd53736053b161f09f88c8870b",
+      "type": "github",
+      "prId": null
+    },
+    "environment": "production"
+  },
+  "permanentReference": {
+    "productCommit": "60c997a872d25edf352397faad9b77c45a10c024",
+    "tree": "60746206e372e0e7d776e8c0680b8087824888ad",
+    "manifestSha256": "a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a",
+    "protectedFiles": 449,
+    "migrations": 100,
+    "registry": "EMPTY"
+  },
+  "migration": {
+    "status": "PASS",
+    "ref": "wbaxmuvudpnkvuliicuy",
+    "name": "20270101103000_kan158_fixed_asset_rules_2027.sql",
+    "sha256": "ef3d882c199738084629873439d7751198a344435cfe58d9c0241d6397b88a95",
+    "ledgerBefore": 98,
+    "ledgerAfter": 99,
+    "priceBaseAmount": 59600,
+    "halfPriceBaseAmount": 29800,
+    "oldRulesHistoryAndRightsPreserved": true,
+    "acceptedHistoricalDifferencesPreserved": true,
+    "registeredSqlMatchesStaging": true
+  },
+  "client": {
+    "status": "PASS",
+    "productionSupabaseOnly": true,
+    "decodedKan158NoticeVerified": true,
+    "javascript": 10,
+    "css": 2,
+    "aliasUniqueDeploymentByteParity": true,
+    "onlyExpectedProductionAliasesChanged": true,
+    "stagingUnchanged": true
+  },
+  "publicReadOnlySmoke": {
+    "status": "PASS",
+    "passed": 3,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "onlyExactProductionGetHead": true,
+    "externalOriginsAndWritesAndWebSocketsBlocked": true,
+    "login": false,
+    "emailSent": false
+  },
+  "reusedEconomicEvidence": "Approved local 24 boundary cases and Staging 6 cases / 4 reviewed annual writes; no new Production economic writes",
+  "fullRegression": false,
+  "syntheticProductionWrites": false,
+  "realCustomerRowsReadOrChanged": false,
+  "controlCenterChanged": false,
+  "productionWorkflowsPreserved": true,
+  "stagingPushOrDeployment": false,
+  "directDeployment": false,
+  "knownNotices": "Existing GitHub default-branch advisory notice repeated (1 moderate, 2 low); dependencies unchanged; unrelated audit findings remain out of scope",
+  "remaining": "Only product owner practical Production acceptance; no administrative closeout or Jira Done yet",
+  "evidence": [
+    {
+      "path": "docs/reviews/KAN-158/production-migration.json",
+      "sha256": "f729f90f855070f9f8c203e28f32aa9380cb735b84c300bba7fabd134acfd2ad"
+    },
+    {
+      "path": "docs/reviews/KAN-158/production-client.json",
+      "sha256": "f90d6708d8556e204969ea57bd943e499b1f872585698131e9f1fd75598d4931"
+    },
+    {
+      "path": "docs/reviews/KAN-158/production-smoke.json",
+      "sha256": "82c800ad8feb3c5513d49340df9605ca872d97f1510640792eead893220d4c37"
+    }
+  ]
+}
