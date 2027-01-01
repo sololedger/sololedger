@@ -1,0 +1,29 @@
+{
+  "status": "PASS_TECHNICAL_AWAITING_OWNER_FINAL_ACCEPTANCE",
+  "at": "2027-01-01T17:43:09.481Z",
+  "approvedProductCheckpoint": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+  "productionCommit": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+  "productionTree": "f7b0c0f1b839b8a89fec9e526a935c6cf3e6551e",
+  "productTestsAndControlIdenticalToApprovedStaging": true,
+  "productionWorkflowsPreserved": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "migration": "20270101130000_kan159_vat_closing_rounding.sql",
+  "migrationSha256": "99f359c299d1c9dc488d9670c44af1c55c43dbf9f77ff704d8703d5408eba1c6",
+  "supabase": "wbaxmuvudpnkvuliicuy",
+  "ledgerBefore": 99,
+  "ledgerAfter": 100,
+  "acceptedHistoricalExceptionsPreserved": true,
+  "deployment": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx",
+  "productionUrl": "https://sololedger.vercel.app/",
+  "allOtherAliasesUnchanged": true,
+  "stagingRefUnchanged": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+  "readOnlyBrowserSmoke": "3 PASS; actual public Production network; only GET to Production host; no authenticated session",
+  "localAndStagingEconomicAndMobilePassReused": true,
+  "newEconomicRegression": false,
+  "syntheticBookings": 0,
+  "customerDataChanges": 0,
+  "kontrollcenterUnchanged": true,
+  "next": "Owner final acceptance in new private Production session; same chat"
+}

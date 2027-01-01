@@ -1,0 +1,40 @@
+{
+  "status": "PASS_EXACT_PRODUCTION_CANDIDATE",
+  "approvedStaging": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a",
+  "commit": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+  "tree": "f7b0c0f1b839b8a89fec9e526a935c6cf3e6551e",
+  "branch": "codex/KAN-159-160-production-release",
+  "parents": [
+    "c48150afc989c5bd53736053b161f09f88c8870b",
+    "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a"
+  ],
+  "mainBase": "c48150afc989c5bd53736053b161f09f88c8870b",
+  "productionOnlyWorkflowsPreserved": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "approvedProtectedFiles": 452,
+  "allProtectedProductBytesEqualApprovedStaging": true,
+  "onlyProductDeltaFromOldProduction": [
+    "package.json",
+    "src/components/Momsrapport.tsx",
+    "src/components/OverviewCards.tsx",
+    "src/components/VatActionReviewDialog.tsx",
+    "src/lib/accountingService.ts",
+    "src/lib/calculations.ts",
+    "src/lib/dashboardVat.ts",
+    "src/lib/sieVatHistory.ts",
+    "src/lib/vatDeclarationAmounts.ts",
+    "src/lib/vatJournalPlan.ts",
+    "src/lib/vatOre.ts",
+    "src/lib/vatReportAggregation.ts",
+    "src/lib/vatReportPresentation.ts",
+    "src/lib/vatReportService.ts",
+    "src/lib/vatRuntimeBooking.ts",
+    "src/lib/vatTreatmentDecision.ts",
+    "src/lib/withdrawalAssessment.ts",
+    "supabase/migrations/20270101130000_kan159_vat_closing_rounding.sql"
+  ],
+  "push": false,
+  "deployment": false
+}

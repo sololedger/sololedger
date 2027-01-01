@@ -1,5 +1,23 @@
 # SoloLedger Project State
 
+## Aktuellt – KAN-159/160 Production tekniskt PASS
+
+Projektledaren har slutgodkänt Staging; produktägarens förnyade inloggning
+fungerar normalt. Godkänt Production-GO är genomfört: exakt migration
+20270101130000 på wbaxmuvudpnkvuliicuy och godkänt produktinnehåll ffa1a90.
+Production-sammanfogning 3e009223bc3584b3aa20da4cd089fe7aaf0b08fc bevarar befintliga
+Production-workflows med identiska produkt-/test-/kontrollbytes från Staging.
+Vercel dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx, main/production READY, levererad klient,
+Production-alias och rätt Supabase verifierade. Tre skrivfria publika
+Production-röktester PASS. Ekonomiska/mobila lokala och Staging-PASS återanvända.
+[Publiceringskvitto, exakt identitet och slutacceptans](docs/reviews/KAN-159-160/PRODUCTION.md).
+
+Inga syntetiska bokningar, kunddataändringar eller Kontrollcenterändringar.
+Staging-ref/alias är oförändrade och har samma godkända produktinnehåll.
+Nästa steg i **samma chatt**: produktägarens slutacceptans i ny privat
+Production-session. Ingen ytterligare publicering är beställd. AGENTS.md:s
+produktmål/prioriteringar gäller. Nedanstående kontrollpunkter är historik.
+
 ## Riktad uppföljning – profilspärr i Säkert uttag
 
 Produktägaren rapporterar normal bokföringssida/momsrapport, men profilspärr
