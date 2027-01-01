@@ -1,0 +1,72 @@
+[
+  {
+    "test": "test-kan159-negative-vat.mjs",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-kan159-report.mjs",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-kan160-ore.mjs",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-treatment-decision.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-journal-plan.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-audit-snapshot.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-runtime-booking.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-report-aggregation.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-report-service.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-report-presentation.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-dashboard-vat.ts",
+    "status": "FAIL",
+    "exit": 1
+  },
+  {
+    "test": "test-dashboard-calculations.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-settlement-ui.ts",
+    "status": "PASS",
+    "exit": 0
+  },
+  {
+    "test": "test-vat-action-review.mjs",
+    "status": "PASS",
+    "exit": 0
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "status": "PASS_READ_ONLY",
+  "proposalSha256": "e38cf3f450abc7ee962beb75fba520408cad6c10d15912bbf00d00bc0f8e8a0a",
+  "productCommit": "faddc5b23997cec968a7fbb4192442934cbc5939",
+  "productTree": "241d760c538fedfe11707f860d6415e120e0da70",
+  "referenceManifestSha256": "9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8",
+  "protectedFiles": 452,
+  "migrations": 101,
+  "normalizations": 10,
+  "pinEdits": "EXACT_VIRTUAL_ONLY",
+  "permanentActivation": false,
+  "registry": "EMPTY"
+}

@@ -1,0 +1,187 @@
+{
+  "status": "PROPOSED_NOT_ACTIVE",
+  "phase": "PERMANENT_REFERENCE_AFTER_SEPARATE_V3_APPROVAL",
+  "issues": [
+    "KAN-159",
+    "KAN-160"
+  ],
+  "productCommit": "faddc5b23997cec968a7fbb4192442934cbc5939",
+  "productTree": "241d760c538fedfe11707f860d6415e120e0da70",
+  "manifestSha256": "9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8",
+  "protectedFiles": 452,
+  "migrations": 101,
+  "previous": {
+    "revision": "60c997a872d25edf352397faad9b77c45a10c024",
+    "tree": "60746206e372e0e7d776e8c0680b8087824888ad",
+    "manifestSha256": "a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a",
+    "protectedFiles": 449,
+    "migrations": 100
+  },
+  "prerequisites": [
+    "Explicit approval of exact V3 manifest and UTC window; successful candidate gate, not yet performed",
+    "Revoke V3 candidate and verify empty registry",
+    "Separate explicit approval of this exact reference proposal; no cosmetic shortcut"
+  ],
+  "priorV3ManifestSha256": "963553ffe73535f17a3a4f4f8fa5e83f9e46f97e49543b3112597f09fb3bc653",
+  "priorV3ManifestChanged": false,
+  "oldProtectedPathsPreserved": 449,
+  "oldMigrationsPreserved": 100,
+  "workingByteNormalizations": [
+    {
+      "path": "src/lib/calculations.ts",
+      "beforeSha256": "84b65954c2b66fb8eaef28ac3dd4d14316d51f928b0bb26ec48ba8d0401dccc3",
+      "afterSha256": "a13434a58b84f69a1d3898045e8e714abcb67381afcf044d39fa92ba237120e6",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/dashboardVat.ts",
+      "beforeSha256": "01e099bd1cf325f1025c4b933541c8c1d60d35c5e12398a94113539b95857eb1",
+      "afterSha256": "dc1f941085f5fa7c8135613123d42f35c936aafdb32164944e8281a15aaccbe1",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/sieVatHistory.ts",
+      "beforeSha256": "68e72dcf2829119a05539090088f3b85dceaf69b9a861aec3bd5b38868ce9ece",
+      "afterSha256": "f24a149160e5acb1614e1c1f6ace4ce4cb6a39d069aa9db756f071beef812834",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/vatJournalPlan.ts",
+      "beforeSha256": "3458e95302b6fa5fec9f6e1e440bbd6fc82bb5f276d42bda262a6e3c6cc45868",
+      "afterSha256": "cf22a93dfb6027b967f710b7f617cd0ff17c68d89cc2d2b73326495a7d548296",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/vatReportAggregation.ts",
+      "beforeSha256": "6dbf8ef2f5c5595a1e99d82a74194dc1f7c7d5e49802ec0b87427822912ed9b7",
+      "afterSha256": "f7fb030781b13b4166fc28581c0e56a23295877355d05b0166de1d200c27a6ef",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/vatReportPresentation.ts",
+      "beforeSha256": "03e63aaa5d372e6fc889c018d294fd933e66bd7590794df5c7fda00f8100d1bc",
+      "afterSha256": "9f09538cd82ee95b9f570305f229462db33dc78879a8c4a242eefd26c9d17a46",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/vatReportService.ts",
+      "beforeSha256": "4317751759d09e25c4b13a237f4d3290e270c4ba1ed16cd519e4f9c04d5a77e2",
+      "afterSha256": "58cf6634f45e33ea530ed3fede173a5b196d6faae5c5fb7429b650bc06e2e399",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/vatRuntimeBooking.ts",
+      "beforeSha256": "71f968e9038f0edab6d2955afa50e204c109c5dd67c99a68dd7cf23c3f97551c",
+      "afterSha256": "c50d47d641e5047ae5a45028727cda53a921ba99854e87a8106b460a5717a6fd",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/vatTreatmentDecision.ts",
+      "beforeSha256": "474b2df4149f7308f19df80bc7eb02844d943bf3ff52d1118a86681a8d6308b0",
+      "afterSha256": "c28239adc60646199dae72a25c84e7ae812f47e39901f515bbc0e0cfe70a7f5b",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    },
+    {
+      "path": "src/lib/withdrawalAssessment.ts",
+      "beforeSha256": "62842ee120ebb1fc21bc69084f40b3b44c2f90f2e53d1cd43bdd74e3bf4e34c7",
+      "afterSha256": "995c09bf22383997af91eff6f44b4b0cbfb41c54c93dc24b22ee0b0374e1e9eb",
+      "operation": "restore_exact_accepted_git_bytes",
+      "semanticChange": false
+    }
+  ],
+  "pinChanges": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "beforeSha256": "99f18a4c483f3f56112ab7781ad2a17b86b051eb6e5bbbf05b7815ad032e2743",
+      "afterSha256": "84f4ae4554f60053c380396ac9de0252228cab559d4dd3af0e20e857bec137fd",
+      "replacements": [
+        {
+          "before": "productionRevision='60c997a872d25edf352397faad9b77c45a10c024'",
+          "after": "productionRevision='faddc5b23997cec968a7fbb4192442934cbc5939'",
+          "count": 1
+        },
+        {
+          "before": "productionTree='60746206e372e0e7d776e8c0680b8087824888ad'",
+          "after": "productionTree='241d760c538fedfe11707f860d6415e120e0da70'",
+          "count": 1
+        },
+        {
+          "before": "manifestHash='a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a'",
+          "after": "manifestHash='9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8'",
+          "count": 1
+        },
+        {
+          "before": "protectedFileCount=449",
+          "after": "protectedFileCount=452",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "beforeSha256": "a22a0761dab163f8177211ce37dbcfdebcb24b552e4bd228aa577b184a43c661",
+      "afterSha256": "aaceed45674a32ea47a7b499bc43420e75e48cf05f8493dc2dae939e174158a6",
+      "replacements": [
+        {
+          "before": "a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a",
+          "after": "9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8",
+          "count": 2
+        },
+        {
+          "before": "60746206e372e0e7d776e8c0680b8087824888ad",
+          "after": "241d760c538fedfe11707f860d6415e120e0da70",
+          "count": 1
+        },
+        {
+          "before": "const protectedFileCount=449",
+          "after": "const protectedFileCount=452",
+          "count": 1
+        },
+        {
+          "before": "assert.equal(original.baselineFiles.size,449)",
+          "after": "assert.equal(original.baselineFiles.size,452)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "beforeSha256": "a30e4087b970cbda566be5c1bdc7f9a2532725b46b8e64adf84bcd27533a766e",
+      "afterSha256": "9a42987ccd3bcee3ca27c4ee886344edfc2225fcc4380177965a85685208479f",
+      "replacements": [
+        {
+          "before": "a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a",
+          "after": "9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "documentationChange": {
+    "path": "docs/PRODUCT-INTEGRITY.md",
+    "operation": "prepend_after_separate_reference_go",
+    "beforeSha256": "c1082cee7006aeb4b937fa2e95a32f0a362af3dcd77fb207531aa861578f6fb9",
+    "afterSha256": "25eb9a5f006d634ec54ea6207fd3d80de1303b74ab498a3bfc99977c8c279e94",
+    "prepend": "# Aktuell permanent integritetsreferens – KAN-159/160\n\nEfter separat exakt referens-GO och verifierad V3-grind: produktreferens `faddc5b23997cec968a7fbb4192442934cbc5939`, träd `241d760c538fedfe11707f860d6415e120e0da70`, manifest `9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8`, **452 skyddade filer och 101 aktiva migrationer**. Lokal implementation och ekonomisk verifiering är accepterade inom rapporterad omfattning. Samtliga 449 tidigare skyddade sökvägar, 100 historiska migrationer och KAN-122/124/145 bevaras. Enbart fasta kontroll-/testpinnar uppdateras; 10 uttryckligen granskade produktfiler normaliseras till exakt redan accepterade Git-bytes utan logikändring. Kandidaten ska vara återkallad och registret exakt tomt före övergången. Begränsningarna för äldre öresavslut och NE-granskning av konto 3740 kvarstår. Ingen hosted migration, push eller deployment följer av referensövergången.\n\nTidigare fasta referenser och kandidatunderlag är historik.\n\n"
+  },
+  "verificationAfterSeparateGo": [
+    "Verify exact commit/tree/manifest and preserved migration inventory",
+    "Apply only listed line-ending normalizations and fixed pins/documentation; no logic changes",
+    "Run positive/negative reference and KAN-122/124/145 lock checks affected by the transition; reuse valid economic evidence",
+    "Verify empty registry and rejection of historical candidate approvals"
+  ],
+  "economicRegression": "REUSE_ACCEPTED_PASS",
+  "activationAuthorized": false,
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}

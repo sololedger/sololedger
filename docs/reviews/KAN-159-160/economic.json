@@ -1,0 +1,105 @@
+{
+  "database": "sololedger_kan153_9c_20261229_0c4b6c76",
+  "marker": "KAN153 9C disposable synthetic only 0c4b6c76-9953-4c27-9ca8-383453fa177f",
+  "mode": "ROLLBACK_ONLY",
+  "before": [
+    {
+      "users": 5,
+      "journal": 26,
+      "functions": 215
+    }
+  ],
+  "results": [
+    {
+      "output": 25,
+      "input": 4.9,
+      "closing": 21,
+      "rounding": 0.9,
+      "settledBalance": 0,
+      "result": 79.5,
+      "neReviewPreserved": true
+    },
+    {
+      "output": 25.9,
+      "input": 4,
+      "closing": 21,
+      "rounding": -0.9,
+      "settledBalance": 0,
+      "result": 88.5,
+      "neReviewPreserved": true
+    },
+    {
+      "output": 4.9,
+      "input": 25,
+      "closing": -21,
+      "rounding": -0.9,
+      "settledBalance": 0,
+      "result": -79.5,
+      "neReviewPreserved": true
+    },
+    {
+      "output": 4,
+      "input": 25.9,
+      "closing": -21,
+      "rounding": 0.9,
+      "settledBalance": 0,
+      "result": -88.5,
+      "neReviewPreserved": true
+    },
+    {
+      "zero": "paired full vouchers",
+      "closing": 0,
+      "newTransactions": 0,
+      "replay": true,
+      "postClosingWrite": "blocked"
+    },
+    {
+      "zero": "unmatched vouchers with zero VAT",
+      "blocked": true
+    },
+    {
+      "openingVat": "blocked server side; no closing write"
+    },
+    {
+      "noDeduction": true,
+      "closing": 0,
+      "transactionCreated": false
+    },
+    {
+      "staleReview": "rejected after ledger change",
+      "closingWritten": false
+    },
+    {
+      "ownerIsolation": "PASS",
+      "privateExecute": "DENIED"
+    },
+    {
+      "eu": 128.14,
+      "outputVat": 32.04,
+      "deduction": "full",
+      "serverRejectsWrongOre": true,
+      "replay": "no duplicate",
+      "closing": 0,
+      "method": "cash",
+      "vatPeriod": "year",
+      "neR11": -128.14,
+      "bank": -128.14,
+      "customerReceivable": 0,
+      "withdrawalVatOre": 0
+    },
+    {
+      "eu": 128.14,
+      "outputVat": 32.04,
+      "deduction": "none",
+      "serverRejectsWrongOre": true,
+      "replay": "no duplicate",
+      "closing": 32,
+      "method": "cash",
+      "vatPeriod": "year",
+      "neR11": -160.14,
+      "bank": -128.14,
+      "customerReceivable": 0,
+      "withdrawalVatOre": 3200
+    }
+  ]
+}

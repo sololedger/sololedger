@@ -1,0 +1,85 @@
+{
+  "ref": "fzxqiqenqjzhlyxxpvhg",
+  "run": "kan158-20270101-32f3b3f2",
+  "revision": "7c1314b48891df124d501731fb4914682ea30522",
+  "cases": [
+    {
+      "label": "full-under",
+      "owner": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+      "email": "kan158-20270101-32f3b3f2-full-under@example.invalid",
+      "deduction": "full",
+      "gross": 37249.99,
+      "net": 29799.99,
+      "capital": false,
+      "annual": 0,
+      "cost": 29799.99,
+      "vat": 7450,
+      "key": "f70931fd-2c06-4bed-a003-7ffd2c6a6396"
+    },
+    {
+      "label": "full-at",
+      "owner": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+      "email": "kan158-20270101-32f3b3f2-full-at@example.invalid",
+      "deduction": "full",
+      "gross": 37250,
+      "net": 29800,
+      "capital": true,
+      "annual": 29800,
+      "cost": 29800,
+      "vat": 7450,
+      "key": "e4745099-08f9-4480-a0ee-5cd1b8c622c1"
+    },
+    {
+      "label": "full-above",
+      "owner": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+      "email": "kan158-20270101-32f3b3f2-full-above@example.invalid",
+      "deduction": "full",
+      "gross": 37250.01,
+      "net": 29800.01,
+      "capital": true,
+      "annual": 8940,
+      "cost": 29800.01,
+      "vat": 7450,
+      "key": "ffb1e545-2521-4a4b-bbde-6b12b021b79e"
+    },
+    {
+      "label": "none-under",
+      "owner": "7a97d671-4434-41fe-886e-ded5ae257456",
+      "email": "kan158-20270101-32f3b3f2-none-under@example.invalid",
+      "deduction": "none",
+      "gross": 37249.99,
+      "net": 29799.99,
+      "capital": false,
+      "annual": 0,
+      "cost": 37249.99,
+      "vat": 0,
+      "key": "2358c800-ad22-4e37-bb58-1672966a2f2b"
+    },
+    {
+      "label": "none-at",
+      "owner": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+      "email": "kan158-20270101-32f3b3f2-none-at@example.invalid",
+      "deduction": "none",
+      "gross": 37250,
+      "net": 29800,
+      "capital": true,
+      "annual": 11175,
+      "cost": 37250,
+      "vat": 0,
+      "key": "2b7f82bb-03ad-4bb9-99ab-366e960a4b81"
+    },
+    {
+      "label": "none-above",
+      "owner": "1afba54a-e494-4099-acd0-d3c0cb831043",
+      "email": "kan158-20270101-32f3b3f2-none-above@example.invalid",
+      "deduction": "none",
+      "gross": 37250.01,
+      "net": 29800.01,
+      "capital": true,
+      "annual": 11175,
+      "cost": 37250.01,
+      "vat": 0,
+      "key": "1c7e6c2b-fc05-4c6b-9fa6-845ae89e5672"
+    }
+  ]
+}

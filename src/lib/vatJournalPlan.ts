@@ -1,3 +1,4 @@
+import { vatFromWholeOre } from './vatOre.ts'
 import type {
   AcquisitionBaseField,
   DeductibleInputVatReportField,
@@ -256,7 +257,7 @@ function validateEuService25SupportedDeduction(
     return errors
   }
 
-  const expectedVat = roundCurrency(treatment.taxableBase * 0.25)
+  const expectedVat = vatFromWholeOre(treatment.taxableBase, 25)
 
   if (treatment.outputVat.amount !== expectedVat) {
     errors.push(

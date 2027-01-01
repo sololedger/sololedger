@@ -12,6 +12,7 @@ import {
   type FetchAllRangeQuery,
 } from './supabaseFetchAll.ts'
 import { historicalSieUndoNeedsReview } from './sieVatHistory.ts'
+import { vatDeclarationAmounts } from './vatDeclarationAmounts.ts'
 
 export type VatReportServiceErrorCode =
   | 'query_failed'
@@ -76,6 +77,7 @@ export interface LoadedVatReportRows {
     source: string
     status?: string
     closing_amount?: number | string | null
+    closing_transaction_id?: string | null
   }[]
 }
 
@@ -270,10 +272,8 @@ function buildVatReportAggregatorInput(input: {
   const journalRows: VatReportJournalRowInput[] = input.rows.journalRows
     .filter(row => (
       knownTransactionIds.has(row.transaction_id) &&
-      (
-        isVat26Account(row.account_number) ||
-        ['customer_invoice', 'fixed_asset', 'supplier_invoice'].includes(transactionById.get(row.transaction_id)?.source ?? '')
-      )
+      (isVat26Account(row.account_number) ||
+        transactionById.get(row.transaction_id)?.source !== 'vat_v2')
     ))
     .map(row => ({
       transactionId: row.transaction_id,
@@ -330,10 +330,31 @@ function closingReconciliationRequired(input: {
     })
     if (built.status === 'blocked') return true
     const calculated = aggregateVatReport(built.input)
-    if (calculated.status === 'blocked' ||
-      Math.abs(calculated.report.fields['49'] - Number(period.closing_amount)) >= 0.005) return true
+    if (calculated.status === 'blocked') return true
+    // New closings explicitly post the difference on 3740. Historical closings
+    // retain their exact amount and are never silently recalculated.
+    const roundingRows = period.closing_transaction_id ? input.rows.journalRows.filter(row =>
+      row.transaction_id === period.closing_transaction_id && row.account_number === '3740') : []
+    const expected = roundingRows.length ? vatDeclarationAmounts(calculated.report.fields)['49'] : calculated.report.fields['49']
+    if (!roundingRows.length && Math.abs(vatDeclarationAmounts(calculated.report.fields)['49'] - expected) >= 0.005) return true
+    if (roundingRows.length && (roundingRows.length !== 1 || roundingRows[0].date !== period.period_end ||
+      !input.rows.transactions.some(tx => tx.id === period.closing_transaction_id && tx.source === 'vat_closing') ||
+      Math.abs(numericAmount(roundingRows[0].debit) - numericAmount(roundingRows[0].credit) -
+        (expected - calculated.report.fields['49'])) >= 0.005)) return true
+    if (Math.abs(expected - Number(period.closing_amount)) >= 0.005) return true
   }
   return false
+}
+
+function closingRoundingAdjustment(input: {
+  startDate: string; endDate: string; rows: LoadedVatReportRows
+}) {
+  const closingIds = new Set((input.rows.vatPeriods ?? [])
+    .filter(period => period.source === 'sololedger' && ['closed', 'declared'].includes(period.status ?? '') &&
+      period.period_start >= input.startDate && period.period_end <= input.endDate)
+    .map(period => period.closing_transaction_id).filter(Boolean))
+  return Math.round(input.rows.journalRows.filter(row => closingIds.has(row.transaction_id) && row.account_number === '3740')
+    .reduce((sum, row) => sum + numericAmount(row.debit) - numericAmount(row.credit), 0) * 100) / 100
 }
 
 export function calculateVatReportFromLoadedRows(input: {
@@ -371,9 +392,10 @@ export function calculateVatReportFromLoadedRows(input: {
     status: 'ready',
     report: {
       ...aggregation.report,
-      historicalReviewRequired: input.rows.sieCorrectionHistoryReviewRequired === true ||
+      historicalReviewRequired: aggregation.report.historicalReviewRequired === true || input.rows.sieCorrectionHistoryReviewRequired === true ||
         historicalSieUndoNeedsReview(input.rows),
       closingReconciliationRequired: closingReconciliationRequired(input),
+      closingRoundingAdjustment: closingRoundingAdjustment(input),
     },
     errors: [],
   }
@@ -516,35 +538,15 @@ export async function getVatReportForPeriodFromDb(
       completeTransactionIds.length === 0
         ? [] as VatReportJournalEntryRow[]
         : await fetchAllRowsByChunks<VatReportJournalEntryRow, string>({
-          context: 'complete VAT report journal rows',
+          context: 'complete VAT report vouchers',
           values: completeTransactionIds,
-          createQuery: ids => db
-            .from('journal_entries')
-            .select('user_id, transaction_id, account_number, debit, credit, date', { count: 'exact' })
-            .eq('user_id', userId)
-            .in('transaction_id', ids)
-            .like('account_number', '26%') as FetchAllRangeQuery<VatReportJournalEntryRow>,
-        })
-    const customerInvoiceTransactionIds = allTransactionRowsWithBatchStatus
-      .filter(row => row.source === 'customer_invoice' || row.source === 'fixed_asset' || row.source === 'supplier_invoice')
-      .map(row => row.id)
-    const customerInvoiceTransactionIdSet = new Set(customerInvoiceTransactionIds)
-    const customerInvoiceJournalRows =
-      customerInvoiceTransactionIds.length === 0
-        ? [] as VatReportJournalEntryRow[]
-        : await fetchAllRowsByChunks<VatReportJournalEntryRow, string>({
-          context: 'complete customer invoice journal rows for VAT report',
-          values: customerInvoiceTransactionIds,
           createQuery: ids => db
             .from('journal_entries')
             .select('user_id, transaction_id, account_number, debit, credit, date', { count: 'exact' })
             .eq('user_id', userId)
             .in('transaction_id', ids) as FetchAllRangeQuery<VatReportJournalEntryRow>,
         })
-    const reportJournalRows = [
-      ...all26Rows.filter(row => !customerInvoiceTransactionIdSet.has(row.transaction_id)),
-      ...customerInvoiceJournalRows,
-    ]
+    const reportJournalRows = all26Rows
 
     const snapshotRows =
       periodVatV2TransactionIds.length === 0
@@ -564,7 +566,7 @@ export async function getVatReportForPeriodFromDb(
     >({
       context: 'VAT closing reconciliation and SIE period verification',
       createQuery: () => db.from('vat_periods')
-        .select('id, user_id, period_start, period_end, source, status, closing_amount', { count: 'exact' })
+        .select('id, user_id, period_start, period_end, source, status, closing_amount, closing_transaction_id', { count: 'exact' })
         .eq('user_id', userId) as FetchAllRangeQuery<NonNullable<LoadedVatReportRows['vatPeriods']>[number]>,
     })
 

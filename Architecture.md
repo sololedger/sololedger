@@ -1,3 +1,26 @@
+## KAN-159/160 – lokal momsrättning
+
+Momsrapporten använder fullständiga, ägarbundna journalverifikationer för
+styrkt försäljningsbas; osäker bas stoppas. SIE:s ingående momsbalanser ingår
+inte i periodaktiviteten och kräver historikgranskning. `vatOre.ts` beräknar
+omvänd moms med hela ören som gemensam grund för beslut, journalplan, runtime
+och rapportvalidering. Historiska journaler/snapshots skrivs inte om.
+
+Ny migration `20270101130000_kan159_vat_closing_rounding.sql` har exakt
+funktionsförbildskontroll, privata läshjälpare för försäljningsbas/parvis noll
+och bevarad avslutskärna/låsordning. Nya avslut omför exakt moms från 261–264,
+lagrar deklarationens fältvisa hela kronor på 2650/closing_amount och bokför
+skillnaden på 3740 inom samma transaktion. Parvis avstämd nollaktivitet stängs
+utan fiktiv verifikation. Befintliga avslut och avräkningskontrakt bevaras.
+
+Avslutsavstämning kontrollerar även 3740-radens exakta differens. Dashboard
+och uttagsunderlag använder bokförd avrundning utan dubbel momsreserv.
+Uttags-RPC:n är oförändrad; dess signerade journal binder till en unik
+avslutstransaktion när closing_transaction_id saknas i det äldre läskontraktet.
+Befintlig NE-granskning av 37xx kvarstår. Endast lokalt verifierat, ingen
+bestående installation, integritetsaktivering eller publicering.
+[Gemensamt underlag och nästa kontrollpunkt](docs/reviews/KAN-159-160/README.md).
+
 ## Aktuell leveransstatus – KAN-153 etapp 1–8
 
 Projektledaren har slutgodkänt samtliga etapper 1–8, inklusive 8C.1, med PASS inom lokalt verifierad omfattning. Historiska väntetexter i delavsnitt nedan är ersatta av detta beslut; deras tekniska beskrivningar och bevisgränser bevaras. Ingen hosted publiceringsklarhet eller full gemensam slutregression påstås. [9A:s inventering och separata fortsättningsgrindar](docs/reviews/KAN-153-9A/README.md), [beroenden/kompatibilitet/publicering/återställning](docs/reviews/KAN-153-9A/PREPARATION.md). Adminverkställighet förblir avstängd; KAN-127 pausat.
@@ -438,7 +461,7 @@ Lokal gemensam kandidat KAN-62/65/73/76 (2026-10-21), ännu inte publicerad:
 
 `get_fixed_asset_depreciation_preview(integer)` och `book_fixed_asset_depreciation_checked(jsonb)` delar privat, journalavstämt kollektivt K1-underlag. Bokning kräver bekräftat normalt kalenderår, avslutade årsinköp och oförändrad underlagssignatur/belopp. Högst halvt prisbasbelopp ger hel avskrivning; annars används 30 procent. Regelår 2025/2026 är verifierade. Årsjournalen är D7830/K1220 utan moms eller betalning. Historik läses fullständigt; nollsaldo ger inget nytt förslag. Den äldre integer-RPC:n tillåter bara replay av redan bokad körning.
 
-KAN-158 förbereder årsregel 2027 (prisbasbelopp 59 600 / halvt 29 800 kr) som en ny, enbart additiv regelmigration. Befintliga RPC:er och beräkningar använder årsnyckeln oförändrat. Panelen visar en särskild begriplig orsak när valt års regel saknas och behåller stoppet. Lokala köp-/avskrivnings-/rapportprov är verifierade; migrationen är inte installerad i drift. [Regelunderlag, prov och leveransgräns](docs/reviews/KAN-158/README.md).
+KAN-158:s årsregel 2027 (prisbasbelopp 59 600 / halvt 29 800 kr) är installerad i Staging och Production med en additiv regelmigration. Befintliga RPC:er och beräkningar använder årsnyckeln oförändrat. Panelen visar en särskild begriplig orsak när valt års regel saknas och behåller stoppet. Lokala och riktade ekonomiska Staging-prov är godkända; Production har skrivfria röktester PASS och produktägarens praktiska visuella acceptans är godkänd. KAN-158 är slutgodkänt och avslutat inom verifierad omfattning. [Regelunderlag](docs/reviews/KAN-158/README.md), [aktuell leverans och verifieringsgräns](docs/reviews/KAN-158/PRODUCTION.md).
 
 KAN-75:s årslåsgräns behålls, med gemensam inventarielåsning och en INSERT-vakt för relevanta journalrader. Aktivering/omklassning/bakdatering får inte ändra ett redan fastställt årsunderlag. Säkra direktavdrag och korttidsinventarier tillåts fortsatt. Momsrapport/dashboard inkluderar faktisk 2641 från komplett validerat fixed_asset-verifikat; momsfri årsavskrivning är tillåten även efter momsavslut/deklaration.
 

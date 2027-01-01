@@ -1,0 +1,114 @@
+[
+  {
+    "path": "src/components/Momsrapport.tsx",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/components/OverviewCards.tsx",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/components/VatActionReviewDialog.tsx",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/accountingService.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/calculations.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/dashboardVat.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/sieVatHistory.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/vatJournalPlan.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/vatReportAggregation.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/vatReportPresentation.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/vatReportService.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/vatRuntimeBooking.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/vatTreatmentDecision.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/withdrawalAssessment.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/vatOre.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  },
+  {
+    "path": "src/lib/vatDeclarationAmounts.ts",
+    "errors": 0,
+    "warnings": 0,
+    "baselineMessages": 0,
+    "newMessages": []
+  }
+]

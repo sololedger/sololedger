@@ -32,6 +32,7 @@ import { HISTORICAL_SIE_VAT_REVIEW_MESSAGE } from '@/lib/sieVatHistory'
 import {
   buildVatReportPresentation,
   vatReportBlockedMessage,
+  vatReportNeedsReview,
   type VatReportPresentation,
 } from '@/lib/vatReportPresentation'
 import {
@@ -111,7 +112,7 @@ interface VatPeriodYearRow {
 }
 
 function fmt(n: number) {
-  return Math.abs(n).toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  return n.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
 function fmtDate(date: string) {
@@ -325,10 +326,7 @@ export default function Momsrapport({
         todayIso,
       })
     : false
-  const reportNeedsReview = vatReport?.historicalReviewRequired === true ||
-    vatReport?.closingReconciliationRequired === true ||
-    (hasCurrentReport && selectedPeriod?.closing_amount != null &&
-      Math.abs((vatReport?.netVat ?? 0) - Number(selectedPeriod.closing_amount)) >= 0.005)
+  const reportNeedsReview = vatReportNeedsReview(vatReport, hasCurrentReport, selectedPeriod?.closing_amount)
   const canCloseSelectedPeriod = !vatReview.blocked && lifecycleCanCloseSelectedPeriod && hasCurrentReport && !reportNeedsReview
   const canDeclareSelectedPeriod =
     lifecycleCanDeclareSelectedPeriod &&
@@ -607,6 +605,7 @@ export default function Momsrapport({
     remainingAmount: settlementReadModel.remainingAmount,
   })
   const canSubmitSettlement = !vatReview.blocked &&
+    hasCurrentReport && !reportNeedsReview &&
     settlementReadModel.actionable &&
     settlementReadModel.state !== 'fully_settled' &&
     hasCurrentSettlementEvents &&
@@ -1054,7 +1053,7 @@ export default function Momsrapport({
 
   const declareBlockedReason = closing ? 'Perioden stängs. Vänta tills stängningen är klar.' : declaring ? 'Inlämningen bekräftas. Vänta tills bekräftelsen är klar.' : periodsLoading ? 'Momsperioderna läses in. Vänta tills kontrollen är klar.' : loading ? 'Momsrapporten beräknas. Vänta tills rapporten är klar.' : hasCurrentReportError ? 'Rapporten kunde inte verifieras. Beräkna igen och åtgärda rapportfelet före nästa steg.' : !hasCurrentReport ? 'Aktuell rapport saknas. Klicka på Beräkna för den valda perioden.' : reportNeedsReview ? (vatReport?.historicalReviewRequired ? 'Historiskt momsunderlag behöver granskas. Följ varningen i momsrapporten innan du går vidare.' : 'Rapporten och momsavslutet behöver stämmas av. Följ varningen i momsrapporten innan du går vidare.') : !declarationDateField.valid ? 'Ange ett giltigt inlämningsdatum i det synliga datumfältet.' : declarationSubmittedOnValidation || 'Kontrollera att perioden är stängd och att inlämningsdatumet är giltigt.'
 
-  const settlementBlockedReason = settlementSubmitting ? 'Momshändelsen registreras. Vänta på resultatet innan du försöker igen.' : settlementLoadError ? 'Avräkningshistoriken kunde inte läsas. Läs om perioden innan du registrerar en ny händelse.' : settlementLoading || !hasCurrentSettlementEvents ? 'Avräkningshistoriken kontrolleras. Vänta tills kontrollen är klar.' : settlementReadModel.state === 'fully_settled' ? 'Hela momsbeloppet är avräknat. Ingen ytterligare momshändelse behövs.' : !settlementDateField.valid ? 'Ange ett giltigt datum för momshändelsen i det synliga datumfältet.' : settlementValidation.message || 'Kontrollera periodens deklarationsstatus innan du registrerar en momshändelse.'
+  const settlementBlockedReason = reportNeedsReview ? 'Momsavslutet behöver granskas före avräkning. Följ varningen i momsrapporten; historiska belopp avrundas inte automatiskt i efterhand.' : !hasCurrentReport ? 'Beräkna momsrapporten före avräkning.' : settlementSubmitting ? 'Momshändelsen registreras. Vänta på resultatet innan du försöker igen.' : settlementLoadError ? 'Avräkningshistoriken kunde inte läsas. Läs om perioden innan du registrerar en ny händelse.' : settlementLoading || !hasCurrentSettlementEvents ? 'Avräkningshistoriken kontrolleras. Vänta tills kontrollen är klar.' : settlementReadModel.state === 'fully_settled' ? 'Hela momsbeloppet är avräknat. Ingen ytterligare momshändelse behövs.' : !settlementDateField.valid ? 'Ange ett giltigt datum för momshändelsen i det synliga datumfältet.' : settlementValidation.message || 'Kontrollera periodens deklarationsstatus innan du registrerar en momshändelse.'
 
   const movementBlockedReason = movementSubmitting ? 'Överföringen registreras. Vänta på resultatet innan du försöker igen.' : movementLoadError ? 'Överföringshistoriken kunde inte läsas. Läs om perioden innan du registrerar en ny överföring.' : movementLoading || !hasCurrentTaxAccountMovements ? 'Överföringshistoriken kontrolleras. Vänta tills kontrollen är klar.' : taxAccountMovementReadModel.state === 'fully_moved' ? 'Hela momsbeloppets pengaflytt är registrerad. Ingen ytterligare överföring behövs här.' : !selectedMovementPaymentRoleReady ? (selectedMovementPaymentRoleGuidance + ' Kontrollera betalningskontot under Profil eller välj Uppdatera när inläsningen är klar.') : !movementDateField.valid ? 'Ange ett giltigt överföringsdatum i det synliga datumfältet.' : movementValidation.message || 'Välj hur pengarna har flyttats och kontrollera uppgifterna.'
 
@@ -1126,7 +1125,7 @@ export default function Momsrapport({
               {reportNeedsReview
                 ? (currentVatReport.historicalReviewRequired
                     ? HISTORICAL_SIE_VAT_REVIEW_MESSAGE
-                    : 'Journalavstämningen skiljer sig från det lagrade momsavslutet. Historiska momsperioder kräver separat hantering.')
+                    : 'Journalavstämningen skiljer sig från det lagrade momsavslutet eller deklarationens hela kronor. Äldre avslut kan sakna dokumenterad öresavrundning. Perioden behöver granskas separat.')
                 : 'Beloppen nedan visar aktuell journalavstämning, inte en sparad kopia av en inlämnad momsdeklaration.'}
               {selectedPeriod.closing_amount != null && (<p className="mt-2">Lagrat momsavslut: {fmt(Number(selectedPeriod.closing_amount))} kr. Avslutet och tidigare deklarationsuppgifter ändras inte av denna avstämning.</p>)}
             </div>)}
@@ -1219,7 +1218,7 @@ export default function Momsrapport({
                 <p className="text-2xl font-black text-emerald-600 tabular-nums whitespace-nowrap">
                   {fmt(currentVatReport.deductibleInputVat)} kr
                 </p>
-                <p className="text-[9px] font-bold text-gray-300 uppercase mt-0.5">Avdrag</p>
+                <p className="text-[9px] font-bold text-gray-300 uppercase mt-0.5">{currentVatReport.deductibleInputVat < 0 ? 'Minskat avdrag' : 'Avdrag'}</p>
               </div>
             </div>
           </div>
@@ -1227,7 +1226,7 @@ export default function Momsrapport({
           <div className="flex items-center gap-3 px-2">
             <div className="flex-1 border-t border-dashed border-gray-200"/>
             <p className="text-[9px] font-black uppercase text-gray-300 tracking-widest whitespace-nowrap">
-              {fmt(currentVatReport.totalOutputVat)} - {fmt(currentVatReport.deductibleInputVat)}
+              {fmt(currentVatReport.totalOutputVat)} − ({fmt(currentVatReport.deductibleInputVat)}) = {fmt(currentVatReport.netVat)}
             </p>
             <div className="flex-1 border-t border-dashed border-gray-200"/>
           </div>
@@ -1238,15 +1237,13 @@ export default function Momsrapport({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className={`text-[9px] font-black uppercase tracking-widest mb-0.5 ${skaBetalas ? 'text-red-400' : 'text-emerald-500'}`}>
-                  Ruta 49 (netto)
+                  Journalens momsnetto före öresavrundning
                 </p>
                 <p className={`text-xs font-black uppercase ${skaBetalas ? 'text-red-700' : 'text-emerald-700'}`}>
                   {currentVatReport.netRows[0].label}
                 </p>
                 <p className={`text-[9px] font-medium mt-1 ${skaBetalas ? 'text-red-400' : 'text-emerald-500'}`}>
-                  {skaBetalas
-            ? 'Ska betalas till Skatteverket'
-            : currentVatReport.netVat < 0 ? 'Återbetalas från Skatteverket' : 'Inget att betala eller få tillbaka'}
+                  Exakt journalbelopp. Hela kronor till momsdeklarationen visas nedan.
                 </p>
               </div>
               <div className="text-right">
@@ -1260,6 +1257,13 @@ export default function Momsrapport({
             </div>
           </div>
 
+          <section aria-label="Deklarationsunderlag i hela kronor" className="rounded-2xl border border-gray-200 bg-white p-5">
+            <h3 className="text-sm font-bold text-gray-700">Till momsdeklarationen – hela kronor</h3>
+            <p className="mt-2 text-xs text-gray-500">Ören faller bort i varje ruta. Ruta 49 räknas därefter av rutorna i hela kronor. Ovan visas journalens exakta belopp. Vid nytt momsavslut bokförs skillnaden spårbart som öresavrundning.</p>
+            <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+              {Object.entries(currentVatReport.declarationFields).sort(([left], [right]) => Number(left) - Number(right)).filter(([field, amount]) => amount !== 0 || ['05', '48', '49'].includes(field)).map(([field, amount]) => <div key={field} className="flex justify-between gap-2"><dt>Ruta {field}</dt><dd className="font-bold tabular-nums">{amount.toLocaleString('sv-SE')} kr</dd></div>)}
+            </dl>
+          </section>
           <p className="text-[9px] text-gray-300 font-bold text-center px-4 pb-2">
             Beloppen är beräknade ur bokförda verifikationer, exklusive interna momsombokningar. Kontrollera alltid mot Skatteverkets e-tjänst innan inlämning.
           </p>

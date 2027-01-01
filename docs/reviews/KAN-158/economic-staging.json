@@ -1,0 +1,4860 @@
+{
+  "status": "PASS",
+  "ref": "fzxqiqenqjzhlyxxpvhg",
+  "run": "kan158-20270101-32f3b3f2",
+  "revision": "7c1314b48891df124d501731fb4914682ea30522",
+  "deployment": "dpl_E8qrEas58awwopgiSTmEX1RDRTou",
+  "results": [
+    {
+      "label": "full-under",
+      "owner": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+      "oracle": {
+        "gross": 37249.99,
+        "net": 29799.99,
+        "cost": 29799.99,
+        "vat": 7450,
+        "capital": false,
+        "annual": 0
+      },
+      "purchase": {
+        "status": "expensed",
+        "ver_nr": 1,
+        "success": true,
+        "asset_id": "c36d069d-09ac-41dd-a975-e7dab25fb6cf",
+        "vat_rate": 25,
+        "rule_year": 2027,
+        "attempt_key": "f70931fd-2c06-4bed-a003-7ffd2c6a6396",
+        "attempt_kind": "asset",
+        "attempt_user": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+        "gross_amount": 37249.99,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "decision_type": "immediate_expense_small_value",
+        "transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473",
+        "attempt_request": {
+          "date": "2027-01-01",
+          "vat_rate": 25,
+          "description": "kan158-20270101-32f3b3f2 full-under",
+          "gross_amount": 37249.99,
+          "review_version": 1,
+          "expected_review": {
+            "group": {
+              "id": null,
+              "name": null,
+              "prior_assets": [],
+              "planned_basis": null,
+              "prior_asset_ids": [],
+              "threshold_basis": 29799.99,
+              "connection_assessment": "standalone",
+              "half_price_base_amount": 29800
+            },
+            "input": {
+              "date": "2027-01-01",
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-under",
+              "gross_amount": 37249.99,
+              "supplier_country": "SE",
+              "useful_life_answer": null,
+              "payment_account_role": "business_payment_account",
+              "connection_assessment": "standalone",
+              "booking_contract_version": "kan62-rule-contract-v1",
+              "expected_prior_asset_ids": [],
+              "vat_deduction_entitlement": "full",
+              "expected_threshold_basis_amount": 29799.99,
+              "expected_reclassification_amount": 0
+            },
+            "amounts": {
+              "gross": 37249.99,
+              "expensed": 29799.99,
+              "capitalized": 0,
+              "supplier_vat": 7450,
+              "taxable_base": 29799.99,
+              "result_change": -29799.99,
+              "deductible_vat": 7450,
+              "reclassification": 0,
+              "asset_value_change": 0,
+              "non_deductible_vat": 0
+            },
+            "context": {
+              "group": null,
+              "profile": {
+                "org_nr": null,
+                "vat_number": null,
+                "vat_status": "registered",
+                "vat_period_type": "year",
+                "vat_management_from": "2027-01-01",
+                "domestic_sales_vat_treatment": "taxable",
+                "default_deduction_entitlement": "full"
+              },
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "tax_rule": {
+                "rules": {
+                  "k1_fixed_assets": {
+                    "small_value_comparison": "lt",
+                    "small_value_threshold_basis": "half_price_base_amount",
+                    "ordinary_declining_balance_percent": 30,
+                    "collective_full_writeoff_comparison": "lte",
+                    "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                  }
+                },
+                "taxYear": 2027,
+                "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+                "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800
+              },
+              "vat_periods": [],
+              "payment_role": {
+                "role": "business_payment_account",
+                "account_number": "1930"
+              },
+              "prior_assets": [],
+              "last_closed_year": null,
+              "payment_accounts": [],
+              "depreciation_runs": []
+            },
+            "version": 1,
+            "contract": "fixed-asset-review-v1",
+            "journals": [
+              {
+                "date": "2027-01-01",
+                "kind": "acquisition",
+                "rows": [
+                  {
+                    "date": "2027-01-01",
+                    "debit": 29799.99,
+                    "credit": 0,
+                    "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+                    "description": "kan158-20270101-32f3b3f2 full-under",
+                    "account_number": "5410"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 7450,
+                    "credit": 0,
+                    "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+                    "description": "Ingående moms på kan158-20270101-32f3b3f2 full-under",
+                    "account_number": "2641"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 0,
+                    "credit": 37249.99,
+                    "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+                    "description": "kan158-20270101-32f3b3f2 full-under",
+                    "account_number": "1930"
+                  }
+                ],
+                "total_debit": 37249.99,
+                "total_credit": 37249.99
+              }
+            ],
+            "normalized": {
+              "date": "2027-01-01",
+              "status": "expensed",
+              "file_url": null,
+              "description": "kan158-20270101-32f3b3f2 full-under",
+              "decision_type": "immediate_expense_small_value",
+              "useful_life_answer": null,
+              "payment_account_role": "business_payment_account",
+              "payment_account_number": "1930"
+            }
+          },
+          "idempotency_key": "f70931fd-2c06-4bed-a003-7ffd2c6a6396",
+          "supplier_country": "SE",
+          "useful_life_answer": null,
+          "payment_account_role": "business_payment_account",
+          "connection_assessment": "standalone",
+          "booking_contract_version": "kan62-rule-contract-v1",
+          "expected_prior_asset_ids": [],
+          "vat_deduction_entitlement": "full",
+          "expected_threshold_basis_amount": 29799.99,
+          "expected_reclassification_amount": 0
+        },
+        "expensed_amount": 29799.99,
+        "review_contract": "fixed-asset-review-v1",
+        "idempotent_replay": false,
+        "capitalized_amount": 0,
+        "supplier_vat_amount": 7450,
+        "taxable_base_amount": 29799.99,
+        "acquisition_group_id": null,
+        "deductible_vat_amount": 7450,
+        "half_price_base_amount": 29800,
+        "threshold_basis_amount": 29799.99,
+        "reclassification_amount": 0,
+        "non_deductible_vat_amount": 0,
+        "reclassification_transaction_id": null
+      },
+      "annual": null,
+      "before": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "11a829e0-9a48-4dd1-81ec-4c07edd32a59",
+              "date": "2027-01-01",
+              "debit": 29799.99,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "description": "kan158-20270101-32f3b3f2 full-under",
+              "account_number": "5410",
+              "transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+            },
+            {
+              "id": "57509eb6-5016-491f-90fa-45b3e98e1a77",
+              "date": "2027-01-01",
+              "debit": 7450,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "description": "Ingående moms på kan158-20270101-32f3b3f2 full-under",
+              "account_number": "2641",
+              "transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+            },
+            {
+              "id": "6a76e370-c839-491f-a04a-03ed31d32908",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37249.99,
+              "ver_nr": 1,
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "description": "kan158-20270101-32f3b3f2 full-under",
+              "account_number": "1930",
+              "transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37249.99,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-under",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 29799.99,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 0,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1930",
+              "balance": -37249.99,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "2641",
+              "balance": 7450,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B8/B14",
+              "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+            },
+            {
+              "accountNumber": "5410",
+              "balance": 29799.99,
+              "period": "annual",
+              "status": "mapped",
+              "handling": "R6",
+              "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": -29799.99,
+          "ejAvdragsgillt": 0,
+          "R11": -29799.99,
+          "R12": -29799.99,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": -29799.99,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 0,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 7450,
+          "B9": 0,
+          "B10_total": -29799.99,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37249.99,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37249.99,
+              "amount": 37249.99
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1930": -37249.99,
+              "2641": 7450,
+              "5410": 29799.99
+            },
+            "cumulative": {
+              "1930": -37249.99,
+              "2641": 7450,
+              "5410": 29799.99
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 7450,
+          "49": -7450,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37249.99,
+          "intakter": 0,
+          "kostnader": 29799.99,
+          "bokfortResultat": -29799.99,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": -29799.99,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 7450,
+          "momsNetto": -7450,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37249.99
+        },
+        "asset": [
+          {
+            "id": "c36d069d-09ac-41dd-a975-e7dab25fb6cf",
+            "name": "kan158-20270101-32f3b3f2 full-under",
+            "status": "expensed",
+            "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:09.59608+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "immediate_expense_small_value",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37249.99,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": null,
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29799.99,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 7450,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29799.99,
+                "acquisitionBasisAmount": 29799.99,
+                "nonDeductibleVatAmount": 0,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "full"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37249.99,
+                "creditTotal": 37249.99,
+                "transactionId": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+              },
+              "decision": {
+                "type": "immediate_expense_small_value",
+                "expensedAmount": 29799.99,
+                "capitalizedAmount": 0
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 29799.99,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 0,
+            "useful_life_answer": null,
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29799.99,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 7450,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29799.99,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 0,
+            "vat_deduction_entitlement": "full",
+            "acquisition_transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+          }
+        ]
+      },
+      "after": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "11a829e0-9a48-4dd1-81ec-4c07edd32a59",
+              "date": "2027-01-01",
+              "debit": 29799.99,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "description": "kan158-20270101-32f3b3f2 full-under",
+              "account_number": "5410",
+              "transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+            },
+            {
+              "id": "57509eb6-5016-491f-90fa-45b3e98e1a77",
+              "date": "2027-01-01",
+              "debit": 7450,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "description": "Ingående moms på kan158-20270101-32f3b3f2 full-under",
+              "account_number": "2641",
+              "transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+            },
+            {
+              "id": "6a76e370-c839-491f-a04a-03ed31d32908",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37249.99,
+              "ver_nr": 1,
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "description": "kan158-20270101-32f3b3f2 full-under",
+              "account_number": "1930",
+              "transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37249.99,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-under",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 29799.99,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 0,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1930",
+              "balance": -37249.99,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "2641",
+              "balance": 7450,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B8/B14",
+              "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+            },
+            {
+              "accountNumber": "5410",
+              "balance": 29799.99,
+              "period": "annual",
+              "status": "mapped",
+              "handling": "R6",
+              "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": -29799.99,
+          "ejAvdragsgillt": 0,
+          "R11": -29799.99,
+          "R12": -29799.99,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": -29799.99,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 0,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 7450,
+          "B9": 0,
+          "B10_total": -29799.99,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37249.99,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37249.99,
+              "amount": 37249.99
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1930": -37249.99,
+              "2641": 7450,
+              "5410": 29799.99
+            },
+            "cumulative": {
+              "1930": -37249.99,
+              "2641": 7450,
+              "5410": 29799.99
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 7450,
+          "49": -7450,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37249.99,
+          "intakter": 0,
+          "kostnader": 29799.99,
+          "bokfortResultat": -29799.99,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": -29799.99,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 7450,
+          "momsNetto": -7450,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37249.99
+        },
+        "asset": [
+          {
+            "id": "c36d069d-09ac-41dd-a975-e7dab25fb6cf",
+            "name": "kan158-20270101-32f3b3f2 full-under",
+            "status": "expensed",
+            "user_id": "57a256f9-8df5-42c0-b394-d0fee5496ea8",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:09.59608+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "immediate_expense_small_value",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37249.99,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": null,
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29799.99,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 7450,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29799.99,
+                "acquisitionBasisAmount": 29799.99,
+                "nonDeductibleVatAmount": 0,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "full"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37249.99,
+                "creditTotal": 37249.99,
+                "transactionId": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+              },
+              "decision": {
+                "type": "immediate_expense_small_value",
+                "expensedAmount": 29799.99,
+                "capitalizedAmount": 0
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 29799.99,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 0,
+            "useful_life_answer": null,
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29799.99,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 7450,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29799.99,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 0,
+            "vat_deduction_entitlement": "full",
+            "acquisition_transaction_id": "4d7a1777-f21a-4d4f-8e91-5abfe8758473"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "full-at",
+      "owner": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+      "oracle": {
+        "gross": 37250,
+        "net": 29800,
+        "cost": 29800,
+        "vat": 7450,
+        "capital": true,
+        "annual": 29800
+      },
+      "purchase": {
+        "status": "active",
+        "ver_nr": 1,
+        "success": true,
+        "asset_id": "e59112d9-3bbe-49ef-9ee5-d6c007378554",
+        "vat_rate": 25,
+        "rule_year": 2027,
+        "attempt_key": "e4745099-08f9-4480-a0ee-5cd1b8c622c1",
+        "attempt_kind": "asset",
+        "attempt_user": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+        "gross_amount": 37250,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "decision_type": "capitalized",
+        "transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5",
+        "attempt_request": {
+          "date": "2027-01-01",
+          "vat_rate": 25,
+          "description": "kan158-20270101-32f3b3f2 full-at",
+          "gross_amount": 37250,
+          "review_version": 1,
+          "expected_review": {
+            "group": {
+              "id": null,
+              "name": null,
+              "prior_assets": [],
+              "planned_basis": null,
+              "prior_asset_ids": [],
+              "threshold_basis": 29800,
+              "connection_assessment": "standalone",
+              "half_price_base_amount": 29800
+            },
+            "input": {
+              "date": "2027-01-01",
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-at",
+              "gross_amount": 37250,
+              "supplier_country": "SE",
+              "useful_life_answer": "more_than_three_years_or_unknown",
+              "payment_account_role": "business_payment_account",
+              "connection_assessment": "standalone",
+              "booking_contract_version": "kan62-rule-contract-v1",
+              "expected_prior_asset_ids": [],
+              "vat_deduction_entitlement": "full",
+              "expected_threshold_basis_amount": 29800,
+              "expected_reclassification_amount": 0
+            },
+            "amounts": {
+              "gross": 37250,
+              "expensed": 0,
+              "capitalized": 29800,
+              "supplier_vat": 7450,
+              "taxable_base": 29800,
+              "result_change": 0,
+              "deductible_vat": 7450,
+              "reclassification": 0,
+              "asset_value_change": 29800,
+              "non_deductible_vat": 0
+            },
+            "context": {
+              "group": null,
+              "profile": {
+                "org_nr": null,
+                "vat_number": null,
+                "vat_status": "registered",
+                "vat_period_type": "year",
+                "vat_management_from": "2027-01-01",
+                "domestic_sales_vat_treatment": "taxable",
+                "default_deduction_entitlement": "full"
+              },
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "tax_rule": {
+                "rules": {
+                  "k1_fixed_assets": {
+                    "small_value_comparison": "lt",
+                    "small_value_threshold_basis": "half_price_base_amount",
+                    "ordinary_declining_balance_percent": 30,
+                    "collective_full_writeoff_comparison": "lte",
+                    "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                  }
+                },
+                "taxYear": 2027,
+                "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+                "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800
+              },
+              "vat_periods": [],
+              "payment_role": {
+                "role": "business_payment_account",
+                "account_number": "1930"
+              },
+              "prior_assets": [],
+              "last_closed_year": null,
+              "payment_accounts": [],
+              "depreciation_runs": []
+            },
+            "version": 1,
+            "contract": "fixed-asset-review-v1",
+            "journals": [
+              {
+                "date": "2027-01-01",
+                "kind": "acquisition",
+                "rows": [
+                  {
+                    "date": "2027-01-01",
+                    "debit": 29800,
+                    "credit": 0,
+                    "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+                    "description": "kan158-20270101-32f3b3f2 full-at",
+                    "account_number": "1220"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 7450,
+                    "credit": 0,
+                    "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+                    "description": "Ingående moms på kan158-20270101-32f3b3f2 full-at",
+                    "account_number": "2641"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 0,
+                    "credit": 37250,
+                    "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+                    "description": "kan158-20270101-32f3b3f2 full-at",
+                    "account_number": "1930"
+                  }
+                ],
+                "total_debit": 37250,
+                "total_credit": 37250
+              }
+            ],
+            "normalized": {
+              "date": "2027-01-01",
+              "status": "active",
+              "file_url": null,
+              "description": "kan158-20270101-32f3b3f2 full-at",
+              "decision_type": "capitalized",
+              "useful_life_answer": "more_than_three_years_or_unknown",
+              "payment_account_role": "business_payment_account",
+              "payment_account_number": "1930"
+            }
+          },
+          "idempotency_key": "e4745099-08f9-4480-a0ee-5cd1b8c622c1",
+          "supplier_country": "SE",
+          "useful_life_answer": "more_than_three_years_or_unknown",
+          "payment_account_role": "business_payment_account",
+          "connection_assessment": "standalone",
+          "booking_contract_version": "kan62-rule-contract-v1",
+          "expected_prior_asset_ids": [],
+          "vat_deduction_entitlement": "full",
+          "expected_threshold_basis_amount": 29800,
+          "expected_reclassification_amount": 0
+        },
+        "expensed_amount": 0,
+        "review_contract": "fixed-asset-review-v1",
+        "idempotent_replay": false,
+        "capitalized_amount": 29800,
+        "supplier_vat_amount": 7450,
+        "taxable_base_amount": 29800,
+        "acquisition_group_id": null,
+        "deductible_vat_amount": 7450,
+        "half_price_base_amount": 29800,
+        "threshold_basis_amount": 29800,
+        "reclassification_amount": 0,
+        "non_deductible_vat_amount": 0,
+        "reclassification_transaction_id": null
+      },
+      "annual": {
+        "date": "2027-12-31",
+        "found": true,
+        "method": "k1_half_pbb_full_writeoff",
+        "ver_nr": 2,
+        "journal": [
+          {
+            "date": "2027-12-31",
+            "debit": 29800,
+            "credit": 0,
+            "description": "Årets avskrivning inventarier 2027",
+            "account_number": "7830"
+          },
+          {
+            "date": "2027-12-31",
+            "debit": 0,
+            "credit": 29800,
+            "description": "Årets avskrivning inventarier 2027",
+            "account_number": "1220"
+          }
+        ],
+        "matched": true,
+        "request": {
+          "year_end": "2027-12-31",
+          "year_start": "2027-01-01",
+          "fiscal_year": 2027,
+          "review_version": 1,
+          "expected_amount": 29800,
+          "expected_review": {
+            "date": "2027-12-31",
+            "rules": {
+              "rules": {
+                "k1_fixed_assets": {
+                  "small_value_comparison": "lt",
+                  "small_value_threshold_basis": "half_price_base_amount",
+                  "ordinary_declining_balance_percent": 30,
+                  "collective_full_writeoff_comparison": "lte",
+                  "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                }
+              },
+              "taxYear": 2027,
+              "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+              "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+              "priceBaseAmount": 59600,
+              "sourceVerifiedOn": "2027-01-01",
+              "halfPriceBaseAmount": 29800
+            },
+            "assets": [
+              {
+                "id": "e59112d9-3bbe-49ef-9ee5-d6c007378554",
+                "status": "active",
+                "description": "kan158-20270101-32f3b3f2 full-at",
+                "acquisition_date": "2027-01-01",
+                "capitalized_amount": 29800
+              }
+            ],
+            "method": "k1_half_pbb_full_writeoff",
+            "journal": {
+              "date": "2027-12-31",
+              "rows": [
+                {
+                  "date": "2027-12-31",
+                  "debit": 29800,
+                  "credit": 0,
+                  "description": "Årets avskrivning inventarier 2027",
+                  "account_name": "Avskrivningar på maskiner och inventarier",
+                  "account_number": "7830"
+                },
+                {
+                  "date": "2027-12-31",
+                  "debit": 0,
+                  "credit": 29800,
+                  "description": "Årets avskrivning inventarier 2027",
+                  "account_name": "Inventarier",
+                  "account_number": "1220"
+                }
+              ],
+              "debit": 29800,
+              "credit": 29800,
+              "description": "Årets avskrivning inventarier 2027"
+            },
+            "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+            "version": 1,
+            "contract": "annual-depreciation-review-v1",
+            "signature": "806a1858ec5b041630049365323c639d",
+            "fiscal_year": 2027,
+            "basis_amount": 29800,
+            "acquisition_total": 29800,
+            "prior_depreciation": 0,
+            "closed_through_year": null,
+            "depreciation_amount": 29800,
+            "remaining_book_value": 0
+          },
+          "expected_signature": "806a1858ec5b041630049365323c639d",
+          "all_purchases_complete": true,
+          "normal_calendar_year_confirmed": true
+        },
+        "success": true,
+        "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+        "rule_year": 2027,
+        "fiscal_year": 2027,
+        "basis_amount": 29800,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "transaction_id": "c59600ae-41c1-465d-a9e7-c3c07eab4767",
+        "receipt_contract": "annual-depreciation-receipt-v1",
+        "idempotent_replay": false,
+        "depreciation_amount": 29800,
+        "depreciation_run_id": "4f05dd2b-0bc7-4c2c-a228-de0eff622859",
+        "full_writeoff_applied": true,
+        "half_price_base_amount": 29800
+      },
+      "before": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "5d386682-79f9-4dcc-bf96-ebbd1696003b",
+              "date": "2027-01-01",
+              "debit": 29800,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "description": "kan158-20270101-32f3b3f2 full-at",
+              "account_number": "1220",
+              "transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5"
+            },
+            {
+              "id": "5e86348b-77c4-4f5f-9601-8cb6a8cac2ed",
+              "date": "2027-01-01",
+              "debit": 7450,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "description": "Ingående moms på kan158-20270101-32f3b3f2 full-at",
+              "account_number": "2641",
+              "transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5"
+            },
+            {
+              "id": "8aa5a114-0061-41d7-b6cb-ba6c5bff0f12",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37250,
+              "ver_nr": 1,
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "description": "kan158-20270101-32f3b3f2 full-at",
+              "account_number": "1930",
+              "transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "d0e47510-c150-45a7-a34e-1141382161d5",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37250,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-at",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 0,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1220",
+              "balance": 29800,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B4",
+              "reason": "Ingår enligt befintlig kontokoppling."
+            },
+            {
+              "accountNumber": "1930",
+              "balance": -37250,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "2641",
+              "balance": 7450,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B8/B14",
+              "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": 0,
+          "ejAvdragsgillt": 0,
+          "R11": 0,
+          "R12": 0,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": 0,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 29800,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 7450,
+          "B9": 0,
+          "B10_total": 0,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37250,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250,
+              "amount": 37250
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1220": 29800,
+              "1930": -37250,
+              "2641": 7450
+            },
+            "cumulative": {
+              "1220": 29800,
+              "1930": -37250,
+              "2641": 7450
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 7450,
+          "49": -7450,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37250,
+          "intakter": 0,
+          "kostnader": 0,
+          "bokfortResultat": 0,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": 0,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 7450,
+          "momsNetto": -7450,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37250
+        },
+        "asset": [
+          {
+            "id": "e59112d9-3bbe-49ef-9ee5-d6c007378554",
+            "name": "kan158-20270101-32f3b3f2 full-at",
+            "status": "active",
+            "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:13.185688+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "capitalized",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37250,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": "more_than_three_years_or_unknown",
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29800,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 7450,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29800,
+                "acquisitionBasisAmount": 29800,
+                "nonDeductibleVatAmount": 0,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "full"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37250,
+                "creditTotal": 37250,
+                "transactionId": "d0e47510-c150-45a7-a34e-1141382161d5"
+              },
+              "decision": {
+                "type": "capitalized",
+                "expensedAmount": 0,
+                "capitalizedAmount": 29800
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 0,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 29800,
+            "useful_life_answer": "more_than_three_years_or_unknown",
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29800,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 7450,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29800,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 0,
+            "vat_deduction_entitlement": "full",
+            "acquisition_transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5"
+          }
+        ]
+      },
+      "after": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "5d386682-79f9-4dcc-bf96-ebbd1696003b",
+              "date": "2027-01-01",
+              "debit": 29800,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "description": "kan158-20270101-32f3b3f2 full-at",
+              "account_number": "1220",
+              "transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5"
+            },
+            {
+              "id": "5e86348b-77c4-4f5f-9601-8cb6a8cac2ed",
+              "date": "2027-01-01",
+              "debit": 7450,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "description": "Ingående moms på kan158-20270101-32f3b3f2 full-at",
+              "account_number": "2641",
+              "transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5"
+            },
+            {
+              "id": "8aa5a114-0061-41d7-b6cb-ba6c5bff0f12",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37250,
+              "ver_nr": 1,
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "description": "kan158-20270101-32f3b3f2 full-at",
+              "account_number": "1930",
+              "transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5"
+            },
+            {
+              "id": "739e7474-1ea9-40e3-8cc5-c8485f9bcfbb",
+              "date": "2027-12-31",
+              "debit": 29800,
+              "credit": 0,
+              "ver_nr": 2,
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "description": "Årets avskrivning inventarier 2027",
+              "account_number": "7830",
+              "transaction_id": "c59600ae-41c1-465d-a9e7-c3c07eab4767"
+            },
+            {
+              "id": "1a87615e-9fbf-461f-ae87-ce920dc1b968",
+              "date": "2027-12-31",
+              "debit": 0,
+              "credit": 29800,
+              "ver_nr": 2,
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "description": "Årets avskrivning inventarier 2027",
+              "account_number": "1220",
+              "transaction_id": "c59600ae-41c1-465d-a9e7-c3c07eab4767"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "d0e47510-c150-45a7-a34e-1141382161d5",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37250,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-at",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            },
+            {
+              "id": "c59600ae-41c1-465d-a9e7-c3c07eab4767",
+              "date": "2027-12-31",
+              "type": null,
+              "amount": 29800,
+              "booked": true,
+              "source": "fixed_asset_depreciation",
+              "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+              "file_url": null,
+              "vat_rate": 0,
+              "description": "Årets avskrivning inventarier 2027",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 29800,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "2641",
+              "balance": 7450,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B8/B14",
+              "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+            },
+            {
+              "accountNumber": "7830",
+              "balance": 29800,
+              "period": "annual",
+              "status": "mapped",
+              "handling": "R10",
+              "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": -29800,
+          "ejAvdragsgillt": 0,
+          "R11": -29800,
+          "R12": -29800,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": -29800,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 0,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 7450,
+          "B9": 0,
+          "B10_total": -29800,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37250,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250,
+              "amount": 37250
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1220": 0,
+              "1930": -37250,
+              "2641": 7450,
+              "7830": 29800
+            },
+            "cumulative": {
+              "1220": 0,
+              "1930": -37250,
+              "2641": 7450,
+              "7830": 29800
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 7450,
+          "49": -7450,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37250,
+          "intakter": 0,
+          "kostnader": 29800,
+          "bokfortResultat": -29800,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": -29800,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 7450,
+          "momsNetto": -7450,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37250
+        },
+        "asset": [
+          {
+            "id": "e59112d9-3bbe-49ef-9ee5-d6c007378554",
+            "name": "kan158-20270101-32f3b3f2 full-at",
+            "status": "active",
+            "user_id": "3032ea59-de0c-44c0-9fed-4bb2ef4203bc",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:13.185688+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "capitalized",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37250,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": "more_than_three_years_or_unknown",
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29800,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 7450,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29800,
+                "acquisitionBasisAmount": 29800,
+                "nonDeductibleVatAmount": 0,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "full"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37250,
+                "creditTotal": 37250,
+                "transactionId": "d0e47510-c150-45a7-a34e-1141382161d5"
+              },
+              "decision": {
+                "type": "capitalized",
+                "expensedAmount": 0,
+                "capitalizedAmount": 29800
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 0,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 29800,
+            "useful_life_answer": "more_than_three_years_or_unknown",
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29800,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 7450,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29800,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 0,
+            "vat_deduction_entitlement": "full",
+            "acquisition_transaction_id": "d0e47510-c150-45a7-a34e-1141382161d5"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "full-above",
+      "owner": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+      "oracle": {
+        "gross": 37250.01,
+        "net": 29800.01,
+        "cost": 29800.01,
+        "vat": 7450,
+        "capital": true,
+        "annual": 8940
+      },
+      "purchase": {
+        "status": "active",
+        "ver_nr": 1,
+        "success": true,
+        "asset_id": "c36e1de9-1867-4fe9-93e8-6b07dc62813e",
+        "vat_rate": 25,
+        "rule_year": 2027,
+        "attempt_key": "ffb1e545-2521-4a4b-bbde-6b12b021b79e",
+        "attempt_kind": "asset",
+        "attempt_user": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+        "gross_amount": 37250.01,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "decision_type": "capitalized",
+        "transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061",
+        "attempt_request": {
+          "date": "2027-01-01",
+          "vat_rate": 25,
+          "description": "kan158-20270101-32f3b3f2 full-above",
+          "gross_amount": 37250.01,
+          "review_version": 1,
+          "expected_review": {
+            "group": {
+              "id": null,
+              "name": null,
+              "prior_assets": [],
+              "planned_basis": null,
+              "prior_asset_ids": [],
+              "threshold_basis": 29800.01,
+              "connection_assessment": "standalone",
+              "half_price_base_amount": 29800
+            },
+            "input": {
+              "date": "2027-01-01",
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-above",
+              "gross_amount": 37250.01,
+              "supplier_country": "SE",
+              "useful_life_answer": "more_than_three_years_or_unknown",
+              "payment_account_role": "business_payment_account",
+              "connection_assessment": "standalone",
+              "booking_contract_version": "kan62-rule-contract-v1",
+              "expected_prior_asset_ids": [],
+              "vat_deduction_entitlement": "full",
+              "expected_threshold_basis_amount": 29800.01,
+              "expected_reclassification_amount": 0
+            },
+            "amounts": {
+              "gross": 37250.01,
+              "expensed": 0,
+              "capitalized": 29800.01,
+              "supplier_vat": 7450,
+              "taxable_base": 29800.01,
+              "result_change": 0,
+              "deductible_vat": 7450,
+              "reclassification": 0,
+              "asset_value_change": 29800.01,
+              "non_deductible_vat": 0
+            },
+            "context": {
+              "group": null,
+              "profile": {
+                "org_nr": null,
+                "vat_number": null,
+                "vat_status": "registered",
+                "vat_period_type": "year",
+                "vat_management_from": "2027-01-01",
+                "domestic_sales_vat_treatment": "taxable",
+                "default_deduction_entitlement": "full"
+              },
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "tax_rule": {
+                "rules": {
+                  "k1_fixed_assets": {
+                    "small_value_comparison": "lt",
+                    "small_value_threshold_basis": "half_price_base_amount",
+                    "ordinary_declining_balance_percent": 30,
+                    "collective_full_writeoff_comparison": "lte",
+                    "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                  }
+                },
+                "taxYear": 2027,
+                "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+                "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800
+              },
+              "vat_periods": [],
+              "payment_role": {
+                "role": "business_payment_account",
+                "account_number": "1930"
+              },
+              "prior_assets": [],
+              "last_closed_year": null,
+              "payment_accounts": [],
+              "depreciation_runs": []
+            },
+            "version": 1,
+            "contract": "fixed-asset-review-v1",
+            "journals": [
+              {
+                "date": "2027-01-01",
+                "kind": "acquisition",
+                "rows": [
+                  {
+                    "date": "2027-01-01",
+                    "debit": 29800.01,
+                    "credit": 0,
+                    "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+                    "description": "kan158-20270101-32f3b3f2 full-above",
+                    "account_number": "1220"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 7450,
+                    "credit": 0,
+                    "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+                    "description": "Ingående moms på kan158-20270101-32f3b3f2 full-above",
+                    "account_number": "2641"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 0,
+                    "credit": 37250.01,
+                    "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+                    "description": "kan158-20270101-32f3b3f2 full-above",
+                    "account_number": "1930"
+                  }
+                ],
+                "total_debit": 37250.01,
+                "total_credit": 37250.01
+              }
+            ],
+            "normalized": {
+              "date": "2027-01-01",
+              "status": "active",
+              "file_url": null,
+              "description": "kan158-20270101-32f3b3f2 full-above",
+              "decision_type": "capitalized",
+              "useful_life_answer": "more_than_three_years_or_unknown",
+              "payment_account_role": "business_payment_account",
+              "payment_account_number": "1930"
+            }
+          },
+          "idempotency_key": "ffb1e545-2521-4a4b-bbde-6b12b021b79e",
+          "supplier_country": "SE",
+          "useful_life_answer": "more_than_three_years_or_unknown",
+          "payment_account_role": "business_payment_account",
+          "connection_assessment": "standalone",
+          "booking_contract_version": "kan62-rule-contract-v1",
+          "expected_prior_asset_ids": [],
+          "vat_deduction_entitlement": "full",
+          "expected_threshold_basis_amount": 29800.01,
+          "expected_reclassification_amount": 0
+        },
+        "expensed_amount": 0,
+        "review_contract": "fixed-asset-review-v1",
+        "idempotent_replay": false,
+        "capitalized_amount": 29800.01,
+        "supplier_vat_amount": 7450,
+        "taxable_base_amount": 29800.01,
+        "acquisition_group_id": null,
+        "deductible_vat_amount": 7450,
+        "half_price_base_amount": 29800,
+        "threshold_basis_amount": 29800.01,
+        "reclassification_amount": 0,
+        "non_deductible_vat_amount": 0,
+        "reclassification_transaction_id": null
+      },
+      "annual": {
+        "date": "2027-12-31",
+        "found": true,
+        "method": "k1_main_rule_30_percent",
+        "ver_nr": 2,
+        "journal": [
+          {
+            "date": "2027-12-31",
+            "debit": 8940,
+            "credit": 0,
+            "description": "Årets avskrivning inventarier 2027",
+            "account_number": "7830"
+          },
+          {
+            "date": "2027-12-31",
+            "debit": 0,
+            "credit": 8940,
+            "description": "Årets avskrivning inventarier 2027",
+            "account_number": "1220"
+          }
+        ],
+        "matched": true,
+        "request": {
+          "year_end": "2027-12-31",
+          "year_start": "2027-01-01",
+          "fiscal_year": 2027,
+          "review_version": 1,
+          "expected_amount": 8940,
+          "expected_review": {
+            "date": "2027-12-31",
+            "rules": {
+              "rules": {
+                "k1_fixed_assets": {
+                  "small_value_comparison": "lt",
+                  "small_value_threshold_basis": "half_price_base_amount",
+                  "ordinary_declining_balance_percent": 30,
+                  "collective_full_writeoff_comparison": "lte",
+                  "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                }
+              },
+              "taxYear": 2027,
+              "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+              "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+              "priceBaseAmount": 59600,
+              "sourceVerifiedOn": "2027-01-01",
+              "halfPriceBaseAmount": 29800
+            },
+            "assets": [
+              {
+                "id": "c36e1de9-1867-4fe9-93e8-6b07dc62813e",
+                "status": "active",
+                "description": "kan158-20270101-32f3b3f2 full-above",
+                "acquisition_date": "2027-01-01",
+                "capitalized_amount": 29800.01
+              }
+            ],
+            "method": "k1_main_rule_30_percent",
+            "journal": {
+              "date": "2027-12-31",
+              "rows": [
+                {
+                  "date": "2027-12-31",
+                  "debit": 8940,
+                  "credit": 0,
+                  "description": "Årets avskrivning inventarier 2027",
+                  "account_name": "Avskrivningar på maskiner och inventarier",
+                  "account_number": "7830"
+                },
+                {
+                  "date": "2027-12-31",
+                  "debit": 0,
+                  "credit": 8940,
+                  "description": "Årets avskrivning inventarier 2027",
+                  "account_name": "Inventarier",
+                  "account_number": "1220"
+                }
+              ],
+              "debit": 8940,
+              "credit": 8940,
+              "description": "Årets avskrivning inventarier 2027"
+            },
+            "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+            "version": 1,
+            "contract": "annual-depreciation-review-v1",
+            "signature": "e5e045705387087315bd08f03c9be4c3",
+            "fiscal_year": 2027,
+            "basis_amount": 29800.01,
+            "acquisition_total": 29800.01,
+            "prior_depreciation": 0,
+            "closed_through_year": null,
+            "depreciation_amount": 8940,
+            "remaining_book_value": 20860.01
+          },
+          "expected_signature": "e5e045705387087315bd08f03c9be4c3",
+          "all_purchases_complete": true,
+          "normal_calendar_year_confirmed": true
+        },
+        "success": true,
+        "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+        "rule_year": 2027,
+        "fiscal_year": 2027,
+        "basis_amount": 29800.01,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "transaction_id": "3673ca96-30e1-41ea-8403-9017a8f3b016",
+        "receipt_contract": "annual-depreciation-receipt-v1",
+        "idempotent_replay": false,
+        "depreciation_amount": 8940,
+        "depreciation_run_id": "3367b17f-f95e-4a31-b827-316b6793bc86",
+        "full_writeoff_applied": false,
+        "half_price_base_amount": 29800
+      },
+      "before": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "c88ddaf7-a87f-4ac2-b468-87cecaddf6f2",
+              "date": "2027-01-01",
+              "debit": 29800.01,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "description": "kan158-20270101-32f3b3f2 full-above",
+              "account_number": "1220",
+              "transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+            },
+            {
+              "id": "153c5335-eaa8-4034-99c4-2ab84f9c48a1",
+              "date": "2027-01-01",
+              "debit": 7450,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "description": "Ingående moms på kan158-20270101-32f3b3f2 full-above",
+              "account_number": "2641",
+              "transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+            },
+            {
+              "id": "b3eacc7d-b3b9-4a3f-b9cc-2020f27cc380",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37250.01,
+              "ver_nr": 1,
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "description": "kan158-20270101-32f3b3f2 full-above",
+              "account_number": "1930",
+              "transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "f73fde23-5543-4bc4-b37e-22c2162b5061",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37250.01,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-above",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 0,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1220",
+              "balance": 29800.01,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B4",
+              "reason": "Ingår enligt befintlig kontokoppling."
+            },
+            {
+              "accountNumber": "1930",
+              "balance": -37250.01,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "2641",
+              "balance": 7450,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B8/B14",
+              "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": 0,
+          "ejAvdragsgillt": 0,
+          "R11": 0,
+          "R12": 0,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": 0,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 29800.01,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 7450,
+          "B9": 0,
+          "B10_total": 0,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37250.01,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250.01,
+              "amount": 37250.01
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1220": 29800.01,
+              "1930": -37250.01,
+              "2641": 7450
+            },
+            "cumulative": {
+              "1220": 29800.01,
+              "1930": -37250.01,
+              "2641": 7450
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 7450,
+          "49": -7450,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37250.01,
+          "intakter": 0,
+          "kostnader": 0,
+          "bokfortResultat": 0,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": 0,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 7450,
+          "momsNetto": -7450,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37250.01
+        },
+        "asset": [
+          {
+            "id": "c36e1de9-1867-4fe9-93e8-6b07dc62813e",
+            "name": "kan158-20270101-32f3b3f2 full-above",
+            "status": "active",
+            "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:17.748568+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "capitalized",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37250.01,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": "more_than_three_years_or_unknown",
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29800.01,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 7450,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29800.01,
+                "acquisitionBasisAmount": 29800.01,
+                "nonDeductibleVatAmount": 0,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "full"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37250.01,
+                "creditTotal": 37250.01,
+                "transactionId": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+              },
+              "decision": {
+                "type": "capitalized",
+                "expensedAmount": 0,
+                "capitalizedAmount": 29800.01
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 0,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 29800.01,
+            "useful_life_answer": "more_than_three_years_or_unknown",
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29800.01,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 7450,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29800.01,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 0,
+            "vat_deduction_entitlement": "full",
+            "acquisition_transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+          }
+        ]
+      },
+      "after": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "c88ddaf7-a87f-4ac2-b468-87cecaddf6f2",
+              "date": "2027-01-01",
+              "debit": 29800.01,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "description": "kan158-20270101-32f3b3f2 full-above",
+              "account_number": "1220",
+              "transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+            },
+            {
+              "id": "153c5335-eaa8-4034-99c4-2ab84f9c48a1",
+              "date": "2027-01-01",
+              "debit": 7450,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "description": "Ingående moms på kan158-20270101-32f3b3f2 full-above",
+              "account_number": "2641",
+              "transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+            },
+            {
+              "id": "b3eacc7d-b3b9-4a3f-b9cc-2020f27cc380",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37250.01,
+              "ver_nr": 1,
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "description": "kan158-20270101-32f3b3f2 full-above",
+              "account_number": "1930",
+              "transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+            },
+            {
+              "id": "21e671a7-6131-4251-98cb-603e194e0538",
+              "date": "2027-12-31",
+              "debit": 8940,
+              "credit": 0,
+              "ver_nr": 2,
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "description": "Årets avskrivning inventarier 2027",
+              "account_number": "7830",
+              "transaction_id": "3673ca96-30e1-41ea-8403-9017a8f3b016"
+            },
+            {
+              "id": "cc45185a-0faf-4fdb-8ed9-e4c938610663",
+              "date": "2027-12-31",
+              "debit": 0,
+              "credit": 8940,
+              "ver_nr": 2,
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "description": "Årets avskrivning inventarier 2027",
+              "account_number": "1220",
+              "transaction_id": "3673ca96-30e1-41ea-8403-9017a8f3b016"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "f73fde23-5543-4bc4-b37e-22c2162b5061",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37250.01,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 full-above",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            },
+            {
+              "id": "3673ca96-30e1-41ea-8403-9017a8f3b016",
+              "date": "2027-12-31",
+              "type": null,
+              "amount": 8940,
+              "booked": true,
+              "source": "fixed_asset_depreciation",
+              "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+              "file_url": null,
+              "vat_rate": 0,
+              "description": "Årets avskrivning inventarier 2027",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 8940,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1220",
+              "balance": 20860.01,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B4",
+              "reason": "Ingår enligt befintlig kontokoppling."
+            },
+            {
+              "accountNumber": "1930",
+              "balance": -37250.01,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "2641",
+              "balance": 7450,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B8/B14",
+              "reason": "Ingår i befintlig nettning av moms och skatt: fordran i B8 eller skuld i B14."
+            },
+            {
+              "accountNumber": "7830",
+              "balance": 8940,
+              "period": "annual",
+              "status": "mapped",
+              "handling": "R10",
+              "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": -8940,
+          "ejAvdragsgillt": 0,
+          "R11": -8940,
+          "R12": -8940,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": -8940,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 20860.01,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 7450,
+          "B9": 0,
+          "B10_total": -8940,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37250.01,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250.01,
+              "amount": 37250.01
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1220": 20860.01,
+              "1930": -37250.01,
+              "2641": 7450,
+              "7830": 8940
+            },
+            "cumulative": {
+              "1220": 20860.01,
+              "1930": -37250.01,
+              "2641": 7450,
+              "7830": 8940
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 7450,
+          "49": -7450,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37250.01,
+          "intakter": 0,
+          "kostnader": 8940,
+          "bokfortResultat": -8940,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": -8940,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 7450,
+          "momsNetto": -7450,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37250.01
+        },
+        "asset": [
+          {
+            "id": "c36e1de9-1867-4fe9-93e8-6b07dc62813e",
+            "name": "kan158-20270101-32f3b3f2 full-above",
+            "status": "active",
+            "user_id": "33cd5a7d-cd00-4a91-819b-c2ba0af7e950",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:17.748568+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "capitalized",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37250.01,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": "more_than_three_years_or_unknown",
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29800.01,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 7450,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29800.01,
+                "acquisitionBasisAmount": 29800.01,
+                "nonDeductibleVatAmount": 0,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "full"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37250.01,
+                "creditTotal": 37250.01,
+                "transactionId": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+              },
+              "decision": {
+                "type": "capitalized",
+                "expensedAmount": 0,
+                "capitalizedAmount": 29800.01
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 0,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 29800.01,
+            "useful_life_answer": "more_than_three_years_or_unknown",
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29800.01,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 7450,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29800.01,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 0,
+            "vat_deduction_entitlement": "full",
+            "acquisition_transaction_id": "f73fde23-5543-4bc4-b37e-22c2162b5061"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "none-under",
+      "owner": "7a97d671-4434-41fe-886e-ded5ae257456",
+      "oracle": {
+        "gross": 37249.99,
+        "net": 29799.99,
+        "cost": 37249.99,
+        "vat": 0,
+        "capital": false,
+        "annual": 0
+      },
+      "purchase": {
+        "status": "expensed",
+        "ver_nr": 1,
+        "success": true,
+        "asset_id": "85d4f8ce-c381-4a46-b417-01dea890bed7",
+        "vat_rate": 25,
+        "rule_year": 2027,
+        "attempt_key": "2358c800-ad22-4e37-bb58-1672966a2f2b",
+        "attempt_kind": "asset",
+        "attempt_user": "7a97d671-4434-41fe-886e-ded5ae257456",
+        "gross_amount": 37249.99,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "decision_type": "immediate_expense_small_value",
+        "transaction_id": "16e34b66-39eb-47a7-93a7-cf9b16c18335",
+        "attempt_request": {
+          "date": "2027-01-01",
+          "vat_rate": 25,
+          "description": "kan158-20270101-32f3b3f2 none-under",
+          "gross_amount": 37249.99,
+          "review_version": 1,
+          "expected_review": {
+            "group": {
+              "id": null,
+              "name": null,
+              "prior_assets": [],
+              "planned_basis": null,
+              "prior_asset_ids": [],
+              "threshold_basis": 29799.99,
+              "connection_assessment": "standalone",
+              "half_price_base_amount": 29800
+            },
+            "input": {
+              "date": "2027-01-01",
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-under",
+              "gross_amount": 37249.99,
+              "supplier_country": "SE",
+              "useful_life_answer": null,
+              "payment_account_role": "business_payment_account",
+              "connection_assessment": "standalone",
+              "booking_contract_version": "kan62-rule-contract-v1",
+              "expected_prior_asset_ids": [],
+              "vat_deduction_entitlement": "none",
+              "expected_threshold_basis_amount": 29799.99,
+              "expected_reclassification_amount": 0
+            },
+            "amounts": {
+              "gross": 37249.99,
+              "expensed": 37249.99,
+              "capitalized": 0,
+              "supplier_vat": 7450,
+              "taxable_base": 29799.99,
+              "result_change": -37249.99,
+              "deductible_vat": 0,
+              "reclassification": 0,
+              "asset_value_change": 0,
+              "non_deductible_vat": 7450
+            },
+            "context": {
+              "group": null,
+              "profile": {
+                "org_nr": null,
+                "vat_number": null,
+                "vat_status": "not_registered",
+                "vat_period_type": null,
+                "vat_management_from": null,
+                "domestic_sales_vat_treatment": "small_business_exempt",
+                "default_deduction_entitlement": "none"
+              },
+              "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+              "tax_rule": {
+                "rules": {
+                  "k1_fixed_assets": {
+                    "small_value_comparison": "lt",
+                    "small_value_threshold_basis": "half_price_base_amount",
+                    "ordinary_declining_balance_percent": 30,
+                    "collective_full_writeoff_comparison": "lte",
+                    "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                  }
+                },
+                "taxYear": 2027,
+                "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+                "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800
+              },
+              "vat_periods": [],
+              "payment_role": {
+                "role": "business_payment_account",
+                "account_number": "1930"
+              },
+              "prior_assets": [],
+              "last_closed_year": null,
+              "payment_accounts": [],
+              "depreciation_runs": []
+            },
+            "version": 1,
+            "contract": "fixed-asset-review-v1",
+            "journals": [
+              {
+                "date": "2027-01-01",
+                "kind": "acquisition",
+                "rows": [
+                  {
+                    "date": "2027-01-01",
+                    "debit": 37249.99,
+                    "credit": 0,
+                    "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+                    "description": "kan158-20270101-32f3b3f2 none-under",
+                    "account_number": "5410"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 0,
+                    "credit": 37249.99,
+                    "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+                    "description": "kan158-20270101-32f3b3f2 none-under",
+                    "account_number": "1930"
+                  }
+                ],
+                "total_debit": 37249.99,
+                "total_credit": 37249.99
+              }
+            ],
+            "normalized": {
+              "date": "2027-01-01",
+              "status": "expensed",
+              "file_url": null,
+              "description": "kan158-20270101-32f3b3f2 none-under",
+              "decision_type": "immediate_expense_small_value",
+              "useful_life_answer": null,
+              "payment_account_role": "business_payment_account",
+              "payment_account_number": "1930"
+            }
+          },
+          "idempotency_key": "2358c800-ad22-4e37-bb58-1672966a2f2b",
+          "supplier_country": "SE",
+          "useful_life_answer": null,
+          "payment_account_role": "business_payment_account",
+          "connection_assessment": "standalone",
+          "booking_contract_version": "kan62-rule-contract-v1",
+          "expected_prior_asset_ids": [],
+          "vat_deduction_entitlement": "none",
+          "expected_threshold_basis_amount": 29799.99,
+          "expected_reclassification_amount": 0
+        },
+        "expensed_amount": 37249.99,
+        "review_contract": "fixed-asset-review-v1",
+        "idempotent_replay": false,
+        "capitalized_amount": 0,
+        "supplier_vat_amount": 7450,
+        "taxable_base_amount": 29799.99,
+        "acquisition_group_id": null,
+        "deductible_vat_amount": 0,
+        "half_price_base_amount": 29800,
+        "threshold_basis_amount": 29799.99,
+        "reclassification_amount": 0,
+        "non_deductible_vat_amount": 7450,
+        "reclassification_transaction_id": null
+      },
+      "annual": null,
+      "before": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "fe8e1ab1-c5b8-44c7-b713-59d1368590a0",
+              "date": "2027-01-01",
+              "debit": 37249.99,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+              "description": "kan158-20270101-32f3b3f2 none-under",
+              "account_number": "5410",
+              "transaction_id": "16e34b66-39eb-47a7-93a7-cf9b16c18335"
+            },
+            {
+              "id": "a13254b5-d88d-4503-b22f-bf81285608e4",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37249.99,
+              "ver_nr": 1,
+              "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+              "description": "kan158-20270101-32f3b3f2 none-under",
+              "account_number": "1930",
+              "transaction_id": "16e34b66-39eb-47a7-93a7-cf9b16c18335"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "16e34b66-39eb-47a7-93a7-cf9b16c18335",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37249.99,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-under",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 37249.99,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 0,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1930",
+              "balance": -37249.99,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "5410",
+              "balance": 37249.99,
+              "period": "annual",
+              "status": "mapped",
+              "handling": "R6",
+              "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": -37249.99,
+          "ejAvdragsgillt": 0,
+          "R11": -37249.99,
+          "R12": -37249.99,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": -37249.99,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 0,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 0,
+          "B9": 0,
+          "B10_total": -37249.99,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37249.99,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37249.99,
+              "amount": 37249.99
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1930": -37249.99,
+              "5410": 37249.99
+            },
+            "cumulative": {
+              "1930": -37249.99,
+              "5410": 37249.99
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 0,
+          "49": 0,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37249.99,
+          "intakter": 0,
+          "kostnader": 37249.99,
+          "bokfortResultat": -37249.99,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": -37249.99,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 0,
+          "momsNetto": 0,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37249.99
+        },
+        "asset": [
+          {
+            "id": "85d4f8ce-c381-4a46-b417-01dea890bed7",
+            "name": "kan158-20270101-32f3b3f2 none-under",
+            "status": "expensed",
+            "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:22.552966+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "immediate_expense_small_value",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37249.99,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": null,
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29799.99,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 0,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29799.99,
+                "acquisitionBasisAmount": 37249.99,
+                "nonDeductibleVatAmount": 7450,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "none"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37249.99,
+                "creditTotal": 37249.99,
+                "transactionId": "16e34b66-39eb-47a7-93a7-cf9b16c18335"
+              },
+              "decision": {
+                "type": "immediate_expense_small_value",
+                "expensedAmount": 37249.99,
+                "capitalizedAmount": 0
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 37249.99,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 0,
+            "useful_life_answer": null,
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29799.99,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 0,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29799.99,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 7450,
+            "vat_deduction_entitlement": "none",
+            "acquisition_transaction_id": "16e34b66-39eb-47a7-93a7-cf9b16c18335"
+          }
+        ]
+      },
+      "after": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "fe8e1ab1-c5b8-44c7-b713-59d1368590a0",
+              "date": "2027-01-01",
+              "debit": 37249.99,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+              "description": "kan158-20270101-32f3b3f2 none-under",
+              "account_number": "5410",
+              "transaction_id": "16e34b66-39eb-47a7-93a7-cf9b16c18335"
+            },
+            {
+              "id": "a13254b5-d88d-4503-b22f-bf81285608e4",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37249.99,
+              "ver_nr": 1,
+              "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+              "description": "kan158-20270101-32f3b3f2 none-under",
+              "account_number": "1930",
+              "transaction_id": "16e34b66-39eb-47a7-93a7-cf9b16c18335"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "16e34b66-39eb-47a7-93a7-cf9b16c18335",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37249.99,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-under",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 37249.99,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 0,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1930",
+              "balance": -37249.99,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "5410",
+              "balance": 37249.99,
+              "period": "annual",
+              "status": "mapped",
+              "handling": "R6",
+              "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": -37249.99,
+          "ejAvdragsgillt": 0,
+          "R11": -37249.99,
+          "R12": -37249.99,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": -37249.99,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 0,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 0,
+          "B9": 0,
+          "B10_total": -37249.99,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37249.99,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37249.99,
+              "amount": 37249.99
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1930": -37249.99,
+              "5410": 37249.99
+            },
+            "cumulative": {
+              "1930": -37249.99,
+              "5410": 37249.99
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 0,
+          "49": 0,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37249.99,
+          "intakter": 0,
+          "kostnader": 37249.99,
+          "bokfortResultat": -37249.99,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": -37249.99,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 0,
+          "momsNetto": 0,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37249.99
+        },
+        "asset": [
+          {
+            "id": "85d4f8ce-c381-4a46-b417-01dea890bed7",
+            "name": "kan158-20270101-32f3b3f2 none-under",
+            "status": "expensed",
+            "user_id": "7a97d671-4434-41fe-886e-ded5ae257456",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:22.552966+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "immediate_expense_small_value",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37249.99,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": null,
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29799.99,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 0,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29799.99,
+                "acquisitionBasisAmount": 37249.99,
+                "nonDeductibleVatAmount": 7450,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "none"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37249.99,
+                "creditTotal": 37249.99,
+                "transactionId": "16e34b66-39eb-47a7-93a7-cf9b16c18335"
+              },
+              "decision": {
+                "type": "immediate_expense_small_value",
+                "expensedAmount": 37249.99,
+                "capitalizedAmount": 0
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 37249.99,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 0,
+            "useful_life_answer": null,
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29799.99,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 0,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29799.99,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 7450,
+            "vat_deduction_entitlement": "none",
+            "acquisition_transaction_id": "16e34b66-39eb-47a7-93a7-cf9b16c18335"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "none-at",
+      "owner": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+      "oracle": {
+        "gross": 37250,
+        "net": 29800,
+        "cost": 37250,
+        "vat": 0,
+        "capital": true,
+        "annual": 11175
+      },
+      "purchase": {
+        "status": "active",
+        "ver_nr": 1,
+        "success": true,
+        "asset_id": "a5d4c836-5f5b-4dc1-8cc8-f0a1924cd355",
+        "vat_rate": 25,
+        "rule_year": 2027,
+        "attempt_key": "2b7f82bb-03ad-4bb9-99ab-366e960a4b81",
+        "attempt_kind": "asset",
+        "attempt_user": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+        "gross_amount": 37250,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "decision_type": "capitalized",
+        "transaction_id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0",
+        "attempt_request": {
+          "date": "2027-01-01",
+          "vat_rate": 25,
+          "description": "kan158-20270101-32f3b3f2 none-at",
+          "gross_amount": 37250,
+          "review_version": 1,
+          "expected_review": {
+            "group": {
+              "id": null,
+              "name": null,
+              "prior_assets": [],
+              "planned_basis": null,
+              "prior_asset_ids": [],
+              "threshold_basis": 29800,
+              "connection_assessment": "standalone",
+              "half_price_base_amount": 29800
+            },
+            "input": {
+              "date": "2027-01-01",
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-at",
+              "gross_amount": 37250,
+              "supplier_country": "SE",
+              "useful_life_answer": "more_than_three_years_or_unknown",
+              "payment_account_role": "business_payment_account",
+              "connection_assessment": "standalone",
+              "booking_contract_version": "kan62-rule-contract-v1",
+              "expected_prior_asset_ids": [],
+              "vat_deduction_entitlement": "none",
+              "expected_threshold_basis_amount": 29800,
+              "expected_reclassification_amount": 0
+            },
+            "amounts": {
+              "gross": 37250,
+              "expensed": 0,
+              "capitalized": 37250,
+              "supplier_vat": 7450,
+              "taxable_base": 29800,
+              "result_change": 0,
+              "deductible_vat": 0,
+              "reclassification": 0,
+              "asset_value_change": 37250,
+              "non_deductible_vat": 7450
+            },
+            "context": {
+              "group": null,
+              "profile": {
+                "org_nr": null,
+                "vat_number": null,
+                "vat_status": "not_registered",
+                "vat_period_type": null,
+                "vat_management_from": null,
+                "domestic_sales_vat_treatment": "small_business_exempt",
+                "default_deduction_entitlement": "none"
+              },
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "tax_rule": {
+                "rules": {
+                  "k1_fixed_assets": {
+                    "small_value_comparison": "lt",
+                    "small_value_threshold_basis": "half_price_base_amount",
+                    "ordinary_declining_balance_percent": 30,
+                    "collective_full_writeoff_comparison": "lte",
+                    "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                  }
+                },
+                "taxYear": 2027,
+                "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+                "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800
+              },
+              "vat_periods": [],
+              "payment_role": {
+                "role": "business_payment_account",
+                "account_number": "1930"
+              },
+              "prior_assets": [],
+              "last_closed_year": null,
+              "payment_accounts": [],
+              "depreciation_runs": []
+            },
+            "version": 1,
+            "contract": "fixed-asset-review-v1",
+            "journals": [
+              {
+                "date": "2027-01-01",
+                "kind": "acquisition",
+                "rows": [
+                  {
+                    "date": "2027-01-01",
+                    "debit": 37250,
+                    "credit": 0,
+                    "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+                    "description": "kan158-20270101-32f3b3f2 none-at",
+                    "account_number": "1220"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 0,
+                    "credit": 37250,
+                    "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+                    "description": "kan158-20270101-32f3b3f2 none-at",
+                    "account_number": "1930"
+                  }
+                ],
+                "total_debit": 37250,
+                "total_credit": 37250
+              }
+            ],
+            "normalized": {
+              "date": "2027-01-01",
+              "status": "active",
+              "file_url": null,
+              "description": "kan158-20270101-32f3b3f2 none-at",
+              "decision_type": "capitalized",
+              "useful_life_answer": "more_than_three_years_or_unknown",
+              "payment_account_role": "business_payment_account",
+              "payment_account_number": "1930"
+            }
+          },
+          "idempotency_key": "2b7f82bb-03ad-4bb9-99ab-366e960a4b81",
+          "supplier_country": "SE",
+          "useful_life_answer": "more_than_three_years_or_unknown",
+          "payment_account_role": "business_payment_account",
+          "connection_assessment": "standalone",
+          "booking_contract_version": "kan62-rule-contract-v1",
+          "expected_prior_asset_ids": [],
+          "vat_deduction_entitlement": "none",
+          "expected_threshold_basis_amount": 29800,
+          "expected_reclassification_amount": 0
+        },
+        "expensed_amount": 0,
+        "review_contract": "fixed-asset-review-v1",
+        "idempotent_replay": false,
+        "capitalized_amount": 37250,
+        "supplier_vat_amount": 7450,
+        "taxable_base_amount": 29800,
+        "acquisition_group_id": null,
+        "deductible_vat_amount": 0,
+        "half_price_base_amount": 29800,
+        "threshold_basis_amount": 29800,
+        "reclassification_amount": 0,
+        "non_deductible_vat_amount": 7450,
+        "reclassification_transaction_id": null
+      },
+      "annual": {
+        "date": "2027-12-31",
+        "found": true,
+        "method": "k1_main_rule_30_percent",
+        "ver_nr": 2,
+        "journal": [
+          {
+            "date": "2027-12-31",
+            "debit": 11175,
+            "credit": 0,
+            "description": "Årets avskrivning inventarier 2027",
+            "account_number": "7830"
+          },
+          {
+            "date": "2027-12-31",
+            "debit": 0,
+            "credit": 11175,
+            "description": "Årets avskrivning inventarier 2027",
+            "account_number": "1220"
+          }
+        ],
+        "matched": true,
+        "request": {
+          "year_end": "2027-12-31",
+          "year_start": "2027-01-01",
+          "fiscal_year": 2027,
+          "review_version": 1,
+          "expected_amount": 11175,
+          "expected_review": {
+            "date": "2027-12-31",
+            "rules": {
+              "rules": {
+                "k1_fixed_assets": {
+                  "small_value_comparison": "lt",
+                  "small_value_threshold_basis": "half_price_base_amount",
+                  "ordinary_declining_balance_percent": 30,
+                  "collective_full_writeoff_comparison": "lte",
+                  "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                }
+              },
+              "taxYear": 2027,
+              "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+              "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+              "priceBaseAmount": 59600,
+              "sourceVerifiedOn": "2027-01-01",
+              "halfPriceBaseAmount": 29800
+            },
+            "assets": [
+              {
+                "id": "a5d4c836-5f5b-4dc1-8cc8-f0a1924cd355",
+                "status": "active",
+                "description": "kan158-20270101-32f3b3f2 none-at",
+                "acquisition_date": "2027-01-01",
+                "capitalized_amount": 37250
+              }
+            ],
+            "method": "k1_main_rule_30_percent",
+            "journal": {
+              "date": "2027-12-31",
+              "rows": [
+                {
+                  "date": "2027-12-31",
+                  "debit": 11175,
+                  "credit": 0,
+                  "description": "Årets avskrivning inventarier 2027",
+                  "account_name": "Avskrivningar på maskiner och inventarier",
+                  "account_number": "7830"
+                },
+                {
+                  "date": "2027-12-31",
+                  "debit": 0,
+                  "credit": 11175,
+                  "description": "Årets avskrivning inventarier 2027",
+                  "account_name": "Inventarier",
+                  "account_number": "1220"
+                }
+              ],
+              "debit": 11175,
+              "credit": 11175,
+              "description": "Årets avskrivning inventarier 2027"
+            },
+            "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+            "version": 1,
+            "contract": "annual-depreciation-review-v1",
+            "signature": "77f357a66e115081dfc8151983de1a45",
+            "fiscal_year": 2027,
+            "basis_amount": 37250,
+            "acquisition_total": 37250,
+            "prior_depreciation": 0,
+            "closed_through_year": null,
+            "depreciation_amount": 11175,
+            "remaining_book_value": 26075
+          },
+          "expected_signature": "77f357a66e115081dfc8151983de1a45",
+          "all_purchases_complete": true,
+          "normal_calendar_year_confirmed": true
+        },
+        "success": true,
+        "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+        "rule_year": 2027,
+        "fiscal_year": 2027,
+        "basis_amount": 37250,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "transaction_id": "1198b5e2-e792-4850-b819-d5ce7c04a727",
+        "receipt_contract": "annual-depreciation-receipt-v1",
+        "idempotent_replay": false,
+        "depreciation_amount": 11175,
+        "depreciation_run_id": "6cfaf2ca-c897-4d52-a456-b9af84313fbb",
+        "full_writeoff_applied": false,
+        "half_price_base_amount": 29800
+      },
+      "before": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "0b9df6a8-97f9-4527-bb87-b16d11e83530",
+              "date": "2027-01-01",
+              "debit": 37250,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "description": "kan158-20270101-32f3b3f2 none-at",
+              "account_number": "1220",
+              "transaction_id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0"
+            },
+            {
+              "id": "a38d97f3-5d2f-4d24-8fd7-f81708cd2742",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37250,
+              "ver_nr": 1,
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "description": "kan158-20270101-32f3b3f2 none-at",
+              "account_number": "1930",
+              "transaction_id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37250,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-at",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 0,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1220",
+              "balance": 37250,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B4",
+              "reason": "Ingår enligt befintlig kontokoppling."
+            },
+            {
+              "accountNumber": "1930",
+              "balance": -37250,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": 0,
+          "ejAvdragsgillt": 0,
+          "R11": 0,
+          "R12": 0,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": 0,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 37250,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 0,
+          "B9": 0,
+          "B10_total": 0,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37250,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250,
+              "amount": 37250
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1220": 37250,
+              "1930": -37250
+            },
+            "cumulative": {
+              "1220": 37250,
+              "1930": -37250
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 0,
+          "49": 0,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37250,
+          "intakter": 0,
+          "kostnader": 0,
+          "bokfortResultat": 0,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": 0,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 0,
+          "momsNetto": 0,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37250
+        },
+        "asset": [
+          {
+            "id": "a5d4c836-5f5b-4dc1-8cc8-f0a1924cd355",
+            "name": "kan158-20270101-32f3b3f2 none-at",
+            "status": "active",
+            "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:26.067949+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "capitalized",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37250,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": "more_than_three_years_or_unknown",
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29800,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 0,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29800,
+                "acquisitionBasisAmount": 37250,
+                "nonDeductibleVatAmount": 7450,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "none"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37250,
+                "creditTotal": 37250,
+                "transactionId": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0"
+              },
+              "decision": {
+                "type": "capitalized",
+                "expensedAmount": 0,
+                "capitalizedAmount": 37250
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 0,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 37250,
+            "useful_life_answer": "more_than_three_years_or_unknown",
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29800,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 0,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29800,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 7450,
+            "vat_deduction_entitlement": "none",
+            "acquisition_transaction_id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0"
+          }
+        ]
+      },
+      "after": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "0b9df6a8-97f9-4527-bb87-b16d11e83530",
+              "date": "2027-01-01",
+              "debit": 37250,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "description": "kan158-20270101-32f3b3f2 none-at",
+              "account_number": "1220",
+              "transaction_id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0"
+            },
+            {
+              "id": "a38d97f3-5d2f-4d24-8fd7-f81708cd2742",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37250,
+              "ver_nr": 1,
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "description": "kan158-20270101-32f3b3f2 none-at",
+              "account_number": "1930",
+              "transaction_id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0"
+            },
+            {
+              "id": "c3318707-5902-4c5c-9db0-903b48b38788",
+              "date": "2027-12-31",
+              "debit": 11175,
+              "credit": 0,
+              "ver_nr": 2,
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "description": "Årets avskrivning inventarier 2027",
+              "account_number": "7830",
+              "transaction_id": "1198b5e2-e792-4850-b819-d5ce7c04a727"
+            },
+            {
+              "id": "c38816f1-ba6a-44eb-8c24-f2765233d07c",
+              "date": "2027-12-31",
+              "debit": 0,
+              "credit": 11175,
+              "ver_nr": 2,
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "description": "Årets avskrivning inventarier 2027",
+              "account_number": "1220",
+              "transaction_id": "1198b5e2-e792-4850-b819-d5ce7c04a727"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37250,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-at",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            },
+            {
+              "id": "1198b5e2-e792-4850-b819-d5ce7c04a727",
+              "date": "2027-12-31",
+              "type": null,
+              "amount": 11175,
+              "booked": true,
+              "source": "fixed_asset_depreciation",
+              "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+              "file_url": null,
+              "vat_rate": 0,
+              "description": "Årets avskrivning inventarier 2027",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 11175,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1220",
+              "balance": 26075,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B4",
+              "reason": "Ingår enligt befintlig kontokoppling."
+            },
+            {
+              "accountNumber": "1930",
+              "balance": -37250,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "7830",
+              "balance": 11175,
+              "period": "annual",
+              "status": "mapped",
+              "handling": "R10",
+              "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": -11175,
+          "ejAvdragsgillt": 0,
+          "R11": -11175,
+          "R12": -11175,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": -11175,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 26075,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 0,
+          "B9": 0,
+          "B10_total": -11175,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37250,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250,
+              "amount": 37250
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1220": 26075,
+              "1930": -37250,
+              "7830": 11175
+            },
+            "cumulative": {
+              "1220": 26075,
+              "1930": -37250,
+              "7830": 11175
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 0,
+          "49": 0,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37250,
+          "intakter": 0,
+          "kostnader": 11175,
+          "bokfortResultat": -11175,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": -11175,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 0,
+          "momsNetto": 0,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37250
+        },
+        "asset": [
+          {
+            "id": "a5d4c836-5f5b-4dc1-8cc8-f0a1924cd355",
+            "name": "kan158-20270101-32f3b3f2 none-at",
+            "status": "active",
+            "user_id": "c2af5c9c-7fbf-4239-b273-78fb8c515861",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:26.067949+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "capitalized",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37250,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": "more_than_three_years_or_unknown",
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29800,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 0,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29800,
+                "acquisitionBasisAmount": 37250,
+                "nonDeductibleVatAmount": 7450,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "none"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37250,
+                "creditTotal": 37250,
+                "transactionId": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0"
+              },
+              "decision": {
+                "type": "capitalized",
+                "expensedAmount": 0,
+                "capitalizedAmount": 37250
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 0,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 37250,
+            "useful_life_answer": "more_than_three_years_or_unknown",
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29800,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 0,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29800,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 7450,
+            "vat_deduction_entitlement": "none",
+            "acquisition_transaction_id": "eb13feff-0314-4b65-80d3-b0faf9e1c6c0"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "none-above",
+      "owner": "1afba54a-e494-4099-acd0-d3c0cb831043",
+      "oracle": {
+        "gross": 37250.01,
+        "net": 29800.01,
+        "cost": 37250.01,
+        "vat": 0,
+        "capital": true,
+        "annual": 11175
+      },
+      "purchase": {
+        "status": "active",
+        "ver_nr": 1,
+        "success": true,
+        "asset_id": "f456bdb1-b08a-412b-9337-4975a37e8a12",
+        "vat_rate": 25,
+        "rule_year": 2027,
+        "attempt_key": "1c7e6c2b-fc05-4c6b-9fa6-845ae89e5672",
+        "attempt_kind": "asset",
+        "attempt_user": "1afba54a-e494-4099-acd0-d3c0cb831043",
+        "gross_amount": 37250.01,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "decision_type": "capitalized",
+        "transaction_id": "0caf137e-cebf-495c-8841-01bd50b09a25",
+        "attempt_request": {
+          "date": "2027-01-01",
+          "vat_rate": 25,
+          "description": "kan158-20270101-32f3b3f2 none-above",
+          "gross_amount": 37250.01,
+          "review_version": 1,
+          "expected_review": {
+            "group": {
+              "id": null,
+              "name": null,
+              "prior_assets": [],
+              "planned_basis": null,
+              "prior_asset_ids": [],
+              "threshold_basis": 29800.01,
+              "connection_assessment": "standalone",
+              "half_price_base_amount": 29800
+            },
+            "input": {
+              "date": "2027-01-01",
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-above",
+              "gross_amount": 37250.01,
+              "supplier_country": "SE",
+              "useful_life_answer": "more_than_three_years_or_unknown",
+              "payment_account_role": "business_payment_account",
+              "connection_assessment": "standalone",
+              "booking_contract_version": "kan62-rule-contract-v1",
+              "expected_prior_asset_ids": [],
+              "vat_deduction_entitlement": "none",
+              "expected_threshold_basis_amount": 29800.01,
+              "expected_reclassification_amount": 0
+            },
+            "amounts": {
+              "gross": 37250.01,
+              "expensed": 0,
+              "capitalized": 37250.01,
+              "supplier_vat": 7450,
+              "taxable_base": 29800.01,
+              "result_change": 0,
+              "deductible_vat": 0,
+              "reclassification": 0,
+              "asset_value_change": 37250.01,
+              "non_deductible_vat": 7450
+            },
+            "context": {
+              "group": null,
+              "profile": {
+                "org_nr": null,
+                "vat_number": null,
+                "vat_status": "not_registered",
+                "vat_period_type": null,
+                "vat_management_from": null,
+                "domestic_sales_vat_treatment": "small_business_exempt",
+                "default_deduction_entitlement": "none"
+              },
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "tax_rule": {
+                "rules": {
+                  "k1_fixed_assets": {
+                    "small_value_comparison": "lt",
+                    "small_value_threshold_basis": "half_price_base_amount",
+                    "ordinary_declining_balance_percent": 30,
+                    "collective_full_writeoff_comparison": "lte",
+                    "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                  }
+                },
+                "taxYear": 2027,
+                "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+                "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800
+              },
+              "vat_periods": [],
+              "payment_role": {
+                "role": "business_payment_account",
+                "account_number": "1930"
+              },
+              "prior_assets": [],
+              "last_closed_year": null,
+              "payment_accounts": [],
+              "depreciation_runs": []
+            },
+            "version": 1,
+            "contract": "fixed-asset-review-v1",
+            "journals": [
+              {
+                "date": "2027-01-01",
+                "kind": "acquisition",
+                "rows": [
+                  {
+                    "date": "2027-01-01",
+                    "debit": 37250.01,
+                    "credit": 0,
+                    "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+                    "description": "kan158-20270101-32f3b3f2 none-above",
+                    "account_number": "1220"
+                  },
+                  {
+                    "date": "2027-01-01",
+                    "debit": 0,
+                    "credit": 37250.01,
+                    "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+                    "description": "kan158-20270101-32f3b3f2 none-above",
+                    "account_number": "1930"
+                  }
+                ],
+                "total_debit": 37250.01,
+                "total_credit": 37250.01
+              }
+            ],
+            "normalized": {
+              "date": "2027-01-01",
+              "status": "active",
+              "file_url": null,
+              "description": "kan158-20270101-32f3b3f2 none-above",
+              "decision_type": "capitalized",
+              "useful_life_answer": "more_than_three_years_or_unknown",
+              "payment_account_role": "business_payment_account",
+              "payment_account_number": "1930"
+            }
+          },
+          "idempotency_key": "1c7e6c2b-fc05-4c6b-9fa6-845ae89e5672",
+          "supplier_country": "SE",
+          "useful_life_answer": "more_than_three_years_or_unknown",
+          "payment_account_role": "business_payment_account",
+          "connection_assessment": "standalone",
+          "booking_contract_version": "kan62-rule-contract-v1",
+          "expected_prior_asset_ids": [],
+          "vat_deduction_entitlement": "none",
+          "expected_threshold_basis_amount": 29800.01,
+          "expected_reclassification_amount": 0
+        },
+        "expensed_amount": 0,
+        "review_contract": "fixed-asset-review-v1",
+        "idempotent_replay": false,
+        "capitalized_amount": 37250.01,
+        "supplier_vat_amount": 7450,
+        "taxable_base_amount": 29800.01,
+        "acquisition_group_id": null,
+        "deductible_vat_amount": 0,
+        "half_price_base_amount": 29800,
+        "threshold_basis_amount": 29800.01,
+        "reclassification_amount": 0,
+        "non_deductible_vat_amount": 7450,
+        "reclassification_transaction_id": null
+      },
+      "annual": {
+        "date": "2027-12-31",
+        "found": true,
+        "method": "k1_main_rule_30_percent",
+        "ver_nr": 2,
+        "journal": [
+          {
+            "date": "2027-12-31",
+            "debit": 11175,
+            "credit": 0,
+            "description": "Årets avskrivning inventarier 2027",
+            "account_number": "7830"
+          },
+          {
+            "date": "2027-12-31",
+            "debit": 0,
+            "credit": 11175,
+            "description": "Årets avskrivning inventarier 2027",
+            "account_number": "1220"
+          }
+        ],
+        "matched": true,
+        "request": {
+          "year_end": "2027-12-31",
+          "year_start": "2027-01-01",
+          "fiscal_year": 2027,
+          "review_version": 1,
+          "expected_amount": 11175,
+          "expected_review": {
+            "date": "2027-12-31",
+            "rules": {
+              "rules": {
+                "k1_fixed_assets": {
+                  "small_value_comparison": "lt",
+                  "small_value_threshold_basis": "half_price_base_amount",
+                  "ordinary_declining_balance_percent": 30,
+                  "collective_full_writeoff_comparison": "lte",
+                  "collective_full_writeoff_threshold_basis": "half_price_base_amount"
+                }
+              },
+              "taxYear": 2027,
+              "sourceUrl": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppfor-2027-faststallt/",
+              "sourceName": "Regeringen prisbasbelopp 2027 / Skatteverket värdeminskning / BFN K1 2026",
+              "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+              "priceBaseAmount": 59600,
+              "sourceVerifiedOn": "2027-01-01",
+              "halfPriceBaseAmount": 29800
+            },
+            "assets": [
+              {
+                "id": "f456bdb1-b08a-412b-9337-4975a37e8a12",
+                "status": "active",
+                "description": "kan158-20270101-32f3b3f2 none-above",
+                "acquisition_date": "2027-01-01",
+                "capitalized_amount": 37250.01
+              }
+            ],
+            "method": "k1_main_rule_30_percent",
+            "journal": {
+              "date": "2027-12-31",
+              "rows": [
+                {
+                  "date": "2027-12-31",
+                  "debit": 11175,
+                  "credit": 0,
+                  "description": "Årets avskrivning inventarier 2027",
+                  "account_name": "Avskrivningar på maskiner och inventarier",
+                  "account_number": "7830"
+                },
+                {
+                  "date": "2027-12-31",
+                  "debit": 0,
+                  "credit": 11175,
+                  "description": "Årets avskrivning inventarier 2027",
+                  "account_name": "Inventarier",
+                  "account_number": "1220"
+                }
+              ],
+              "debit": 11175,
+              "credit": 11175,
+              "description": "Årets avskrivning inventarier 2027"
+            },
+            "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+            "version": 1,
+            "contract": "annual-depreciation-review-v1",
+            "signature": "fff307f942df178ec55bf9e05195eb52",
+            "fiscal_year": 2027,
+            "basis_amount": 37250.01,
+            "acquisition_total": 37250.01,
+            "prior_depreciation": 0,
+            "closed_through_year": null,
+            "depreciation_amount": 11175,
+            "remaining_book_value": 26075.01
+          },
+          "expected_signature": "fff307f942df178ec55bf9e05195eb52",
+          "all_purchases_complete": true,
+          "normal_calendar_year_confirmed": true
+        },
+        "success": true,
+        "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+        "rule_year": 2027,
+        "fiscal_year": 2027,
+        "basis_amount": 37250.01,
+        "rule_version": "k1-fixed-assets-pbb-v1-2027",
+        "transaction_id": "5108c1af-a168-49f2-a7f8-1141df0ab99e",
+        "receipt_contract": "annual-depreciation-receipt-v1",
+        "idempotent_replay": false,
+        "depreciation_amount": 11175,
+        "depreciation_run_id": "a3cf99ad-079e-442f-a55d-29719359f282",
+        "full_writeoff_applied": false,
+        "half_price_base_amount": 29800
+      },
+      "before": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "66af4b55-3271-453d-90e2-baf96a703d75",
+              "date": "2027-01-01",
+              "debit": 37250.01,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "description": "kan158-20270101-32f3b3f2 none-above",
+              "account_number": "1220",
+              "transaction_id": "0caf137e-cebf-495c-8841-01bd50b09a25"
+            },
+            {
+              "id": "b200c2c8-8f68-4542-9df1-879cc20c1c15",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37250.01,
+              "ver_nr": 1,
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "description": "kan158-20270101-32f3b3f2 none-above",
+              "account_number": "1930",
+              "transaction_id": "0caf137e-cebf-495c-8841-01bd50b09a25"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "0caf137e-cebf-495c-8841-01bd50b09a25",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37250.01,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-above",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 0,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1220",
+              "balance": 37250.01,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B4",
+              "reason": "Ingår enligt befintlig kontokoppling."
+            },
+            {
+              "accountNumber": "1930",
+              "balance": -37250.01,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": 0,
+          "ejAvdragsgillt": 0,
+          "R11": 0,
+          "R12": 0,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": 0,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 37250.01,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 0,
+          "B9": 0,
+          "B10_total": 0,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37250.01,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250.01,
+              "amount": 37250.01
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1220": 37250.01,
+              "1930": -37250.01
+            },
+            "cumulative": {
+              "1220": 37250.01,
+              "1930": -37250.01
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 0,
+          "49": 0,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37250.01,
+          "intakter": 0,
+          "kostnader": 0,
+          "bokfortResultat": 0,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": 0,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 0,
+          "momsNetto": 0,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37250.01
+        },
+        "asset": [
+          {
+            "id": "f456bdb1-b08a-412b-9337-4975a37e8a12",
+            "name": "kan158-20270101-32f3b3f2 none-above",
+            "status": "active",
+            "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:30.647843+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "capitalized",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37250.01,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": "more_than_three_years_or_unknown",
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29800.01,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 0,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29800.01,
+                "acquisitionBasisAmount": 37250.01,
+                "nonDeductibleVatAmount": 7450,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "none"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37250.01,
+                "creditTotal": 37250.01,
+                "transactionId": "0caf137e-cebf-495c-8841-01bd50b09a25"
+              },
+              "decision": {
+                "type": "capitalized",
+                "expensedAmount": 0,
+                "capitalizedAmount": 37250.01
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 0,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 37250.01,
+            "useful_life_answer": "more_than_three_years_or_unknown",
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29800.01,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 0,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29800.01,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 7450,
+            "vat_deduction_entitlement": "none",
+            "acquisition_transaction_id": "0caf137e-cebf-495c-8841-01bd50b09a25"
+          }
+        ]
+      },
+      "after": {
+        "ledger": {
+          "journalRows": [
+            {
+              "id": "66af4b55-3271-453d-90e2-baf96a703d75",
+              "date": "2027-01-01",
+              "debit": 37250.01,
+              "credit": 0,
+              "ver_nr": 1,
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "description": "kan158-20270101-32f3b3f2 none-above",
+              "account_number": "1220",
+              "transaction_id": "0caf137e-cebf-495c-8841-01bd50b09a25"
+            },
+            {
+              "id": "b200c2c8-8f68-4542-9df1-879cc20c1c15",
+              "date": "2027-01-01",
+              "debit": 0,
+              "credit": 37250.01,
+              "ver_nr": 1,
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "description": "kan158-20270101-32f3b3f2 none-above",
+              "account_number": "1930",
+              "transaction_id": "0caf137e-cebf-495c-8841-01bd50b09a25"
+            },
+            {
+              "id": "ca560013-1326-4db9-a970-d3f1516d043f",
+              "date": "2027-12-31",
+              "debit": 11175,
+              "credit": 0,
+              "ver_nr": 2,
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "description": "Årets avskrivning inventarier 2027",
+              "account_number": "7830",
+              "transaction_id": "5108c1af-a168-49f2-a7f8-1141df0ab99e"
+            },
+            {
+              "id": "7580b0f3-9a56-4e1b-9c3b-f61029725961",
+              "date": "2027-12-31",
+              "debit": 0,
+              "credit": 11175,
+              "ver_nr": 2,
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "description": "Årets avskrivning inventarier 2027",
+              "account_number": "1220",
+              "transaction_id": "5108c1af-a168-49f2-a7f8-1141df0ab99e"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "0caf137e-cebf-495c-8841-01bd50b09a25",
+              "date": "2027-01-01",
+              "type": null,
+              "amount": 37250.01,
+              "booked": true,
+              "source": "fixed_asset",
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "file_url": null,
+              "vat_rate": 25,
+              "description": "kan158-20270101-32f3b3f2 none-above",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            },
+            {
+              "id": "5108c1af-a168-49f2-a7f8-1141df0ab99e",
+              "date": "2027-12-31",
+              "type": null,
+              "amount": 11175,
+              "booked": true,
+              "source": "fixed_asset_depreciation",
+              "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+              "file_url": null,
+              "vat_rate": 0,
+              "description": "Årets avskrivning inventarier 2027",
+              "is_correction": false,
+              "is_periodized": false,
+              "corrects_ver_nr": null,
+              "import_batch_id": null,
+              "source_ver_number": null,
+              "source_ver_series": null,
+              "is_periodized_reversal": false,
+              "periodization_group_id": null,
+              "periodized_future_date": null
+            }
+          ],
+          "vatV2Snapshots": []
+        },
+        "ne": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "R9": 0,
+          "R10": 11175,
+          "neSalesClassification": {
+            "available": true,
+            "r2Reallocation": 0,
+            "unresolvedCount": 0,
+            "unresolvedAmount": 0,
+            "reviewRequired": false
+          },
+          "accountCoverage": [
+            {
+              "accountNumber": "1220",
+              "balance": 26075.01,
+              "period": "cumulative",
+              "status": "mapped",
+              "handling": "B4",
+              "reason": "Ingår enligt befintlig kontokoppling."
+            },
+            {
+              "accountNumber": "1930",
+              "balance": -37250.01,
+              "period": "cumulative",
+              "status": "review",
+              "handling": "B9",
+              "reason": "Saldot går åt motsatt håll mot den här tillgångs- eller skuldgruppen. Det kan vara korrekt, till exempel vid en bokförd värdeminskning, men beloppet kan döljas när konton räknas ihop. Kontrollera bokningarna för kontot före deklaration."
+            },
+            {
+              "accountNumber": "7830",
+              "balance": 11175,
+              "period": "annual",
+              "status": "mapped",
+              "handling": "R10",
+              "reason": "Ingår enligt befintlig kontokoppling. Kontrollen verifierar inte skattejusteringar eller kontots användning."
+            }
+          ],
+          "warnings": [],
+          "taxReviews": [],
+          "unresolvedResultEffect": 0,
+          "bokfortResultat": -11175,
+          "ejAvdragsgillt": 0,
+          "R11": -11175,
+          "R12": -11175,
+          "R13": 0,
+          "R14": 0,
+          "R15": 0,
+          "R16": 0,
+          "R17": -11175,
+          "IB_kapital": 0,
+          "insattningar": 0,
+          "uttag": 0,
+          "bank": 0,
+          "B1": 0,
+          "B2": 0,
+          "B3": 0,
+          "B4": 26075.01,
+          "B5": 0,
+          "B6": 0,
+          "B7": 0,
+          "B8": 0,
+          "B9": 0,
+          "B10_total": -11175,
+          "B13": 0,
+          "B14": 0,
+          "B15": 0,
+          "B16": 0,
+          "unclassifiedNegativeBankBalance": 37250.01,
+          "negativeBankBalances": [
+            {
+              "accountNumber": "1930",
+              "balance": -37250.01,
+              "amount": 37250.01
+            }
+          ],
+          "B13_forutbetalda": 0,
+          "reviewSources": {
+            "annual": {
+              "1220": 26075.01,
+              "1930": -37250.01,
+              "7830": 11175
+            },
+            "cumulative": {
+              "1220": 26075.01,
+              "1930": -37250.01,
+              "7830": 11175
+            }
+          }
+        },
+        "vat": {
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "30": 0,
+          "31": 0,
+          "32": 0,
+          "48": 0,
+          "49": 0,
+          "50": 0,
+          "60": 0,
+          "61": 0,
+          "62": 0,
+          "05": 0
+        },
+        "dashboard": {
+          "bankSaldo": -37250.01,
+          "intakter": 0,
+          "kostnader": 11175,
+          "bokfortResultat": -11175,
+          "ejAvdragsgillt": 0,
+          "skattefriaIntakter": 0,
+          "taxReviewRequired": false,
+          "skattemassigVinst": -11175,
+          "utgaendeMoms": 0,
+          "ingaendeMoms": 0,
+          "momsNetto": 0,
+          "momsManualReviewRequired": false,
+          "momsManualReviewMessage": null,
+          "skattReserv": 0,
+          "sakertUttag": -37250.01
+        },
+        "asset": [
+          {
+            "id": "f456bdb1-b08a-412b-9337-4975a37e8a12",
+            "name": "kan158-20270101-32f3b3f2 none-above",
+            "status": "active",
+            "user_id": "1afba54a-e494-4099-acd0-d3c0cb831043",
+            "rule_year": 2027,
+            "created_at": "2027-01-01T11:03:30.647843+00:00",
+            "retired_at": null,
+            "fiscal_year": 2027,
+            "rule_version": "k1-fixed-assets-pbb-v1-2027",
+            "decision_type": "capitalized",
+            "audit_snapshot": {
+              "rule": {
+                "taxYear": 2027,
+                "ruleVersion": "k1-fixed-assets-pbb-v1-2027",
+                "priceBaseAmount": 59600,
+                "sourceVerifiedOn": "2027-01-01",
+                "halfPriceBaseAmount": 29800,
+                "smallValueComparison": "lt",
+                "thresholdBasisDefinition": "excluding_supplier_vat"
+              },
+              "facts": {
+                "vatRate": 25,
+                "grossAmount": 37250.01,
+                "linkedAssetIds": [],
+                "supplierCountry": "SE",
+                "usefulLifeAnswer": "more_than_three_years_or_unknown",
+                "supplierVatAmount": 7450,
+                "taxableBaseAmount": 29800.01,
+                "acquisitionGroupId": null,
+                "paymentAccountRole": "business_payment_account",
+                "deductibleVatAmount": 0,
+                "connectionAssessment": "standalone",
+                "paymentAccountNumber": "1930",
+                "thresholdBasisAmount": 29800.01,
+                "acquisitionBasisAmount": 37250.01,
+                "nonDeductibleVatAmount": 7450,
+                "plannedGroupBasisAmount": null,
+                "vatDeductionEntitlement": "none"
+              },
+              "journal": {
+                "verNr": 1,
+                "debitTotal": 37250.01,
+                "creditTotal": 37250.01,
+                "transactionId": "0caf137e-cebf-495c-8841-01bd50b09a25"
+              },
+              "decision": {
+                "type": "capitalized",
+                "expensedAmount": 0,
+                "capitalizedAmount": 37250.01
+              },
+              "schemaVersion": "fixed-asset-audit-v3"
+            },
+            "expensed_amount": 0,
+            "acquisition_date": "2027-01-01",
+            "supplier_country": "SE",
+            "price_base_amount": 59600,
+            "capitalized_amount": 37250.01,
+            "useful_life_answer": "more_than_three_years_or_unknown",
+            "naturally_connected": false,
+            "supplier_vat_amount": 7450,
+            "taxable_base_amount": 29800.01,
+            "acquisition_group_id": null,
+            "payment_account_role": "business_payment_account",
+            "connection_assessment": "standalone",
+            "deductible_vat_amount": 0,
+            "half_price_base_amount": 29800,
+            "payment_account_number": "1930",
+            "threshold_basis_amount": 29800.01,
+            "connected_acquisition_key": null,
+            "non_deductible_vat_amount": 7450,
+            "vat_deduction_entitlement": "none",
+            "acquisition_transaction_id": "0caf137e-cebf-495c-8841-01bd50b09a25"
+          }
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "isolation": {
+    "runs": 0,
+    "assets": 0,
+    "journal": 0
+  },
+  "syntheticUsers": 6,
+  "persistentSyntheticEvidence": true,
+  "realCustomerRowsReadOrChanged": false,
+  "limitations": "RPCs executed as authenticated synthetic owners via verified psql; no new hosted Auth/browser session lifecycle proof"
+}

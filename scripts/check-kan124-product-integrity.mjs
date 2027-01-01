@@ -11,10 +11,10 @@ const readCandidateApprovals=()=>JSON.parse(readRegularFile(fs.realpathSync(proc
 
 // Historical export name retained for callers. This pins the explicitly
 // approved local product checkpoint; it does not assert a Production release.
-export const productionRevision='60c997a872d25edf352397faad9b77c45a10c024'
-const productionTree='60746206e372e0e7d776e8c0680b8087824888ad'
-const manifestHash='a145b470f5f014606416752ae0051ebbf4547a10b32b6cb745fb9d764363863a'
-const protectedFileCount=449
+export const productionRevision='faddc5b23997cec968a7fbb4192442934cbc5939'
+const productionTree='241d760c538fedfe11707f860d6415e120e0da70'
+const manifestHash='9bcd66128ab3d992c66295c9336597d73224fcda995f93aae28e09451e5428a8'
+const protectedFileCount=452
 const kan122='supabase/migrations/20261031133758_kan122_closed_year_boundary.sql'
 const kan122Hash='ccea0bda6cad36470d81a1dfcf8613933eaf2c123525240ec5970863b0cf01de'
 const migration='supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql'

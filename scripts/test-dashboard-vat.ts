@@ -149,6 +149,8 @@ const v1Only = dashboardVat({
   ],
   journalRows: [
     row({ transactionId: 'v1-sale', accountNumber: '2611', credit: 50, date: '2026-02-10' }),
+    row({ transactionId: 'v1-sale', accountNumber: '3010', credit: 200, date: '2026-02-10' }),
+    row({ transactionId: 'v1-sale', accountNumber: '1930', debit: 250, date: '2026-02-10' }),
     row({ transactionId: 'v1-purchase', accountNumber: '2641', debit: 20, date: '2026-03-02' }),
   ],
   vatV2Snapshots: [],
@@ -196,6 +198,8 @@ const mixedFullYear = dashboardVat({
   ],
   journalRows: [
     row({ transactionId: 'v1-q1-sale', accountNumber: '2611', credit: 50, date: '2026-01-20' }),
+    row({ transactionId: 'v1-q1-sale', accountNumber: '3010', credit: 200, date: '2026-01-20' }),
+    row({ transactionId: 'v1-q1-sale', accountNumber: '1930', debit: 250, date: '2026-01-20' }),
     row({ transactionId: 'v1-q1-purchase', accountNumber: '2641', debit: 20, date: '2026-03-01' }),
     ...vatV2Rows('v2-q3-none', 'none'),
   ],

@@ -1,0 +1,180 @@
+{
+  "status": "PASS_WITHIN_TARGETED_LOCAL_SCOPE",
+  "issues": [
+    "KAN-159",
+    "KAN-160"
+  ],
+  "baseRevision": "07b0051a602e7a6fc4cb57dd543cf530df4548f0",
+  "branch": "codex/KAN-159-vat-rounding",
+  "capturedAt": "2027-01-01T15:36:07.063Z",
+  "auditFindings": [
+    "157-06",
+    "157-10",
+    "157-11",
+    "157-12",
+    "157-13",
+    "157-14"
+  ],
+  "groups": [
+    {
+      "test": "test-kan159-negative-vat.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-kan159-report.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-kan160-ore.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-vat-treatment-decision.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-vat-journal-plan.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-vat-audit-snapshot.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-vat-runtime-booking.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-vat-report-aggregation.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-vat-report-service.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-vat-report-presentation.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-dashboard-vat.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-dashboard-calculations.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-vat-settlement-ui.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-vat-action-review.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "reused": true
+    },
+    {
+      "test": "test-kan159-withdrawal.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-withdrawal.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-withdrawal-regressions.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-withdrawal-invoices.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    },
+    {
+      "test": "test-withdrawal-suppliers.ts",
+      "status": "PASS",
+      "exit": 0,
+      "reused": false
+    }
+  ],
+  "database": {
+    "evidence": "economic.json",
+    "scenarios": 12,
+    "mode": "ROLLBACK_ONLY",
+    "sourceOfTruth": "Inspected live definitions matched local preimages; exact restoration after tests",
+    "customerData": false,
+    "persistentInstallation": false
+  },
+  "additionalChecks": [
+    {
+      "command": "node scripts/test-kan159-browser.mjs",
+      "status": "PASS",
+      "scope": "Actual changed report JSX, review body and OverviewCards; synthetic transport; 1280/390 px; controller declaration gate covered separately by actual DB results"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "PASS"
+    },
+    {
+      "command": "ESLint affected product files (16), plus final three changed files",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "reuse": "Initial green currency/snapshot/aggregation/settlement/receipt tests retained where relevant implementation, fixture and runtime are unchanged. Affected report/dashboard/withdrawal groups rerun. Intermediate dashboard-calculations PASS retained in coverage/kan159-160/final-test-dashboard-calculations.ts.log.",
+  "limitations": [
+    "No full system/build/hosted Auth-HTTP or new broad concurrency regression",
+    "Existing 37xx NE classification review remains; R11 verified, no automatic R1/R2 guess",
+    "Historical fractional closings without documented rounding require separate review; no retroactive rewrite",
+    "Product-owner visual acceptance and exact V3 gate/permanent reference approval remain separate"
+  ],
+  "boundaries": {
+    "hostedWrites": false,
+    "push": false,
+    "deployment": false,
+    "controlCenterChanged": false,
+    "customerDataChanged": false,
+    "approvalRegistry": "EMPTY",
+    "permanentReferenceChanged": false
+  },
+  "next": "Continue in the same chat with project-leader review of local results and prepared exact V3 manifest."
+}

@@ -410,6 +410,7 @@ export default function OverviewCards({
                   </div>
                 </div>
 
+                {Boolean(data.momsAvrundning) && <p className="mt-3 text-xs text-gray-500">Bokförd öresavrundning från momsavslut: {data.momsAvrundning?.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr. Momsnettot inkluderar denna skillnad.</p>}
                 <div className="mt-6 pt-4 border-t-2 border-gray-100 flex flex-wrap justify-between items-center gap-2">
                   <span className="text-xs font-black uppercase text-gray-400">
                     {data.momsManualReviewRequired ? 'Moms att betala eller få tillbaka' : vatPresentation.label}
