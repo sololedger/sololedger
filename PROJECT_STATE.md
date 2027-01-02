@@ -1,6 +1,6 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-162 permanent referens klar, Staging förbereds
+## Aktuellt – KAN-162 Staging publicerat, produktägarens acceptans återstår
 
 Arbete från godkänd checkpoint **c119d236cf74c2c6e4b57d6312a7c02108dd3486** på
 `codex/KAN-162-prepaid-costs`, endast aktiv checkout Sololedger-NY. Jira In Progress.
@@ -11,7 +11,8 @@ K1-gräns och tydlig avgränsning till en ej påbörjad enskild leverans införd
 23 ekonomiska scenarier, tio säkerhetsgrupper, fem låsgrupper, verkligt lokalt
 årslås/IB, klientkontrakt och browserprov 1280/390 px har passerat riktat.
 Typecheck PASS; inga nya lintfel jämfört med c119d23. Sex äldre fel och en varning
-i page.tsx kvarstår. Ingen full systemregression, hosted migration eller publicering.
+i page.tsx kvarstår. Ingen full systemregression. Staging-publiceringen nedan
+genomfördes efter separat exakt GO; ingen Production-publicering.
 Projektledaren har accepterat implementation och rapporterad ekonomisk verifiering
 inom angiven omfattning. Produktcheckpoint **4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0**.
 Exakt godkänd V3-kandidat verifierad: grind före/efter, KAN-141 och NE-prov PASS.
@@ -27,18 +28,23 @@ Enbart godkända fasta pinnar/referenstext har ändrats; produktbytes är oför�
 Referenscheckpoint **06123b2**. Exakt lokal Staging-releasekandidat
 **f89a6abb2b3b4e94410efc5aa9244f8b502987b7** på `codex/KAN-162-staging-release`.
 [Samlat Staging-GO och verifieringsplan](docs/reviews/KAN-162/STAGING-GO.md).
-Ingen publicering har verkställts; main/staging och Stagings GitHub-träd är bevarade.
+Staging publicerat efter exakt GO: **f89a6abb2b3b4e94410efc5aa9244f8b502987b7**,
+READY **dpl_4cM72g35C58vGHM5FRb5Nh1c5M3H**. Migration **20270102075647**
+installerad/verifierad på Staging före klienten; ledger 103 → 104 med äldre
+historik/skydd bevarade. Fast alias korrigerat, alla andra alias oförändrade.
+Tre syntetiska ekonomiska ROLLBACK-kohorter och tre skrivfria röktester PASS,
+noll testrester. [Leverans, begränsningar och acceptans](docs/reviews/KAN-162/STAGING.md).
 
 Jessikas användbara och korrekta bokföring samt arbetsprinciperna i AGENTS.md och
 KAN-156 gäller. KAN-168, övriga auditfynd, verkliga kunduppgifter och Kontrollcenter
 är orörda. Historiska journaler rättas inte automatiskt. Lokala syntetiska kohorter
 och äldre ospårat/ignorerat material bevaras; ingen cleanup eller worktreeändring.
-Fortsätt i **samma chatt** vid nästa kontrollpunkt: separat exakt Staging-GO för
-förberedd releasecommit/migration. Inga nya produktändringar eller generella
-ekonomiska omprov startas. KAN-162 förblir separat produktrelease.
-Ingen Staging/Production, push eller deployment följer av detta uppdrag.
+Fortsätt i **samma chatt** vid nästa kontrollpunkt: produktägarens **Staging PASS**
+eller avvikelse. Därefter krävs separat exakt Production-GO. Inga nya produktändringar
+eller generella ekonomiska omprov startas. KAN-162 förblir separat produktrelease.
+Endast godkänd Staging-publicering är verkställd; main och Production är orörda.
 
-## Senast publicerat – KAN-161 slutgodkänt och avslutat
+## Föregående avslutade uppdrag – KAN-161
 
 Projektledaren och produktägaren har slutgodkänt Production och samtliga tre
 berörda auditfynd 157-01–03 med **PASS inom verifierad och levererad omfattning**.
@@ -54,15 +60,15 @@ gäller. KAN-158/159/160 är avslutade; övriga auditfynd lämnas som separata u
 
 - Production/main: **8e121957da248bf3e74a5ddc91cdef865db5d4e8**, READY
   **dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu**, https://sololedger.vercel.app/.
-- Godkänd Staging: **34137b4ec5d07d2471d263435679ef588774cd3b**, READY
+- Senast produktägaraccepterade Staging (KAN-161): **34137b4ec5d07d2471d263435679ef588774cd3b**, READY
   **dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu**. Samma produkt-/test-/kontrollinnehåll
   med Productions två befintliga GitHub-workflows bevarade.
 - Migration **20270101180000_kan161_invoice_year_end_guards.sql** installerad
   och verifierad i båda miljöerna. [Publiceringsbevis](docs/reviews/KAN-161/PRODUCTION.md).
-- Permanent produktreferens **b389bdd03d48516ac117f5b64995ca0fa8adb564**,
-  manifest **c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6**,
-  453 skyddade filer och 102 repomigrationer; migrationslås bevarade och register
-  tomt enligt [godkänt kvitto](docs/reviews/KAN-161/permanent-reference-result.json).
+- Nuvarande permanent produktreferens **4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0**,
+  manifest **bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654**,
+  454 skyddade filer och 103 repomigrationer; migrationslås bevarade och register
+  tomt enligt [godkänt kvitto](docs/reviews/KAN-162/permanent-reference-result.json).
 
 Alla giltiga ekonomiska, integritets-, Staging-, Production- och acceptansbevis
 bevaras. Ingen ny implementation, testkörning, drift-/DB-kontroll, push eller
@@ -72,8 +78,8 @@ deployment vid avslutet. KAN-159/160:s accepterade momshantering bevaras.
 
 Konservativ spärr för fakturaflöden över räkenskapsår accepteras tills vidare.
 Fullständig hantering av legitima kundförskott och övriga giltiga årsskiftesflöden
-blir separat framtida Jira-ärende som projektledaren skapar; inget nytt ärende
-eller arbete startas genom avslutet. Historiska rättelser kräver separat beslut.
+ingår i framtida KAN-168 och inte i KAN-162. Inget sådant arbete startas här.
+Historiska rättelser kräver separat beslut.
 Äldre öresavslut och NE-granskning av konto 3740 kvarstår inför slutlig
 bokslutsverifiering. **Inget GO för verkligt momsavslut eller årslåsning.**
 Kunduppgifter och Kontrollcenter är orörda.
