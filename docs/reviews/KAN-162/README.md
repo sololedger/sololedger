@@ -117,6 +117,8 @@ Permanent referensbyte och all extern release kräver senare separata beslut.
 
 Ovanstående lokala beslutspunkt är passerad genom separata godkännanden.
 Permanent referens, Staging och praktisk visuell acceptans är godkända.
-Production är publicerat och tekniskt verifierat; produktägarens Production-acceptans
-återstår. [Aktuellt leveranskvitto och nästa steg](PRODUCTION.md).
-Fortsätt i samma chatt. Alla giltiga ekonomiska underlag ovan återanvänds.
+Production och produktägarens visuella slutacceptans är slutgodkända med PASS
+inom verifierad omfattning. Jira är Done / resolution Done. [Aktuellt leveranskvitto och nästa steg](PRODUCTION.md).
+[Slutacceptans och Jira-kvitto](final-acceptance.json). Alla giltiga ekonomiska
+underlag ovan bevaras och återanvänds. Uppdraget avslutat; nästa uppdrag i ny chatt.
+Verkligt momsavslut och årslåsning fortsatt NO-GO.

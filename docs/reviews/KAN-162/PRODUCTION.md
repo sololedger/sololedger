@@ -1,6 +1,10 @@
-# KAN-162 – Production publicerat, tekniskt PASS
+# KAN-162 – Production slutgodkänt
 
-Redo för produktägarens Production-acceptans. Projektledarens Production-GO
+Slutgodkänt med PASS inom verifierad omfattning, inklusive Production och
+produktägarens visuella slutacceptans. Jira Done / resolution Done.
+[Slutacceptans och Jira-kvitto](final-acceptance.json). Nedan bevaras leveransunderlaget.
+
+Projektledarens Production-GO
 omfattade exakt accepterat Staging-innehåll och migration. Produktägaren
 bekräftade utloggning, stängda flikar och inga pågående ekonomiska försök före SQL.
 
@@ -36,15 +40,13 @@ rättelser gäller fortsatt. Permanent referens 4fd6b1b, 454 skyddade filer och
 [Samlat kvitto](production-final.json), [maskinella bevis](production-evidence/).
 Körharness och loggar bevaras under `coverage/kan162-production`.
 
-## Produktägarens acceptans
+## Slutacceptans
 
-Du kan nu öppna [Production](https://sololedger.vercel.app/) i din vanliga
-webbläsare. Privat session krävs inte. Kontrollera att appen öppnas normalt
-och att förskottsflödet visar rätt betalningsdatum och båda konteringarna före
-bekräftelse. Granska utan att bokföra något för testets skull. Dator-/mobilbilder,
-[scrollunderlag](scroll-result.json) och accepterad praktisk Staging-granskning
-återanvänds.
+Projektledaren har godkänt Production och produktägarens visuella slutacceptans.
+Befintliga dator-/mobilbilder, [scrollunderlag](scroll-result.json) och praktisk
+Staging-granskning bevaras. Båda konteringarna kan granskas före bokföring.
+Jira Done / resolution Done, slutkommentar 11816. Inga nya prov vid avslutet.
+Dokumenterade K1- och rättelsebegränsningar accepteras.
 
-Nästa kontrollpunkt i **samma chatt**: produktägarens **Production PASS** eller
-konkret avvikelse. Jira är inte slutmarkerat. Inget GO för verkligt momsavslut
-eller årslåsning ingår.
+Uppdraget avslutat. Nästa avgränsade uppdrag i ny chatt efter projektledarens beslut.
+Verkligt momsavslut och årslåsning fortsatt **NO-GO**.
