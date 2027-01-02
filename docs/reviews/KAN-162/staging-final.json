@@ -1,0 +1,77 @@
+{
+  "status": "STAGING_TECHNICAL_PASS_ACCEPTANCE_PENDING",
+  "at": "2027-01-02T09:05:02.847Z",
+  "commit": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+  "migration": "20270102075647_kan162_prepaid_payment_date.sql",
+  "migrationSha256": "c7b57c1ff7d5e5f8e107d0336cbb21184499b608a0ec38e3753b7b0d8bb24f5c",
+  "supabase": "fzxqiqenqjzhlyxxpvhg",
+  "deployment": "dpl_4cM72g35C58vGHM5FRb5Nh1c5M3H",
+  "environment": "preview",
+  "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+  "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+  "alias": "https://sololedger-git-staging-sololedger1.vercel.app",
+  "aliasChanged": true,
+  "previousAliasDeployment": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+  "allOtherAliasesUnchanged": true,
+  "productionAlias": "dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu",
+  "mainUnchanged": "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+  "quietAppConfirmedInChat": true,
+  "sqlBeforeClient": true,
+  "ledgerBefore": 103,
+  "ledgerAfter": 104,
+  "oldLedgerPreserved": true,
+  "syntheticCohorts": 3,
+  "rollback": true,
+  "syntheticResiduals": {
+    "auth.users": 0,
+    "public.accounts": 0,
+    "public.profiles": 0,
+    "public.vat_periods": 0,
+    "public.transactions": 0,
+    "public.journal_entries": 0,
+    "public.ver_nr_sequences": 0,
+    "public.ne_sales_classifications": 0,
+    "public.standard_booking_idempotency": 0,
+    "public.accounting_attachment_history": 0
+  },
+  "publicReadOnlySmoke": {
+    "passed": 3,
+    "unexpected": 0
+  },
+  "initialSmokeInfrastructure": "ESM test package marker missing; exact prior isolated package.json reused, no product/dependency change; one bounded retry PASS",
+  "economicReuse": "accepted local year lock/IB/concurrency/correction and remaining economic proof unchanged",
+  "limitations": "Hosted SQL/RPC with synthetic identities, not new full hosted Auth/session lifecycle verification. Historical journal corrections remain a separate decision.",
+  "productionPublication": false,
+  "realCustomerDataChanged": false,
+  "controlCenterChanged": false,
+  "evidence": [
+    {
+      "path": "docs/reviews/KAN-162/staging-evidence/database-before.json",
+      "sha256": "2fb324d254f78fd16f7a64d0ec750cf951a8dea84c690f79918cef3e9c5f6aa4"
+    },
+    {
+      "path": "docs/reviews/KAN-162/staging-evidence/cli-plan.json",
+      "sha256": "b4eccc6a4e5a391e6ce7093751816b40381f967175becd446e333b7d51a3f721"
+    },
+    {
+      "path": "docs/reviews/KAN-162/staging-evidence/cli-install.json",
+      "sha256": "59a3c9f7755fe8daec152646f3f45ebfb5efb7d8fe53dba96f05f23112382023"
+    },
+    {
+      "path": "docs/reviews/KAN-162/staging-evidence/economic.json",
+      "sha256": "196f49ef5b2fbbe91bc856c0ebef226aa83c3646d7320b6c90d734d28d194787"
+    },
+    {
+      "path": "docs/reviews/KAN-162/staging-evidence/deployment-verification.json",
+      "sha256": "3c486cde39e1984acd917730bfb8fffd5fd7cca22b7fbcfeb92493806b8b6db6"
+    },
+    {
+      "path": "docs/reviews/KAN-162/staging-evidence/alias-result.json",
+      "sha256": "9f48907884b82cf07fd875bb3a309dada62a14ddb7eed284006bb38e3e6829a4"
+    },
+    {
+      "path": "docs/reviews/KAN-162/staging-evidence/smoke-results.json",
+      "sha256": "fe97298884aad32e062ed955ba8a6f195b94edd058b87dec9ce3e0078f6197fa"
+    }
+  ]
+}

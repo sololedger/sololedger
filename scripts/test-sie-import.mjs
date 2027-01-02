@@ -53,6 +53,12 @@ async function run(input, status=200, token='valid', extra) {
   return result
 }
 await run(raw())
+assert.equal(captured.p_payload.import_contract,'sie-sek-ore-v2')
+assert.equal(captured.p_payload.currency,'SEK')
+for(const extra of ['#VALUTA EUR','#VALUTA NOK','#VALUTA','#VALUTA SEK\n#VALUTA EUR'])await run(raw(undefined,extra),400)
+for(const amount of ['100.005','100.000','1e2','+100','100,00','9999999999999.995'])await run(raw().replace('{} 100','{} '+amount),400)
+for(const extra of ['#IB 0 1930 100.005','#RES -1 8999 0.005','#UB 0 1930 10.001'])await run(raw(undefined,extra),400)
+await run(raw())
 assert.equal(captured.p_user_id,owner);assert.equal(captured.p_period_start,'2024-01-01');assert.equal(captured.p_period_end,'2024-12-31')
 assert.equal(captured.p_payload.file_hash,'c7e63ab0d4e18332008900f15b4435b907fe8b5d850a7f759cabe9e11c498b45')
 assert.equal(captured.p_payload.verifications[0].rows[0].date,'2024-10-01')
@@ -121,7 +127,7 @@ calls=[];assert.equal((await handler(declaredOversize)).status,413);assert.equal
 
 const malformed = new Request('http://local/api/sie/import',{method:'POST',headers:{authorization:'Bearer valid','content-type':'multipart/form-data; boundary=bad'},body:'RAW_SECRET'})
 calls=[];const malformedResponse=await handler(malformed);assert.equal(malformedResponse.status,400);assert(!(await malformedResponse.text()).includes('RAW_SECRET'));assert.equal(calls.length,0)
-for(const code of ['23505','P2001','P2074','P2075','23514','22023','unknown']){
+for(const code of ['23505','P2001','P2074','P2075','P2163','P2164','P2165','P2166','23514','22023','unknown']){
   calls=[];dbError={code,message:'RAW_SECRET'};registerError=null
   const response=await handler(request(raw()));const result=await response.json()
   assert(!JSON.stringify(result).includes('RAW_SECRET'));assert.equal(response.status,code==='unknown'?500:400)
@@ -146,6 +152,10 @@ try{
   const file=new File([raw()],'original.se');await browser.importSieBatch(file)
   assert.equal(sent.url,'/api/sie/import');assert.equal(sent.options.headers.Authorization,'Bearer valid');assert(sent.options.body instanceof FormData)
   assert.equal(await sent.options.body.get('file').text(),raw())
+  for(const [code,expected] of [['P2163','VALIDATION_FAILED'],['P2164','ALREADY_IMPORTED'],['P2165','VALIDATION_FAILED'],['P2166','VALIDATION_FAILED']]){
+    globalThis.fetch=async()=>Response.json({success:false,code,error:'Granska originalunderlaget.'},{status:400})
+    await assert.rejects(browser.importSieBatch(file),e=>e instanceof browser.SieImportError&&e.code===expected&&e.message==='Granska originalunderlaget.')
+  }
   globalThis.fetch=async()=>Response.json({success:false,code:'P2074',error:'Flerårig SIE-import stöds ännu inte.'},{status:400})
   await assert.rejects(browser.importSieBatch(file),e=>e instanceof browser.SieImportError&&e.code==='OPENING_BALANCE_CONFLICT')
   globalThis.fetch=async()=>Response.json({success:false,code:'22023',error:'Filen får vara högst 4 MB.'},{status:413})

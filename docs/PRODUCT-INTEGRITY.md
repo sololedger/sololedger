@@ -1,3 +1,9 @@
+# Aktuell permanent integritetsreferens – KAN-163
+
+Efter separat exakt referens-GO: produktreferens `62e78482b6537348eaabca087a004662d31366d5`, träd `ad486fbb631af14f59d6a055ee2dc2a3e1dab415`, manifest `8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545`, **455 skyddade filer och 104 aktiva migrationer**. Lokal implementation och verifiering av SIE-import/export är accepterade inom dokumenterad omfattning. Exakt V3-grind, KAN-141 och NE-prov PASS; kandidaten återkallad och registret exakt tomt. Samtliga 454 tidigare skyddade sökvägar, 103 tidigare migrationer och KAN-122/124/145 bevaras. Enbart fasta kontroll-/testpinnar uppdateras; ingen produktlogik eller journalhistorik ändras i referensövergången. Fyra rena CRLF-arbetsfiler motsvarar LF i Git och accepteras av redan befintlig regel; inga arbetsbytes skrivs om. Befintliga bilder för dator/mobil länkas i KAN-163:s V3-underlag. Ingen hosted migration, push eller deployment följer av referensövergången.
+
+Tidigare fasta referenser och kandidatunderlag är historik.
+
 # Aktuell permanent integritetsreferens – KAN-162
 
 Efter separat exakt referens-GO: produktreferens `4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0`, träd `15c1c365156ef051f33d6a36fb86446fd0ea9583`, manifest `bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654`, **454 skyddade filer och 103 aktiva migrationer**. Lokal implementation, rapporterad ekonomisk verifiering och dokumenterade K1-/historiska rättelseavgränsningar är accepterade inom verifierad omfattning. V3-grind, KAN-141 och NE-prov PASS. Kandidaten är återkallad och registret exakt tomt. Samtliga 453 tidigare skyddade sökvägar, 102 historiska migrationer och KAN-122/124/145 bevaras. Enbart fasta kontroll-/testpinnar uppdateras; ingen produktlogik eller journalhistorik ändras i referensövergången. Visuell acceptans hänvisar till befintliga KAN-162-bilder. Ingen hosted migration, push eller deployment följer av referensövergången.

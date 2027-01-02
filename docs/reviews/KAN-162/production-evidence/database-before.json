@@ -1,0 +1,3657 @@
+{
+  "ref": "wbaxmuvudpnkvuliicuy",
+  "connection": "You are connected to database \"postgres\" as user \"postgres\" on host \"db.wbaxmuvudpnkvuliicuy.supabase.co\" (address \"2a05:d014:128e:9500:6449:f002:34c3:a839\") at port \"5432\".\r\nSSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: off, ALPN: postgresql)\r\n",
+  "sessionContinuity": [
+    {
+      "pid": 3067923,
+      "marker": "kan162-1798881245511"
+    },
+    {
+      "pid": 3067923,
+      "marker": "kan162-1798881245511"
+    }
+  ],
+  "state": {
+    "user": "postgres",
+    "ledger": [
+      {
+        "name": "pre_kan17_cli_baseline",
+        "version": "20260925000000",
+        "statements_md5": "0074b1eb59054a1b234c87b33b4ffb66"
+      },
+      {
+        "name": "20260925_add_vat_account_classification",
+        "version": "20260925050113",
+        "statements_md5": "0bb489db5c60dfdaed8333f37bb8b26b"
+      },
+      {
+        "name": "20260925_delegate_vat_concurrency_account",
+        "version": "20260925070346",
+        "statements_md5": "2a2e142c5d6f51526e9acb73e20ead82"
+      },
+      {
+        "name": "delegate_vat_close_account_classification",
+        "version": "20260925124023",
+        "statements_md5": "097c523ef40ede909e5a5a4075939dd2"
+      },
+      {
+        "name": "add_2645_vat_account_classification",
+        "version": "20260926132107",
+        "statements_md5": "2f1fbc7fc462c02330e665cf557b649d"
+      },
+      {
+        "name": "add_vat_v2_reverse_charge_booking",
+        "version": "20260926174535",
+        "statements_md5": "da682d1bafdd451ae5ba62aceee82ae0"
+      },
+      {
+        "name": "add_vat_profile_runtime_fields",
+        "version": "20260927070224",
+        "statements_md5": "ad21559de33bddf1d29b82e5fbf10d22"
+      },
+      {
+        "name": "add_payment_account_roles",
+        "version": "20260927151231",
+        "statements_md5": "f195af0e9cae1ed78c9dc47d9f4152a5"
+      },
+      {
+        "name": "harden_payment_account_roles_acl",
+        "version": "20260927174627",
+        "statements_md5": "071bdc24f0658d2de7e7accbd9bf260c"
+      },
+      {
+        "name": "add_vat_declaration_submission_date",
+        "version": "20260928193000",
+        "statements_md5": "c9e486d06df589a739ac3f54388a402a"
+      },
+      {
+        "name": "add_vat_lifecycle_source_taxonomy",
+        "version": "20260929101500",
+        "statements_md5": "9cb503fa6943f0484ae4e9621e26a77d"
+      },
+      {
+        "name": "add_vat_settlement_foundation",
+        "version": "20260929143000",
+        "statements_md5": "f504335904c6df6c08072c08eac38a25"
+      },
+      {
+        "name": "add_tax_account_movement",
+        "version": "20260929183000",
+        "statements_md5": "c98ad3057bd7f44757f2b8aa32455c88"
+      },
+      {
+        "name": "audit1_p0_vat_lifecycle_semantics",
+        "version": "20260930120000",
+        "statements_md5": "0f9875cbe4bad1760624feb70b9a2214"
+      },
+      {
+        "name": "kan30_delete_user_data_vat_lifecycle",
+        "version": "20260930163000",
+        "statements_md5": "b4239dda3a46c39f64a9c7a4afb5983e"
+      },
+      {
+        "name": "kan31_idempotency_replay",
+        "version": "20260930190000",
+        "statements_md5": "125f2884530a541ca82ca09ad51a5745"
+      },
+      {
+        "name": "kan31_vat_v2_idempotency_acl_fix",
+        "version": "20261001060000",
+        "statements_md5": "b0768dc94d84d6d3e607ee33ce3dc222"
+      },
+      {
+        "name": "kan33_account_balance_rpcs",
+        "version": "20261001120000",
+        "statements_md5": "ca2b4d5f6584446a96b6114226205dc7"
+      },
+      {
+        "name": "kan38_vat_v2_payment_role_enforcement",
+        "version": "20261004152057",
+        "statements_md5": "e76c0f9d52c0b6f3b867e5d2e29e0fa5"
+      },
+      {
+        "name": "kan42_close_year_ne_guard",
+        "version": "20261005105538",
+        "statements_md5": "022607d0723672c9337426b8594546d3"
+      },
+      {
+        "name": "kan46_customer_invoice_lifecycle",
+        "version": "20261005193000",
+        "statements_md5": "fd50333b96547d56747b48766a3f985f"
+      },
+      {
+        "name": "ensure_attachments_storage_bucket",
+        "version": "20261005203000",
+        "statements_md5": "9472835b999da16eae1320a7e9687001"
+      },
+      {
+        "name": "fix_customer_invoice_year_end_scope",
+        "version": "20261005210000",
+        "statements_md5": "a745fe4793a5ba2a8fb20c8e1280979c"
+      },
+      {
+        "name": "allow_customer_invoice_controlled_reversal",
+        "version": "20261005213000",
+        "statements_md5": "dd8ad6c4dc297b6b74c58ec23b02b4a5"
+      },
+      {
+        "name": "kan14_vat_v2_no_deduction",
+        "version": "20261006120000",
+        "statements_md5": "ae44a90436f4b5a9774227083e4447cf"
+      },
+      {
+        "name": "add_profile_vat_number",
+        "version": "20261006143000",
+        "statements_md5": "bf0add74e7d99f5986614f31e7af91f1"
+      },
+      {
+        "name": "kan51_historical_customer_invoice_linkage",
+        "version": "20261007110000",
+        "statements_md5": "c3eca87baff5045aba4dd708eebba353"
+      },
+      {
+        "name": "kan22_vat_v2_business_facts",
+        "version": "20261007130000",
+        "statements_md5": "da5f4443c2f0c3463d9e6e71a243f340"
+      },
+      {
+        "name": "kan36_fixed_assets",
+        "version": "20261007160000",
+        "statements_md5": "30dac690e3ef5f4dba5f07aa1151a9c9"
+      },
+      {
+        "name": "kan36_redirect_manual_equipment_purchases",
+        "version": "20261008110000",
+        "statements_md5": "f0edf234db9c79dd59c6383630af7274"
+      },
+      {
+        "name": "kan54_fixed_asset_vat_deduction_guard",
+        "version": "20261008170000",
+        "statements_md5": "248433cececf4b4c353c3d1fd0ba124f"
+      },
+      {
+        "name": "kan54_revoke_internal_delegate_service_role",
+        "version": "20261008173000",
+        "statements_md5": "5655774cc4cffe7b4eec608829a51e6c"
+      },
+      {
+        "name": "kan55_purchase_input_vat_deduction",
+        "version": "20261008175927",
+        "statements_md5": "f4fac2030e14dee4b94db0dc66290d6e"
+      },
+      {
+        "name": "kan56_kan57_db_regression_repair",
+        "version": "20261009203900",
+        "statements_md5": "a7920d83a8a790a61a78895ade13565a"
+      },
+      {
+        "name": "kan56_customer_invoice_booking_delete_context",
+        "version": "20261009220552",
+        "statements_md5": "77794d08b7ef30aea1b4ce2535a63b45"
+      },
+      {
+        "name": "kan63_customer_invoice_vat_guard",
+        "version": "20261013103000",
+        "statements_md5": "04b5782f7af7d950b2fa0fb6f5a3db46"
+      },
+      {
+        "name": "kan72_standard_booking_integrity",
+        "version": "20261014100000",
+        "statements_md5": "efd1ff0ac74ab4dd046d1f8f95afe084"
+      },
+      {
+        "name": "kan72_journal_user_ver_index",
+        "version": "20261014123000",
+        "statements_md5": "19f1f2884472ad92423f852bc06f1a35"
+      },
+      {
+        "name": "kan71_sie_undo_vat_period_guard",
+        "version": "20261014162850",
+        "statements_md5": "1811b6258c20c9d6501a11881d6fb2ab"
+      },
+      {
+        "name": "kan71_sie_correction_period_guard",
+        "version": "20261014171038",
+        "statements_md5": "ee3693d1de60ec48dffcdad6b2c725fb"
+      },
+      {
+        "name": "kan71_legacy_sie_correction_history_guard",
+        "version": "20261014174218",
+        "statements_md5": "f1ac4bcd1fbb2f5fdf007be3afe4190f"
+      },
+      {
+        "name": "kan74_sie_verified_inputs",
+        "version": "20261015115900",
+        "statements_md5": "118f0b2fb20665a4ace9fff28f8d6d1f"
+      },
+      {
+        "name": "kan74_sie_opening_balance_guard",
+        "version": "20261015120000",
+        "statements_md5": "d5f128d540ac17871040e1b53b4435a3"
+      },
+      {
+        "name": "kan74_sie_receipt_deletion",
+        "version": "20261015121000",
+        "statements_md5": "838f239672566e10a104daeef528d527"
+      },
+      {
+        "name": "kan84_explicit_first_vat_year_period",
+        "version": "20261015180458",
+        "statements_md5": "ed6607751f0fa61f0d84a4814d4b970f"
+      },
+      {
+        "name": "kan88_ne_sales_classification",
+        "version": "20261017122027",
+        "statements_md5": "bcf909c06ba98861b08024cfb4d95d38"
+      },
+      {
+        "name": "kan89_category_visibility",
+        "version": "20261017164431",
+        "statements_md5": "c617b4c1132ac7e8d8397014ab879121"
+      },
+      {
+        "name": "kan80_standard_booking_idempotency",
+        "version": "20261017190000",
+        "statements_md5": "7786e301a4428d5edd09e91c3abea269"
+      },
+      {
+        "name": "kan93_ne_equity_transfers",
+        "version": "20261018190000",
+        "statements_md5": "9eef8ee1fa328e34eaae0da78eeb9a63"
+      },
+      {
+        "name": "kan75_year_close_concurrency",
+        "version": "20261019120000",
+        "statements_md5": "b505fa2fa3075a349a1849f8e9db7827"
+      },
+      {
+        "name": "kan97_withdrawal_assessments",
+        "version": "20261019200000",
+        "statements_md5": "15db359f9a6902d6ee75c93003d33008"
+      },
+      {
+        "name": "kan97_withdrawal_invoice_context",
+        "version": "20261020130000",
+        "statements_md5": "6bc500f899f72d030ad854eb606b9e08"
+      },
+      {
+        "name": "kan62_rule_contract",
+        "version": "20261020233000",
+        "statements_md5": "7ebb02752264e54e093679ef9d29bc35"
+      },
+      {
+        "name": "inventory_k1_depreciation_contract",
+        "version": "20261021120000",
+        "statements_md5": "b0c0dc309afa6d4e8229727ab5ce13ba"
+      },
+      {
+        "name": "inventory_journal_boundary",
+        "version": "20261021123000",
+        "statements_md5": "afe6c5fc12d0fd0673ce1a483354c531"
+      },
+      {
+        "name": "inventory_prior_year_validation",
+        "version": "20261021130000",
+        "statements_md5": "186f9d1454bb7075eed8a3e9686313ff"
+      },
+      {
+        "name": "kan98_supplier_year_end",
+        "version": "20261022120000",
+        "statements_md5": "179f97506f44c217334e455e68ce77c2"
+      },
+      {
+        "name": "kan100_declaration_archive",
+        "version": "20261023205734",
+        "statements_md5": "729dc216c9798765b3a57b9ce195c39b"
+      },
+      {
+        "name": "kan100_archive_conflict_sqlstate",
+        "version": "20261025093000",
+        "statements_md5": "8088246f805f5eeb0896ca398bef458b"
+      },
+      {
+        "name": "kan110_vat_year_coverage",
+        "version": "20261026090000",
+        "statements_md5": "41e904b263ae34fa82deddb73e03ecf4"
+      },
+      {
+        "name": "kan111_explicit_vat_period_generation",
+        "version": "20261026091000",
+        "statements_md5": "4ea90f4ecf0e319a4594d6c8e986c20a"
+      },
+      {
+        "name": "kan112_year_end_checklist",
+        "version": "20261026092741",
+        "statements_md5": "3e2cfeed2808e792136a9c6377cd3ba9"
+      },
+      {
+        "name": "kan112_conflict_and_profile_scope",
+        "version": "20261026110015",
+        "statements_md5": "691b3151d787d7731e33930bdacab12b"
+      },
+      {
+        "name": "kan113_calendar_year_close_guard",
+        "version": "20261026162305",
+        "statements_md5": "8d595889661fa0134cb8d7871aa76ae4"
+      },
+      {
+        "name": "kan117_vat_period_preview",
+        "version": "20261026210000",
+        "statements_md5": "d303baffd3ba95144f13b55514001f97"
+      },
+      {
+        "name": "kan117_cross_year_profile_guard",
+        "version": "20261026220000",
+        "statements_md5": "c58ad87a4d38490741fee2c5b9ad6c5a"
+      },
+      {
+        "name": "kan117_final_rejection_and_plan_revision",
+        "version": "20261026230000",
+        "statements_md5": "39acbaea1428d71e34638caf7e966174"
+      },
+      {
+        "name": "kan96_result_closing_safety",
+        "version": "20261028125031",
+        "statements_md5": "41c78d284e4ab31742fcc7e699dfdd3e"
+      },
+      {
+        "name": "kan122_closed_year_boundary",
+        "version": "20261031133758",
+        "statements_md5": "6446259dd08253d09e4c7f6a54f108d1"
+      },
+      {
+        "name": "kan124_generic_vat_correction_guard",
+        "version": "20261031204304",
+        "statements_md5": "34df605e47312e952b6edd237bf7b63b"
+      },
+      {
+        "name": "kan128_attachment_history",
+        "version": "20261101213818",
+        "statements_md5": "974487d41fbd8408b3369448dc630ec9"
+      },
+      {
+        "name": "kan123_restrict_ver_number_execute",
+        "version": "20261103090840",
+        "statements_md5": "c87a0a669b1c4cd78d4a1757582714e7"
+      },
+      {
+        "name": "kan133_withdrawal_conflict_sqlstate",
+        "version": "20261104190000",
+        "statements_md5": "6aac8ca3e023fce5b7f8bf083ffc107a"
+      },
+      {
+        "name": "kan135_auth_profile_trigger",
+        "version": "20261108161158",
+        "statements_md5": "5953363a3d880e286319b7f35acce07e"
+      },
+      {
+        "name": "kan145_revoke_public_execute_metadata_dependencies",
+        "version": "20261201072934",
+        "statements_md5": "f80281104b032590a2667d3869f03d7b"
+      },
+      {
+        "name": "kan145_business_report_production_nologin",
+        "version": "20261205142326",
+        "statements_md5": "01594a457affba101f9806adc96cb8f6"
+      },
+      {
+        "name": "kan153_admin_delete_protocol",
+        "version": "20261222144535",
+        "statements_md5": "9c2edcb8769aa11158aebb3e57f3af5a"
+      },
+      {
+        "name": "kan153_invoice_receipts_and_purchase_close",
+        "version": "20261222194017",
+        "statements_md5": "13249a324d4b6d1c75707fe7c33c1dbe"
+      },
+      {
+        "name": "kan153_correction_year_receipts",
+        "version": "20261223072138",
+        "statements_md5": "3772b7d7670b96a889cd2c1deb8460b0"
+      },
+      {
+        "name": "kan153_ordinary_booking_review",
+        "version": "20261223185830",
+        "statements_md5": "11597d1c6fcb66d7c78cad5b51312dc6"
+      },
+      {
+        "name": "kan153_periodized_booking_review",
+        "version": "20261224103112",
+        "statements_md5": "4e43ec67431c98c20f520d892d8b1ec1"
+      },
+      {
+        "name": "kan153_foreign_core_exact_preimage",
+        "version": "20261224110000",
+        "statements_md5": "29cd6ed9f5b4a35ab93ad7db6765412c"
+      },
+      {
+        "name": "kan153_foreign_booking_review",
+        "version": "20261224110914",
+        "statements_md5": "d93f739df27aee1a55c0c41fb9210415"
+      },
+      {
+        "name": "kan153_fixed_asset_review",
+        "version": "20261224120220",
+        "statements_md5": "5b8e38ca8856a828b0f58fcd66387740"
+      },
+      {
+        "name": "kan153_invoice_registration_lf_preimage",
+        "version": "20261225000000",
+        "statements_md5": "8a30b721bb97cf29fca28f4ec6a183db"
+      },
+      {
+        "name": "kan153_invoice_review",
+        "version": "20261227070314",
+        "statements_md5": "cb00cd117f756a07ecbf4c5b08d1b321"
+      },
+      {
+        "name": "kan153_receivable_review",
+        "version": "20261227075807",
+        "statements_md5": "788eb821662995c32c03e2a23c9554bf"
+      },
+      {
+        "name": "kan153_supplier_review",
+        "version": "20261227173022",
+        "statements_md5": "8a4cff4481292f7dfdac01116f0779ad"
+      },
+      {
+        "name": "kan153_supplier_review_event_binding",
+        "version": "20261227175040",
+        "statements_md5": "6923a48478fdd55f7a6e769a640e010f"
+      },
+      {
+        "name": "kan153_vat_action_review",
+        "version": "20261227204232",
+        "statements_md5": "f7a0a4b8dc2915f3a90d4c7b91a48a86"
+      },
+      {
+        "name": "kan153_vat_review_native_receipt_guard",
+        "version": "20261227204921",
+        "statements_md5": "d33ca2ed55c649cde5c430ebf53c4e3c"
+      },
+      {
+        "name": "kan153_correction_review",
+        "version": "20261227223312",
+        "statements_md5": "e672ec894a8522b670ee607f055be739"
+      },
+      {
+        "name": "kan153_correction_preview_source_guard",
+        "version": "20261227224243",
+        "statements_md5": "e48dde700ebf692baa5478837c2a1b9d"
+      },
+      {
+        "name": "kan153_sie_undo_review",
+        "version": "20261228082131",
+        "statements_md5": "0cbd477d8d23b866d36fdcb7b3ec5e68"
+      },
+      {
+        "name": "kan153_sie_undo_plan_aliases",
+        "version": "20261228082406",
+        "statements_md5": "db02f04312464f4c4a1c7dc2821a5a22"
+      },
+      {
+        "name": "kan153_annual_depreciation_review",
+        "version": "20261228110000",
+        "statements_md5": "8c624841f6321c4eb01fa07d97ce3775"
+      },
+      {
+        "name": "kan153_fixed_asset_status",
+        "version": "20261228230316",
+        "statements_md5": "142b1bb913841615c3ba6f9e7ab0bd0b"
+      },
+      {
+        "name": "kan153_asset_status_profile_context",
+        "version": "20261228231525",
+        "statements_md5": "d4c583481504b57eaf8bba37ee777109"
+      },
+      {
+        "name": "kan158_fixed_asset_rules_2027",
+        "version": "20270101103000",
+        "statements_md5": "3a5858b8d8ff3454dbde74a3fef87a18"
+      },
+      {
+        "name": "kan159_vat_closing_rounding",
+        "version": "20270101130000",
+        "statements_md5": "4f98545d2ca4b0a833404c0505991e0a"
+      },
+      {
+        "name": "kan161_invoice_year_end_guards",
+        "version": "20270101180000",
+        "statements_md5": "9ac48fbe01c41c52ecfa5ee1cbad89ae"
+      }
+    ],
+    "tables": {
+      "accounts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "rls": true
+      },
+      "profiles": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "vat_periods": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "transactions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "journal_entries": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "standard_booking_idempotency": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=r/postgres}",
+        "rls": true
+      }
+    },
+    "indexes": [
+      [
+        "accounts",
+        "accounts_pkey",
+        "CREATE UNIQUE INDEX accounts_pkey ON public.accounts USING btree (id, user_id)"
+      ],
+      [
+        "journal_entries",
+        "idx_journal_entries_account_number",
+        "CREATE INDEX idx_journal_entries_account_number ON public.journal_entries USING btree (account_number)"
+      ],
+      [
+        "journal_entries",
+        "idx_journal_entries_transaction_id",
+        "CREATE INDEX idx_journal_entries_transaction_id ON public.journal_entries USING btree (transaction_id)"
+      ],
+      [
+        "journal_entries",
+        "idx_journal_entries_user_id",
+        "CREATE INDEX idx_journal_entries_user_id ON public.journal_entries USING btree (user_id)"
+      ],
+      [
+        "journal_entries",
+        "idx_journal_entries_user_id_ver_nr",
+        "CREATE INDEX idx_journal_entries_user_id_ver_nr ON public.journal_entries USING btree (user_id, ver_nr)"
+      ],
+      [
+        "journal_entries",
+        "journal_entries_pkey",
+        "CREATE UNIQUE INDEX journal_entries_pkey ON public.journal_entries USING btree (id)"
+      ],
+      [
+        "profiles",
+        "profiles_pkey",
+        "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+      ],
+      [
+        "standard_booking_idempotency",
+        "standard_booking_idempotency_pkey",
+        "CREATE UNIQUE INDEX standard_booking_idempotency_pkey ON public.standard_booking_idempotency USING btree (user_id, idempotency_key)"
+      ],
+      [
+        "standard_booking_idempotency",
+        "standard_booking_legacy_correction_year_target",
+        "CREATE INDEX standard_booking_legacy_correction_year_target ON public.standard_booking_idempotency USING btree (user_id, ((request_payload ->> 'action'::text)), ((request_payload -> 'target'::text))) WHERE (booking_kind = 'correction_year_legacy'::text)"
+      ],
+      [
+        "transactions",
+        "idx_transactions_user_date",
+        "CREATE INDEX idx_transactions_user_date ON public.transactions USING btree (user_id, date)"
+      ],
+      [
+        "transactions",
+        "transactions_one_correction_per_original",
+        "CREATE UNIQUE INDEX transactions_one_correction_per_original ON public.transactions USING btree (user_id, corrects_ver_nr) WHERE ((is_correction = true) AND (corrects_ver_nr IS NOT NULL))"
+      ],
+      [
+        "transactions",
+        "transactions_pkey",
+        "CREATE UNIQUE INDEX transactions_pkey ON public.transactions USING btree (id)"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_pkey",
+        "CREATE UNIQUE INDEX vat_periods_pkey ON public.vat_periods USING btree (id)"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_unique_period",
+        "CREATE UNIQUE INDEX vat_periods_unique_period ON public.vat_periods USING btree (user_id, period_start, period_end)"
+      ]
+    ],
+    "database": "postgres",
+    "policies": [
+      {
+        "cmd": "DELETE",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "accounts",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare raderar bara egna konton",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "accounts",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare ser bara sina egna konton",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "public"
+        ],
+        "tablename": "accounts",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare skapar bara egna konton",
+        "schemaname": "public",
+        "with_check": "(auth.uid() = user_id)"
+      },
+      {
+        "cmd": "UPDATE",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "accounts",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare uppdaterar bara egna konton",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "journal_entries",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare ser bara sina egna journalposter",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = journal_entries.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "journal_entries",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = journal_entries.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "journal_entries",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((auth.uid() = id) OR is_admin())",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "admin_read_all_profiles",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "profiles",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(id = auth.uid())",
+        "roles": [
+          "public"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "profiles_self_access",
+        "schemaname": "public",
+        "with_check": "(id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "transactions",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare ser bara sina egna transaktioner",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = transactions.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "transactions",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = transactions.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "transactions",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "vat_periods",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can view own VAT periods",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = vat_periods.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "vat_periods",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = vat_periods.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "vat_periods",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      [
+        "accounts",
+        "prevent_deleting_used_account",
+        "CREATE TRIGGER prevent_deleting_used_account BEFORE DELETE ON public.accounts FOR EACH ROW EXECUTE FUNCTION prevent_deleting_used_account()"
+      ],
+      [
+        "journal_entries",
+        "aa_correction_review_facts_v1",
+        "CREATE TRIGGER aa_correction_review_facts_v1 BEFORE INSERT OR DELETE OR UPDATE ON public.journal_entries FOR EACH ROW EXECUTE FUNCTION guard_correction_review_facts_v1()"
+      ],
+      [
+        "journal_entries",
+        "accounting_closed_year_journal",
+        "CREATE TRIGGER accounting_closed_year_journal BEFORE INSERT OR UPDATE ON public.journal_entries FOR EACH ROW EXECUTE FUNCTION guard_journal_closed_year_boundary()"
+      ],
+      [
+        "journal_entries",
+        "inherit_ne_sale_correction",
+        "CREATE TRIGGER inherit_ne_sale_correction AFTER INSERT ON public.journal_entries FOR EACH ROW EXECUTE FUNCTION inherit_ne_sale_correction()"
+      ],
+      [
+        "journal_entries",
+        "inventory_journal_boundary",
+        "CREATE TRIGGER inventory_journal_boundary BEFORE INSERT ON public.journal_entries FOR EACH ROW EXECUTE FUNCTION guard_inventory_journal_boundary()"
+      ],
+      [
+        "standard_booking_idempotency",
+        "correction_year_receipt_terminal_kan153",
+        "CREATE CONSTRAINT TRIGGER correction_year_receipt_terminal_kan153 AFTER INSERT OR UPDATE ON public.standard_booking_idempotency DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN ((new.booking_kind = 'correction_year'::text)) EXECUTE FUNCTION assert_correction_year_receipt_terminal_kan153()"
+      ],
+      [
+        "transactions",
+        "a_kan153_legacy_effect_fence",
+        "CREATE TRIGGER a_kan153_legacy_effect_fence BEFORE INSERT ON public.transactions FOR EACH ROW EXECUTE FUNCTION guard_legacy_correction_year_kan153()"
+      ],
+      [
+        "transactions",
+        "aa_correction_review_facts_v1",
+        "CREATE TRIGGER aa_correction_review_facts_v1 BEFORE INSERT OR DELETE OR UPDATE ON public.transactions FOR EACH ROW EXECUTE FUNCTION guard_correction_review_facts_v1()"
+      ],
+      [
+        "transactions",
+        "accounting_closed_year_transaction",
+        "CREATE TRIGGER accounting_closed_year_transaction BEFORE UPDATE OF date, user_id, id ON public.transactions FOR EACH ROW EXECUTE FUNCTION guard_transaction_closed_year_boundary()"
+      ],
+      [
+        "transactions",
+        "enforce_domestic_sales_vat_treatment",
+        "CREATE TRIGGER enforce_domestic_sales_vat_treatment BEFORE INSERT OR UPDATE OF type, vat_rate, user_id, source, is_correction ON public.transactions FOR EACH ROW EXECUTE FUNCTION enforce_domestic_sales_vat_treatment()"
+      ],
+      [
+        "transactions",
+        "enforce_manual_equipment_purchase_redirect",
+        "CREATE TRIGGER enforce_manual_equipment_purchase_redirect BEFORE INSERT OR UPDATE OF type, user_id, source, is_correction ON public.transactions FOR EACH ROW EXECUTE FUNCTION enforce_manual_equipment_purchase_redirect()"
+      ],
+      [
+        "transactions",
+        "prevent_disallowed_generic_correction_insert",
+        "CREATE TRIGGER prevent_disallowed_generic_correction_insert BEFORE INSERT ON public.transactions FOR EACH ROW EXECUTE FUNCTION prevent_disallowed_generic_correction_insert()"
+      ],
+      [
+        "transactions",
+        "record_transaction_attachment",
+        "CREATE TRIGGER record_transaction_attachment AFTER INSERT OR UPDATE ON public.transactions FOR EACH ROW EXECUTE FUNCTION record_accounting_attachment_reference('file_url', 'transaction')"
+      ],
+      [
+        "vat_periods",
+        "aa_correction_review_facts_v1",
+        "CREATE TRIGGER aa_correction_review_facts_v1 BEFORE INSERT OR DELETE OR UPDATE ON public.vat_periods FOR EACH ROW EXECUTE FUNCTION guard_correction_review_facts_v1()"
+      ]
+    ],
+    "functions": {
+      "periodized_booking_plan_v1": {
+        "acl": "{postgres=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "signature": "periodized_booking_plan_v1(jsonb,jsonb)",
+        "definition": "CREATE OR REPLACE FUNCTION public.periodized_booking_plan_v1(p_payload jsonb, p_context jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  rows1 jsonb;rows2 jsonb;v_base jsonb;last_year integer;\n  v_saved public.standard_booking_idempotency%ROWTYPE;\n  v_request_payload jsonb;\n  v_booking_result jsonb;\n  v_user_id uuid := (p_context->>'user_id')::uuid;\n  v_journal_count bigint;\n  v_invalid_journal_count bigint;\n  v_debit_sum numeric;\n  v_credit_sum numeric;\n\n  v_original_date date;\n  v_future_date date;\n  v_year_end date;\n\n  v_description text;\n  v_amount numeric;\n  v_type text;\n  v_vat_rate numeric;\n  v_vat_status text;\n  v_file_url text;\n\n  v_debit_account text;\n  v_credit_account text;\n  v_hidden_from_new_booking boolean;\n\n  v_vat_amount numeric;\n  v_input_vat_deduction text := 'none';\n  v_deductible_vat_amount numeric := 0;\n  v_periodized_amount numeric;\n\n  v_ver_nr integer;\n  v_reversal_ver_nr integer;\n\n  v_periodization_group_id uuid;\n  v_tx_id uuid;\n  v_reversal_tx_id uuid;\n\n  v_needs_vat_lock boolean := false;\n  v_matching_vat_periods integer := 0;\n  v_blocking_vat_periods integer := 0;\n\nBEGIN\n IF jsonb_typeof(p_payload) IS DISTINCT FROM 'object' THEN RAISE EXCEPTION 'Ogiltigt bokföringsunderlag.' USING ERRCODE='22023'; END IF;\n  IF p_payload->>'date' IS NULL\n     OR p_payload->>'date' !~ '^\\d{4}-\\d{2}-\\d{2}$' THEN\n    RAISE EXCEPTION 'Ogiltigt eller saknat bokföringsdatum.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF p_payload->>'future_date' IS NULL\n     OR p_payload->>'future_date' !~ '^\\d{4}-\\d{2}-\\d{2}$' THEN\n    RAISE EXCEPTION 'Ogiltigt eller saknat vändningsdatum.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  BEGIN\n    v_original_date := (p_payload->>'date')::date;\n    v_future_date := (p_payload->>'future_date')::date;\n  EXCEPTION WHEN OTHERS THEN\n    RAISE EXCEPTION 'Ogiltigt datum i periodiseringen.'\n      USING ERRCODE = '22023';\n  END;\n\n  v_year_end := make_date(extract(year from v_original_date)::int, 12, 31);\n\n  v_description := btrim(coalesce(p_payload->>'description', ''));\n  IF v_description = '' THEN\n    RAISE EXCEPTION 'Beskrivning saknas.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF p_payload->>'amount' IS NULL\n     OR p_payload->>'amount' !~ '^-?\\d+(\\.\\d+)?$' THEN\n    RAISE EXCEPTION 'Ogiltigt eller saknat belopp.'\n      USING ERRCODE = '22023';\n  END IF;\n  v_amount := (p_payload->>'amount')::numeric;\n  IF v_amount <= 0 OR v_amount <> round(v_amount, 2)\n     OR v_amount > 9999999999999.99 THEN\n    RAISE EXCEPTION 'Ogiltigt belopp. Ange ett belopp större än 0 kr, i hela ören, inom tillåtet beloppsintervall.'\n      USING ERRCODE = '22023';\n  END IF;\n\n\n  v_type := p_payload->>'type';\n  IF v_type IS NULL OR btrim(v_type) = '' THEN\n    RAISE EXCEPTION 'Kategori/kontotyp saknas.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF p_payload->>'vat_rate' IS NULL OR p_payload->>'vat_rate' = '' THEN\n    v_vat_rate := 0;\n  ELSIF p_payload->>'vat_rate' !~ '^-?\\d+(\\.\\d+)?$' THEN\n    RAISE EXCEPTION 'Ogiltig momssats.'\n      USING ERRCODE = '22023';\n  ELSE\n    v_vat_rate := (p_payload->>'vat_rate')::numeric;\n  END IF;\n\n  IF v_vat_rate NOT IN (0, 6, 12, 25) THEN\n    RAISE EXCEPTION\n      'Ogiltig momssats. Tillåtna momssatser är 0, 6, 12 eller 25 procent.'\n      USING ERRCODE = '22023';\n  END IF;\n\n v_base:=jsonb_build_object('date',v_original_date,'future_date',v_future_date,'booking_date',v_year_end,'description',v_description,'type',v_type,'amount',v_amount,'vat_rate',v_vat_rate,'file_url',nullif(p_payload->>'file_url',''));IF p_context IS NULL THEN RETURN v_base; END IF;\n  v_vat_status:=p_context#>>'{profile,vat_status}';\n\n  IF coalesce(v_vat_status, 'unknown') = 'not_registered'\n     AND v_vat_rate <> 0 THEN\n    RAISE EXCEPTION\n      'Företaget är markerat som inte momsregistrerat. Momssatsen måste vara 0 procent för periodiserade bokningar.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_file_url := nullif(p_payload->>'file_url', '');\n\n  IF v_future_date <= v_year_end THEN\n    RAISE EXCEPTION\n      'Vändningsdatumet (%) måste ligga efter bokslutsdagen (%).',\n      v_future_date, v_year_end\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF coalesce((p_context->>'original_year_closed')::boolean,false) THEN RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',extract(year FROM v_year_end)::integer USING ERRCODE='23514'; END IF;\n IF coalesce((p_context->>'future_year_closed')::boolean,false) THEN RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',extract(year FROM v_future_date)::integer USING ERRCODE='23514'; END IF;\n  v_debit_account:=p_context#>>'{category,debit_account}';v_credit_account:=p_context#>>'{category,credit_account}';v_hidden_from_new_booking:=(p_context#>>'{category,hidden_from_new_booking}')::boolean;\n  IF p_context->'category' IS NULL OR p_context->'category'='null'::jsonb THEN\n    RAISE EXCEPTION 'Konto saknas eller tillhör inte användaren: %.', v_type\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF v_hidden_from_new_booking IS DISTINCT FROM false THEN\n    RAISE EXCEPTION 'Kategorin är dold för ny bokföring. Visa den igen i Kontoplan eller välj en annan kategori.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_debit_account IS NULL OR btrim(v_debit_account) = ''\n     OR v_credit_account IS NULL OR btrim(v_credit_account) = '' THEN\n    RAISE EXCEPTION 'Kontotyp % saknar debet- eller kreditkonto.', v_type\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF left(v_debit_account, 1) NOT IN ('4', '5', '6', '7', '8') THEN\n    RAISE EXCEPTION\n      'Kontotyp % kan inte periodiseras som kostnad (debetkonto %).',\n      v_type, v_debit_account\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_vat_amount :=\n    CASE\n      WHEN v_vat_rate > 0\n        THEN round((v_amount - (v_amount / (1 + v_vat_rate / 100)))::numeric, 2)\n      ELSE 0\n    END;\n\n  IF v_vat_amount > 0 THEN\n    v_input_vat_deduction := public.ordinary_purchase_vat_facts_v1(p_payload->>'input_vat_deduction_entitlement',p_context#>>'{profile,default_deduction_entitlement}','vanligt inköp');\n  END IF;\n\n  v_deductible_vat_amount :=\n    CASE\n      WHEN v_vat_amount > 0\n           AND v_input_vat_deduction = 'full'\n        THEN v_vat_amount\n      ELSE 0\n    END;\n  v_periodized_amount := round((v_amount - v_deductible_vat_amount)::numeric, 2);\n\n  v_needs_vat_lock :=\n       public.vat_concurrency_account(v_credit_account)\n    OR (\n         v_deductible_vat_amount > 0\n         AND public.vat_concurrency_account('2641')\n       );\n\n  IF v_needs_vat_lock THEN\n    SELECT count(*)::integer,count(*) FILTER(WHERE p->>'status' IN ('closed','declared'))::integer INTO v_matching_vat_periods,v_blocking_vat_periods FROM jsonb_array_elements(p_context->'vat_periods') p;\n\n    IF v_matching_vat_periods > 1 THEN\n      RAISE EXCEPTION\n        'Flera överlappande SoloLedger-momsperioder matchar periodiseringens bokföringsdatum %. Bokningen stoppades för manuell kontroll.',\n        v_year_end\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF v_blocking_vat_periods > 0 THEN\n      RAISE EXCEPTION\n        'Momsperioden för periodiseringens bokföringsdatum % är redan stängd eller deklarerad. Bokningen kan inte genomföras.',\n        v_year_end\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n\n v_base:=jsonb_build_object('date',v_original_date,'future_date',v_future_date,'booking_date',v_year_end,'description',v_description,'type',v_type,'amount',v_amount,'vat_rate',v_vat_rate,'file_url',v_file_url);\n IF p_context IS NULL THEN RETURN v_base; END IF;\n PERFORM public.ordinary_equipment_check_v1(v_debit_account,v_credit_account);\n IF left(v_credit_account,1)='3' THEN PERFORM public.ordinary_sales_vat_check_v1(p_context->'profile',v_vat_rate); END IF;\n last_year:=(p_context->>'last_closed_year')::integer;\n IF last_year IS NOT NULL AND (v_year_end<=make_date(last_year,12,31) OR v_future_date<=make_date(last_year,12,31)) THEN RAISE EXCEPTION 'Bokföringsdatum till och med 31 december % skyddas av årslåset för %. Välj ett senare öppet bokföringsår. Äldre historik ändras inte.',last_year,last_year USING ERRCODE='23514'; END IF;\n IF v_file_url IS NOT NULL AND (split_part(v_file_url,'/',1)<>v_user_id::text OR v_file_url !~ '^[^/]+/.+' OR v_file_url ~ '(^|/)(\\.|\\.\\.)?(/|$)' OR position(chr(92) IN v_file_url)>0) THEN RAISE EXCEPTION 'Bilagan måste vara en egen fil i bilagelagringen.' USING ERRCODE='42501'; END IF;\n rows1:=jsonb_build_array(jsonb_build_object('account_number',v_credit_account,'debit',0,'credit',v_amount,'description','Förutbetald kostnad (Bank): '||v_description,'date',v_year_end,'user_id',v_user_id),jsonb_build_object('account_number','1790','debit',v_periodized_amount,'credit',0,'description','Förutbetald kostnad: '||v_description,'date',v_year_end,'user_id',v_user_id));\n IF v_deductible_vat_amount>0 THEN rows1:=rows1||jsonb_build_array(jsonb_build_object('account_number','2641','debit',v_deductible_vat_amount,'credit',0,'description','Ingående moms (Periodisering): '||v_description,'date',v_year_end,'user_id',v_user_id)); END IF;\n rows2:=jsonb_build_array(jsonb_build_object('account_number','1790','debit',0,'credit',v_periodized_amount,'description','Förutbetald kostnad upplöst: '||v_description,'date',v_future_date,'user_id',v_user_id),jsonb_build_object('account_number',v_debit_account,'debit',v_periodized_amount,'credit',0,'description','Periodiserad kostnad aktiveras: '||v_description,'date',v_future_date,'user_id',v_user_id));\n RETURN jsonb_build_object('contract','periodized-review-v1','version',1,'input',p_payload-'idempotency_key'-'review_version'-'expected_review','normalized',v_base,'context',p_context,'amounts',jsonb_build_object('vat',v_vat_amount,'net',round(v_amount-v_vat_amount,2),'deduction',v_input_vat_deduction,'deductible_vat',v_deductible_vat_amount,'periodized',v_periodized_amount,'needs_vat_lock',v_needs_vat_lock),'bookings',jsonb_build_array(jsonb_build_object('date',v_year_end,'journal_rows',rows1,'total_debit',v_amount,'total_credit',v_amount),jsonb_build_object('date',v_future_date,'journal_rows',rows2,'total_debit',v_periodized_amount,'total_credit',v_periodized_amount)));\nEND $function$\n",
+        "body_sha256": "1437d74903e1f397d5690f5e49b3c305cdd9c671d7f3e8fcc395c932751d3bd1",
+        "securityDefiner": false
+      },
+      "book_periodized_transaction_atomic": {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=public"
+        ],
+        "signature": "book_periodized_transaction_atomic(jsonb)",
+        "definition": "CREATE OR REPLACE FUNCTION public.book_periodized_transaction_atomic(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_reviewed boolean;v_context jsonb;v_plan jsonb;\n  v_idempotency_key uuid;\n  v_saved public.standard_booking_idempotency%ROWTYPE;\n  v_request_payload jsonb;\n  v_booking_result jsonb;\n  v_user_id uuid := auth.uid();\n  v_journal_count bigint;\n  v_invalid_journal_count bigint;\n  v_debit_sum numeric;\n  v_credit_sum numeric;\n\n  v_original_date date;\n  v_future_date date;\n  v_year_end date;\n\n  v_description text;\n  v_amount numeric;\n  v_type text;\n  v_vat_rate numeric;\n  v_vat_status text;\n  v_file_url text;\n\n  v_debit_account text;\n  v_credit_account text;\n  v_hidden_from_new_booking boolean;\n\n  v_vat_amount numeric;\n  v_input_vat_deduction text := 'none';\n  v_deductible_vat_amount numeric := 0;\n  v_periodized_amount numeric;\n\n  v_ver_nr integer;\n  v_reversal_ver_nr integer;\n\n  v_periodization_group_id uuid := gen_random_uuid();\n  v_tx_id uuid;\n  v_reversal_tx_id uuid;\n\n  v_needs_vat_lock boolean := false;\n  v_matching_vat_periods integer := 0;\n  v_blocking_vat_periods integer := 0;\nBEGIN\n  PERFORM public.lock_accounting_year_boundary(auth.uid(), false); -- KAN-75: first lock domain\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Ingen inloggad användare.'\n      USING ERRCODE = '28000';\n  END IF;\n\n  -- Identity and request key are the only checks preceding exact replay.\n  IF jsonb_typeof(p_payload) IS DISTINCT FROM 'object'\n     OR coalesce(p_payload->>'idempotency_key', '') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN\n    RAISE EXCEPTION 'Bokningsnyckel saknas eller är ogiltig. Ladda om SoloLedger innan du bokför.' USING ERRCODE = '22023';\n  END IF;\n  v_idempotency_key := (p_payload->>'idempotency_key')::uuid;\n  v_request_payload := p_payload - 'idempotency_key';\n  -- Same owner/key serializes across both RPCs. A failed call rolls back all writes.\n  PERFORM pg_advisory_xact_lock(hashtextextended('standard_booking:' || v_user_id::text || ':' || v_idempotency_key::text, 0));\n  SELECT * INTO v_saved FROM public.standard_booking_idempotency\n  WHERE user_id = v_user_id AND idempotency_key = v_idempotency_key;\n  IF FOUND THEN\n    IF v_saved.booking_kind <> 'periodized' OR v_saved.request_payload IS DISTINCT FROM v_request_payload THEN\n      RAISE EXCEPTION 'Bokningsnyckeln har redan använts med ett annat underlag. Återuppta det ursprungliga försöket.' USING ERRCODE = '22023';\n    END IF;\n    RETURN v_saved.result || jsonb_build_object('idempotent_replay', true);\n  END IF;\n\n  -- Only this protected block may report a confirmed rejection. The receipt\n  -- lookup has already proved no earlier success for this owner/key.\n  BEGIN\n  v_reviewed:=p_payload ? 'review_version' OR p_payload ? 'expected_review';\n IF v_reviewed AND (p_payload->'review_version' IS DISTINCT FROM '1'::jsonb OR jsonb_typeof(p_payload->'expected_review') IS DISTINCT FROM 'object') THEN RAISE EXCEPTION 'Granskningsversionen stöds inte. Granska underlaget igen.' USING ERRCODE='22023'; END IF;\n -- Same year/key domains first; stabilize profile/category before VAT month locks.\n PERFORM 1 FROM public.accounts WHERE user_id=v_user_id AND id=p_payload->>'type' FOR SHARE;\n PERFORM 1 FROM public.profiles WHERE id=v_user_id FOR SHARE;\n  IF p_payload->>'date' IS NULL\n     OR p_payload->>'date' !~ '^\\d{4}-\\d{2}-\\d{2}$' THEN\n    RAISE EXCEPTION 'Ogiltigt eller saknat bokföringsdatum.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF p_payload->>'future_date' IS NULL\n     OR p_payload->>'future_date' !~ '^\\d{4}-\\d{2}-\\d{2}$' THEN\n    RAISE EXCEPTION 'Ogiltigt eller saknat vändningsdatum.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  BEGIN\n    v_original_date := (p_payload->>'date')::date;\n    v_future_date := (p_payload->>'future_date')::date;\n  EXCEPTION WHEN OTHERS THEN\n    RAISE EXCEPTION 'Ogiltigt datum i periodiseringen.'\n      USING ERRCODE = '22023';\n  END;\n\n  v_year_end := make_date(extract(year from v_original_date)::int, 12, 31);\n\n  v_description := btrim(coalesce(p_payload->>'description', ''));\n  IF v_description = '' THEN\n    RAISE EXCEPTION 'Beskrivning saknas.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF p_payload->>'amount' IS NULL\n     OR p_payload->>'amount' !~ '^-?\\d+(\\.\\d+)?$' THEN\n    RAISE EXCEPTION 'Ogiltigt eller saknat belopp.'\n      USING ERRCODE = '22023';\n  END IF;\n  v_amount := (p_payload->>'amount')::numeric;\n  IF v_amount <= 0 OR v_amount <> round(v_amount, 2)\n     OR v_amount > 9999999999999.99 THEN\n    RAISE EXCEPTION 'Ogiltigt belopp. Ange ett belopp större än 0 kr, i hela ören, inom tillåtet beloppsintervall.'\n      USING ERRCODE = '22023';\n  END IF;\n\n\n  v_type := p_payload->>'type';\n  IF v_type IS NULL OR btrim(v_type) = '' THEN\n    RAISE EXCEPTION 'Kategori/kontotyp saknas.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF p_payload->>'vat_rate' IS NULL OR p_payload->>'vat_rate' = '' THEN\n    v_vat_rate := 0;\n  ELSIF p_payload->>'vat_rate' !~ '^-?\\d+(\\.\\d+)?$' THEN\n    RAISE EXCEPTION 'Ogiltig momssats.'\n      USING ERRCODE = '22023';\n  ELSE\n    v_vat_rate := (p_payload->>'vat_rate')::numeric;\n  END IF;\n\n  IF v_vat_rate NOT IN (0, 6, 12, 25) THEN\n    RAISE EXCEPTION\n      'Ogiltig momssats. Tillåtna momssatser är 0, 6, 12 eller 25 procent.'\n      USING ERRCODE = '22023';\n  END IF;\n\n  SELECT p.vat_status\n    INTO v_vat_status\n  FROM public.profiles p\n  WHERE p.id = v_user_id;\n\n  IF coalesce(v_vat_status, 'unknown') = 'not_registered'\n     AND v_vat_rate <> 0 THEN\n    RAISE EXCEPTION\n      'Företaget är markerat som inte momsregistrerat. Momssatsen måste vara 0 procent för periodiserade bokningar.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_file_url := nullif(p_payload->>'file_url', '');\n\n  IF v_future_date <= v_year_end THEN\n    RAISE EXCEPTION\n      'Vändningsdatumet (%) måste ligga efter bokslutsdagen (%).',\n      v_future_date, v_year_end\n      USING ERRCODE = '22023';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = extract(year from v_year_end)::int\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\n      extract(year from v_year_end)::int\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF EXISTS (\n    SELECT 1\n    FROM public.closed_years\n    WHERE user_id = v_user_id\n      AND year = extract(year from v_future_date)::int\n  ) THEN\n    RAISE EXCEPTION 'Räkenskapsår % är låst för ändringar.',\n      extract(year from v_future_date)::int\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- SHARE permits concurrent bookings but serializes visibility UPDATE/DELETE.\n  -- The row lock is retained through journal creation and transaction end.\n  SELECT debit_account, credit_account, hidden_from_new_booking\n    INTO v_debit_account, v_credit_account, v_hidden_from_new_booking\n  FROM public.accounts\n  WHERE id = v_type\n    AND user_id = v_user_id\n  FOR SHARE;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Konto saknas eller tillhör inte användaren: %.', v_type\n      USING ERRCODE = '23503';\n  END IF;\n\n  IF v_hidden_from_new_booking IS DISTINCT FROM false THEN\n    RAISE EXCEPTION 'Kategorin är dold för ny bokföring. Visa den igen i Kontoplan eller välj en annan kategori.'\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF v_debit_account IS NULL OR btrim(v_debit_account) = ''\n     OR v_credit_account IS NULL OR btrim(v_credit_account) = '' THEN\n    RAISE EXCEPTION 'Kontotyp % saknar debet- eller kreditkonto.', v_type\n      USING ERRCODE = '23514';\n  END IF;\n\n  IF left(v_debit_account, 1) NOT IN ('4', '5', '6', '7', '8') THEN\n    RAISE EXCEPTION\n      'Kontotyp % kan inte periodiseras som kostnad (debetkonto %).',\n      v_type, v_debit_account\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_vat_amount :=\n    CASE\n      WHEN v_vat_rate > 0\n        THEN round((v_amount - (v_amount / (1 + v_vat_rate / 100)))::numeric, 2)\n      ELSE 0\n    END;\n\n  IF v_vat_amount > 0 THEN\n    v_input_vat_deduction := public.resolve_purchase_input_vat_deduction(\n      v_user_id,\n      p_payload->>'input_vat_deduction_entitlement'\n    );\n  END IF;\n\n  v_deductible_vat_amount :=\n    CASE\n      WHEN v_vat_amount > 0\n           AND v_input_vat_deduction = 'full'\n        THEN v_vat_amount\n      ELSE 0\n    END;\n  v_periodized_amount := round((v_amount - v_deductible_vat_amount)::numeric, 2);\n\n  v_needs_vat_lock :=\n       public.vat_concurrency_account(v_credit_account)\n    OR (\n         v_deductible_vat_amount > 0\n         AND public.vat_concurrency_account('2641')\n       );\n\n  IF v_needs_vat_lock THEN\n    PERFORM public.lock_vat_months(\n      v_user_id,\n      ARRAY[v_year_end]::date[]\n    );\n\n    SELECT\n      count(*)::integer,\n      count(*) FILTER (\n        WHERE vp.status IN ('closed', 'declared')\n      )::integer\n    INTO\n      v_matching_vat_periods,\n      v_blocking_vat_periods\n    FROM public.vat_periods vp\n    WHERE vp.user_id = v_user_id\n      AND vp.source = 'sololedger'\n      AND v_year_end BETWEEN vp.period_start AND vp.period_end;\n\n    IF v_matching_vat_periods > 1 THEN\n      RAISE EXCEPTION\n        'Flera överlappande SoloLedger-momsperioder matchar periodiseringens bokföringsdatum %. Bokningen stoppades för manuell kontroll.',\n        v_year_end\n        USING ERRCODE = '23514';\n    END IF;\n\n    IF v_blocking_vat_periods > 0 THEN\n      RAISE EXCEPTION\n        'Momsperioden för periodiseringens bokföringsdatum % är redan stängd eller deklarerad. Bokningen kan inte genomföras.',\n        v_year_end\n        USING ERRCODE = '23514';\n    END IF;\n  END IF;\n\n  IF v_reviewed THEN\n  IF NOT v_needs_vat_lock THEN PERFORM public.lock_vat_months(v_user_id,ARRAY[v_year_end]::date[]); END IF;\n  PERFORM 1 FROM public.vat_periods WHERE user_id=v_user_id AND source='sololedger' AND v_year_end BETWEEN period_start AND period_end ORDER BY id FOR SHARE;\n END IF;\n SELECT jsonb_build_object('user_id',v_user_id,\n 'category',(SELECT jsonb_build_object('id',id,'name',name,'debit_account',debit_account,'credit_account',credit_account,'default_vat_rate',default_vat_rate,'hidden_from_new_booking',hidden_from_new_booking) FROM public.accounts WHERE user_id=v_user_id AND id=v_type),\n 'profile',(SELECT jsonb_build_object('vat_status',vat_status,'domestic_sales_vat_treatment',domestic_sales_vat_treatment,'default_deduction_entitlement',default_deduction_entitlement,'vat_period_type',vat_period_type,'vat_management_from',vat_management_from,'org_nr',org_nr,'vat_number',vat_number) FROM public.profiles WHERE id=v_user_id),\n 'original_year_closed',EXISTS(SELECT 1 FROM public.closed_years WHERE user_id=v_user_id AND year=extract(year FROM v_year_end)::integer),\n 'future_year_closed',EXISTS(SELECT 1 FROM public.closed_years WHERE user_id=v_user_id AND year=extract(year FROM v_future_date)::integer),\n 'last_closed_year',(SELECT max(year) FROM public.closed_years WHERE user_id=v_user_id),\n 'vat_periods',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',id,'period_start',period_start,'period_end',period_end,'period_type',period_type,'status',status,'source',source) ORDER BY id),'[]') FROM public.vat_periods WHERE user_id=v_user_id AND source='sololedger' AND v_year_end BETWEEN period_start AND period_end)) INTO v_context;\n v_plan:=public.periodized_booking_plan_v1(p_payload,v_context);\n IF v_reviewed AND p_payload->'expected_review' IS DISTINCT FROM v_plan THEN RAISE EXCEPTION 'Underlaget har ändrats. Granska bokföringen igen innan du bekräftar.' USING ERRCODE='22023'; END IF;\n  SELECT public.get_next_ver_nr(v_user_id) INTO v_ver_nr;\n\n  IF v_ver_nr IS NULL THEN\n    RAISE EXCEPTION 'Kunde inte generera verifikationsnummer för periodiseringen.';\n  END IF;\n\n  INSERT INTO public.transactions (\n    user_id,\n    date,\n    description,\n    amount,\n    type,\n    vat_rate,\n    file_url,\n    booked,\n    is_periodized,\n    is_periodized_reversal,\n    periodized_future_date,\n    periodization_group_id\n  ) VALUES (\n    v_user_id,\n    v_year_end,\n    '[Periodisering 1/2] ' || v_description,\n    v_amount,\n    v_type,\n    v_vat_rate,\n    v_file_url,\n    true,\n    true,\n    false,\n    v_future_date,\n    v_periodization_group_id\n  )\n  RETURNING id INTO v_tx_id;\n\n  INSERT INTO public.journal_entries(transaction_id,ver_nr,account_number,debit,credit,description,date,user_id)\n SELECT v_tx_id,v_ver_nr,r.account_number,r.debit,r.credit,r.description,r.date,r.user_id FROM jsonb_to_recordset(v_plan#>'{bookings,0,journal_rows}') AS r(account_number text,debit numeric,credit numeric,description text,date date,user_id uuid);\n\n  SELECT public.get_next_ver_nr(v_user_id) INTO v_reversal_ver_nr;\n\n  IF v_reversal_ver_nr IS NULL THEN\n    RAISE EXCEPTION 'Kunde inte generera verifikationsnummer för vändningen.';\n  END IF;\n\n  INSERT INTO public.transactions (\n    user_id,\n    date,\n    description,\n    amount,\n    type,\n    vat_rate,\n    file_url,\n    booked,\n    is_periodized,\n    is_periodized_reversal,\n    periodized_future_date,\n    periodization_group_id\n  ) VALUES (\n    v_user_id,\n    v_future_date,\n    '[Periodisering 2/2] ' || v_description,\n    v_periodized_amount,\n    v_type,\n    0,\n    v_file_url,\n    true,\n    true,\n    true,\n    null,\n    v_periodization_group_id\n  )\n  RETURNING id INTO v_reversal_tx_id;\n\n  INSERT INTO public.journal_entries(transaction_id,ver_nr,account_number,debit,credit,description,date,user_id)\n SELECT v_reversal_tx_id,v_reversal_ver_nr,r.account_number,r.debit,r.credit,r.description,r.date,r.user_id FROM jsonb_to_recordset(v_plan#>'{bookings,1,journal_rows}') AS r(account_number text,debit numeric,credit numeric,description text,date date,user_id uuid);\n\n  -- Inspect the whole user/verification plus all rows linked to the new transaction.\n  -- OR avoids double-counting; DISTINCT FROM rejects NULL and mismatched identities.\n  SELECT count(*), count(*) FILTER (\n    WHERE transaction_id IS DISTINCT FROM v_tx_id\n       OR user_id IS DISTINCT FROM v_user_id OR ver_nr IS DISTINCT FROM v_ver_nr\n       OR debit IS NULL OR credit IS NULL OR debit < 0 OR credit < 0\n       OR debit = 'NaN'::numeric OR credit = 'NaN'::numeric\n       OR (debit > 0 AND credit > 0)\n  ), sum(debit), sum(credit)\n  INTO v_journal_count, v_invalid_journal_count, v_debit_sum, v_credit_sum\n  FROM public.journal_entries\n  WHERE transaction_id = v_tx_id\n     OR (user_id = v_user_id AND ver_nr = v_ver_nr);\n\n  IF v_journal_count <> (2 + CASE WHEN v_deductible_vat_amount > 0 THEN 1 ELSE 0 END) OR v_invalid_journal_count <> 0\n     OR v_debit_sum IS NULL OR v_credit_sum IS NULL\n     OR v_debit_sum <= 0 OR v_debit_sum <> v_credit_sum THEN\n    RAISE EXCEPTION 'Journalen för VER-% är ofullständig, ogiltig eller obalanserad. Hela bokningen avbröts.', v_ver_nr\n      USING ERRCODE = '23514';\n  END IF;\n\n  -- Inspect the whole user/verification plus all rows linked to the new transaction.\n  -- OR avoids double-counting; DISTINCT FROM rejects NULL and mismatched identities.\n  SELECT count(*), count(*) FILTER (\n    WHERE transaction_id IS DISTINCT FROM v_reversal_tx_id\n       OR user_id IS DISTINCT FROM v_user_id OR ver_nr IS DISTINCT FROM v_reversal_ver_nr\n       OR debit IS NULL OR credit IS NULL OR debit < 0 OR credit < 0\n       OR debit = 'NaN'::numeric OR credit = 'NaN'::numeric\n       OR (debit > 0 AND credit > 0)\n  ), sum(debit), sum(credit)\n  INTO v_journal_count, v_invalid_journal_count, v_debit_sum, v_credit_sum\n  FROM public.journal_entries\n  WHERE transaction_id = v_reversal_tx_id\n     OR (user_id = v_user_id AND ver_nr = v_reversal_ver_nr);\n\n  IF v_journal_count <> 2 OR v_invalid_journal_count <> 0\n     OR v_debit_sum IS NULL OR v_credit_sum IS NULL\n     OR v_debit_sum <= 0 OR v_debit_sum <> v_credit_sum THEN\n    RAISE EXCEPTION 'Journalen för VER-% är ofullständig, ogiltig eller obalanserad. Hela bokningen avbröts.', v_reversal_ver_nr\n      USING ERRCODE = '23514';\n  END IF;\n\n  v_booking_result := jsonb_build_object(\n    'success', true,\n    'transaction_id', v_tx_id,\n    'reversal_transaction_id', v_reversal_tx_id,\n    'ver_nr', v_ver_nr,\n    'reversal_ver_nr', v_reversal_ver_nr,\n    'periodization_group_id', v_periodization_group_id\n  );\n  IF v_reviewed THEN v_booking_result:=v_booking_result||jsonb_build_object('review_contract','periodized-review-v1'); END IF;\n  INSERT INTO public.standard_booking_idempotency(user_id, idempotency_key, booking_kind, request_payload, result)\n  VALUES (v_user_id, v_idempotency_key, 'periodized', v_request_payload, v_booking_result);\n  RETURN v_booking_result || jsonb_build_object('idempotent_replay', false);\n  EXCEPTION WHEN unique_violation OR serialization_failure OR deadlock_detected THEN\n    -- A stale transaction snapshot must not report rejection of an earlier success.\n    RAISE;\n  WHEN OTHERS THEN\n    -- PL/pgSQL rolls back this entire subtransaction, including VER allocation.\n    v_booking_result:=jsonb_build_object('success',false,'confirmed_rejection',true,'error_code',SQLSTATE,'message',SQLERRM);\n    IF v_reviewed THEN\n     v_booking_result:=v_booking_result||jsonb_build_object('outcome','rejected','attempt_closed',true,'review_required',true,'review_contract','periodized-review-v1','attempt_user',v_user_id,'attempt_key',v_idempotency_key,'attempt_request',v_request_payload);\n     INSERT INTO public.standard_booking_idempotency(user_id,idempotency_key,booking_kind,request_payload,result) VALUES(v_user_id,v_idempotency_key,'periodized',v_request_payload,v_booking_result);\n    END IF;\n    RETURN v_booking_result;\n  END;\nEND;\n$function$\n",
+        "body_sha256": "a0679b9695531d113182b1b76b8bf007575ea9fc737d8bce1f5f0190f256a165",
+        "securityDefiner": true
+      }
+    },
+    "privileges": [
+      [
+        "book_periodized_transaction_atomic",
+        "anon",
+        false
+      ],
+      [
+        "book_periodized_transaction_atomic",
+        "authenticated",
+        true
+      ],
+      [
+        "book_periodized_transaction_atomic",
+        "service_role",
+        true
+      ],
+      [
+        "periodized_booking_plan_v1",
+        "anon",
+        false
+      ],
+      [
+        "periodized_booking_plan_v1",
+        "authenticated",
+        false
+      ],
+      [
+        "periodized_booking_plan_v1",
+        "service_role",
+        false
+      ]
+    ],
+    "constraints": [
+      [
+        "accounts",
+        "accounts_pkey",
+        "PRIMARY KEY (id, user_id)"
+      ],
+      [
+        "accounts",
+        "accounts_user_id_fkey",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "journal_entries",
+        "journal_entries_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "journal_entries",
+        "journal_entries_transaction_id_fkey",
+        "FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE CASCADE"
+      ],
+      [
+        "journal_entries",
+        "journal_entries_user_id_fkey",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "profiles",
+        "profiles_default_deduction_entitlement_check",
+        "CHECK ((default_deduction_entitlement = ANY (ARRAY['full'::text, 'none'::text, 'unknown'::text])))"
+      ],
+      [
+        "profiles",
+        "profiles_domestic_sales_vat_treatment_check",
+        "CHECK ((domestic_sales_vat_treatment = ANY (ARRAY['taxable'::text, 'small_business_exempt'::text, 'mixed'::text, 'exempt_other'::text, 'unknown'::text])))"
+      ],
+      [
+        "profiles",
+        "profiles_foreign_purchase_reporting_check",
+        "CHECK ((foreign_purchase_reporting = ANY (ARRAY['required'::text, 'not_required'::text, 'unknown'::text])))"
+      ],
+      [
+        "profiles",
+        "profiles_foreign_purchase_reporting_requires_registration_check",
+        "CHECK (((foreign_purchase_reporting <> 'required'::text) OR (vat_status = 'registered'::text)))"
+      ],
+      [
+        "profiles",
+        "profiles_id_fkey",
+        "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "profiles",
+        "profiles_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "profiles",
+        "profiles_vat_number_swedish_format_check",
+        "CHECK (((vat_number IS NULL) OR (vat_number ~ '^SE[0-9]{12}$'::text)))"
+      ],
+      [
+        "profiles",
+        "profiles_vat_period_type_check",
+        "CHECK (((vat_period_type IS NULL) OR (vat_period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text]))))"
+      ],
+      [
+        "profiles",
+        "profiles_vat_settings_consistency_check",
+        "CHECK ((((vat_status = 'registered'::text) AND (vat_period_type IS NOT NULL) AND (vat_management_from IS NOT NULL)) OR ((vat_status = ANY (ARRAY['not_registered'::text, 'unknown'::text])) AND (vat_period_type IS NULL) AND (vat_management_from IS NULL))))"
+      ],
+      [
+        "profiles",
+        "profiles_vat_status_check",
+        "CHECK ((vat_status = ANY (ARRAY['registered'::text, 'not_registered'::text, 'unknown'::text])))"
+      ],
+      [
+        "standard_booking_idempotency",
+        "correction_year_receipt_terminal_kan153",
+        "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+      ],
+      [
+        "standard_booking_idempotency",
+        "standard_booking_idempotency_booking_kind_check",
+        "CHECK ((booking_kind = ANY (ARRAY['ordinary'::text, 'periodized'::text, 'customer_invoice'::text, 'foreign_closed'::text, 'asset_closed'::text, 'correction_year'::text, 'correction_year_legacy'::text, 'supplier_year_end'::text, 'vat_action_review'::text, 'sie_undo_review'::text])))"
+      ],
+      [
+        "standard_booking_idempotency",
+        "standard_booking_idempotency_pkey",
+        "PRIMARY KEY (user_id, idempotency_key)"
+      ],
+      [
+        "standard_booking_idempotency",
+        "standard_booking_idempotency_request_payload_check",
+        "CHECK ((jsonb_typeof(request_payload) = 'object'::text))"
+      ],
+      [
+        "standard_booking_idempotency",
+        "standard_booking_idempotency_result_check",
+        "CHECK ((((jsonb_typeof(result) = 'object'::text) AND COALESCE((((result ->> 'success'::text) = 'true'::text) OR ((booking_kind = ANY (ARRAY['customer_invoice'::text, 'foreign_closed'::text, 'asset_closed'::text])) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text)) OR ((booking_kind = ANY (ARRAY['correction_year'::text, 'correction_year_legacy'::text])) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = ANY (ARRAY['reserved'::text, 'rejected'::text, 'legacy_closed'::text])))), false)) OR COALESCE(((booking_kind = 'ordinary'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'confirmed_rejection'::text) = 'true'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'ordinary-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false) OR COALESCE(((booking_kind = 'periodized'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'confirmed_rejection'::text) = 'true'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'periodized-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false) OR COALESCE(((booking_kind = 'supplier_year_end'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'supplier-year-end-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false) OR COALESCE(((booking_kind = 'vat_action_review'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'vat-action-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false) OR COALESCE(((booking_kind = 'sie_undo_review'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'sie-undo-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false)))"
+      ],
+      [
+        "standard_booking_idempotency",
+        "standard_booking_idempotency_user_id_fkey",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "transactions",
+        "transactions_import_batch_id_fkey",
+        "FOREIGN KEY (import_batch_id) REFERENCES import_batches(id) ON DELETE CASCADE"
+      ],
+      [
+        "transactions",
+        "transactions_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "transactions",
+        "transactions_source_check",
+        "CHECK ((source = ANY (ARRAY['manual'::text, 'sie_import'::text, 'sie_opening_balance'::text, 'sie_import_undo'::text, 'vat_closing'::text, 'vat_v2'::text, 'vat_settlement'::text, 'tax_account_movement'::text, 'customer_invoice'::text, 'fixed_asset'::text, 'fixed_asset_reclassification'::text, 'fixed_asset_depreciation'::text, 'supplier_invoice'::text])))"
+      ],
+      [
+        "transactions",
+        "transactions_user_id_fkey",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_closing_transaction_id_fkey",
+        "FOREIGN KEY (closing_transaction_id) REFERENCES transactions(id) ON DELETE RESTRICT"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_period_type_check",
+        "CHECK ((period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text])))"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_source_check",
+        "CHECK ((source = ANY (ARRAY['sololedger'::text, 'imported_history'::text])))"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_status_check",
+        "CHECK ((status = ANY (ARRAY['open'::text, 'closed'::text, 'declared'::text])))"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_status_consistency",
+        "CHECK ((((status = 'open'::text) AND (closing_amount IS NULL) AND (closing_transaction_id IS NULL) AND (declared_at IS NULL)) OR ((status = 'closed'::text) AND (closing_amount IS NOT NULL) AND (declared_at IS NULL)) OR ((status = 'declared'::text) AND (closing_amount IS NOT NULL) AND (declared_at IS NOT NULL))))"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_unique_period",
+        "UNIQUE (user_id, period_start, period_end)"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_user_id_fkey",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      ],
+      [
+        "vat_periods",
+        "vat_periods_valid_date_range",
+        "CHECK ((period_end >= period_start))"
+      ]
+    ],
+    "allPublicPolicies": [
+      {
+        "cmd": "SELECT",
+        "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "accounting_attachment_history",
+        "permissive": "PERMISSIVE",
+        "policyname": "attachment_history_owner_read",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "service_role"
+        ],
+        "tablename": "accounting_attachment_history",
+        "permissive": "PERMISSIVE",
+        "policyname": "attachment_history_server_count",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "accounts",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare raderar bara egna konton",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "accounts",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare ser bara sina egna konton",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "public"
+        ],
+        "tablename": "accounts",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare skapar bara egna konton",
+        "schemaname": "public",
+        "with_check": "(auth.uid() = user_id)"
+      },
+      {
+        "cmd": "UPDATE",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "accounts",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare uppdaterar bara egna konton",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "closed_years",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare ser bara sina egna låsta år",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "company_payment_account_roles",
+        "permissive": "PERMISSIVE",
+        "policyname": "payment_account_roles_self_access",
+        "schemaname": "public",
+        "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "customer_invoice_bookings",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can read their own customer invoice bookings",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "customer_invoices",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can read their own customer invoices",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = customer_invoices.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "customer_invoices",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = customer_invoices.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "customer_invoices",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "declaration_revisions",
+        "permissive": "PERMISSIVE",
+        "policyname": "declaration_revisions_read",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "declaration_source_snapshots",
+        "permissive": "PERMISSIVE",
+        "policyname": "declaration_sources_read",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(user_id = auth.uid())",
+        "roles": [
+          "public"
+        ],
+        "tablename": "favorites",
+        "permissive": "PERMISSIVE",
+        "policyname": "favorites_self_access",
+        "schemaname": "public",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "fixed_asset_acquisition_groups",
+        "permissive": "PERMISSIVE",
+        "policyname": "fixed_asset_acquisition_groups_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "fixed_asset_depreciation_runs",
+        "permissive": "PERMISSIVE",
+        "policyname": "fixed_asset_depreciation_runs_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "fixed_asset_events",
+        "permissive": "PERMISSIVE",
+        "policyname": "fixed_asset_events_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "fixed_assets",
+        "permissive": "PERMISSIVE",
+        "policyname": "fixed_assets_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(user_id = auth.uid())",
+        "roles": [
+          "public"
+        ],
+        "tablename": "import_batches",
+        "permissive": "PERMISSIVE",
+        "policyname": "import_batches_self_access",
+        "schemaname": "public",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "journal_entries",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare ser bara sina egna journalposter",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = journal_entries.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "journal_entries",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = journal_entries.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "journal_entries",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "ne_sales_classifications",
+        "permissive": "PERMISSIVE",
+        "policyname": "ne_sales_classifications_own_read",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((auth.uid() = id) OR is_admin())",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "admin_read_all_profiles",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "profiles",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(id = auth.uid())",
+        "roles": [
+          "public"
+        ],
+        "tablename": "profiles",
+        "permissive": "PERMISSIVE",
+        "policyname": "profiles_self_access",
+        "schemaname": "public",
+        "with_check": "(id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "service_role"
+        ],
+        "tablename": "sie_import_inputs",
+        "permissive": "PERMISSIVE",
+        "policyname": "sie_import_inputs_server_counts",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(user_id = auth.uid())",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "supplier_year_end_events",
+        "permissive": "PERMISSIVE",
+        "policyname": "supplier_year_end_events_own",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(user_id = auth.uid())",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "supplier_year_end_invoices",
+        "permissive": "PERMISSIVE",
+        "policyname": "supplier_year_end_own",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "tax_account_events",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can view own tax account events",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "tax_account_movements",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can view own tax account movements",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "transactions",
+        "permissive": "PERMISSIVE",
+        "policyname": "Användare ser bara sina egna transaktioner",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = transactions.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "transactions",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = transactions.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "transactions",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "vat_audit_snapshots",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can view own VAT audit snapshots",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "vat_periods",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can view own VAT periods",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = vat_periods.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "vat_periods",
+        "permissive": "PERMISSIVE",
+        "policyname": "kan145_business_allow",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE (p.id = vat_periods.user_id)))",
+        "roles": [
+          "kan145_business_owner"
+        ],
+        "tablename": "vat_periods",
+        "permissive": "RESTRICTIVE",
+        "policyname": "kan145_business_scope",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "ver_nr_sequences",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can update own ver_nr sequence",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(auth.uid() = user_id)",
+        "roles": [
+          "public"
+        ],
+        "tablename": "ver_nr_sequences",
+        "permissive": "PERMISSIVE",
+        "policyname": "Users can view own ver_nr sequence",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "(user_id = auth.uid())",
+        "roles": [
+          "public"
+        ],
+        "tablename": "ver_nr_sequences",
+        "permissive": "PERMISSIVE",
+        "policyname": "ver_nr_sequences_owner",
+        "schemaname": "public",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "withdrawal_assessment_facts",
+        "permissive": "PERMISSIVE",
+        "policyname": "withdrawal_facts_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "withdrawal_assessment_revisions",
+        "permissive": "PERMISSIVE",
+        "policyname": "withdrawal_revisions_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "year_end_checklist",
+        "permissive": "PERMISSIVE",
+        "policyname": "year_end_checklist_own_read",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "metadataDependencies": {
+      "is_admin": [
+        "10a9cc1ac4f3500ed356f51f807ffdc1",
+        "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+      ],
+      "enforce_domestic_sales_vat_treatment": [
+        "24bc9e8067970cd40ec579eb1a713c76",
+        "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+      ],
+      "enforce_manual_equipment_purchase_redirect": [
+        "82892571e838b77d3cf73dbc448e00c2",
+        "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+      ]
+    },
+    "otherPublicFunctions": {
+      "is_admin()": [
+        "10a9cc1ac4f3500ed356f51f807ffdc1",
+        "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        null
+      ],
+      "handle_new_user()": [
+        "226a9eaee5122b6ac9d6060180048b25",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, pg_temp"
+        ]
+      ],
+      "rls_auto_enable()": [
+        "6998ea6b4c2480f5d2e34b5dcf3f8d36",
+        "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "get_next_ver_nr(uuid)": [
+        "cf1b3203059901a68faab1ac139a8605",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "admin_delete_keys_v1()": [
+        "654cbb975cb38031cf292f1c3ea763b8",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "sie_undo_plan_v1(uuid)": [
+        "f98860e7476637646b6c1e74c67fa4de",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "import_sie_batch(jsonb)": [
+        "ba66f7000998f72403a1a32bf392d291",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "sie_undo_facts_v1(uuid)": [
+        "e873f84863634dac6258e1acfcac8036",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "ensure_vat_periods(date)": [
+        "c2f1bc736a5da8be346b28b6c35233f9",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "capture_ne_invoice_sale()": [
+        "4254a5d05cdb71b4e6f855c65c971804",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "correction_facts_v1(uuid)": [
+        "b8e6b4449e6a8817126582cdf6c750a2",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "lock_inventory_boundary()": [
+        "5a59395dac91bd1b075f4b14509d7360",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "admin_delete_core_v1(uuid)": [
+        "7c4dab6f8296273e3b3ca88400bf9b79",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "close_year_atomic(integer)": [
+        "c281475f53a41af1dcedbb822d6ab466",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "admin_delete_basis_v1(uuid)": [
+        "bdd3fccc85ef73871ef83a22bbcb3735",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "get_withdrawal_context(date)": [
+        "ad7d9979b5b8265567548130c635dbc8",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "inherit_ne_sale_correction()": [
+        "a14443d554c358d03f9476d7e1ed34e4",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "lock_vat_months(uuid,date[])": [
+        "b695f4a52e91388775c3652ddbe49f96",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "undo_sie_import_atomic(uuid)": [
+        "cd6cc77f1dc45c66356c6013f228bf55",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "close_vat_period_atomic(uuid)": [
+        "0526c55d911176f679cc79347011f11d",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "delete_user_data_atomic(uuid)": [
+        "765d544936bcba870371e5f6f4ee21a3",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "get_kan153_attempt_protocol()": [
+        "afec483f4d896e3a3818b54165538d8c",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_ne_sales_summary(integer)": [
+        "7a4c68347d2329c8dc2d34f88eae175b",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "preview_sie_undo_review(uuid)": [
+        "6f26960eccb5e64971df556edc1d1d1d",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "vat_concurrency_account(text)": [
+        "4d3d61716ba50da100dc00b30f698fd1",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "vat_month_lock_key(uuid,date)": [
+        "1d219b9e6e62d02cb96b4dfb4b195686",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "book_transaction_atomic(jsonb)": [
+        "e7b69aa3595f871bc0daa60bd8188b79",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "guard_attempt_receipt_kan153()": [
+        "1621f58cb90d3fe57b68e913f6a096cd",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "preview_foreign_booking(jsonb)": [
+        "339f81c76dd844a1f4adcc33851cb52b",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "vat_review_plan_v1(text,jsonb)": [
+        "ae69bdf130a5411d337f3cbaab9104a3",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_ne_source_snapshot(integer)": [
+        "3182c0f38219bd32ae77f3ffa8c1a680",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "get_standard_booking_protocol()": [
+        "9dfc2fe26a3464c5fa2c0ed1470eb093",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "get_year_end_checklist(integer)": [
+        "1a3d8a16c516c5b744bbe2de2e9e65f4",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "kan112_checklist_basis(integer)": [
+        "e755c0fb0b42e3db43d06aac72f17d92",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "kan117_vat_period_plan(integer)": [
+        "653d15c35d61e80d22dd3e980d5fde91",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "prevent_deleting_used_account()": [
+        "19630535d621d57e053fba9e6b846cca",
+        "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "preview_ordinary_booking(jsonb)": [
+        "e80f9cdb116aa0b0ce7c07562448983c",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "sie_undo_execute_v1(uuid,jsonb)": [
+        "0d651905e3a2a90c9d5c927793cd17fe",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "correction_review_plan_v1(jsonb)": [
+        "dc83ede769c0584e945a5694fe7bfe7c",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "ordinary_ne_plan_v1(jsonb,jsonb)": [
+        "31ecc764d0f8fb050e110fd5eee1657f",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "preview_correction_review(jsonb)": [
+        "cac7d1a62eedad84428185726c260788",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "vat_account_classification(text)": [
+        "5c7a32a5a5326543c2001935a1717942",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "admin_delete_status_v1(uuid,uuid)": [
+        "c835eae71ed74844c50e216defb56dc0",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "assert_vat_year_coverage(integer)": [
+        "4e4cd485f4b36e7ae0eebc4d86d6c9a9",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "foreign_booking_context_v1(jsonb)": [
+        "8c20699baf142a9588f19d617dd1e13b",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "preview_periodized_booking(jsonb)": [
+        "afe82de37c520e97fcf5cfdb3365f170",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "retire_fixed_asset_checked(jsonb)": [
+        "0e7dc295a06321d818b96417aa816489",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "sie_correction_lineage(uuid,uuid)": [
+        "0ebc338d385aa0a11cd7b70bb02e71aa",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "supplier_year_end_facts_v1(jsonb)": [
+        "c80f7872afca77577d9d67baf3137e7e",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "vat_closing_facts_v1(vat_periods)": [
+        "45ab446ab94a136512499e008d1f9c62",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "admin_delete_preview_v1(uuid,uuid)": [
+        "c2cc8a881f39de7a95ac70f76133b9fe",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "guard_correction_review_facts_v1()": [
+        "0ddb2f08c6600505ba06a186ad5a0adf",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "guard_inventory_journal_boundary()": [
+        "e5fe3c3908fe4a5eca4d178aeb4a03c7",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "admin_delete_counts_valid_v1(jsonb)": [
+        "cf9e9c100e2b5bf6562ddd48984ffad9",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "admin_delete_require_admin_v1(uuid)": [
+        "0298791c9d0cc2e8577e84c9b1cf5219",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "supplier_year_end_execute_v1(jsonb)": [
+        "c09fee8ba1c532fce32519eefb02daed",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "transaction_source_is_current(text)": [
+        "4b2ede26f8b34cfaebc8ac011fb072ff",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "update_transaction_safe(uuid,jsonb)": [
+        "56bc0b8d1e192302fd4b4326b45dac68",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "declare_vat_period_atomic(uuid,date)": [
+        "9e779cf675eb284087142d6dc7cceea8",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "foreign_booking_plan_v1(jsonb,jsonb)": [
+        "2d1b36fd5720cca7bac49bc1666a4dc3",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_fixed_asset_status_context(uuid)": [
+        "7beb78cdce7cc6de438ec5ffa612cf7a",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "guard_journal_closed_year_boundary()": [
+        "f0a627446f000b8bed5f9533a69cf2fb",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "prevent_fixed_asset_event_mutation()": [
+        "0000e51379d5c75b2e1a990ce13059fc",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "prevent_tax_account_event_mutation()": [
+        "de234bee8e3219ac7e2d7bf0890f24cb",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "reactivate_fixed_asset_atomic(jsonb)": [
+        "ea6e7c53c69a5e1fde302ea828e8778d",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "vat_review_locks_v1(text,jsonb,uuid)": [
+        "c50e424bbe1ff45a7ed9b524d5844136",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "withdrawal_financial_signature(date)": [
+        "74b3a8dc4ffdb108f7c47696e8d1c83a",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "create_customer_invoice_atomic(jsonb)": [
+        "f62afb2f8337f5f31c5ea9f74760d843",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_correction_year_protocol_kan153()": [
+        "01d62dfead55130324b71b79ce4e12ce",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_cumulative_account_balances(date)": [
+        "d01c67f48c71df3b0385aebae3fcb007",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_fixed_asset_status_receipt(jsonb)": [
+        "c0072454da14215073eeb11525677c8e",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "get_sie_vat_history_review(date,date)": [
+        "02d3018cf6599f440c84f093f030dcca",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "get_vat_period_creation_plan(integer)": [
+        "2481fed182d6832436418d81b17f694d",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "guard_declaration_archive_immutable()": [
+        "9509255eff4241b5a40cd265401ad0aa",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "guard_legacy_correction_year_kan153()": [
+        "b7043ebbb812f2155e16b7eba070ae76",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "inventory_depreciation_state(integer)": [
+        "501fe491d1dd4f4fdb140e745d91bd3b",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "ordinary_booking_plan_v1(jsonb,jsonb)": [
+        "d69fce68a90dd6e231fd4c97316b663b",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "preview_vat_action_review(text,jsonb)": [
+        "81539ea151f0cec135717b00efb31975",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "review_ne_legacy_sale(uuid,text,text)": [
+        "87cbce07feddefc504dc875056449c96",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "admin_delete_finish_v1(uuid,uuid,uuid)": [
+        "14009cae0680fa80f2b578e1679e0df0",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "enforce_domestic_sales_vat_treatment()": [
+        "24bc9e8067970cd40ec579eb1a713c76",
+        "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "fixed_asset_acquisition_plan_v1(jsonb)": [
+        "e1aaadf35e220361e4eb47561b2d4828",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "fixed_asset_payment_account(uuid,text)": [
+        "81484822ee99e43f8b1106a1d040c73f",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "get_period_account_balances(date,date)": [
+        "6c5573743b5ff359f6802e2cadb1f98a",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "ordinary_equipment_check_v1(text,text)": [
+        "18f7875be3eacda976f9b98dd7eca910",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "preview_fixed_asset_acquisition(jsonb)": [
+        "79c4f4b63bddfa6c21425011cefbe2b0",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "vat_settle_facts_v1(uuid,date,numeric)": [
+        "58d7f85771e137e85024d027d975d8cc",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "close_year_unchecked_inventory(integer)": [
+        "1dfaf4363d751d73001191fa82b3b8b8",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "correction_execute_v1(uuid,jsonb,jsonb)": [
+        "9ce7a18195651813a1724b752a27a356",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "delete_user_data_atomic_pre_kan98(uuid)": [
+        "f0d601ff722218e3fcb2295edda1d4a6",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "fixed_asset_status_context_kan153(uuid)": [
+        "b6dbc56895329189b00aea3fddc56e79",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "get_result_closing_review(integer,date)": [
+        "8d84d489f6b5117e5707004a9c3dd677",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "manage_supplier_year_end_invoice(jsonb)": [
+        "3dc12804ab0c682848f5a7ab07b74c51",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "prevent_tax_account_movement_mutation()": [
+        "af18d4530f4663eaa53db0ef22f18d96",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "preview_supplier_year_end_review(jsonb)": [
+        "5227dcbc94bea4db6ac8283d227fa092",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "protect_accounting_attachment_history()": [
+        "7e86632fcd08b76636bd373d5b3d2320",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "supplier_year_end_review_plan_v1(jsonb)": [
+        "f88f0acb306404850e355406ce7694d3",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "transaction_source_classification(text)": [
+        "be27bcd39671c99b72fa07058255f3e9",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "admin_delete_database_v1(uuid,uuid,uuid)": [
+        "a6e06199adf18bf7d15c77110eccd5e7",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "create_missing_vat_periods(integer,text)": [
+        "d0e75f7fb0b44860964c5e9795482c2f",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "guard_transaction_closed_year_boundary()": [
+        "53281859450197d8c49a4e837b0552a7",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "kan100_ne_source_for_owner(uuid,integer)": [
+        "9f058b417b6a97e05fe3ba1327b73521",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "record_accounting_attachment_reference()": [
+        "8db79642cfb3b1f4aa17b626852e6426",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "sie_undo_rows_v1(uuid,uuid,integer,text)": [
+        "c80a5879d876731d096b09293a4235b0",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "validate_tax_account_event_consistency()": [
+        "b1cbc71aa834dfd10a9b3a4738aa5cf0",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "admin_delete_uncertain_v1(uuid,uuid,uuid)": [
+        "d5e6bbf38aea48985329915975082994",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "assert_accounting_dates_open(uuid,date[])": [
+        "5299419a188c0478493bc30e634733ab",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "capture_ne_manual_sale(uuid,text,boolean)": [
+        "0ec42a15e10ed94fcbba43e57ffe3b19",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "close_purchase_attempt_kan153(text,jsonb)": [
+        "1e6abcd9a6617611be70d33c4502f388",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_tax_rule_parameters_for_year(integer)": [
+        "db4036c939d5c61482786f0ba664b20f",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "get_vat_action_review_receipt(uuid,jsonb)": [
+        "35ea595750723e8c7e1c2f59dd914a6d",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "retire_fixed_asset_atomic(uuid,date,text)": [
+        "f1a78210217234b3407f5da67295f4f9",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "validate_accounting_attachment(uuid,text)": [
+        "7d09e2ab1d638b79eccf723ec8127ac1",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "validate_vat_audit_snapshot_transaction()": [
+        "b49584abb996679dbacd6e0f17a90008",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "vat_move_facts_v1(text,date,numeric,uuid)": [
+        "f087521cbf4deabf6a7db07e26aea513",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "book_fixed_asset_acquisition_atomic(jsonb)": [
+        "66f2f091ce39ba15fbf47b6e059a30bf",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "create_correction_transaction_atomic(uuid)": [
+        "e6b337fb23cc4dcea1d2ffe751b09f05",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "customer_invoice_booking_replay(uuid,uuid)": [
+        "2e6e46b66289f2cb43dad054fac33638",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "ordinary_sales_vat_check_v1(jsonb,numeric)": [
+        "014d97528a30f299f2e7a546d6bc1c87",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "purchase_closed_receipt_kan153(text,jsonb)": [
+        "37a0e5ecf9ce3762a843e9563cc5ebb8",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "transaction_source_is_system_managed(text)": [
+        "d56ae6833f8994b5bf04446b69ac420b",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "vat_account_is_period_guard_relevant(text)": [
+        "7f81d3ac2ffa394b2f9a277fcce632e9",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "confirm_customer_invoice_review(text,jsonb)": [
+        "302149b93598874d2ae54ac5d039cfe2",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "customer_invoice_review_plan_v1(text,jsonb)": [
+        "beb766970df96f74b281a0906096d4be",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "fixed_asset_status_apply_kan153(jsonb,text)": [
+        "b633963aad42d47406359a68a4c250e1",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "get_fixed_asset_depreciation_receipt(jsonb)": [
+        "95a857c0e14323f5080280b1b8be2a2f",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "lock_accounting_year_boundary(uuid,boolean)": [
+        "11282f888e3bc863ab03f69813c83750",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "prevent_customer_invoice_booking_mutation()": [
+        "a5d109a585cc7b100da51615cdd6a6f5",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "preview_customer_invoice_review(text,jsonb)": [
+        "4cc0d9607fcf06fab6a7706289c8f6df",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "resolve_legacy_vat_attempt(text,jsonb,uuid)": [
+        "7c34930764c021c8e9626c8e35d35bc2",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "transaction_source_is_reserved_future(text)": [
+        "44e6fc45f3e0acf459a425b8dd23a768",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "validate_sie_import_period(jsonb,date,date)": [
+        "a1265e61602fe607b566d30f96de6cd8",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "validate_tax_account_movement_consistency()": [
+        "4c53cd69444d00f58f96d96b31e6adbb",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "vat_zero_activity_is_paired_v1(vat_periods)": [
+        "c727ff45ae79f91607601e9c74be87fc",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "annual_depreciation_review_v1(integer,jsonb)": [
+        "81c06c90618c68f2f5dc6d5c4dc575f5",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "book_fixed_asset_depreciation_checked(jsonb)": [
+        "b3e6f6505a481d38c9c9ab5f21db9467",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "close_vat_period_atomic_core_kan153_5t(uuid)": [
+        "1c79859cb53a53c83c57c17daa1a78f8",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "customer_invoice_output_vat_account(numeric)": [
+        "1e86fca4cfe4eeb3c0ea5f5a08a36e85",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "customer_invoice_registration_plan_v1(jsonb)": [
+        "8853b3d545ae666d62ad3c32ed037595",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "enforce_manual_equipment_purchase_redirect()": [
+        "82892571e838b77d3cf73dbc448e00c2",
+        "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "vat_legacy_sales_bases_valid_v1(vat_periods)": [
+        "c82e9593447f98a680f3b4e27e68e032",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "vat_tax_rows_v1(text,text,text,numeric,text)": [
+        "2ba8dde769d0d8846919f21e1998b2d5",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "book_fixed_asset_depreciation_atomic(integer)": [
+        "9eeee5c895e1a57bb7d344cac806351f",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "customer_invoice_action_facts_1_v1(uuid,date)": [
+        "9f5ac62169e1408a4f0ddf2403239579",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "customer_invoice_action_facts_2_v1(uuid,date)": [
+        "aa172b36c3ca801a258d9f81ccfc2e9f",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "customer_invoice_action_facts_3_v1(uuid,date)": [
+        "7ee4bb5b62401139abe0574b92d63059",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_fixed_asset_depreciation_preview(integer)": [
+        "b70c6b8af7c6aacd94730aeef7cfac1b",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "payment_account_semantic_classification(text)": [
+        "d66920717c37e30d9d2b7a5f5ba1c3a7",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "vat_movement_description_v1(text,vat_periods)": [
+        "f5967fd60ff84de6831497e82527eb9b",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "add_accounting_attachment(text,uuid,text,text)": [
+        "5a979ad8fa6b126a95dc988b08a19ff1",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "fixed_asset_status_request_valid_kan153(jsonb)": [
+        "6bb96d45e9b1e4a735ffd0e894a46b09",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "ordinary_purchase_vat_facts_v1(text,text,text)": [
+        "a45677d85bd8f446e6ed9abd4aa4c670",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "prevent_disallowed_generic_correction_insert()": [
+        "a590549c1c85211db1e8709b3800da8a",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "transaction_source_allows_generic_update(text)": [
+        "8d81aae67e4569893e7443bec1c62412",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "vat_account_is_close_balance_participant(text)": [
+        "a6bc9cd5c4aa1dbb0f68421b74a2e98c",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "vat_account_requires_close_manual_review(text)": [
+        "dc47d060393e463a77176b9bcedb21c4",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "admin_delete_claim_v1(uuid,uuid,uuid,uuid,uuid)": [
+        "2e5ec492212363524219ea48257a9bea",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "admin_delete_view_v1(admin_deletion_operations)": [
+        "3617327b3b6f51f95aeb6eb3c26947b4",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "annual_depreciation_journal_v1(integer,numeric)": [
+        "8ebac2b1c77304dfeecae70d3025eff3",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "get_customer_invoice_review_receipt(text,jsonb)": [
+        "f069fccc4399dbba0613ace8208e097e",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "resolve_purchase_input_vat_deduction(uuid,text)": [
+        "dcdd5df4325d71c5a8e4d6f044d86057",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "sie_vat_history_requires_review(uuid,date,date)": [
+        "71531ad0f5850205cc8d6fd6bdf62c9e",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "undo_customer_invoice_payment_atomic(uuid,uuid)": [
+        "a4a7b05a6998e09895d91cceeb3d4fb3",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "validate_customer_invoice_booking_consistency()": [
+        "b9938f38d37ee6167928ef08cb68ef99",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "assert_correction_year_receipt_terminal_kan153()": [
+        "2f9a6e95ec946b1a2632d06b9bebd88c",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "confirm_sie_undo_review(uuid,uuid,integer,jsonb)": [
+        "7a43536fcd9abc60452ff56109bcc17b",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "customer_invoice_year_end_fiscal_year(date,date)": [
+        "58dbf42e3301cc7b76de1a0ddead3af5",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        null
+      ],
+      "resolve_sie_undo_review(uuid,uuid,integer,jsonb)": [
+        "58363ad996e94e2631f4020dab098692",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "save_withdrawal_assessment(date,uuid,text,jsonb)": [
+        "e957de8f9b6154fa20ef2708da4c62e3",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "admin_delete_step_v1(uuid,uuid,uuid,text,boolean)": [
+        "2648533d21e0a1a3cada6cb468c38816",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog"
+        ]
+      ],
+      "payment_account_is_valid_for_vat_v2_payment(text)": [
+        "e89b633061d8445d4e6c8f5df217fb20",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "validate_company_payment_account_role_semantics()": [
+        "ff470a835fe318023e935c01334225d7",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "customer_invoice_receivable_facts_v1(uuid,integer)": [
+        "cbb4f14086370309271c15521f46905d",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "transaction_source_allows_generic_correction(text)": [
+        "bb40d60d587f486275335f343f7d483a",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "assert_fixed_asset_vat_deduction_allowed(uuid,text)": [
+        "ee86bffaf9f15f51653b32bf8de4e61a",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "book_vat_v2_eu_service_reverse_charge_atomic(jsonb)": [
+        "bf4c33bddd63e3fbcedc812ac35dfb6e",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "confirm_correction_review(uuid,jsonb,integer,jsonb)": [
+        "132faf89585a0e3e7caf1ec9ec709afd",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "resolve_correction_review(uuid,jsonb,integer,jsonb)": [
+        "c5f5c47de81e8d3660fe9c0933418b67",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "update_customer_invoice_unbooked_atomic(uuid,jsonb)": [
+        "9c6be65d03946d907b49fab3bf3362f0",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "create_customer_invoice_atomic_core_kan153_3e(jsonb)": [
+        "e6d99d9c8bfca32013267b3ea7458813",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "payment_account_is_valid_for_payment_role(text,text)": [
+        "90b1c497388f2079c2ca98a7ee3e0e1c",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "preview_customer_invoice_receivables(uuid[],integer)": [
+        "04a98d7a37f95d74918eca5fb3d7f8b5",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "record_vat_settlement_atomic(uuid,date,numeric,uuid)": [
+        "04af9f8f6e5b5834e423a6cbb5cda28f",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "register_sie_import_input(uuid,jsonb,date,date,text)": [
+        "c49b165a250d20b1de6df72638db4deb",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "sie_undo_attempt_v1(uuid,uuid,integer,jsonb,boolean)": [
+        "fd3fcdd4cfc387b053331d09275d90a8",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "transaction_source_is_controlled_vat_lifecycle(text)": [
+        "ef3cad4fcd04cecd37990545b3b25a4f",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "assert_generic_correction_vat_open(uuid,uuid[],date[])": [
+        "9efae0035d70780ee12a8fc781d8938b",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "customer_invoice_receivable_rows_v1(customer_invoices)": [
+        "779bfbf50dc0ee1243a752a60edead88",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "record_customer_invoice_payment_atomic(uuid,date,uuid)": [
+        "7974d725a3791ff1557becc83232ce41",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "assert_full_input_vat_deduction_allowed(uuid,text,text)": [
+        "3ffe85dfdd358d3b4e9836817bde0c7b",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "perform_correction_year_attempt_kan153(uuid,text,jsonb)": [
+        "70d08b704d3b838ffdc005feca46f695",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "save_declaration_revision_atomic(uuid,uuid,jsonb,jsonb)": [
+        "373b3d62c62c16863da8dd76780ac279",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "transaction_source_is_ordinary_vat_guard_activity(text)": [
+        "87173cbd184cc97a6b602758c654d9f5",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "confirm_vat_action_review(text,jsonb,uuid,integer,jsonb)": [
+        "357312a0d76caaebb60312d19d36b326",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "customer_invoice_payment_rows_v1(customer_invoices,text)": [
+        "51c02f88be12ee87d48275092a51011b",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "initialize_first_vat_year_period(uuid,date,date,boolean)": [
+        "53c4a4df33ffab70d4a811ad2b3006bc",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "validate_customer_invoice_vat_policy_snapshot(uuid,text)": [
+        "7c99b0d5d5c000cc6ca179d55f19b7b3",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "customer_invoice_reversal_rows_v1(customer_invoices,uuid)": [
+        "adc726c02b07c3b69fb92a4091583ca5",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "fixed_asset_status_event_valid_kan153(fixed_asset_events)": [
+        "b42978636625e04487743006d9666b22",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "settle_customer_invoice_receivable_atomic(uuid,date,uuid)": [
+        "cb5d121753d06eafa7bf00a3508e2dea",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "book_fixed_asset_acquisition_atomic_unchecked_kan54(jsonb)": [
+        "135fec32095f630aba285b4f4c7f1fc2",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "book_fixed_asset_depreciation_unchecked_inventory(integer)": [
+        "c527f70212e3419f162c5e5c7581f3ab",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "correction_year_attempt_internal_kan153(uuid,text,jsonb,text)": [
+        "5dcd3a8ec8fd25fe6ed1c4dce07ac481",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "correction_review_attempt_v1(uuid,jsonb,integer,jsonb,boolean)": [
+        "75574b1c5fe587dda66f918ffe407151",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "undo_customer_invoice_payment_atomic_core_kan153_3e(uuid,uuid)": [
+        "0086655a455fd9038638132730d09cd6",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "record_tax_account_movement_atomic(text,date,numeric,uuid,uuid)": [
+        "670ac8eb292001550610c14811549f90",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "resolve_correction_year_attempt_kan153(uuid,text,jsonb,boolean)": [
+        "2388fd9c6c81715ed0059b6ed33d5c05",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "save_year_end_checklist(integer,text,boolean,integer,text,uuid)": [
+        "f2fc69c9cfe6d086ba1529c1bc0725a5",
+        "{postgres=X/postgres,authenticated=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=pg_catalog, public"
+        ]
+      ],
+      "update_customer_invoice_unbooked_atomic_core_kan153_3e(uuid,jsonb)": [
+        "3cdb8106755c10160020b9a033e52a71",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "book_customer_invoice_year_end_receivable_atomic(uuid,integer,uuid)": [
+        "453e7468d219e29fedae21f2b93e3f01",
+        "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public, pg_temp"
+        ]
+      ],
+      "book_vat_v2_eu_service_reverse_charge_atomic_unchecked_kan55(jsonb)": [
+        "cfa55c9416965d51135b41dc7ab64ffb",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "record_vat_settlement_atomic_core_kan153_5t(uuid,date,numeric,uuid)": [
+        "2f4f1c66906fad246cc2ee28eb0a746a",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "record_customer_invoice_payment_atomic_core_kan153_3e(uuid,date,uuid)": [
+        "ed2f60666718accecde219b1c806fbd5",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "settle_customer_invoice_receivable_atomic_core_kan153_3e(uuid,date,uuid)": [
+        "d2c7a817ba6fc41e0d8e073e86cbd83b",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "assert_customer_invoice_booking_vat_policy_snapshot(customer_invoices,text)": [
+        "b45067bc67a61afa84902090af89ad98",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "record_tax_account_movement_atomic_core_kan153_5t(text,date,numeric,uuid,uuid)": [
+        "07fc235f9187de504b375f69d05affd9",
+        "{postgres=X/postgres}",
+        "16388",
+        false,
+        [
+          "search_path=public"
+        ]
+      ],
+      "book_customer_invoice_year_end_receivable_atomic_core_kan153_3e(uuid,integer,uuid)": [
+        "5a1bc5f6ff8d3d052c7e0f0fb01e8f85",
+        "{postgres=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ],
+      "insert_customer_invoice_transaction(uuid,customer_invoices,text,date,integer,uuid,text,jsonb)": [
+        "6c95cd0b7639b05b8a4a691a66ff6d11",
+        "{postgres=X/postgres,service_role=X/postgres}",
+        "16388",
+        true,
+        [
+          "search_path=public"
+        ]
+      ]
+    }
+  }
+}

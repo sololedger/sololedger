@@ -34,6 +34,8 @@ type SieTransactionRow = {
   corrects_ver_nr: number | null
   source?: string | null
   import_batch_id?: string | null
+  source_ver_series?: string | null
+  source_ver_number?: string | null
 }
 
 type SieAccountRow = {
@@ -183,14 +185,14 @@ export async function exportSIEForUserFromDb(
 
     // Kandidater för öppningsbalans - bara transaktioner daterade exakt
     // årets första dag behöver kontrolleras mot källa/beskrivning nedan.
-    fetchAllRows<Pick<SieTransactionRow, 'id' | 'source' | 'description'>>({
+    fetchAllRows<Pick<SieTransactionRow, 'id' | 'source' | 'description' | 'source_ver_series' | 'source_ver_number'>>({
       context: 'SIE export opening balance transaction candidates',
       createQuery: () => db
         .from('transactions')
-        .select('id, source, description', { count: 'exact' })
+        .select('id, source, description, source_ver_series, source_ver_number', { count: 'exact' })
         .eq('user_id', userId)
         .eq('date', `${year}-01-01`) as FetchAllRangeQuery<
-          Pick<SieTransactionRow, 'id' | 'source' | 'description'>
+          Pick<SieTransactionRow, 'id' | 'source' | 'description' | 'source_ver_series' | 'source_ver_number'>
         >,
     }),
 
@@ -251,8 +253,8 @@ export async function exportSIEForUserFromDb(
   // ───────────────────────────────
   // Signal 1: nya importflödet (import_sie_batch) sätter source direkt.
   // Signal 2: äldre/legacy-import sätter source='sie_import' men har den
-  // fasta beskrivningen 'Öppningsbalans' som koden själv alltid skrivit -
-  // inte en fritt inmatad användartext.
+  // fasta beskrivningen 'Öppningsbalans' OCH saknar ursprunglig serie/nummer.
+  // En vanlig importerad #VER behåller dessa identitetsfält även med samma text.
   //
   // Medvetet UTESLUTET i detta steg: en strukturell fallback (t.ex. "första
   // transaktionen + 1 januari + bara balanskonton + balanserad") för att
@@ -264,7 +266,8 @@ export async function exportSIEForUserFromDb(
     jan1Transactions
       .filter(t =>
         t.source === 'sie_opening_balance' ||
-        (t.source === 'sie_import' && t.description === 'Öppningsbalans')
+        (t.source === 'sie_import' && t.description === 'Öppningsbalans' &&
+          t.source_ver_series === null && t.source_ver_number === null)
       )
       .map(t => t.id)
   )

@@ -36,7 +36,7 @@ export async function importSieBatch(file: File, expectedOwner?: string): Promis
   }
   if (ticket) requireProfileContext(ticket)
   if (!response.ok || result.success !== true) {
-    const codes: Record<string, SieImportError['code']> = { '23505': 'ALREADY_IMPORTED', P2001: 'OPENING_BALANCE_EXISTS', P2074: 'OPENING_BALANCE_CONFLICT', '22023': 'VALIDATION_FAILED' }
+    const codes: Record<string, SieImportError['code']> = { '23505': 'ALREADY_IMPORTED', P2163: 'VALIDATION_FAILED', P2164: 'ALREADY_IMPORTED', P2165: 'VALIDATION_FAILED', P2166: 'VALIDATION_FAILED', P2001: 'OPENING_BALANCE_EXISTS', P2074: 'OPENING_BALANCE_CONFLICT', '22023': 'VALIDATION_FAILED' }
     // The server returns fixed, sanitized messages, never raw parser/DB errors.
     throw new SieImportError(typeof result.error === 'string' ? result.error : 'Importen kunde inte genomföras.', codes[String(result.code)] ?? 'IMPORT_FAILED')
   }

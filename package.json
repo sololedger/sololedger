@@ -84,7 +84,8 @@
     "test:admin-presentation": "node scripts/test-admin-presentation.mjs",
     "test:invoice-attempt": "node scripts/test-invoice-booking-attempt.mjs && node scripts/test-invoice-booking-browser.mjs",
     "test:clear-drafts": "node scripts/test-clear-drafts.mjs && node scripts/test-invoice-result-copy.mjs",
-    "test:sie-review": "node scripts/test-sie-review.mjs && npm run test:sie-presentation",
+    "test:sie-review": "node scripts/test-sie-review.mjs && npm run test:sie-presentation && node scripts/test-kan163-browser.mjs",
+    "test:sie-integrity:db": "node scripts/test-kan163-sie.mjs && node scripts/test-kan163-safety.mjs && node scripts/test-kan163-locks.mjs",
     "test:sie-presentation": "node scripts/test-kan153-5v3-presentation.mjs",
     "test:vat-rounding": "node scripts/test-kan159-negative-vat.mjs && node scripts/test-kan159-report.mjs && node scripts/test-kan160-ore.mjs && node scripts/test-kan159-withdrawal.mjs"
   },

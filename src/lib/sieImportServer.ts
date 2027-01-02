@@ -10,6 +10,10 @@ type Dependencies = {
 // below Vercel Functions' 4.5 MB request limit. Enforced on actual streamed bytes.
 const MAX_BODY_BYTES = MAX_SIE_FILE_BYTES + 65_536
 const messages: Record<string, string> = {
+  P2163: 'SIE-beloppen kan inte lagras exakt och balanserat. Använd högst två decimaler och kontrollera beloppsgränsen. Ingen bokföring har importerats.',
+  P2164: 'Filen överlappar tidigare importerade verifikationer med samma identitet och bokföringsinnehåll. Hela importen har stoppats. Välj ett underlag som endast innehåller nya verifikationer.',
+  P2165: 'Verifikationsidentiteten saknas, är tvetydig eller har annat innehåll än tidigare import. Hela importen har stoppats. Stäm av företag, år, serie och nummer i originalunderlaget.',
+  P2166: 'SoloLedger stöder endast SIE-filer i SEK. Ingen bokföring har importerats.',
   '23505': 'Den här filen har redan importerats tidigare.',
   P2001: 'Det finns redan en ingående balans för räkenskapsåret. Ingen bokföring har importerats.',
   P2074: 'Flerårig SIE-import stöds ännu inte. Importera endast ett räkenskapsår per företag. Även tidigare ångrade importer kan begränsa vilket år som kan importeras. Ingen bokföring har importerats.',

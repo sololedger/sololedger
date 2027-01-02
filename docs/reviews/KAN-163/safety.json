@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "groups": 13,
+  "results": [
+    "foreign receipt cannot be consumed or read",
+    "arbitrary client accounting payload denied",
+    "service registration requires service JWT",
+    "registration rejects currency",
+    "registration rejects old contract",
+    "second verification error rolls back first, batch, sequence and receipt consumption",
+    "actual stored journal rechecked after a synthetic storage change; full rollback",
+    "locked accounting year remains enforced",
+    "closed VAT period remains enforced",
+    "repeatable-read denied before writes",
+    "native undo refuses same-transaction lock upgrade",
+    "synthetic undone batch still reserves original identity (not native undo execution)",
+    "all roles effective EXECUTE identical, including Kontrollcenter boundaries"
+  ],
+  "rollbackUnchanged": true
+}

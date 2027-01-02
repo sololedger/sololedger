@@ -98,6 +98,7 @@ export const MAX_SIE_FILE_BYTES = 4_000_000
 
 /** Resultatet av parseSieFile. */
 export interface SieParseResult {
+  currency: 'SEK'
   companyName: string | null
   orgNr: string | null
   /** Räkenskapsårets startår (från #RAR med index 0), eller null om okänt. */
@@ -415,6 +416,21 @@ function parseSieAmount(raw: string): number | null {
   return Number(normalized)
 }
 
+// Validate the source decimal BEFORE Number conversion. SIE 4B/4C 5.9
+// permits at most two decimal places. Storage uses NUMERIC(15,2).
+function parseSieMoney(raw: string): number | null {
+  if (!/^-?\d+(\.\d{1,2})?$/.test(raw)) return null
+  const negative = raw.startsWith('-')
+  const [whole, fraction = ''] = (negative ? raw.slice(1) : raw).split('.')
+  const significant = whole.replace(/^0+/, '')
+  if (significant.length > 13) return null
+  const value = BigInt(significant || '0') * BigInt(100) + BigInt(fraction.padEnd(2, '0'))
+  if (value > BigInt('999999999999999')) return null
+  return Number(negative ? -value : value) / 100
+}
+const moneyCents = (n: number) => BigInt(Math.round(n * 100))
+const sumMoney = (values: number[]) => Number(values.reduce((n, v) => n + moneyCents(v), BigInt(0))) / 100
+
 // ─────────────────────────────────────────────────────────────
 // Huvudfunktion
 // ─────────────────────────────────────────────────────────────
@@ -431,6 +447,8 @@ function parseSieAmount(raw: string): number | null {
 export function parseSieFile(content: string, options: { strictImport?: boolean } = {}): SieParseResult {
   const strict = options.strictImport === true
   let strictOrgSeen = false
+  let currencyInvalid = false
+  let moneyInvalid = false
   const errors: string[] = []
   const warnings: string[] = []
 
@@ -459,6 +477,8 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
     const tokens = tokenizeLine(trimmed, strict ? () => errors.push('Ogiltig poststruktur.') : undefined)
     const tag = tokens[0]?.value ?? ''
 
+    if (['#IB', '#UB', '#RES'].includes(tag) && parseSieMoney(tokens[3]?.value ?? '') === null) moneyInvalid = true
+
     if (strict && ['#RAR', '#IB', '#UB', '#RES'].includes(tag)) {
       const index = tokens[1]?.value
       if (!index || !/^(0|-[1-9]\d*)$/.test(index) || !Number.isSafeInteger(Number(index)) || Number(index) > 0) errors.push('Ogiltig årsindexpost.')
@@ -466,8 +486,14 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
         if (!isRealSieDate(formatSieDate(tokens[2]?.value ?? '')) || !isRealSieDate(formatSieDate(tokens[3]?.value ?? ''))) errors.push('Ogiltig räkenskapsperiod.')
       } else if (!tokens[2]?.value.trim() || !tokens[3]?.value || !Number.isFinite(parseSieAmount(tokens[3].value) ?? NaN)) errors.push('Ogiltig balanspost.')
     }
+    if (tag !== tag.toUpperCase() && tag.toUpperCase() === '#VALUTA') currencyInvalid = true
     if (strict && tag !== tag.toUpperCase() && ['#RAR','#IB','#UB','#RES','#VER','#TRANS'].includes(tag.toUpperCase())) errors.push('Ogiltig posttyp.')
     switch (tag) {
+      case '#VALUTA': {
+        if (tokens.length !== 2 || tokens[1]?.value !== 'SEK') currencyInvalid = true
+        i++
+        break
+      }
       case '#FNAMN': {
         companyName = tokens[1]?.value ?? null
         i++
@@ -476,6 +502,7 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
 
       case '#ORGNR': {
         if (strict && strictOrgSeen) errors.push('Tvetydigt företag i underlaget.')
+        if (strict && tokens.slice(2).some(t => t.value !== '')) errors.push('Flera verksamheter med samma organisationsnummer stöds inte för säker import.')
         strictOrgSeen = true
         orgNr = tokens[1]?.value ?? null
         i++
@@ -534,7 +561,7 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
           break
         }
 
-        const ibAmount = parseSieAmount(amountRaw)
+        const ibAmount = parseSieMoney(amountRaw)
         if (ibAmount === null) {
           warnings.push(
             `Ogiltigt belopp "${amountRaw}" på #IB-rad för konto ${accountNumber}, hoppar över.`
@@ -551,7 +578,7 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
       case '#UB': {
         const yearIndex = Number(tokens[1]?.value)
         const accountNumber = tokens[2]?.value
-        const amount = parseSieAmount(tokens[3]?.value ?? '')
+        const amount = parseSieMoney(tokens[3]?.value ?? '')
         if (Number.isInteger(yearIndex) && yearIndex <= 0 && accountNumber && amount !== null && Number.isFinite(amount)) closingBalances.push({ yearIndex, accountNumber, amount })
         i++
         break
@@ -569,7 +596,7 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
           if (accountNumber === undefined || amountRaw === undefined) {
             warnings.push(`Ofullständig #RES -1-rad, hoppar över: "${trimmed}"`)
           } else {
-            const resultAmount = parseSieAmount(amountRaw)
+            const resultAmount = parseSieMoney(amountRaw)
             if (resultAmount === null) {
               warnings.push(
                 `Ogiltigt belopp "${amountRaw}" på #RES -1-rad för konto ${accountNumber}, hoppar över.`
@@ -638,7 +665,7 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
     }
   }
 
-  const isBalanced = Math.abs(totalBalanceDiff) <= BALANCE_EPSILON
+  const isBalanced = verifications.every(v => v.balanceDiff === 0)
   if (!isBalanced) {
     errors.push(`Hela filen balanserar inte: total differens ${totalBalanceDiff.toFixed(2)} kr.`)
   }
@@ -655,14 +682,11 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
   //
   // Exempel: sum(#IB 0) = -800 och sum(#RES -1) = +800 -> tillsammans 0.
   if (openingBalances.length > 0) {
-    const openingBalanceDiff = openingBalances.reduce((sum, ob) => sum + ob.amount, 0)
-    const previousYearResultDiff = previousYearResultBalances.reduce(
-      (sum, res) => sum + res.amount,
-      0
-    )
+    const openingBalanceDiff = sumMoney(openingBalances.map(ob => ob.amount))
+    const previousYearResultDiff = sumMoney(previousYearResultBalances.map(res => res.amount))
 
     if (Math.abs(openingBalanceDiff) > BALANCE_EPSILON) {
-      const reconciledDiff = openingBalanceDiff + previousYearResultDiff
+      const reconciledDiff = sumMoney([openingBalanceDiff, previousYearResultDiff])
 
       if (
         previousYearResultBalances.length === 0 ||
@@ -679,6 +703,14 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
 
 
   if (strict) {
+    moneyInvalid ||= errors.some(e => e.startsWith('SIE-belopp måste'))
+    const identities = new Set<string>()
+    for (const v of verifications) {
+      const identity = JSON.stringify([v.series, v.verNumber.replace(/^0+/, '') || '0'])
+      if (!/^[A-Za-z0-9]+$/.test(v.series) || !/^\d+$/.test(v.verNumber) || identities.has(identity)) errors.push('Entydig serie och verifikationsnummer krävs för säker import.')
+      identities.add(identity)
+      if (sumMoney(v.transactions.map(t => Math.max(t.amount, 0))) > 9999999999999.99) moneyInvalid = true
+    }
     // Parser diagnostics can contain source text in compatibility mode. Never
     // expose those diagnostics at the authenticated server boundary.
     const invalidSyntax = errors.length > 0
@@ -706,7 +738,11 @@ export function parseSieFile(content: string, options: { strictImport?: boolean 
       || openingBalances.some(b => !b.accountNumber.trim() || !Number.isFinite(b.amount)) || previousYearResultBalances.some(b => !Number.isFinite(b.amount))) errors.push('Filen saknar giltiga bokföringsrader.')
   }
 
+  if (moneyInvalid) errors.unshift('SIE-belopp måste anges med högst två decimaler och rymmas inom SoloLedgers beloppsgräns. Ingen avrundning görs.')
+  if (currencyInvalid) errors.unshift('SoloLedger stöder endast SIE-filer i SEK. Angiven eller ogiltig valuta kan inte importeras.')
+
   return {
+    currency: 'SEK',
     companyName,
     orgNr,
     year,
@@ -818,7 +854,7 @@ function parseVerBlock(
     )
   }
 
-  const balanceDiff = transactions.reduce((sum, t) => sum + t.amount, 0)
+  const balanceDiff = sumMoney(transactions.map(t => t.amount))
 
   const ver: SieVer = {
     series,
@@ -874,10 +910,10 @@ function parseTransLine(
     errors.push('Ogiltigt raddatum eller radtext.')
     return null
   }
-  const amount = parseSieAmount(amountRaw)
+  const amount = parseSieMoney(amountRaw)
   if (amount === null) {
     errors.push(
-      `Ogiltigt belopp "${amountRaw}" på konto ${accountNumber} i verifikation ${verLabel}, kan inte importera säkert.`
+      'SIE-belopp måste anges med högst två decimaler och rymmas inom SoloLedgers beloppsgräns. Ingen avrundning görs.'
     )
     return null
   }

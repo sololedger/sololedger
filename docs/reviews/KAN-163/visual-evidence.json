@@ -1,0 +1,22 @@
+{
+  "status": "REUSED_VERIFIED_VISUAL_EVIDENCE",
+  "result": "coverage/kan153-5V3/presentation-1de83288-b213-415c-8b3a-1a236df79a5d/result.json",
+  "resultSha256": "55d72752ea6178e007366da7511c2c68e2faa46b7a65fea7f111c5a8daa5b8ce",
+  "visuals": [
+    {
+      "kind": "desktop",
+      "source": "coverage/kan153-5V3/presentation-1de83288-b213-415c-8b3a-1a236df79a5d/receipt-1440.png",
+      "destination": "docs/reviews/KAN-163/receipt-desktop.png",
+      "sha256": "2f54fb52219059efed0e737f1d3584aacda3f33ff64f672cda6cafb628c61512",
+      "newCapture": false
+    },
+    {
+      "kind": "mobile",
+      "source": "coverage/kan153-5V3/presentation-1de83288-b213-415c-8b3a-1a236df79a5d/receipt-390.png",
+      "destination": "docs/reviews/KAN-163/receipt-mobile.png",
+      "sha256": "fd8f361f2d8dde55dfe76f164ceea7238f4940a84b538fcab517c077548c50dd",
+      "newCapture": false
+    }
+  ],
+  "scope": "Existing real SIE modal screenshots captured during KAN-163 focused verification, synthetic transport; no new run, no hosted Auth or database claims. New ten-group precision/currency/overlap/conflict browser PASS remains in browser.json; these existing screenshots show the receipt."
+}

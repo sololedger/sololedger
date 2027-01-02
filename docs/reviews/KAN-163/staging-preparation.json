@@ -1,0 +1,72 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "migration": "supabase/migrations/20270102125412_kan163_sie_integrity.sql",
+  "version": "20270102125412",
+  "sha256": "a4f6645c68ab2819848a723de71592736044fcf20481dd1db321afdadf2e4e74",
+  "functions": 2,
+  "topLevelStatements": 3,
+  "statementKinds": [
+    "DO two exact function preimage checks",
+    "CREATE OR REPLACE FUNCTION"
+  ],
+  "topLevelDataChanges": false,
+  "newTables": false,
+  "grantChanges": false,
+  "rpcSignaturesChanged": false,
+  "inputContractChanged": true,
+  "inputContract": "sie-sek-ore-v2; SEK; exact ore and stored-balance checks; identity/content overlap rejection",
+  "oldReceiptHandling": "Reject old unbound receipts; retry explicitly with the original file after the release, never automatically",
+  "cli": {
+    "version": "2.120.0",
+    "binary": "C:/Users/Familjedator/AppData/Local/npm-cache/_npx/0e23c24576954b26/node_modules/@supabase/cli-windows-x64/bin/supabase.exe",
+    "versionRechecked": true,
+    "telemetryDisabled": true,
+    "atomicityEvidence": "coverage/kan159-staging/cli-file.go:121-186",
+    "singlePgconnBatchIncludesMigrationLedger": true,
+    "noPipelineIncompatibleStatements": true,
+    "noExplicitTransactionControl": true,
+    "priorSuccessfulExecution": "docs/reviews/KAN-162/STAGING.md",
+    "upgradePlanned": false
+  },
+  "staging": {
+    "supabase": "fzxqiqenqjzhlyxxpvhg",
+    "branch": "staging",
+    "base": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+    "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "alias": "sololedger-git-staging-sololedger1.vercel.app",
+    "preserveAcceptedHistoryMarker": "20261205074651",
+    "ledgerCountAtPreviousAcceptedRelease": 104,
+    "expectedAfterOnlyThisMigration": 105
+  },
+  "productionMain": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+  "preflightAtApprovedPublication": [
+    "Confirm app closed on all devices, no ongoing or unresolved imports/accounting attempts; preserve saved attempts",
+    "Recheck exact main/staging refs, verified Staging identity/ledger, pg_get_functiondef beforeimages ba66f7000998f72403a1a32bf392d291 / c49b165a250d20b1de6df72638db4deb and relevant constraints/indexes/RLS/grants",
+    "Reuse isolated CLI workdir with exact Git migration bytes plus unchanged accepted Staging-only marker projection; no history repair or replay",
+    "Official CLI db push --skip-vault --dry-run through established TLS session pooler/PGPASSFILE must show exactly this migration, zero seeds/roles; never read credentials",
+    "Recheck identity/plan immediately before applying only the approved atomic CLI batch"
+  ],
+  "syntheticStagingVerificationAfterSeparateGo": {
+    "scope": "Two new synthetic owner cohorts in ROLLBACK only; no real user data, persistent fixtures, cleanup/reset or full economic regression",
+    "cases": [
+      "A1 sale 125 -> bank 125, sales 100, VAT25; A1+A2 overlap denied atomically, then A2-only deposit50 -> bank175, result/NE100 and VAT05/10/49=100/25/25. Same identity changed content conflicts; exact replay and foreign receipt denied. Precision/currency/old contract guards leave no partial writes.",
+      "IB bank1250, capital-1000, carried VAT-250 plus deposit50 -> balance bank1300, period VAT05/10/49=0/0/0 with required historical review; stored journal balances exactly. Ordinary January VER named Öppningsbalans remains VER in export."
+    ],
+    "also": [
+      "Verify both exact deployed function bodies/owner/ACL and stored migration version/SQL",
+      "Verify no synthetic residuals after ROLLBACK",
+      "Public read-only smoke and owner acceptance in new private session without actual import confirmation"
+    ],
+    "reuse": [
+      "all accepted local economic/import-export/report/browser evidence",
+      "V3 and permanent reference checks",
+      "unchanged native undo/year locks/concurrency/lifecycle evidence"
+    ],
+    "limitations": "Hosted SQL/RPC with synthetic session identity; not full hosted Auth/HTTP or two-committed-import concurrency parity"
+  },
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false,
+  "authorization": "Requires separate exact Staging-GO"
+}
