@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "sha": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+  "approvedStaging": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+  "before": {
+    "refs/heads/main": "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+    "refs/heads/staging": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7"
+  },
+  "after": {
+    "refs/heads/main": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+    "refs/heads/staging": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7"
+  },
+  "onlyMain": true,
+  "force": false,
+  "output": ""
+}

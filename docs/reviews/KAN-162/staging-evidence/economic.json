@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "ref": "fzxqiqenqjzhlyxxpvhg",
+  "fixtures": [
+    {
+      "owner": "fc78f611-ac31-46a0-a401-48cc046424e6",
+      "kind": "year"
+    },
+    {
+      "owner": "0c87eb82-1f56-43b1-ba5d-27ce77f3b7f3",
+      "kind": "quarter"
+    },
+    {
+      "owner": "f089dc0f-84c0-4601-b8a4-dcd888dae48b",
+      "kind": "month"
+    }
+  ],
+  "results": [
+    {
+      "kind": "year",
+      "deduction": "full",
+      "paymentDate": "2026-09-15",
+      "bank": -7500,
+      "prepaid2026": 6000,
+      "vatSeptember": 1500,
+      "vatQ4": 0,
+      "result2026": 0,
+      "result2027": -6000,
+      "prepaidEnd2027": 0,
+      "replay": true,
+      "balancedJournals": true
+    },
+    {
+      "kind": "quarter",
+      "deduction": "full",
+      "paymentDate": "2026-09-15",
+      "bank": -7500,
+      "prepaid2026": 6000,
+      "vatSeptember": 1500,
+      "vatQ4": 0,
+      "result2026": 0,
+      "result2027": -6000,
+      "prepaidEnd2027": 0,
+      "replay": true,
+      "balancedJournals": true
+    },
+    {
+      "kind": "month",
+      "deduction": "none",
+      "paymentDate": "2026-09-15",
+      "bank": -7500,
+      "prepaid2026": 7500,
+      "vatSeptember": 0,
+      "vatQ4": 0,
+      "result2026": 0,
+      "result2027": -7500,
+      "prepaidEnd2027": 0,
+      "replay": true,
+      "balancedJournals": true
+    },
+    {
+      "blocked": "Momsperioden för periodiseringens bokföringsdatum 2026-09-15 är redan stängd eller deklarerad. Bokningen kan inte genomföras.",
+      "unchangedJournal": true
+    },
+    {
+      "blocked": "Konto saknas eller tillhör inte användaren: kan162-0c87eb82-1f56-43b1-ba5d-27ce77f3b7f3.",
+      "unchangedJournal": true
+    },
+    {
+      "blocked": "Förskott om högst 5 000 kr efter avdrag för avdragsgill moms kostnadsförs enligt K1. Använd vanlig kostnadsbokning. Delbetalningar måste bedömas tillsammans och stöds inte här.",
+      "unchangedJournal": true
+    },
+    {
+      "blocked": "Förskott om högst 5 000 kr efter avdrag för avdragsgill moms kostnadsförs enligt K1. Använd vanlig kostnadsbokning. Delbetalningar måste bedömas tillsammans och stöds inte här.",
+      "unchangedJournal": true
+    },
+    {
+      "blocked": "Bekräfta att hela förskottet gäller en enda ännu inte påbörjad leverans nästa år. Delbetalningar, leasing, ränta och försäkring över två år stöds inte här. Granska på nytt.",
+      "unchangedJournal": true
+    }
+  ],
+  "residual": {
+    "auth.users": 0,
+    "public.accounts": 0,
+    "public.profiles": 0,
+    "public.vat_periods": 0,
+    "public.transactions": 0,
+    "public.journal_entries": 0,
+    "public.ver_nr_sequences": 0,
+    "public.ne_sales_classifications": 0,
+    "public.standard_booking_idempotency": 0,
+    "public.accounting_attachment_history": 0
+  },
+  "rollback": true,
+  "metadataUnchanged": true,
+  "scope": "hosted SQL/RPC with synthetic identities, not full hosted Auth/session lifecycle",
+  "yearLockAndOpening": "REUSED_ACCEPTED_LOCAL_PASS"
+}

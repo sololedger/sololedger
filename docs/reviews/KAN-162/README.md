@@ -112,3 +112,13 @@ Nästa kontrollpunkt i **samma chatt**: separat exakt lokalt V3-manifestbeslut
 enligt PRODUCT-INTEGRITY.md, sedan endast de återstående grindade kontrollerna.
 Ordinarie/kandidatgrindens avslag före GO ska inte räknas som godkänd produktgrind.
 Permanent referensbyte och all extern release kräver senare separata beslut.
+
+## Senare leveransstatus
+
+Ovanstående lokala beslutspunkt är passerad genom separata godkännanden.
+Permanent referens, Staging och praktisk visuell acceptans är godkända.
+Production och produktägarens visuella slutacceptans är slutgodkända med PASS
+inom verifierad omfattning. Jira är Done / resolution Done. [Aktuellt leveranskvitto och nästa steg](PRODUCTION.md).
+[Slutacceptans och Jira-kvitto](final-acceptance.json). Alla giltiga ekonomiska
+underlag ovan bevaras och återanvänds. Uppdraget avslutat; nästa uppdrag i ny chatt.
+Verkligt momsavslut och årslåsning fortsatt NO-GO.

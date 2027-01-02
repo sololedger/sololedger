@@ -1,0 +1,84 @@
+{
+  "status": "PASS_READ_ONLY",
+  "proposalSha256": "8f5f9f28ff40c0e62d32bbefb010027fc2e38b20a8116edb42f86053e5120be1",
+  "productCommit": "62e78482b6537348eaabca087a004662d31366d5",
+  "productTree": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+  "referenceManifestSha256": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+  "protectedFiles": 455,
+  "migrations": 104,
+  "oldProtectedPathsPreserved": 454,
+  "oldMigrationsPreserved": 103,
+  "approvedCandidateRawBytes": true,
+  "approvedCandidateGitExactOrWholeFileCrLf": true,
+  "gitRepresentations": [
+    {
+      "path": "src/lib/sieExport.ts",
+      "approvedWorkingSha256": "392a30534135d3d26a734a06cfccdc1a881721b99b12e455c5d51b10478864f5",
+      "gitSha256": "42386564d16d904bee3d9fd362bf52a495318cf1af70f99134613e2a00c31851",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    },
+    {
+      "path": "src/lib/sieImportPayload.ts",
+      "approvedWorkingSha256": "a6df62f71d5bf916732f1a3e72fdbb84c4362bdd30f8abc5b0194405f817db22",
+      "gitSha256": "215e09f86c3e4da501d3639633c0885312adda393d7839c74408e328ed7fe194",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    },
+    {
+      "path": "src/lib/sieImportServer.ts",
+      "approvedWorkingSha256": "dcb0b7c2b32bc94d8f47db643c05d4c9fd6015b94e0627e70bcabfb53561ad34",
+      "gitSha256": "fdd72eeab5928cc0a4edaed6eb9f5f2572711a3d8602c021683223d2b51c2c64",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    },
+    {
+      "path": "src/lib/sieParser.ts",
+      "approvedWorkingSha256": "0052eec6f56ff409b9a8eaa02312d8f7f68e3c03696434b0386ef65035a99f88",
+      "gitSha256": "9af3202d783eda64d85aacc05f832f7a9fc8ff3caa7c8d549ae5886cdeb8d49f",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    }
+  ],
+  "pinEdits": "EXACT_VIRTUAL_ONLY",
+  "negativeChecks": [
+    {
+      "name": "changed source",
+      "rejected": true
+    },
+    {
+      "name": "missing source",
+      "rejected": true
+    },
+    {
+      "name": "unknown source",
+      "rejected": true
+    },
+    {
+      "name": "KAN122 changed",
+      "rejected": true
+    },
+    {
+      "name": "KAN124 changed",
+      "rejected": true
+    },
+    {
+      "name": "KAN145 changed",
+      "rejected": true
+    }
+  ],
+  "permanentActivation": false,
+  "registry": "EMPTY"
+}

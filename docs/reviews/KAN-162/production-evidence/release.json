@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED_NOT_PUBLISHED",
+  "commit": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+  "tree": "17cf65eb92eb0983ae4e8cd0c41a408a8af9310b",
+  "branch": "codex/KAN-162-production-release",
+  "parents": [
+    "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+    "f89a6abb2b3b4e94410efc5aa9244f8b502987b7"
+  ],
+  "mainBase": "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+  "approvedStaging": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+  "productReference": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+  "productManifest": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+  "protectedFiles": 454,
+  "migrations": 103,
+  "productTestAndControlBytesMatchAcceptedStaging": true,
+  "onlyProductDeltaFromOldProduction": [
+    "src/app/page.tsx",
+    "src/components/PeriodizedBookingReview.tsx",
+    "src/components/TransactionForm.tsx",
+    "src/lib/accountingService.ts",
+    "src/lib/periodizedBookingReview.ts",
+    "src/lib/standardBookingAttempt.ts",
+    "supabase/migrations/20270102075647_kan162_prepaid_payment_date.sql"
+  ],
+  "productionGithubTreePreserved": true,
+  "productionWorkflowsPreserved": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "activeCheckoutUnchanged": true,
+  "worktreesCreated": 0,
+  "authorization": "Production-GO for exact accepted Staging product and migration; logout/app-closed reply confirmed",
+  "push": false,
+  "deployment": false
+}

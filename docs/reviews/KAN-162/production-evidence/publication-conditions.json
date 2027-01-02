@@ -1,0 +1,8 @@
+{
+  "productionGo": true,
+  "stagingAccepted": true,
+  "visualAccepted": true,
+  "logoutAndAppClosureConfirmedInChat": true,
+  "savedAttemptsPreserved": true,
+  "noEconomicProductionTests": true
+}

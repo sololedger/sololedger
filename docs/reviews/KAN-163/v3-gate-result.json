@@ -1,0 +1,84 @@
+{
+  "manifestSha256": "264c73b89486e767bfc7e9ba267522e2e2f443dc7f299ebeeb1eac2cff9cdc4c",
+  "productCheckpoint": "62e78482b6537348eaabca087a004662d31366d5",
+  "approval": {
+    "manifestSha256": "264c73b89486e767bfc7e9ba267522e2e2f443dc7f299ebeeb1eac2cff9cdc4c",
+    "approvedAt": "2027-01-02T13:17:00.000Z",
+    "expiresAt": "2027-01-03T13:17:00.000Z"
+  },
+  "startedAt": "2027-01-02T13:23:03.018Z",
+  "execution": "established local PowerShell outside sandbox; existing Playwright installation",
+  "tests": [
+    {
+      "name": "kan141-client",
+      "exitCode": 0,
+      "log": "coverage/kan163-v3/kan141-client.log"
+    },
+    {
+      "name": "ne-ux",
+      "exitCode": 0,
+      "log": "coverage/kan163-v3/ne-ux.log"
+    }
+  ],
+  "positiveGate": {
+    "productionRevision": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+    "productionTree": "15c1c365156ef051f33d6a36fb86446fd0ea9583",
+    "manifestHash": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+    "protectedFiles": 455,
+    "approvedChanges": [
+      "package.json",
+      "src/lib/sieExport.ts",
+      "src/lib/sieImport.ts",
+      "src/lib/sieImportPayload.ts",
+      "src/lib/sieImportServer.ts",
+      "src/lib/sieParser.ts",
+      "supabase/migrations/20270102125412_kan163_sie_integrity.sql"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-163",
+    "manifestSha256": "264c73b89486e767bfc7e9ba267522e2e2f443dc7f299ebeeb1eac2cff9cdc4c",
+    "expiresAt": "2027-01-03T13:17:00.000Z"
+  },
+  "navigation": {
+    "name": "ne-navigation",
+    "exitCode": 0,
+    "log": "coverage/kan163-v3/ne-navigation.log"
+  },
+  "positiveGateAfter": {
+    "productionRevision": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+    "productionTree": "15c1c365156ef051f33d6a36fb86446fd0ea9583",
+    "manifestHash": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+    "protectedFiles": 455,
+    "approvedChanges": [
+      "package.json",
+      "src/lib/sieExport.ts",
+      "src/lib/sieImport.ts",
+      "src/lib/sieImportPayload.ts",
+      "src/lib/sieImportServer.ts",
+      "src/lib/sieParser.ts",
+      "supabase/migrations/20270102125412_kan163_sie_integrity.sql"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-163",
+    "manifestSha256": "264c73b89486e767bfc7e9ba267522e2e2f443dc7f299ebeeb1eac2cff9cdc4c",
+    "expiresAt": "2027-01-03T13:17:00.000Z"
+  },
+  "status": "PASS_ACTIVATE_VERIFY_REVOKE_DENY",
+  "revokedGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "ordinaryGate": "DENIED_PRODUCT_CHANGE",
+  "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+  "boundFilesUnchanged": 583,
+  "finishedAt": "2027-01-02T13:26:07.457Z"
+}

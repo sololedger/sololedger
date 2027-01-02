@@ -12,19 +12,25 @@ function fixture(originalDate = '2026-05-15', correctionDate = '2026-10-14'): Lo
     { id: 'original', user_id: userId, date: originalDate, source: 'sie_import', import_batch_id: 'batch', import_batch_status: 'undone' },
     { id: 'undo', user_id: userId, date: correctionDate, source: 'sie_import_undo', import_batch_id: 'batch', import_batch_status: 'undone' },
   ]
+  // KAN-159 requires a provable sales journal. Keep the independent sale and
+  // purchase in separate balanced verifications, then mirror each for undo.
+  const completeTransactions = transactions.flatMap(tx => [
+    { ...tx, id: tx.id + '-sale' }, { ...tx, id: tx.id + '-purchase' },
+  ])
   const entries = [
-    { account_number: '1930', debit: 1250, credit: 0 },
+    { account_number: '1930', debit: 3750, credit: 0 },
     { account_number: '3010', debit: 0, credit: 3000 },
     { account_number: '2611', debit: 0, credit: 750 },
     { account_number: '5410', debit: 2000, credit: 0 },
     { account_number: '2641', debit: 500, credit: 0 },
+    { account_number: '1930', debit: 0, credit: 2500 },
   ]
   return {
-    transactions,
-    journalRows: transactions.flatMap((tx, index) => entries.map(e => ({
+    transactions: completeTransactions,
+    journalRows: completeTransactions.flatMap((tx, index) => (index % 2 === 0 ? entries.slice(0, 3) : entries.slice(3)).map(e => ({
       ...e, transaction_id: tx.id, user_id: userId, date: tx.date, ver_nr: index + 1,
-      debit: index === 0 ? e.debit : e.credit,
-      credit: index === 0 ? e.credit : e.debit,
+      debit: index < 2 ? e.debit : e.credit,
+      credit: index < 2 ? e.credit : e.debit,
     }))),
     vatV2Snapshots: [],
     vatPeriods: [
@@ -36,11 +42,20 @@ function fixture(originalDate = '2026-05-15', correctionDate = '2026-10-14'): Lo
 }
 function ready(rows: LoadedVatReportRows, startDate: string, endDate: string, uid = userId) {
   const result = calculateVatReportFromLoadedRows({ userId: uid, startDate, endDate, rows })
-  assert.equal(result.status, 'ready')
+  assert.equal(result.status, 'ready', JSON.stringify(result))
   if (result.status !== 'ready') throw Error('Expected report')
   return result
 }
 const crossPeriod = fixture()
+// Preserve the previously mixed case as an explicit fail-closed regression.
+const mixedLegacy = {
+  ...crossPeriod,
+  transactions: crossPeriod.transactions.filter(tx => tx.id.endsWith('-sale')).map(tx => ({ ...tx, id: tx.id.replace(/-sale$/, '') })),
+  journalRows: crossPeriod.journalRows.map(row => ({ ...row, transaction_id: row.transaction_id.replace(/-(sale|purchase)$/, '') })),
+}
+const mixedResult = calculateVatReportFromLoadedRows({ userId, startDate: '2026-04-01', endDate: '2026-06-30', rows: mixedLegacy })
+assert.equal(mixedResult.status, 'blocked', 'KAN-159 mixed sales/purchase journal still requires review')
+if (mixedResult.status === 'blocked') assert.equal(mixedResult.errors[0].aggregationErrors?.[0].code, 'legacy_sales_base_ambiguous')
 assert.equal(ready(crossPeriod, '2026-04-01', '2026-06-30').report.fields['49'], 250)
 assert.equal(ready(crossPeriod, '2026-10-01', '2026-12-31').report.fields['10'], -750)
 assert.equal(ready(crossPeriod, '2026-10-01', '2026-12-31').report.fields['48'], -500)
@@ -180,7 +195,7 @@ for (const response of [{ data: null, error: null }, { data: false, error: new E
   assert.equal(result.status, 'blocked', 'missing/failed authoritative history check fails closed')
   assert.throws(() => dashboardVatBreakdownFromReportResult(result), /Kunde inte hämta momsunderlaget/, 'KAN-78: failed history read is a load error, never zero VAT')
 }
-for (const [rows, year, count] of [[crossPeriod, 2026, 2], [fixture('2025-05-15'), 2025, 1], [fixture('2025-05-15'), 2026, 1]] as const) {
+for (const [rows, year, count] of [[crossPeriod, 2026, 4], [fixture('2025-05-15'), 2025, 2], [fixture('2025-05-15'), 2026, 2]] as const) {
   // KAN-108 verifies balances against the journal. Supply the fixture's actual
   // cumulative balance accounts instead of the former empty placeholder.
   const text = await exportSIEForUserFromDb(dbFor(rows) as never, userId, year, async balanceYear => {

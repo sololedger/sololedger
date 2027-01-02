@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": [
+    "1280 fractional TRANS visible denial before sending",
+    "1280 fractional IB visible denial before sending",
+    "1280 foreign currency visible denial before sending",
+    "1280 overlap denial, reselect/retry and success without false receipt",
+    "1280 conflict denial, reselect/retry and success without false receipt",
+    "390 fractional TRANS visible denial before sending",
+    "390 fractional IB visible denial before sending",
+    "390 foreign currency visible denial before sending",
+    "390 overlap denial, reselect/retry and success without false receipt",
+    "390 conflict denial, reselect/retry and success without false receipt"
+  ],
+  "errors": [],
+  "external": [],
+  "actualModalAndParser": true,
+  "syntheticTransport": true,
+  "scope": "Real current modal/parser, no hosted Auth or database calls; actual error mapping separately tested by test-sie-import.mjs"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "manifest": "docs/reviews/KAN-163/candidate-manifest.json",
+  "manifestSha256": "264c73b89486e767bfc7e9ba267522e2e2f443dc7f299ebeeb1eac2cff9cdc4c",
+  "baseRevision": "65e49d98031e562246f06c65b1e7acc4117ed308",
+  "productFiles": 7,
+  "supportFiles": 545,
+  "reviewFiles": 30,
+  "protectedFiles": 455,
+  "migrations": 104,
+  "registry": "EMPTY",
+  "ordinaryGate": "DENIED_PRODUCT_CHANGE",
+  "candidateGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "permanentReferenceChanged": false,
+  "candidateActivated": false
+}

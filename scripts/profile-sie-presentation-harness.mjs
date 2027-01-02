@@ -6,7 +6,7 @@ import postcss from 'postcss'
 import tailwind from '@tailwindcss/postcss'
 import {profileSieApp,profileSieMocks,profileSieShellCss} from '../tests/fixtures/profileSiePresentation.mjs'
 
-export async function buildProfileSiePresentation({previousProfile,previousSie}={}) {
+export async function buildProfileSiePresentation({previousProfile,previousSie,mocks=profileSieMocks}={}) {
   const root=process.cwd(),dashboard=await readFile('src/components/DashboardOverview.tsx','utf8')
   const tax="import {useEffect,useRef,useState} from 'react'\n"+dashboard.slice(dashboard.indexOf('export function TaxSettingsSection')).replace('function AnnualRateEditor','export function AnnualRateEditor')
   const bundle=await build({stdin:{contents:profileSieApp,loader:'tsx',resolveDir:root},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'synthetic-profile-sie',setup(b){
@@ -16,7 +16,7 @@ export async function buildProfileSiePresentation({previousProfile,previousSie}=
     b.onResolve({filter:/^tax-components$/},()=>({path:'tax',namespace:'tax'}))
     b.onLoad({filter:/.*/,namespace:'tax'},()=>({contents:tax,loader:'tsx',resolveDir:path.resolve('src/components')}))
     b.onResolve({filter:/(?:^|\/)(?:supabaseClient|sieImport|subscriptionLimits)$|^\.\/mocks$/},()=>({path:'mocks',namespace:'synthetic'}))
-    b.onLoad({filter:/.*/,namespace:'synthetic'},()=>({contents:profileSieMocks,loader:'ts',resolveDir:root}))
+    b.onLoad({filter:/.*/,namespace:'synthetic'},()=>({contents:mocks,loader:'ts',resolveDir:root}))
   }}]})
   assert(!bundle.outputFiles[0].text.includes('supabase.co'),'No external database client bundled')
   const css=await postcss([tailwind()]).process(await readFile('src/app/globals.css','utf8'),{from:path.resolve('src/app/globals.css')})

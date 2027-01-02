@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "groups": 30,
+  "identity": {
+    "oid": "116922",
+    "port": 5432,
+    "user": "postgres",
+    "major": 17,
+    "marker": "KAN153 9C disposable synthetic only 0c4b6c76-9953-4c27-9ca8-383453fa177f",
+    "address": "127.0.0.1",
+    "database": "sololedger_kan153_9c_20261229_0c4b6c76",
+    "subscriptions": 0,
+    "foreignServers": 0
+  },
+  "originals": [
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "md5": "ba66f7000998f72403a1a32bf392d291",
+      "signature": "import_sie_batch(jsonb)"
+    },
+    {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "md5": "c49b165a250d20b1de6df72638db4deb",
+      "signature": "register_sie_import_input(uuid,jsonb,date,date,text)"
+    }
+  ],
+  "rollbackUnchanged": true,
+  "results": [
+    {
+      "name": "2027 IB exact stored ore; fractional ore rejected"
+    },
+    {
+      "name": "regular January Öppningsbalans does not impersonate IB; genuine duplicate IB remains denied"
+    },
+    {
+      "name": "audit before: overlapping files give 300 instead of 175; stored journal differs by 0.01"
+    },
+    {
+      "name": "source precision, maximum and exact stored cents"
+    },
+    {
+      "name": "split half cents",
+      "code": "P2163"
+    },
+    {
+      "name": "one ore imbalance",
+      "code": "22023"
+    },
+    {
+      "name": "IB half cent",
+      "code": "P2163"
+    },
+    {
+      "name": "previous result half cent",
+      "code": "P2163"
+    },
+    {
+      "name": "above storage maximum",
+      "code": "P2163"
+    },
+    {
+      "name": "header total over maximum",
+      "code": "P2163"
+    },
+    {
+      "name": "same receipt cannot book twice"
+    },
+    {
+      "name": "identical file reimport",
+      "code": "23505"
+    },
+    {
+      "name": "A1 followed by A1+A2 is rejected atomically",
+      "code": "P2164"
+    },
+    {
+      "name": "identity conflict: changed description",
+      "code": "P2165"
+    },
+    {
+      "name": "identity conflict: changed date",
+      "code": "P2165"
+    },
+    {
+      "name": "identity conflict: changed row date",
+      "code": "P2165"
+    },
+    {
+      "name": "identity conflict: changed balanced amounts",
+      "code": "P2165"
+    },
+    {
+      "name": "identity conflict: changed row text",
+      "code": "P2165"
+    },
+    {
+      "name": "row order does not hide identical overlap",
+      "code": "P2164"
+    },
+    {
+      "name": "changed row date is a conflict even when legacy full-file hash is equal",
+      "code": "P2165"
+    },
+    {
+      "name": "leading-zero number cannot bypass identity",
+      "code": "P2164"
+    },
+    {
+      "name": "missing number",
+      "code": "P2165"
+    },
+    {
+      "name": "missing series",
+      "code": "P2165"
+    },
+    {
+      "name": "duplicate identity in one file",
+      "code": "P2165"
+    },
+    {
+      "name": "new identity with equal amounts is retained; distinct series and different owner remain separate"
+    },
+    {
+      "name": "DB refuses foreign currency on old trusted receipt"
+    },
+    {
+      "name": "explicit unsupported currency rejected; absent currency means SEK"
+    },
+    {
+      "name": "journal/export/actual reimport, VAT 100/25/25, result/NE 100: no IB; regular Öppningsbalans retained"
+    },
+    {
+      "name": "journal/export/actual reimport, VAT 100/25/25, result/NE 100: IB VAT excluded"
+    },
+    {
+      "name": "journal/export/actual reimport, VAT 100/25/25, result/NE 100: IB result bridge"
+    }
+  ]
+}
