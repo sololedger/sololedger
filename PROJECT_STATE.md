@@ -1,6 +1,6 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-162 Staging publicerat, produktägarens acceptans återstår
+## Aktuellt – KAN-162 Production publicerat, produktägarens acceptans återstår
 
 Arbete från godkänd checkpoint **c119d236cf74c2c6e4b57d6312a7c02108dd3486** på
 `codex/KAN-162-prepaid-costs`, endast aktiv checkout Sololedger-NY. Jira In Progress.
@@ -12,7 +12,7 @@ K1-gräns och tydlig avgränsning till en ej påbörjad enskild leverans införd
 årslås/IB, klientkontrakt och browserprov 1280/390 px har passerat riktat.
 Typecheck PASS; inga nya lintfel jämfört med c119d23. Sex äldre fel och en varning
 i page.tsx kvarstår. Ingen full systemregression. Staging-publiceringen nedan
-genomfördes efter separat exakt GO; ingen Production-publicering.
+genomfördes efter separat exakt GO; Production publicerades efter separat GO nedan.
 Projektledaren har accepterat implementation och rapporterad ekonomisk verifiering
 inom angiven omfattning. Produktcheckpoint **4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0**.
 Exakt godkänd V3-kandidat verifierad: grind före/efter, KAN-141 och NE-prov PASS.
@@ -39,10 +39,17 @@ Jessikas användbara och korrekta bokföring samt arbetsprinciperna i AGENTS.md 
 KAN-156 gäller. KAN-168, övriga auditfynd, verkliga kunduppgifter och Kontrollcenter
 är orörda. Historiska journaler rättas inte automatiskt. Lokala syntetiska kohorter
 och äldre ospårat/ignorerat material bevaras; ingen cleanup eller worktreeändring.
-Fortsätt i **samma chatt** vid nästa kontrollpunkt: produktägarens **Staging PASS**
-eller avvikelse. Därefter krävs separat exakt Production-GO. Inga nya produktändringar
-eller generella ekonomiska omprov startas. KAN-162 förblir separat produktrelease.
-Endast godkänd Staging-publicering är verkställd; main och Production är orörda.
+Staging och praktisk visuell acceptans är godkända med PASS. Production publicerat
+efter separat exakt GO och bekräftad utloggning/appstängning. Main
+**d9f13eda76e73fab1a459a7d8f67474f36661e40** bevarar Productions två workflows och
+har exakt accepterat Staging-produktinnehåll. READY
+**dpl_53hefiRNsfxvPXj2oZtbGH7D8Cwf**; alias, levererad klient och Production-DB
+verifierade. SQL installerades före klienten; ledger 101 → 102 med äldre
+historik/säkerhet bevarade. Tre skrivfria röktester PASS. Staging oförändrat.
+[Production-kvitto och acceptans](docs/reviews/KAN-162/PRODUCTION.md).
+Fortsätt i **samma chatt** vid nästa kontrollpunkt: produktägarens **Production PASS**
+eller konkret avvikelse. Ingen ny implementation eller ekonomisk regression.
+KAN-162 förblir separat produktrelease; Jira inte slutmarkerat.
 
 ## Föregående avslutade uppdrag – KAN-161
 
@@ -58,13 +65,14 @@ gäller. KAN-158/159/160 är avslutade; övriga auditfynd lämnas som separata u
 
 ## Senast godkända leverans och referens
 
-- Production/main: **8e121957da248bf3e74a5ddc91cdef865db5d4e8**, READY
-  **dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu**, https://sololedger.vercel.app/.
-- Senast produktägaraccepterade Staging (KAN-161): **34137b4ec5d07d2471d263435679ef588774cd3b**, READY
-  **dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu**. Samma produkt-/test-/kontrollinnehåll
-  med Productions två befintliga GitHub-workflows bevarade.
-- Migration **20270101180000_kan161_invoice_year_end_guards.sql** installerad
-  och verifierad i båda miljöerna. [Publiceringsbevis](docs/reviews/KAN-161/PRODUCTION.md).
+- Production/main: **d9f13eda76e73fab1a459a7d8f67474f36661e40**, READY
+  **dpl_53hefiRNsfxvPXj2oZtbGH7D8Cwf**, https://sololedger.vercel.app/.
+  Tekniskt PASS; produktägarens Production-acceptans återstår.
+- Produktägaraccepterade Staging (KAN-162): **f89a6abb2b3b4e94410efc5aa9244f8b502987b7**,
+  READY **dpl_4cM72g35C58vGHM5FRb5Nh1c5M3H**. Produkterna är identiska;
+  Production bevarar sina två befintliga GitHub-workflows.
+- Migration **20270102075647_kan162_prepaid_payment_date.sql** installerad
+  och verifierad i båda miljöerna. [Publiceringsbevis](docs/reviews/KAN-162/PRODUCTION.md).
 - Nuvarande permanent produktreferens **4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0**,
   manifest **bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654**,
   454 skyddade filer och 103 repomigrationer; migrationslås bevarade och register
