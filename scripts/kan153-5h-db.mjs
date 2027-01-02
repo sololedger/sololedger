@@ -1,3 +1,6 @@
+// Historical KAN-153 5H fixtures (including 1250 kr and year-end booking).
+// KAN-162 current independent oracle: test-kan162-db/safety/yearlock/locks.mjs.
+// Do not use this frozen pre-KAN162 parity harness as current accounting approval.
 // Only the approved disposable 5D database. No credential contents are accessed.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'

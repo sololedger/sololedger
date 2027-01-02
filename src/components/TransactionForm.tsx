@@ -490,11 +490,11 @@ export default function TransactionForm({
       ? 'Ingen avdragsgill moms enligt Profil. Hela fakturans belopp bokförs som kostnad.'
       : 'Avdragsrätten är inte fastställd i Profil. SoloLedger gör därför inget automatiskt momsavdrag.'
   const periodizedYearOneVatText =
-    showOrdinaryInputVatDeduction &&
+    formData.vatRate === 0 || isNotVatRegistered
+      ? 'Hela beloppet → konto 1790. Ingen moms bokförs.'
+      : showOrdinaryInputVatDeduction &&
     effectiveOrdinaryInputVatDeduction !== 'full'
       ? 'Ingen moms bokas på 2641. Hela beloppet → konto 1790.'
-      : isNotVatRegistered
-      ? 'Hela beloppet → konto 1790.'
       : 'Moms bokas direkt. Netto → konto 1790.'
 
   function updateVatV2Facts(update: Partial<VatV2TransactionFacts>) {
@@ -585,7 +585,7 @@ export default function TransactionForm({
   const bookingReasonId = sharedBusyStatus ? externalStatusId! : localBookingReasonId
   const clearReasonId = sharedBusyStatus ? externalStatusId! : localClearReasonId
   const today = formatLocalDateOnly(new Date())
-  const defaultPeriodMonth = `${Number(today.slice(0, 4)) + 1}-01`
+  const defaultPeriodMonth = `${Number(formData.date.slice(0, 4)) + 1}-01`
   const hasDraft = Boolean(formData.type || formData.description || formData.amount ||
     formData.date !== today || formData.vatRate !== 0 ||
     formData.inputVatDeduction !== 'profile_default' || formData.file ||
@@ -1684,17 +1684,22 @@ export default function TransactionForm({
 
               <div>
                 <span className="text-[13px] font-semibold text-gray-600 tracking-wide">
-                  Periodisera till nästa räkenskapsår
+                  Förskott för en ej påbörjad leverans nästa år
                 </span>
 
                 <p className="sl-secondary-copy text-[13px] font-medium mt-0.5">
-                  Kostnaden avser ett annat år — parkeras på konto 1790 och aktiveras automatiskt.
+                  Jag bekräftar att hela betalningen avser en enda vara eller tjänst som börjar nästa år, i vald månad.
                 </p>
               </div>
             </label>
 
             {periodisera && !isYearLocked && (
               <div className="px-5 pb-4 flex flex-wrap items-end gap-6 border-t border-blue-100">
+                <p className="mt-3 w-full text-[13px] leading-relaxed text-blue-900">
+                  Ange bankens faktiska betalningsdatum i Datum.{' '}
+                  Förskottet måste överstiga 5 000 kr efter avdrag för avdragsgill moms. Vid högst 5 000 kr används vanlig kostnadsbokning enligt K1.
+                  {' '}Detta flöde stöder inte delbetalningar, redan påbörjade prestationer, leasing, ränta eller försäkringspremier som löper över två år. Sådana underlag behöver bedömas separat. Ändra inte datum eller belopp för att komma förbi en spärr.
+                </p>
                 <div className="flex flex-col gap-1 mt-3">
                   <label className="text-[13px] font-semibold text-blue-500 ml-1">
                     Kostnaden avser (år/månad)
@@ -1702,6 +1707,8 @@ export default function TransactionForm({
 
                   <input
                     type="month"
+                    min={`${Number(formData.date.slice(0, 4)) + 1}-01`}
+                    max={`${Number(formData.date.slice(0, 4)) + 1}-12`}
                     value={periodMonth}
                     onChange={e =>
                       setPeriodMonth(e.target.value)
@@ -1716,7 +1723,7 @@ export default function TransactionForm({
                   </p>
 
                   <p>
-                    📅 <strong>År 1 (idag):</strong>{' '}
+                    📅 <strong>Betalningsdagen ({formData.date}):</strong>{' '}
                     Bank krediteras.{' '}
                     {periodizedYearOneVatText}
                   </p>

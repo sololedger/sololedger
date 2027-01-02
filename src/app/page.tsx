@@ -320,7 +320,10 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
 
   const [periodisera, setPeriodisera] = useState(false)
   // SSR-säkert: tom sträng vid server-render
-  const [periodMonth, setPeriodMonth] = useState('2026-01')
+  const [chosenPeriodMonth, setPeriodMonth] = useState('')
+  const nextPaymentYear = Number(formData.date.slice(0, 4)) + 1
+  const periodMonth = chosenPeriodMonth.startsWith(`${nextPaymentYear}-`)
+    ? chosenPeriodMonth : `${nextPaymentYear}-01`
 
   // Sätter datum-defaultvärden efter hydration
   useEffect(() => {
@@ -638,7 +641,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           : retainedBookingAttachment?.userId === user.id ? retainedBookingAttachment.path : null
         return { date: formData.date, description: formData.description, amount: parseStandardBookingAmount(formData.amount),
           type: formData.type, vat_rate: formData.vatRate, input_vat_deduction_entitlement: formData.inputVatDeduction,
-          file_url: fileUrl, future_date: periodMonth + '-01' }
+          file_url: fileUrl, future_date: periodMonth + '-01', prepayment_basis: 'single_unstarted_delivery' }
       })
     } finally { submitInFlightRef.current = false }
   }

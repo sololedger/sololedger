@@ -1,6 +1,27 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-161 slutgodkänt och avslutat
+## Aktuellt – KAN-162 lokal implementation och riktad verifiering
+
+Arbete från godkänd checkpoint **c119d236cf74c2c6e4b57d6312a7c02108dd3486** på
+`codex/KAN-162-prepaid-costs`, endast aktiv checkout Sololedger-NY. Jira In Progress.
+Bank/moms/förskottsfordran följer betalningsdatum; kostnaden förs nästa år.
+K1-gräns och tydlig avgränsning till en ej påbörjad enskild leverans införda.
+[Avgränsning, prov och begränsningar](docs/reviews/KAN-162/README.md).
+
+23 ekonomiska scenarier, tio säkerhetsgrupper, fem låsgrupper, verkligt lokalt
+årslås/IB, klientkontrakt och browserprov 1280/390 px har passerat riktat.
+Typecheck PASS; inga nya lintfel jämfört med c119d23. Sex äldre fel och en varning
+i page.tsx kvarstår. Ingen full systemregression, hosted migration eller publicering.
+Kandidatgrind och permanent integritetsreferens är ännu inte godkända för ändringen.
+
+Jessikas användbara och korrekta bokföring samt arbetsprinciperna i AGENTS.md och
+KAN-156 gäller. KAN-168, övriga auditfynd, verkliga kunduppgifter och Kontrollcenter
+är orörda. Historiska journaler rättas inte automatiskt. Lokala syntetiska kohorter
+och äldre ospårat/ignorerat material bevaras; ingen cleanup eller worktreeändring.
+Fortsätt i **samma chatt** vid nästa kontrollpunkt: exakt lokalt V3-integritetsbeslut.
+Ingen Staging/Production, push eller deployment följer av detta uppdrag.
+
+## Senast publicerat – KAN-161 slutgodkänt och avslutat
 
 Projektledaren och produktägaren har slutgodkänt Production och samtliga tre
 berörda auditfynd 157-01–03 med **PASS inom verifierad och levererad omfattning**.
@@ -48,15 +69,14 @@ Kunduppgifter och Kontrollcenter är orörda.
 - Framtida produktönskemål: tydligare felmeddelanden vid saknade profilinställningar för utländska inköp. Muspekare och Mer-menyn är levererade genom KAN-155. Inget nytt ärende eller arbete startas genom avslutet.
 - KAN-156 förenklar nu den lokala processen enligt [PRODUCT-INTEGRITY.md](docs/PRODUCT-INTEGRITY.md#förenklad-kosmetisk-väg-och-administrativ-handoff--kan-156). Produktreferens, migrationslås och externa publiceringsgränser kvarstår.
 
-## Lokal slutcheckpoint och nästa steg
+## Föregående uppdrags lokala slutcheckpoint
 
-Aktiv checkout C:/Users/Familjedator/Desktop/Sololedger-NY, branch
+KAN-161 avslutades i C:/Users/Familjedator/Desktop/Sololedger-NY, branch
 codex/KAN-161-invoice-year-end. Föregående checkpoint e79bc12; lokal
 slutcheckpoint sparar endast slutacceptans, projektdokument och Jira-kvitto.
 Exakt slut-SHA redovisas i slutrapporten. Dokumentcheckpointen pushas inte.
 Alla review-/coverage-bevis, äldre ospårat/ignorerat material och worktrees
 bevaras; ingen cleanup eller borttagning sker.
 
-Uppdraget är avslutat. Projektledaren väljer nästa avgränsade uppdrag samt
-samma eller ny chatt; valet inväntas. Ny chatt rekommenderas för nästa uppdrag.
-Ingen ny implementation, testning eller publicering startas.
+KAN-161 är avslutat. KAN-162 är separat pågående produktrelease enligt aktuell
+status ovan; KAN-168 är framtida fakturahantering över årsskifte och ingår inte.

@@ -1884,10 +1884,11 @@ export async function createCorrectionTransaction(originalTxId: string): Promise
 }
 
 /**
- * Periodisering: Bokför en utgift som sträcker sig över ett nyårsskifte.
+ * Helt leverantörsförskott för en ej påbörjad enskild leverans nästa år.
  */
 interface BookPeriodizedTransactionInput extends BookTransactionInput {
   future_date: string
+  prepayment_basis: 'single_unstarted_delivery'
 }
 
 export async function bookPeriodizedTransaction(
@@ -1904,6 +1905,7 @@ export async function bookPeriodizedTransaction(
   const payload = {
     date: tx.date,
     future_date: tx.future_date,
+    prepayment_basis: tx.prepayment_basis,
     idempotency_key: tx.idempotency_key,
     description: tx.description,
     amount,
