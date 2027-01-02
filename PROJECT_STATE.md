@@ -1,6 +1,6 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-162 lokal implementation och riktad verifiering
+## Aktuellt – KAN-162 lokal V3-verifiering klar, referens föreslagen
 
 Arbete från godkänd checkpoint **c119d236cf74c2c6e4b57d6312a7c02108dd3486** på
 `codex/KAN-162-prepaid-costs`, endast aktiv checkout Sololedger-NY. Jira In Progress.
@@ -12,13 +12,21 @@ K1-gräns och tydlig avgränsning till en ej påbörjad enskild leverans införd
 årslås/IB, klientkontrakt och browserprov 1280/390 px har passerat riktat.
 Typecheck PASS; inga nya lintfel jämfört med c119d23. Sex äldre fel och en varning
 i page.tsx kvarstår. Ingen full systemregression, hosted migration eller publicering.
-Kandidatgrind och permanent integritetsreferens är ännu inte godkända för ändringen.
+Projektledaren har accepterat implementation och rapporterad ekonomisk verifiering
+inom angiven omfattning. Produktcheckpoint **4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0**.
+Exakt godkänd V3-kandidat verifierad: grind före/efter, KAN-141 och NE-prov PASS.
+Kandidaten återkallad; avslag verifierat och registret exakt tomt.
+[V3-kvitto, återanvändning och permanent referensförslag](docs/reviews/KAN-162/V3-AND-REFERENCE.md).
+Permanent referens är ännu inte aktiverad. Dokumentationscheckpoint sparar bara
+detta slutunderlag; produkt-/test-/migrationsbytes i 4fd6b1b är oförändrade.
 
 Jessikas användbara och korrekta bokföring samt arbetsprinciperna i AGENTS.md och
 KAN-156 gäller. KAN-168, övriga auditfynd, verkliga kunduppgifter och Kontrollcenter
 är orörda. Historiska journaler rättas inte automatiskt. Lokala syntetiska kohorter
 och äldre ospårat/ignorerat material bevaras; ingen cleanup eller worktreeändring.
-Fortsätt i **samma chatt** vid nästa kontrollpunkt: exakt lokalt V3-integritetsbeslut.
+Fortsätt i **samma chatt** vid nästa kontrollpunkt: visuell acceptans från befintliga
+dator-/mobilbilder samt separat exakt permanent referensbeslut för det förberedda
+förslaget. Inga nya produktändringar eller ekonomiska omprov startas.
 Ingen Staging/Production, push eller deployment följer av detta uppdrag.
 
 ## Senast publicerat – KAN-161 slutgodkänt och avslutat
