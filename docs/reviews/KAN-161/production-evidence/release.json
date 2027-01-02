@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_NOT_PUBLISHED",
+  "commit": "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+  "tree": "16f9d4c40d466f852d2da38ea7df86ab050c0c1e",
+  "branch": "codex/KAN-161-production-release",
+  "parents": [
+    "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+    "34137b4ec5d07d2471d263435679ef588774cd3b"
+  ],
+  "mainBase": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+  "approvedStaging": "34137b4ec5d07d2471d263435679ef588774cd3b",
+  "productReference": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+  "productManifest": "c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6",
+  "protectedFiles": 453,
+  "migrations": 102,
+  "productTestAndControlBytesMatchAcceptedStaging": true,
+  "onlyProductDeltaFromOldProduction": [
+    "src/components/CustomerInvoicesPanel.tsx",
+    "src/lib/customerInvoiceUi.ts",
+    "supabase/migrations/20270101180000_kan161_invoice_year_end_guards.sql"
+  ],
+  "productionGithubTreePreserved": true,
+  "productionWorkflowsPreserved": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "activeCheckoutUnchanged": true,
+  "worktreesCreated": 0,
+  "authorization": "Production-GO for same accepted Staging product and migration; app-closed reply confirmed",
+  "push": false,
+  "deployment": false
+}

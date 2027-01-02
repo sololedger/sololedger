@@ -50,7 +50,7 @@ export default function PeriodizedBookingReview({ draft, busy: requestedBusy, on
       <p id={id + '-intro'} className="mt-2 text-sm text-slate-600">Inget är bokfört ännu. Kontrollera uppgifterna och hur bokningen kommer att se ut.</p>
     </header>
     <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
-      <div><dt className="text-slate-500">Angivet datum</dt><dd className="mt-1 font-semibold">{formatIsoDateSv(r.normalized.date)}</dd></div>
+      <div><dt className="text-slate-500">Betalningsdatum</dt><dd className="mt-1 font-semibold">{formatIsoDateSv(r.normalized.date)}</dd></div>
       <div><dt className="text-slate-500">Kategori</dt><dd className="mt-1 break-words font-semibold">{r.context.category.name}</dd></div>
       <div className="sm:col-span-2"><dt className="text-slate-500">Beskrivning</dt><dd className="mt-1 break-words font-semibold">{r.normalized.description}</dd></div>
       <div><dt className="text-slate-500">Betalningskonto</dt><dd className="mt-1 break-words">{payment.map(number => `${number} · ${accountName(number)}`).join(' / ')}</dd></div>
@@ -69,7 +69,7 @@ export default function PeriodizedBookingReview({ draft, busy: requestedBusy, on
       {' '}Den {formatIsoDateSv(r.bookings[1].date)} förs {money(r.amounts.periodized)} till kostnad och påverkar resultatet för {r.bookings[1].date.slice(0, 4)}. Momsavdraget bokförs i den första konteringen.
     </p>
     {r.bookings.map((booking, bookingIndex) => <section key={booking.date} aria-label={'Kontering ' + (bookingIndex + 1)}>
-    <h3 className="mt-6 font-bold">{bookingIndex === 0 ? '1. Förutbetald kostnad' : '2. Kostnaden aktiveras'} · {formatIsoDateSv(booking.date)}</h3>
+    <h3 className="mt-6 font-bold">{bookingIndex === 0 ? '1. Förutbetald kostnad' : '2. Kostnaden bokförs'} · {formatIsoDateSv(booking.date)}</h3>
     <table className="mt-2 w-full table-fixed text-sm">
       <caption className="sr-only">Serverns beräknade journalrader och totalsummor</caption>
       <thead><tr className="border-b border-slate-200 text-left text-xs text-slate-500"><th className="w-1/2 py-2 font-medium">Konto</th><th className="py-2 text-right font-medium">Debet</th><th className="py-2 text-right font-medium">Kredit</th></tr></thead>

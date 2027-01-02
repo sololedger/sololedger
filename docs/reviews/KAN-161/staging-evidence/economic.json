@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "ref": "fzxqiqenqjzhlyxxpvhg",
+  "at": "2027-01-01T21:53:34.291Z",
+  "results": [
+    {
+      "case": "157-01",
+      "owner": "051e0c22-f995-4630-bea5-5bb9343a5157",
+      "previewAndWrite": "blocked",
+      "unchangedJournal": true,
+      "replay": true,
+      "totals": {
+        "R1": 1000,
+        "R11": 1000,
+        "B7": 0,
+        "B9": 1250,
+        "B16": 0,
+        "vat": 250
+      }
+    },
+    {
+      "case": "157-02",
+      "owner": "f1e0366e-8193-42b3-82c9-25ea8942b49b",
+      "prematureClosing": "blocked",
+      "receivable": {
+        "R1": 1000,
+        "R11": 1000,
+        "B7": 1250,
+        "B9": 0,
+        "B16": 0,
+        "vat": 250
+      },
+      "closing": 250,
+      "january": {
+        "R1": 0,
+        "R11": 0,
+        "B7": 0,
+        "B9": 1250,
+        "VAT10": 0
+      },
+      "replay": true,
+      "sqlOwnerIsolation": true
+    },
+    {
+      "case": "157-03",
+      "owner": "f30bac3f-795e-493f-bbe9-5e3c458ffd76",
+      "advance": 7500,
+      "previewAndWrite": "blocked",
+      "transactions": 0,
+      "journalRows": 0,
+      "replay": true
+    }
+  ],
+  "residual": {
+    "auth": 0,
+    "journal": 0,
+    "storage": 0,
+    "bookings": 0,
+    "invoices": 0,
+    "profiles": 0,
+    "receipts": 0,
+    "vatPeriods": 0,
+    "transactions": 0
+  },
+  "syntheticOnly": true,
+  "rollbackOnly": true,
+  "scope": "Real hosted RPC/SQL with synthetic SQL-auth identities; not new Auth/HTTP lifecycle or committed year-lock verification"
+}

@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "staleReview": true,
+      "terminalReplay": true
+    },
+    {
+      "secondJournalFailure": "both transactions, journals and number rolled back"
+    },
+    {
+      "foreignCategory": true
+    },
+    {
+      "oldReceiptReplays": true,
+      "historicalDatePreserved": true
+    },
+    {
+      "pendingOldReview": "closed rejection, re-review required"
+    },
+    {
+      "closedYear": 2026,
+      "blocked": true
+    },
+    {
+      "closedYear": 2027,
+      "blocked": true
+    },
+    {
+      "closedYear": 2028,
+      "blocked": true
+    },
+    {
+      "lostResponseReplay": true,
+      "changedFactsDoNotDuplicate": true
+    },
+    {
+      "acl": [
+        {
+          "anon": false,
+          "public": false,
+          "signature": "book_periodized_transaction_atomic(jsonb)",
+          "authenticated": true
+        },
+        {
+          "anon": false,
+          "public": false,
+          "signature": "periodized_booking_plan_v1(jsonb,jsonb)",
+          "authenticated": false
+        },
+        {
+          "anon": false,
+          "public": false,
+          "signature": "preview_periodized_booking(jsonb)",
+          "authenticated": true
+        }
+      ]
+    }
+  ],
+  "restored": true,
+  "cohortPreserved": "5877d161-ee37-4164-ac21-4f2f92cf4ad7"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "REUSED_VERIFIED_PASS",
+  "economic": "Accepted KAN-162 economic/safety/yearlock/locks/browser/client/static evidence; exact candidate bindings unchanged before/after gated run",
+  "mechanism": [
+    {
+      "file": "coverage/kan161-reference/ordinary-self-test.log",
+      "sha256": "a4751b74aa0d8f243137be0ee8bda87f3f341e02342bc4ad18d2c4607119e54d",
+      "status": "REUSED_VERIFIED_PASS"
+    },
+    {
+      "file": "coverage/kan161-reference/v2-logical.log",
+      "sha256": "44667e82276eecab1be90e8dac9e2c09e1e119f663a3248967ea4560d27ecec0",
+      "status": "REUSED_VERIFIED_PASS"
+    },
+    {
+      "file": "coverage/kan161-reference/v2-physical.log",
+      "sha256": "05065c4bdcb5f18c28780714dd6fc10ad3021fc90f2268da6944fd0ab66128d6",
+      "status": "REUSED_VERIFIED_PASS"
+    },
+    {
+      "file": "coverage/kan161-reference/v3-logical.log",
+      "sha256": "ba2321c33057edbf048938e3af077117d9b6c8d87375233edb819920903c70b4",
+      "status": "REUSED_VERIFIED_PASS"
+    },
+    {
+      "file": "coverage/kan161-reference/v3-physical.log",
+      "sha256": "eb04c00051cbe54a8d8df073f0be5d2c3f5988721116cf5ea5b48435569653c1",
+      "status": "REUSED_VERIFIED_PASS"
+    }
+  ],
+  "reason": "Exact control/test pin-source hashes and prior logs verified; package/lock/config unchanged, same Node and local installation. No mechanism changes, no full regression or economic DB rerun.",
+  "runtime": "v24.15.0",
+  "newMechanismRuns": 0,
+  "permanentReferenceChanged": false
+}

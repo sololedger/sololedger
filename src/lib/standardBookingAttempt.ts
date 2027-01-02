@@ -11,6 +11,7 @@ export interface StandardBookingPayload {
   input_vat_deduction_entitlement: 'profile_default' | 'full' | 'none'
   file_url: string | null
   future_date?: string
+  prepayment_basis?: 'single_unstarted_delivery'
   ne_sales_basis?: 'small_business_exempt' | null
   ne_sales_basis_confirmed?: boolean
   review_version?: 1

@@ -1,0 +1,33 @@
+{
+  "status": "PASS_READONLY_PRODUCTION_PREFLIGHT",
+  "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+  "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+  "repoId": 1244768485,
+  "productionBranch": "main",
+  "publicURLMetadata": {
+    "type": "sensitive",
+    "updatedAt": 1791721679537,
+    "valueNotRead": true,
+    "unchangedSincePriorVerifiedProduction": true
+  },
+  "aliases": {
+    "sololedger-git-codex-kan-134-first-year-tax-help-sololedger1.vercel.app": "dpl_Dh22r5gzPcKWfg5DGspDcm2CqosH",
+    "sololedger-git-codex-kan-143-git-verification-sololedger1.vercel.app": "dpl_3NsQ3b1CAdSCFGnzzuqHkqpF3Jhn",
+    "sololedger-git-codex-kan-62-fixed-asset-vat-sololedger1.vercel.app": "dpl_WRLFQCJLpXWuFeKfDR142bi1qwxT",
+    "sololedger-git-codex-staging-alias-release-helper-sololedger1.vercel.app": "dpl_7JAdAmDq1agMjmRjGXPy5AcsgKrP",
+    "sololedger-git-main-sololedger1.vercel.app": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx",
+    "sololedger-git-staging-sololedger1.vercel.app": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+    "sololedger-sololedger1.vercel.app": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx",
+    "sololedger.vercel.app": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx"
+  },
+  "production": {
+    "id": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx",
+    "url": "sololedger-roie8nmx9-sololedger1.vercel.app",
+    "sha": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+    "state": "READY"
+  },
+  "approvedStaging": {
+    "id": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+    "sha": "34137b4ec5d07d2471d263435679ef588774cd3b"
+  }
+}

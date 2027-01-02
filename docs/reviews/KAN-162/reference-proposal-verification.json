@@ -1,0 +1,41 @@
+{
+  "status": "PASS_READ_ONLY",
+  "proposalSha256": "a2d3e3ff98c54ff88af58925c264efde338717f2a34041b2b252f2ae0b3afc6f",
+  "productCommit": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+  "productTree": "15c1c365156ef051f33d6a36fb86446fd0ea9583",
+  "referenceManifestSha256": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+  "protectedFiles": 454,
+  "migrations": 103,
+  "oldProtectedPathsPreserved": 453,
+  "oldMigrationsPreserved": 102,
+  "approvedCandidateGitBytes": true,
+  "pinEdits": "EXACT_VIRTUAL_ONLY",
+  "negativeChecks": [
+    {
+      "name": "changed source",
+      "rejected": true
+    },
+    {
+      "name": "missing source",
+      "rejected": true
+    },
+    {
+      "name": "unknown source",
+      "rejected": true
+    },
+    {
+      "name": "KAN122 changed",
+      "rejected": true
+    },
+    {
+      "name": "KAN124 changed",
+      "rejected": true
+    },
+    {
+      "name": "KAN145 changed",
+      "rejected": true
+    }
+  ],
+  "permanentActivation": false,
+  "registry": "EMPTY"
+}

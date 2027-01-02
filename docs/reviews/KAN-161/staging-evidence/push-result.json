@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "sha": "34137b4ec5d07d2471d263435679ef588774cd3b",
+  "destination": "refs/heads/staging",
+  "before": {
+    "refs/heads/main": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+    "refs/heads/staging": "ffa1a90d3aab006161c3c4ea459e38b18a4ccb6a"
+  },
+  "after": {
+    "refs/heads/main": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+    "refs/heads/staging": "34137b4ec5d07d2471d263435679ef588774cd3b"
+  },
+  "fastForward": true,
+  "productionUnchanged": true,
+  "directVercelDeployment": false,
+  "at": "2027-01-01T21:50:02.926Z"
+}

@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "name": "payment September VAT month",
+      "waitObserved": true,
+      "successAfterRelease": true
+    },
+    {
+      "name": "owner/idempotency key",
+      "waitObserved": true,
+      "successAfterRelease": true
+    },
+    {
+      "name": "accounting year boundary",
+      "waitObserved": true,
+      "successAfterRelease": true
+    },
+    {
+      "name": "profile row",
+      "waitObserved": true,
+      "successAfterRelease": true
+    },
+    {
+      "differentOwner": "unblocked"
+    }
+  ],
+  "restored": true,
+  "scope": "candidate booking waits on actual owner/key/year/profile and payment-month locks; blocker holds lock without data commit, not full hosted concurrent-action parity"
+}

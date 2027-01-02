@@ -1,5 +1,19 @@
 # KAN-161 – kundfakturor och årsskifte
 
+## Slutgodkänt och avslutat
+
+Projektledaren och produktägaren har slutgodkänt Production och fynd 157-01–03
+med **PASS inom verifierad och levererad omfattning**. Jira verifierat Done /
+resolution Done; [slutkommentar 11815](https://sololedger.atlassian.net/browse/KAN-161?focusedCommentId=11815).
+[Slutacceptans](final-acceptance.json), [Production-bevis](PRODUCTION.md).
+Konservativ spärr över räkenskapsår accepteras tills vidare. Fullständig hantering
+blir ett separat framtida Jira-ärende som projektledaren skapar; inget sådant ärende
+har skapats här. **Inget GO för verkligt momsavslut eller årslåsning.**
+Ingen ny implementation, testkörning eller publicering vid avslutet.
+
+## Bevarad lokal verifieringshistorik före publicering
+
+
 **Lokal implementation klar; riktade prov PASS. Exakt integritetsgodkännande återstår.**
 Utgångspunkt f7c10c5, branch codex/KAN-161-invoice-year-end. Jira In Progress
 (verifierad övergång 21); inga andra Jira-ändringar. Ingen hosted migration/push/deployment.

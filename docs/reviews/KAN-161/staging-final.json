@@ -1,0 +1,113 @@
+{
+  "status": "PASS_STAGING_TECHNICAL_OWNER_ACCEPTANCE_PENDING",
+  "at": "2027-01-01T21:56:15.176Z",
+  "clientCommit": "34137b4ec5d07d2471d263435679ef588774cd3b",
+  "productReference": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+  "migration": "20270101180000_kan161_invoice_year_end_guards.sql",
+  "migrationVersion": "20270101180000",
+  "migrationSha256": "bc101c8f61dc7d6321899d0b9d579a9fc421cc98c6b6f39ba3e01d2a7812d24f",
+  "supabase": "fzxqiqenqjzhlyxxpvhg",
+  "ledger": [
+    102,
+    103
+  ],
+  "deployment": {
+    "id": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+    "url": "sololedger-a94uini7c-sololedger1.vercel.app",
+    "state": "READY",
+    "projectId": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "source": "git",
+    "gitSource": {
+      "ref": "staging",
+      "repoId": 1244768485,
+      "sha": "34137b4ec5d07d2471d263435679ef588774cd3b",
+      "type": "github",
+      "prId": null
+    },
+    "environment": "preview"
+  },
+  "stagingUrl": "https://sololedger-git-staging-sololedger1.vercel.app/",
+  "alias": {
+    "changed": true,
+    "previous": "dpl_2z2KebUWLTh7jinBUqeGS8gtsMEK",
+    "deployment": "dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu",
+    "sha": "34137b4ec5d07d2471d263435679ef588774cd3b",
+    "production": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx"
+  },
+  "allOtherAliasesUnchanged": true,
+  "productionMain": "3e009223bc3584b3aa20da4cd089fe7aaf0b08fc",
+  "productionDeployment": "dpl_Dnn6A9Uq1FNihmgddZ4m8TzFCrfx",
+  "oldHistoryAndIntegrityLocksPreserved": true,
+  "metadataDependenciesUnchanged": true,
+  "economicCases": 3,
+  "syntheticResiduals": {
+    "auth": 0,
+    "journal": 0,
+    "storage": 0,
+    "bookings": 0,
+    "invoices": 0,
+    "profiles": 0,
+    "receipts": 0,
+    "vatPeriods": 0,
+    "transactions": 0
+  },
+  "publicSmoke": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "method": "existing signed-out public spec, actual delivered HTML/JS/CSS via official Vercel CLI GET proxy; external/writing requests denied"
+  },
+  "acceptedLocalEconomicEvidence": "REUSED",
+  "newImplementation": false,
+  "fullRegression": false,
+  "realCustomerChanges": false,
+  "controlCenterChanges": false,
+  "productionPublication": false,
+  "evidence": [
+    {
+      "path": "staging-evidence/publication-conditions.json",
+      "sha256": "cc378350cc2cae3c3e9c01b40a6284824b9f9b98b3a09ad74deaf875fc25dcc8"
+    },
+    {
+      "path": "staging-evidence/database-before.json",
+      "sha256": "a87c9c7f363de61f4b14b953052c7f32fb03bf6d8b3853369389e1c6fe2ca752"
+    },
+    {
+      "path": "staging-evidence/cli-plan.json",
+      "sha256": "c65f98d4c786b7faf063977dbabfd1f049c36c71cd9e42c3c6c8deab30c6440b"
+    },
+    {
+      "path": "staging-evidence/cli-install.json",
+      "sha256": "2b300167108bfe15d0a6fccde4e035e0c4f76e7ae2be5a4f7c282ce46a1205a3"
+    },
+    {
+      "path": "staging-evidence/vercel-before.json",
+      "sha256": "296458dfca5c1eecd10d861f9ccec6a0e44a1237428a5dbf823495982903122a"
+    },
+    {
+      "path": "staging-evidence/project-inspect.json",
+      "sha256": "fc34fabc6d2df46b1202b9a92d562c0d5ebb0d4c7d0c302e1879658096a4302c"
+    },
+    {
+      "path": "staging-evidence/push-result.json",
+      "sha256": "078dd298b05c493758afd94228635eeca3501abf0f5876bb0fcc19ecd2dd854c"
+    },
+    {
+      "path": "staging-evidence/deployment-verification.json",
+      "sha256": "46bea5dea1e564683d0af7d923f9d470446b3f3ea204dd920dd1c1cf397ea2bf"
+    },
+    {
+      "path": "staging-evidence/alias-result.json",
+      "sha256": "ead1802d4b9bbe91af49c82c5c0fe419ea9e19bd204c0664d035996a94866ba1"
+    },
+    {
+      "path": "staging-evidence/economic.json",
+      "sha256": "9c898719df8f34f62090be091981c67ad49fdfe0672259811014f2e6f50ac07b"
+    },
+    {
+      "path": "staging-evidence/smoke-results.json",
+      "sha256": "dd3924e319364f562e83ebd236116f930679e3217cd006bad83420aa4c7974de"
+    }
+  ]
+}

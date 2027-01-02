@@ -9,8 +9,8 @@ import tailwind from '@tailwindcss/postcss'
 export async function buildPeriodizedReviewPreview(nonce) {
  const source=await readFile('src/app/page.tsx','utf8'),tree=ts.createSourceFile('page.tsx',source,99,true,4),handlers={},declarations={}
  const names=['handleFileUpload','startOrdinaryReview','finishStandardBooking','runStandardBooking','handleAddTransaction','startPeriodizedReview']
- function visit(node){if(ts.isFunctionDeclaration(node)&&names.includes(node.name?.text))handlers[node.name.text]=node.getText(tree);if(ts.isVariableDeclaration(node)&&['ordinaryReviewScope','ordinaryReview','periodizedReview'].includes(node.name.getText(tree)))declarations[node.name.getText(tree)]=node.getText(tree);ts.forEachChild(node,visit)}visit(tree)
- if(Object.keys(handlers).length!==6||Object.keys(declarations).length!==3)throw Error('Missing actual Home integration')
+ function visit(node){if(ts.isFunctionDeclaration(node)&&names.includes(node.name?.text))handlers[node.name.text]=node.getText(tree);if(ts.isVariableDeclaration(node)&&['ordinaryReviewScope','ordinaryReview','periodizedReview','nextPaymentYear','periodMonth'].includes(node.name.getText(tree)))declarations[node.name.getText(tree)]=node.getText(tree);ts.forEachChild(node,visit)}visit(tree)
+ if(Object.keys(handlers).length!==6||Object.keys(declarations).length!==5)throw Error('Missing actual Home integration')
  const client=`
 function send(name,args,token){const owner=window.fx.owner;const mode=window.fx.mode;window.fx.calls.push({name,args,owner,token});
  if((name==='preview_ordinary_booking'||name==='preview_periodized_booking')&&mode==='missing-preview')return Promise.resolve({data:null,error:{code:'PGRST202',message:'Granskningsfunktionen saknas i det simulerade svaret.'}});
@@ -38,9 +38,11 @@ function App({config}){
  const user={id:config.owner};const[profile]=useState(config.profile);const[ticket]=useState(()=>{const t=beginProfileContext(user.id);acceptProfileContext(t,user.id);return t});
  const verifyProfile=()=>verifyProfileWrite(ticket);const profileContextReady=true,profileContextKey=ticket.sequence;
  const[formData,setFormData]=useState({date:'2026-12-23',description:'',amount:'',type:'',vatRate:0,inputVatDeduction:'profile_default',file:null});
- const[periodisera,setPeriodisera]=useState(false),[periodMonth,setPeriodMonth]=useState('2027-01'),[activeTab,setActiveTab]=useState('dashboard');
+ const[periodisera,setPeriodisera]=useState(false),[chosenPeriodMonth,setPeriodMonth]=useState('2027-01'),[activeTab,setActiveTab]=useState('dashboard');
+ const ${declarations.nextPaymentYear};const ${declarations.periodMonth};
  const selectedYear=2026,editingId=null,editingBooked=false,isYearLocked=false,kontoplan=config.chart,kontoplanLoaded=true,kontoplanLoading=false,kontoplanError=null;
  const[uploading,setUploading]=useState(false),submitInFlightRef=useRef(false),[pendingBooking,setPendingBooking]=useState(null),[bookingStorageError,setBookingStorageError]=useState(null),bookingOwnerLoaded=user.id;
+ const[pageResult,setPageResult]=useState(null);const showResult=(message,type='error',scope='economic')=>setPageResult({message,type,scope});
  const[retainedBookingAttachment,setRetainedBookingAttachment]=useState(null),uploadedOrdinaryFile=useRef(null),[lastSubmitted,setLastSubmitted]=useState(null);
  const purchaseBooking={ready:true,pending:null},correctionYear={busy:false};const{action:economicAction,state:economicState}=useEconomicAction();
  const[showLimitPaywall,setShowLimitPaywall]=useState(false),[db,setDb]=useState({transactions:[],bankBalance:0}),transactions=db.transactions;
@@ -56,6 +58,7 @@ function App({config}){
  <div className="mb-5 flex items-center justify-between"><div><p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Bokföring</p><h1 className="mt-1 text-2xl font-bold text-slate-900">Registrera en affärshändelse</h1></div><span className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm">2026</span></div>
  <div className="mb-5 grid grid-cols-2 gap-3"><div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Bokförda verifikationer i provföretaget</p><p className="mt-1 text-xl font-bold">{db.transactions.length}</p></div><div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Företagskonto 1930</p><p className="mt-1 text-xl font-bold">{Number(db.bankBalance).toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})} kr</p></div></div>
  <EconomicActionNotice id="bookkeeping-economic-status" state={economicState}/>
+ {pageResult&&<p role="alert">{pageResult.message}</p>}
  {periodizedReview.error&&<p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{periodizedReview.error}</p>}
  {ordinaryReview.error&&<p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{ordinaryReview.error}</p>}
  {bookingStorageError&&<p role="alert">{bookingStorageError}</p>}

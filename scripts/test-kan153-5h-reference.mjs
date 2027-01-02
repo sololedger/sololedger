@@ -1,3 +1,5 @@
+// Historical pre-KAN162 snapshot; its 31 December expectation is audit defect 157-09.
+// Current economic oracle is test-kan162-db.mjs; do not renew this old baseline.
 // Capture before migration; all bookings roll back, synthetic input owners persist.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'

@@ -1,0 +1,87 @@
+{
+  "manifestSha256": "eade6fc0beeb9f002c89b19b32682275df2ddd438d7ad7d07953d4485dacc0da",
+  "productCheckpoint": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+  "approval": {
+    "manifestSha256": "eade6fc0beeb9f002c89b19b32682275df2ddd438d7ad7d07953d4485dacc0da",
+    "approvedAt": "2027-01-02T08:25:02.000Z",
+    "expiresAt": "2027-01-03T08:20:02.000Z"
+  },
+  "startedAt": "2027-01-02T08:28:08.564Z",
+  "execution": "established local PowerShell outside sandbox; existing Playwright installation",
+  "initialInfrastructureFailure": [
+    "coverage/kan162-v3/kan141.log",
+    "coverage/kan162-v3/ne-ux.log"
+  ],
+  "tests": [
+    {
+      "name": "kan141-client",
+      "exitCode": 0,
+      "log": "coverage/kan162-v3/verified/kan141-client.log"
+    },
+    {
+      "name": "ne-ux",
+      "exitCode": 0,
+      "log": "coverage/kan162-v3/verified/ne-ux.log"
+    }
+  ],
+  "positiveGate": {
+    "productionRevision": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+    "productionTree": "b8fa9ec29755a15260b9d8fbd140a3a4e9c17377",
+    "manifestHash": "c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6",
+    "protectedFiles": 454,
+    "approvedChanges": [
+      "src/app/page.tsx",
+      "src/components/PeriodizedBookingReview.tsx",
+      "src/components/TransactionForm.tsx",
+      "src/lib/accountingService.ts",
+      "src/lib/periodizedBookingReview.ts",
+      "src/lib/standardBookingAttempt.ts",
+      "supabase/migrations/20270102075647_kan162_prepaid_payment_date.sql"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-162",
+    "manifestSha256": "eade6fc0beeb9f002c89b19b32682275df2ddd438d7ad7d07953d4485dacc0da",
+    "expiresAt": "2027-01-03T08:20:02.000Z"
+  },
+  "navigation": {
+    "name": "ne-navigation",
+    "exitCode": 0,
+    "log": "coverage/kan162-v3/verified/ne-navigation.log"
+  },
+  "positiveGateAfter": {
+    "productionRevision": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+    "productionTree": "b8fa9ec29755a15260b9d8fbd140a3a4e9c17377",
+    "manifestHash": "c967587b3cfa9fc9ab4f5694ea4adea9359a9d96dd42dde6b093248bd6ce01a6",
+    "protectedFiles": 454,
+    "approvedChanges": [
+      "src/app/page.tsx",
+      "src/components/PeriodizedBookingReview.tsx",
+      "src/components/TransactionForm.tsx",
+      "src/lib/accountingService.ts",
+      "src/lib/periodizedBookingReview.ts",
+      "src/lib/standardBookingAttempt.ts",
+      "supabase/migrations/20270102075647_kan162_prepaid_payment_date.sql"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-162",
+    "manifestSha256": "eade6fc0beeb9f002c89b19b32682275df2ddd438d7ad7d07953d4485dacc0da",
+    "expiresAt": "2027-01-03T08:20:02.000Z"
+  },
+  "status": "PASS_ACTIVATE_VERIFY_REVOKE_DENY",
+  "revokedGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "ordinaryGate": "DENIED_PRODUCT_CHANGE",
+  "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+  "finishedAt": "2027-01-02T08:32:17.549Z"
+}

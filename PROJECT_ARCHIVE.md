@@ -6,6 +6,31 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 ## Archived Workstreams
 
+## KAN-161 – kundfakturor och årsskifte slutgodkända 2027-01-01
+
+Production och produktägarens praktiska slutacceptans godkända med **PASS inom
+verifierad omfattning**, liksom fynd 157-01–03 inom levererad omfattning.
+Automatisk ångring över årsskiftet stoppas; kända kundfordringar måste hanteras
+före sista momsavslutet; osäkra kundförskott/flöden med datum i olika år stoppas.
+Konservativ spärr accepteras tills vidare. Fullständig hantering blir separat
+framtida Jira-ärende som projektledaren skapar; inget nytt ärende skapades här.
+
+Production/main 8e121957da248bf3e74a5ddc91cdef865db5d4e8, READY
+dpl_9rhCGDPc1UpmVHYQkHKUHxcLJPVu. Staging 34137b4ec5d07d2471d263435679ef588774cd3b,
+READY dpl_Boge38Tp1d9KJBLVSL4tqGNZ9adu. Samma godkända produktinnehåll med
+befintlig workflowseparation. Migration 20270101180000 installerad/verifierad i
+båda miljöerna; rättigheter och historiska migrationsundantag/lås bevarade.
+Permanent referens b389bdd, 453 skyddade filer och 102 repomigrationer.
+
+Jira Done / resolution Done verifierat, [slutkommentar 11815](https://sololedger.atlassian.net/browse/KAN-161?focusedCommentId=11815).
+[Slutacceptans](docs/reviews/KAN-161/final-acceptance.json),
+[Production-bevis](docs/reviews/KAN-161/PRODUCTION.md). Alla lokala, Staging-,
+Production- och integritetsbevis samt praktiska/visuella acceptanser bevaras.
+Ingen ny implementation, testkörning, DB-/driftkontroll, push eller deployment
+vid avslutet. Kunduppgifter och Kontrollcenter orörda. **Inget GO för verkligt
+momsavslut eller årslåsning.** Produktmål och prioriteringar enligt AGENTS.md gäller.
+
+
 ## KAN-159/160 – Momshantering och avrundning slutgodkända 2027-01-01
 
 Båda ärendena och samtliga sex auditfynd 157-06/10/11/12/13/14 slutgodkända

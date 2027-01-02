@@ -1,0 +1,122 @@
+{
+  "input": {
+    "date": "2026-09-15",
+    "type": "kan162-9b09a863-2236-4727-ad7d-0fc0194c1675",
+    "amount": 7500,
+    "file_url": null,
+    "vat_rate": 25,
+    "description": "KAN162 enskild ej påbörjad tjänst",
+    "future_date": "2027-01-01",
+    "prepayment_basis": "single_unstarted_delivery",
+    "input_vat_deduction_entitlement": "profile_default"
+  },
+  "amounts": {
+    "net": 6000,
+    "vat": 1500,
+    "deduction": "full",
+    "periodized": 6000,
+    "deductible_vat": 1500,
+    "needs_vat_lock": true
+  },
+  "context": {
+    "profile": {
+      "org_nr": null,
+      "vat_number": null,
+      "vat_status": "registered",
+      "vat_period_type": "year",
+      "vat_management_from": "2026-01-01",
+      "domestic_sales_vat_treatment": "taxable",
+      "default_deduction_entitlement": "full"
+    },
+    "user_id": "9b09a863-2236-4727-ad7d-0fc0194c1675",
+    "category": {
+      "id": "kan162-9b09a863-2236-4727-ad7d-0fc0194c1675",
+      "name": "Enskild tjänst",
+      "debit_account": "5420",
+      "credit_account": "1930",
+      "default_vat_rate": 0,
+      "hidden_from_new_booking": false
+    },
+    "vat_periods": [
+      {
+        "id": "4177247a-8589-4bcf-b09d-2e28ad9f6943",
+        "source": "sololedger",
+        "status": "open",
+        "period_end": "2026-12-31",
+        "period_type": "year",
+        "period_start": "2026-01-01"
+      }
+    ],
+    "last_closed_year": null,
+    "future_year_closed": false,
+    "original_year_closed": false
+  },
+  "version": 1,
+  "bookings": [
+    {
+      "date": "2026-09-15",
+      "total_debit": 7500,
+      "journal_rows": [
+        {
+          "date": "2026-09-15",
+          "debit": 0,
+          "credit": 7500,
+          "user_id": "9b09a863-2236-4727-ad7d-0fc0194c1675",
+          "description": "Förutbetald kostnad (Bank): KAN162 enskild ej påbörjad tjänst",
+          "account_number": "1930"
+        },
+        {
+          "date": "2026-09-15",
+          "debit": 6000,
+          "credit": 0,
+          "user_id": "9b09a863-2236-4727-ad7d-0fc0194c1675",
+          "description": "Förutbetald kostnad: KAN162 enskild ej påbörjad tjänst",
+          "account_number": "1790"
+        },
+        {
+          "date": "2026-09-15",
+          "debit": 1500,
+          "credit": 0,
+          "user_id": "9b09a863-2236-4727-ad7d-0fc0194c1675",
+          "description": "Ingående moms (Periodisering): KAN162 enskild ej påbörjad tjänst",
+          "account_number": "2641"
+        }
+      ],
+      "total_credit": 7500
+    },
+    {
+      "date": "2027-01-01",
+      "total_debit": 6000,
+      "journal_rows": [
+        {
+          "date": "2027-01-01",
+          "debit": 0,
+          "credit": 6000,
+          "user_id": "9b09a863-2236-4727-ad7d-0fc0194c1675",
+          "description": "Förutbetald kostnad upplöst: KAN162 enskild ej påbörjad tjänst",
+          "account_number": "1790"
+        },
+        {
+          "date": "2027-01-01",
+          "debit": 6000,
+          "credit": 0,
+          "user_id": "9b09a863-2236-4727-ad7d-0fc0194c1675",
+          "description": "Periodiserad kostnad aktiveras: KAN162 enskild ej påbörjad tjänst",
+          "account_number": "5420"
+        }
+      ],
+      "total_credit": 6000
+    }
+  ],
+  "contract": "periodized-review-v1",
+  "normalized": {
+    "date": "2026-09-15",
+    "type": "kan162-9b09a863-2236-4727-ad7d-0fc0194c1675",
+    "amount": 7500,
+    "file_url": null,
+    "vat_rate": 25,
+    "description": "KAN162 enskild ej påbörjad tjänst",
+    "future_date": "2027-01-01",
+    "booking_date": "2026-09-15"
+  }
+}

@@ -1,0 +1,314 @@
+[
+  {
+    "jsonb_build_object": {
+      "indexes": [
+        {
+          "indexdef": "CREATE UNIQUE INDEX journal_entries_pkey ON public.journal_entries USING btree (id)",
+          "indexname": "journal_entries_pkey",
+          "tablename": "journal_entries",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE INDEX idx_journal_entries_account_number ON public.journal_entries USING btree (account_number)",
+          "indexname": "idx_journal_entries_account_number",
+          "tablename": "journal_entries",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE INDEX idx_journal_entries_transaction_id ON public.journal_entries USING btree (transaction_id)",
+          "indexname": "idx_journal_entries_transaction_id",
+          "tablename": "journal_entries",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE INDEX idx_journal_entries_user_id ON public.journal_entries USING btree (user_id)",
+          "indexname": "idx_journal_entries_user_id",
+          "tablename": "journal_entries",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE INDEX idx_journal_entries_user_id_ver_nr ON public.journal_entries USING btree (user_id, ver_nr)",
+          "indexname": "idx_journal_entries_user_id_ver_nr",
+          "tablename": "journal_entries",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE UNIQUE INDEX standard_booking_idempotency_pkey ON public.standard_booking_idempotency USING btree (user_id, idempotency_key)",
+          "indexname": "standard_booking_idempotency_pkey",
+          "tablename": "standard_booking_idempotency",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE INDEX standard_booking_legacy_correction_year_target ON public.standard_booking_idempotency USING btree (user_id, ((request_payload ->> 'action'::text)), ((request_payload -> 'target'::text))) WHERE (booking_kind = 'correction_year_legacy'::text)",
+          "indexname": "standard_booking_legacy_correction_year_target",
+          "tablename": "standard_booking_idempotency",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE UNIQUE INDEX transactions_pkey ON public.transactions USING btree (id)",
+          "indexname": "transactions_pkey",
+          "tablename": "transactions",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE INDEX idx_transactions_user_date ON public.transactions USING btree (user_id, date)",
+          "indexname": "idx_transactions_user_date",
+          "tablename": "transactions",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE UNIQUE INDEX transactions_one_correction_per_original ON public.transactions USING btree (user_id, corrects_ver_nr) WHERE ((is_correction = true) AND (corrects_ver_nr IS NOT NULL))",
+          "indexname": "transactions_one_correction_per_original",
+          "tablename": "transactions",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE UNIQUE INDEX vat_periods_pkey ON public.vat_periods USING btree (id)",
+          "indexname": "vat_periods_pkey",
+          "tablename": "vat_periods",
+          "schemaname": "public",
+          "tablespace": null
+        },
+        {
+          "indexdef": "CREATE UNIQUE INDEX vat_periods_unique_period ON public.vat_periods USING btree (user_id, period_start, period_end)",
+          "indexname": "vat_periods_unique_period",
+          "tablename": "vat_periods",
+          "schemaname": "public",
+          "tablespace": null
+        }
+      ],
+      "policies": [
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() = user_id)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "vat_periods",
+          "permissive": "PERMISSIVE",
+          "policyname": "Users can view own VAT periods",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM kan145_business.approved_account a\n  WHERE (a.account_id = vat_periods.user_id)))",
+          "roles": [
+            "kan145_business_owner"
+          ],
+          "tablename": "vat_periods",
+          "permissive": "PERMISSIVE",
+          "policyname": "kan145_business_allow",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM kan145_business.approved_account a\n  WHERE (a.account_id = vat_periods.user_id)))",
+          "roles": [
+            "kan145_business_owner"
+          ],
+          "tablename": "vat_periods",
+          "permissive": "RESTRICTIVE",
+          "policyname": "kan145_business_scope",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() = user_id)",
+          "roles": [
+            "public"
+          ],
+          "tablename": "journal_entries",
+          "permissive": "PERMISSIVE",
+          "policyname": "Användare ser bara sina egna journalposter",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM kan145_business.approved_account a\n  WHERE (a.account_id = journal_entries.user_id)))",
+          "roles": [
+            "kan145_business_owner"
+          ],
+          "tablename": "journal_entries",
+          "permissive": "PERMISSIVE",
+          "policyname": "kan145_business_allow",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM kan145_business.approved_account a\n  WHERE (a.account_id = journal_entries.user_id)))",
+          "roles": [
+            "kan145_business_owner"
+          ],
+          "tablename": "journal_entries",
+          "permissive": "RESTRICTIVE",
+          "policyname": "kan145_business_scope",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() = user_id)",
+          "roles": [
+            "public"
+          ],
+          "tablename": "transactions",
+          "permissive": "PERMISSIVE",
+          "policyname": "Användare ser bara sina egna transaktioner",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM kan145_business.approved_account a\n  WHERE (a.account_id = transactions.user_id)))",
+          "roles": [
+            "kan145_business_owner"
+          ],
+          "tablename": "transactions",
+          "permissive": "PERMISSIVE",
+          "policyname": "kan145_business_allow",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM kan145_business.approved_account a\n  WHERE (a.account_id = transactions.user_id)))",
+          "roles": [
+            "kan145_business_owner"
+          ],
+          "tablename": "transactions",
+          "permissive": "RESTRICTIVE",
+          "policyname": "kan145_business_scope",
+          "schemaname": "public",
+          "with_check": null
+        }
+      ],
+      "constraints": [
+        {
+          "def": "FOREIGN KEY (import_batch_id) REFERENCES import_batches(id) ON DELETE CASCADE",
+          "name": "transactions_import_batch_id_fkey",
+          "table": "transactions"
+        },
+        {
+          "def": "PRIMARY KEY (id)",
+          "name": "transactions_pkey",
+          "table": "transactions"
+        },
+        {
+          "def": "CHECK ((source = ANY (ARRAY['manual'::text, 'sie_import'::text, 'sie_opening_balance'::text, 'sie_import_undo'::text, 'vat_closing'::text, 'vat_v2'::text, 'vat_settlement'::text, 'tax_account_movement'::text, 'customer_invoice'::text, 'fixed_asset'::text, 'fixed_asset_reclassification'::text, 'fixed_asset_depreciation'::text, 'supplier_invoice'::text])))",
+          "name": "transactions_source_check",
+          "table": "transactions"
+        },
+        {
+          "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "name": "transactions_user_id_fkey",
+          "table": "transactions"
+        },
+        {
+          "def": "PRIMARY KEY (id)",
+          "name": "journal_entries_pkey",
+          "table": "journal_entries"
+        },
+        {
+          "def": "FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE CASCADE",
+          "name": "journal_entries_transaction_id_fkey",
+          "table": "journal_entries"
+        },
+        {
+          "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "name": "journal_entries_user_id_fkey",
+          "table": "journal_entries"
+        },
+        {
+          "def": "FOREIGN KEY (closing_transaction_id) REFERENCES transactions(id) ON DELETE RESTRICT",
+          "name": "vat_periods_closing_transaction_id_fkey",
+          "table": "vat_periods"
+        },
+        {
+          "def": "CHECK ((period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text])))",
+          "name": "vat_periods_period_type_check",
+          "table": "vat_periods"
+        },
+        {
+          "def": "PRIMARY KEY (id)",
+          "name": "vat_periods_pkey",
+          "table": "vat_periods"
+        },
+        {
+          "def": "CHECK ((source = ANY (ARRAY['sololedger'::text, 'imported_history'::text])))",
+          "name": "vat_periods_source_check",
+          "table": "vat_periods"
+        },
+        {
+          "def": "CHECK ((status = ANY (ARRAY['open'::text, 'closed'::text, 'declared'::text])))",
+          "name": "vat_periods_status_check",
+          "table": "vat_periods"
+        },
+        {
+          "def": "CHECK ((((status = 'open'::text) AND (closing_amount IS NULL) AND (closing_transaction_id IS NULL) AND (declared_at IS NULL)) OR ((status = 'closed'::text) AND (closing_amount IS NOT NULL) AND (declared_at IS NULL)) OR ((status = 'declared'::text) AND (closing_amount IS NOT NULL) AND (declared_at IS NOT NULL))))",
+          "name": "vat_periods_status_consistency",
+          "table": "vat_periods"
+        },
+        {
+          "def": "UNIQUE (user_id, period_start, period_end)",
+          "name": "vat_periods_unique_period",
+          "table": "vat_periods"
+        },
+        {
+          "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "name": "vat_periods_user_id_fkey",
+          "table": "vat_periods"
+        },
+        {
+          "def": "CHECK ((period_end >= period_start))",
+          "name": "vat_periods_valid_date_range",
+          "table": "vat_periods"
+        },
+        {
+          "def": "TRIGGER DEFERRABLE INITIALLY DEFERRED",
+          "name": "correction_year_receipt_terminal_kan153",
+          "table": "standard_booking_idempotency"
+        },
+        {
+          "def": "CHECK ((booking_kind = ANY (ARRAY['ordinary'::text, 'periodized'::text, 'customer_invoice'::text, 'foreign_closed'::text, 'asset_closed'::text, 'correction_year'::text, 'correction_year_legacy'::text, 'supplier_year_end'::text, 'vat_action_review'::text, 'sie_undo_review'::text])))",
+          "name": "standard_booking_idempotency_booking_kind_check",
+          "table": "standard_booking_idempotency"
+        },
+        {
+          "def": "PRIMARY KEY (user_id, idempotency_key)",
+          "name": "standard_booking_idempotency_pkey",
+          "table": "standard_booking_idempotency"
+        },
+        {
+          "def": "CHECK ((jsonb_typeof(request_payload) = 'object'::text))",
+          "name": "standard_booking_idempotency_request_payload_check",
+          "table": "standard_booking_idempotency"
+        },
+        {
+          "def": "CHECK ((((jsonb_typeof(result) = 'object'::text) AND COALESCE((((result ->> 'success'::text) = 'true'::text) OR ((booking_kind = ANY (ARRAY['customer_invoice'::text, 'foreign_closed'::text, 'asset_closed'::text])) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text)) OR ((booking_kind = ANY (ARRAY['correction_year'::text, 'correction_year_legacy'::text])) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = ANY (ARRAY['reserved'::text, 'rejected'::text, 'legacy_closed'::text])))), false)) OR COALESCE(((booking_kind = 'ordinary'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'confirmed_rejection'::text) = 'true'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'ordinary-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false) OR COALESCE(((booking_kind = 'periodized'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'confirmed_rejection'::text) = 'true'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'periodized-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false) OR COALESCE(((booking_kind = 'supplier_year_end'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'supplier-year-end-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false) OR COALESCE(((booking_kind = 'vat_action_review'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'vat-action-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false) OR COALESCE(((booking_kind = 'sie_undo_review'::text) AND ((result ->> 'success'::text) = 'false'::text) AND ((result ->> 'outcome'::text) = 'rejected'::text) AND ((result ->> 'attempt_closed'::text) = 'true'::text) AND ((result ->> 'review_contract'::text) = 'sie-undo-review-v1'::text) AND ((result ->> 'attempt_user'::text) = (user_id)::text) AND ((result ->> 'attempt_key'::text) = (idempotency_key)::text) AND ((result -> 'attempt_request'::text) = request_payload)), false)))",
+          "name": "standard_booking_idempotency_result_check",
+          "table": "standard_booking_idempotency"
+        },
+        {
+          "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "name": "standard_booking_idempotency_user_id_fkey",
+          "table": "standard_booking_idempotency"
+        }
+      ]
+    }
+  }
+]

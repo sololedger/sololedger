@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "width": 1280,
+      "userWheelScroll": true,
+      "bothCompleteJournalsReadableBeforeBooking": true,
+      "sections": [
+        {
+          "index": 1,
+          "scrollTop": 120,
+          "headingTop": 524.25,
+          "tableBottom": 822.25,
+          "dialogTop": 36,
+          "readingBottom": 856,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "scrollTop": 360,
+          "headingTop": 606.25,
+          "tableBottom": 841.25,
+          "dialogTop": 36,
+          "readingBottom": 849.25,
+          "visible": true
+        }
+      ],
+      "bookingCalls": 0,
+      "initial": {
+        "top": 0,
+        "height": 826,
+        "scroll": 1275,
+        "overflowY": "auto"
+      }
+    },
+    {
+      "width": 390,
+      "userWheelScroll": true,
+      "bothCompleteJournalsReadableBeforeBooking": true,
+      "sections": [
+        {
+          "index": 1,
+          "scrollTop": 480,
+          "headingTop": 356.5,
+          "tableBottom": 702.5,
+          "dialogTop": 36,
+          "readingBottom": 732,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "scrollTop": 766,
+          "headingTop": 440.5,
+          "tableBottom": 707.5,
+          "dialogTop": 36,
+          "readingBottom": 715.5,
+          "visible": true
+        }
+      ],
+      "bookingCalls": 0,
+      "initial": {
+        "top": 0,
+        "height": 826,
+        "scroll": 1592,
+        "overflowY": "auto"
+      }
+    }
+  ],
+  "scope": "actual PeriodizedBookingReview and CSS, accepted existing synthetic server plan; user mouse wheel, no DB/transport/booking call"
+}

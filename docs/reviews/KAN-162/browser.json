@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "correctPaymentAndFutureDates": true,
+      "nextYearFollowsPayment": true,
+      "returnPreservesDraft": true,
+      "oneConfirmation": true,
+      "realSqlRollback": true
+    },
+    {
+      "width": 390,
+      "correctPaymentAndFutureDates": true,
+      "nextYearFollowsPayment": true,
+      "returnPreservesDraft": true,
+      "oneConfirmation": true,
+      "realSqlRollback": true
+    }
+  ],
+  "restored": true,
+  "scope": "actual form, Home handlers, service/parser; candidate SQL in ROLLBACK; Auth/transport and shell synthetic, no hosted Auth or persistent browser commit"
+}

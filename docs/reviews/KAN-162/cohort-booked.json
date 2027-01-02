@@ -1,0 +1,16 @@
+{
+  "u": "65665978-dbd6-450a-a6c9-07460ad47059",
+  "type": "kan162-65665978-dbd6-450a-a6c9-07460ad47059",
+  "p": {
+    "date": "2026-09-15",
+    "future_date": "2027-01-01",
+    "description": "KAN162 enskild ej påbörjad tjänst",
+    "amount": 7500,
+    "type": "kan162-65665978-dbd6-450a-a6c9-07460ad47059",
+    "vat_rate": 25,
+    "input_vat_deduction_entitlement": "profile_default",
+    "file_url": null,
+    "prepayment_basis": "single_unstarted_delivery"
+  },
+  "seed": "INSERT INTO auth.users(id,email) VALUES('65665978-dbd6-450a-a6c9-07460ad47059','65665978-dbd6-450a-a6c9-07460ad47059@example.invalid');\n UPDATE profiles SET company_name='KAN162 synthetic only',vat_status='registered',domestic_sales_vat_treatment='taxable',default_deduction_entitlement='full',vat_period_type='year',vat_management_from='2026-01-01' WHERE id='65665978-dbd6-450a-a6c9-07460ad47059';\n INSERT INTO accounts(id,user_id,name,debit_account,credit_account,hidden_from_new_booking) VALUES('kan162-65665978-dbd6-450a-a6c9-07460ad47059','65665978-dbd6-450a-a6c9-07460ad47059','Enskild tjänst','5420','1930',false);\n INSERT INTO vat_periods(user_id,period_start,period_end,period_type,status,source,closing_amount,declared_at) VALUES('65665978-dbd6-450a-a6c9-07460ad47059','2026-01-01','2026-12-31','year','open','sololedger',NULL,NULL);\n SET LOCAL ROLE authenticated;SET LOCAL request.jwt.claim.sub='65665978-dbd6-450a-a6c9-07460ad47059';SET LOCAL request.jwt.claims='{\"sub\":\"65665978-dbd6-450a-a6c9-07460ad47059\",\"role\":\"authenticated\"}';"
+}
