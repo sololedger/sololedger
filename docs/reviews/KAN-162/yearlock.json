@@ -1,0 +1,151 @@
+{
+  "results": [
+    {
+      "pairedCorrection": true,
+      "costNeutralized": true,
+      "closingBalanceAndVatNeutralized": true,
+      "years": [
+        {
+          "year": 2026,
+          "annual": {
+            "1790": 6000,
+            "1930": 2500,
+            "2018": -10000,
+            "2641": 1500
+          },
+          "summary": {
+            "version": 1,
+            "balances": [
+              {
+                "balance": 6000,
+                "account_number": "1790"
+              },
+              {
+                "balance": 2500,
+                "account_number": "1930"
+              },
+              {
+                "balance": -10000,
+                "account_number": "2018"
+              },
+              {
+                "balance": 1500,
+                "account_number": "2641"
+              }
+            ],
+            "r2_reallocation": 0,
+            "unresolved_count": 0,
+            "unresolved_amount": 0,
+            "result_closing_review": {
+              "year": 2026,
+              "blocked": false,
+              "entries": [],
+              "version": 1,
+              "through_date": "2026-12-31"
+            }
+          },
+          "cumulative": {
+            "1790": 6000,
+            "1930": 2500,
+            "2018": -10000,
+            "2641": 1500
+          }
+        },
+        {
+          "year": 2027,
+          "annual": {
+            "1790": -6000,
+            "1930": 7500,
+            "2641": -1500,
+            "5420": 0
+          },
+          "summary": {
+            "version": 1,
+            "balances": [
+              {
+                "balance": -6000,
+                "account_number": "1790"
+              },
+              {
+                "balance": 7500,
+                "account_number": "1930"
+              },
+              {
+                "balance": -1500,
+                "account_number": "2641"
+              },
+              {
+                "balance": 0,
+                "account_number": "5420"
+              }
+            ],
+            "r2_reallocation": 0,
+            "unresolved_count": 0,
+            "unresolved_amount": 0,
+            "result_closing_review": {
+              "year": 2027,
+              "blocked": false,
+              "entries": [],
+              "version": 1,
+              "through_date": "2027-12-31"
+            }
+          },
+          "cumulative": {
+            "1790": 0,
+            "1930": 10000,
+            "2018": -10000,
+            "2641": 0,
+            "5420": 0
+          }
+        }
+      ],
+      "receipt": {
+        "ver_nr": 4,
+        "success": true,
+        "transaction_id": "589f7110-dde3-4908-b43d-8906cdc53efa",
+        "corrects_ver_nr": 2,
+        "reversal_correction_ver_nr": 5,
+        "reversal_correction_transaction_id": "8dc5215e-0e69-48ef-86fc-083a4e6cb840"
+      }
+    },
+    {
+      "vatClose": {
+        "status": "closed",
+        "ver_nr": 4,
+        "success": true,
+        "vat_period_id": "e53ea724-a92e-43b3-a342-24b718c8dc74",
+        "already_closed": false,
+        "closing_amount": -1500,
+        "transaction_created": true,
+        "closing_transaction_id": "3b8a50fb-d05c-437c-902a-207a4d3fa1bb"
+      },
+      "remainingInputVat": 0,
+      "vatReceivable": 1500
+    },
+    {
+      "yearLock": {
+        "year": 2026,
+        "success": true,
+        "closed_at": "2027-01-02T08:04:21.464358+00:00"
+      },
+      "opening": {
+        "1790": 6000,
+        "1930": 2500,
+        "2018": -10000,
+        "2641": 0,
+        "2650": 1500
+      },
+      "NE2027": {
+        "R6": 6000,
+        "R11": -6000,
+        "B9": 2500,
+        "B13": 0
+      }
+    }
+  ],
+  "restored": true,
+  "syntheticCohortsPreserved": [
+    "65665978-dbd6-450a-a6c9-07460ad47059",
+    "e1e96ca8-325b-45f6-a60f-92e14a31f6d0"
+  ]
+}

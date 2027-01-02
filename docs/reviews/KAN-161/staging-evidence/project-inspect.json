@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "id": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+  "name": "sololedger",
+  "owner": {
+    "name": "Pontus' projects",
+    "slug": "sololedger1"
+  },
+  "explicitProject": true,
+  "linkedDirectory": false
+}

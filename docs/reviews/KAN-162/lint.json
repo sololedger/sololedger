@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "file": "src/app/page.tsx",
+      "errors": 6,
+      "warnings": 1,
+      "unchangedFromCheckpoint": true
+    },
+    {
+      "file": "src/components/TransactionForm.tsx",
+      "errors": 0,
+      "warnings": 0,
+      "unchangedFromCheckpoint": true
+    },
+    {
+      "file": "src/components/PeriodizedBookingReview.tsx",
+      "errors": 0,
+      "warnings": 0,
+      "unchangedFromCheckpoint": true
+    },
+    {
+      "file": "src/lib/periodizedBookingReview.ts",
+      "errors": 0,
+      "warnings": 0,
+      "unchangedFromCheckpoint": true
+    },
+    {
+      "file": "src/lib/standardBookingAttempt.ts",
+      "errors": 0,
+      "warnings": 0,
+      "unchangedFromCheckpoint": true
+    },
+    {
+      "file": "src/lib/accountingService.ts",
+      "errors": 0,
+      "warnings": 0,
+      "unchangedFromCheckpoint": true
+    }
+  ],
+  "noNewIssues": true
+}

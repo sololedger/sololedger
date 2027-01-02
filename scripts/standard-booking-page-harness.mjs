@@ -57,13 +57,13 @@ function configureReviewBoundary(c) {
   async start(inputBuilder){
    try{
     const input=await inputBuilder(),category=c.kontoplan.find(x=>x.id===input.type)
-    const amounts={0.01:[0.01,0],0.03:[0.02,0.01],0.5:[0.4,0.1],100:[80,20],1000:[800,200],1250:[1000,250],1300:[1040,260]}[input.amount]
+    const amounts={0.01:[0.01,0],0.03:[0.02,0.01],0.5:[0.4,0.1],100:[80,20],1000:[800,200],1250:[1000,250],1300:[1040,260],7500:[6000,1500]}[input.amount]
     if(!amounts||!category)throw Error('Unsupported synthetic review input')
     const [net,vat]=input.ne_sales_basis==='small_business_exempt'?[input.amount,0]:amounts
     const row=(account_number,debit,credit,date=input.date)=>({account_number,debit,credit,date,user_id:c.user.id,description:input.description})
     const server={contract:'ordinary-review-v1',version:1,input,context:{user_id:c.user.id,category:{id:category.id,name:'Syntetisk kategori',debit_account:category.debit_account||'1930',credit_account:category.credit_account||'3001'}},normalized:{...input,description:input.description.trim()},amounts:{vat,net,is_income:input.type==='sale',deduction:'full',deductible_vat:vat,expense:net,needs_vat_lock:vat>0},journal_rows:input.type==='sale'?[row('1930',input.amount,0),row(category.credit_account||'3001',0,net),...(vat?[row('2611',0,vat)]:[])]:[row(category.debit_account||'5420',net,0),...(vat?[row('2641',vat,0)]:[]),row('1930',0,input.amount)],total_debit:input.amount,total_credit:input.amount,ne:null}
     let checked
-    if(periodized){const end=input.date.slice(0,4)+'-12-31';checked=attempts.parsePeriodizedBookingReview({...server,contract:'periodized-review-v1',normalized:{...server.normalized,future_date:input.future_date,booking_date:end},amounts:{...server.amounts,periodized:net},bookings:[{date:end,journal_rows:server.journal_rows.map(r=>({...r,date:end})),total_debit:input.amount,total_credit:input.amount},{date:input.future_date,journal_rows:[row('5420',net,0,input.future_date),row('1790',0,net,input.future_date)],total_debit:net,total_credit:net}]},c.user.id,input)}
+    if(periodized){const payment=input.date;assertK1(input,net);checked=attempts.parsePeriodizedBookingReview({...server,contract:'periodized-review-v1',normalized:{...server.normalized,future_date:input.future_date,booking_date:payment},amounts:{...server.amounts,periodized:net},bookings:[{date:payment,journal_rows:[row('1790',net,0),...(vat?[row('2641',vat,0)]:[]),row('1930',0,input.amount)],total_debit:input.amount,total_credit:input.amount},{date:input.future_date,journal_rows:[row('5420',net,0,input.future_date),row('1790',0,net,input.future_date)],total_debit:net,total_credit:net}]},c.user.id,input)}
     else checked=attempts.parseOrdinaryBookingReview(server,c.user.id,input)
     c.__preparedReview={owner:c.user.id,input,server:checked,file:c.formData.file,fingerprint:fingerprint()}
    }catch(error){c.__preparedReview=null;c.alert(error.message)}
@@ -73,3 +73,4 @@ function configureReviewBoundary(c) {
  })
  c.ordinaryReview=controller(false);c.periodizedReview=controller(true)
 }
+function assertK1(input,net){if(input.prepayment_basis!=='single_unstarted_delivery'||net<=5000)throw Error('Unsupported synthetic prepayment; requires confirmed single delivery above K1 threshold')}

@@ -27,6 +27,7 @@ function page(storage=createBookingStorage(),locks=createBookingLocks()) {
 }
 for(const kind of ['ordinary','periodized']) {
  const a=page();a.c.periodisera=kind==='periodized'
+ if(kind==='periodized')a.c.formData.amount='7500'
  let committed
  a.c.bookStandardBookingAttempt=async attempt=>{committed=structuredClone(attempt);throw new StandardBookingSubmissionError(false)}
  await a.submit()
@@ -115,6 +116,7 @@ try {
  const manual = pageAt('Europe/Stockholm', '2026-12-31T23:30:00.000Z')
  manual.c.formData.date = '2026-12-31'
  manual.c.periodisera = true
+ manual.c.formData.amount = '7500'
  manual.c.periodMonth = '2027-02'
  const checkedYears = []
  manual.c.isYearClosed = async year => { checkedYears.push(year); return true }

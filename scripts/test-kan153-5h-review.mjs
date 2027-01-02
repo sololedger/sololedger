@@ -1,3 +1,6 @@
+// Historical pre-KAN162 parity against a known wrong-date baseline.
+// Not current accounting acceptance: use test-kan162-db/safety/yearlock/locks.mjs.
+// The retained 31 December assertion documents the old defect, never the new oracle.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {m,read,query,evidence,fixture,q,j,auth,call,preview,reviewed,confirm,census,snapshotSql,canonical,withoutAttempt,randomUUID,saveNew} from './kan153-5h-db.mjs'

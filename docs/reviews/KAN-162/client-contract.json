@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Strict version, owner, input and both journal shapes",
+    "Payment date and future cost date, account names, totals and year consequences",
+    "Historical wrong-date saved attempts remain readable only for exact receipt recovery",
+    "Saved reviewed periodization is immutable; unknown/cross-kind contracts retained and blocked",
+    "Only exact bound rejection closes attempt; success requires both IDs and numbers",
+    "Legacy periodized v1 remains supported"
+  ],
+  "noDatabaseWrites": true
+}

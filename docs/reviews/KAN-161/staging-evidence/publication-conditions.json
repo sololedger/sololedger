@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "at": "2027-01-01T21:49:22.593Z",
+  "userConfirmedAllAppsClosed": true,
+  "userConfirmedNoPendingEconomicActions": true,
+  "activity": {
+    "activeApiTransactions": 0
+  },
+  "clientSha": "34137b4ec5d07d2471d263435679ef588774cd3b",
+  "approvedProductMatch": true,
+  "installAuthorizedBy": "Explicit KAN-161 Staging-GO and app-closed reply",
+  "productionAuthorized": false
+}

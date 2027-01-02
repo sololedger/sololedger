@@ -113,7 +113,7 @@ foreign-review-v1 använder privat skrivfri foreign_booking_plan_v1/foreign_book
 
 ## KAN-153 – lokal periodiseringsgranskning (5H)
 
-periodized-review-v1 delar en privat skrivfri SQL-plan mellan preview_periodized_booking och book_periodized_transaction_atomic. Befintliga ekonomiska regler/källor/gruppmarkörer bevaras; två journaler skrivs atomiskt efter låst exakt jämförelse. Samma privata kvittotabell får bundna periodiseringsavslag. Klienten använder usePeriodizedBookingReview/PeriodizedBookingReview och befintliga standardförsök, profil-/fliklås och återhämtning. UI visar angivet datum separat från första bokföringen den 31 december och framtida kostnadsdatum. Endast godkänd 5D-databas, lokal syntetisk verifiering. [Kontrakt, bevis och begränsningar](docs/reviews/KAN-153-5H/TECHNICAL-NOTES.md), [aktuell status](PROJECT_STATE.md). Visuell acceptans och separat GO återstår.
+periodized-review-v1 delar en privat skrivfri SQL-plan mellan preview_periodized_booking och book_periodized_transaction_atomic. Två journaler skrivs atomiskt efter låst exakt jämförelse. Samma privata kvittotabell får bundna periodiseringsavslag. Klienten använder usePeriodizedBookingReview/PeriodizedBookingReview och befintliga standardförsök, profil-/fliklås och återhämtning. KAN-162 rättar lokalt auditfynd 157-09: bank, moms och 1790 på betalningsdagen, därefter kostnad/1790 nästa år. K1-avgränsning och beloppsgräns verifieras på servern; gamla kvitton återspelas exakt och historik flyttas inte. Två befintliga funktioner ändras genom ny migration, inga nya källor/tabeller/grants. [KAN-162:s lokala bevis och releasegräns](docs/reviews/KAN-162/README.md), [historiskt 5H-kontrakt](docs/reviews/KAN-153-5H/TECHNICAL-NOTES.md), [aktuell status](PROJECT_STATE.md). Ändringen är ännu inte publicerad.
 
 ## KAN-153 – lokalt granskningsflöde (5F)
 
@@ -741,7 +741,7 @@ Kandidat och testgränser: docs/reviews/KAN-112-LOCAL-IMPLEMENTATION-20261026.md
 
 KAN-112/KAN-113 publicerade i Production 2026-10-26: e992e4f, ledger64 och
 delete-user v17/verify_jwt=true. Se docs/reviews/KAN-112-KAN-113-PRODUCTION-RELEASE-20261026.md.
-## KAN-161 – kundfakturor vid årsskifte, lokal kandidat
+## KAN-161 – kundfakturor vid årsskifte, publicerat och slutgodkänt
 
 Automatisk betalningsångring över ett räkenskapsår stoppas i granskning och
 skrivkärna. Befintliga sådana återföringar kräver separat avstämning före
@@ -756,4 +756,7 @@ Registrering/redigering och båda publika avslutsvägarna samordnas genom
 stängd sista momsperiod stoppas. Journalformat, customer_invoice-källa,
 atomiska kvitton/replay, ACL/RLS och KAN-159/160:s beloppsregler bevaras.
 Publika KAN-122-årslåset är orört; dess privata befintliga kärna får avgränsade
-fakturakontroller. [Status, bevis och gränser](docs/reviews/KAN-161/README.md).
+fakturakontroller. Production och fynd 157-01–03 är slutgodkända inom levererad
+omfattning. Fullständig hantering av legitima årsskiftesflöden är framtida separat
+produktarbete; ingen automatisk historikrättelse ingår.
+[Slutacceptans, bevis och gränser](docs/reviews/KAN-161/PRODUCTION.md).

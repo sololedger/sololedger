@@ -1,0 +1,43 @@
+{
+  "ref": "fzxqiqenqjzhlyxxpvhg",
+  "cli": "C:/Users/Familjedator/AppData/Local/npm-cache/_npx/0e23c24576954b26/node_modules/@supabase/cli-windows-x64/bin/supabase.exe",
+  "work": "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\coverage\\kan161-staging\\cli",
+  "args": [
+    "db",
+    "push",
+    "--skip-vault",
+    "--dry-run",
+    "--output-format",
+    "json",
+    "--db-url",
+    "postgresql://postgres.fzxqiqenqjzhlyxxpvhg@aws-1-eu-central-1.pooler.supabase.com:5432/postgres?sslmode=require",
+    "--workdir",
+    "C:\\Users\\Familjedator\\Desktop\\Sololedger-NY\\coverage\\kan161-staging\\cli"
+  ],
+  "plan": {
+    "upToDate": false,
+    "dryRun": true,
+    "migrations": [
+      "20270101180000_kan161_invoice_year_end_guards.sql"
+    ],
+    "seeds": [],
+    "roles": [],
+    "message": "Finished supabase db push."
+  },
+  "migrationSha256": "bc101c8f61dc7d6321899d0b9d579a9fc421cc98c6b6f39ba3e01d2a7812d24f",
+  "acceptedLedgerProjection": [
+    {
+      "name": "kan145_business_report_staging_nologin",
+      "version": "20261205074651",
+      "statements_md5": "25fecbed8af222d7b2aadd00fe30c060"
+    }
+  ],
+  "atomicity": {
+    "cliVersion": "2.120.0",
+    "source": "apps/cli-go/pkg/migration/file.go:ExecBatch",
+    "singlePgconnBatch": true,
+    "includesVersionLedger": true,
+    "pipelineIncompatibleStatements": false,
+    "explicitTransactionControl": false
+  }
+}

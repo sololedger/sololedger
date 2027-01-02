@@ -1,0 +1,261 @@
+{
+  "identity": {
+    "oid": "116922",
+    "port": 5432,
+    "user": "postgres",
+    "major": 17,
+    "marker": "KAN153 9C disposable synthetic only 0c4b6c76-9953-4c27-9ca8-383453fa177f",
+    "address": "127.0.0.1",
+    "database": "sololedger_kan153_9c_20261229_0c4b6c76",
+    "subscriptions": 0,
+    "foreignServers": 0
+  },
+  "results": [
+    {
+      "before": {
+        "firstDate": "2026-12-31",
+        "Q3": 0,
+        "Q4": 1500
+      }
+    },
+    {
+      "kind": "year",
+      "deduction": "full",
+      "NE2026": {
+        "R6": 0,
+        "R11": 0,
+        "bank": -7500,
+        "prepaid": 6000,
+        "inputVat": 1500
+      },
+      "NE2027": {
+        "R6": 6000,
+        "R11": -6000,
+        "bank": -7500,
+        "prepaid": 0,
+        "inputVat": 0
+      },
+      "vatSeptember": 1500,
+      "vatQ4": 0,
+      "replay": true,
+      "closedDecemberIgnored": false
+    },
+    {
+      "kind": "year",
+      "deduction": "none",
+      "NE2026": {
+        "R6": 0,
+        "R11": 0,
+        "bank": -7500,
+        "prepaid": 7500,
+        "inputVat": 0
+      },
+      "NE2027": {
+        "R6": 7500,
+        "R11": -7500,
+        "bank": -7500,
+        "prepaid": 0,
+        "inputVat": 0
+      },
+      "vatSeptember": 0,
+      "vatQ4": 0,
+      "replay": true,
+      "closedDecemberIgnored": false
+    },
+    {
+      "kind": "quarter",
+      "deduction": "full",
+      "NE2026": {
+        "R6": 0,
+        "R11": 0,
+        "bank": -7500,
+        "prepaid": 6000,
+        "inputVat": 1500
+      },
+      "NE2027": {
+        "R6": 6000,
+        "R11": -6000,
+        "bank": -7500,
+        "prepaid": 0,
+        "inputVat": 0
+      },
+      "vatSeptember": 1500,
+      "vatQ4": 0,
+      "replay": true,
+      "closedDecemberIgnored": true
+    },
+    {
+      "kind": "quarter",
+      "deduction": "none",
+      "NE2026": {
+        "R6": 0,
+        "R11": 0,
+        "bank": -7500,
+        "prepaid": 7500,
+        "inputVat": 0
+      },
+      "NE2027": {
+        "R6": 7500,
+        "R11": -7500,
+        "bank": -7500,
+        "prepaid": 0,
+        "inputVat": 0
+      },
+      "vatSeptember": 0,
+      "vatQ4": 0,
+      "replay": true,
+      "closedDecemberIgnored": true
+    },
+    {
+      "kind": "month",
+      "deduction": "full",
+      "NE2026": {
+        "R6": 0,
+        "R11": 0,
+        "bank": -7500,
+        "prepaid": 6000,
+        "inputVat": 1500
+      },
+      "NE2027": {
+        "R6": 6000,
+        "R11": -6000,
+        "bank": -7500,
+        "prepaid": 0,
+        "inputVat": 0
+      },
+      "vatSeptember": 1500,
+      "vatQ4": 0,
+      "replay": true,
+      "closedDecemberIgnored": true
+    },
+    {
+      "kind": "month",
+      "deduction": "none",
+      "NE2026": {
+        "R6": 0,
+        "R11": 0,
+        "bank": -7500,
+        "prepaid": 7500,
+        "inputVat": 0
+      },
+      "NE2027": {
+        "R6": 7500,
+        "R11": -7500,
+        "bank": -7500,
+        "prepaid": 0,
+        "inputVat": 0
+      },
+      "vatSeptember": 0,
+      "vatQ4": 0,
+      "replay": true,
+      "closedDecemberIgnored": true
+    },
+    {
+      "vatStatus": "registered",
+      "rate": 0,
+      "amount": 6000,
+      "cost": 6000,
+      "inputVat": 0
+    },
+    {
+      "vatStatus": "not_registered",
+      "rate": 0,
+      "amount": 6000,
+      "cost": 6000,
+      "inputVat": 0
+    },
+    {
+      "vatStatus": "registered",
+      "rate": 6,
+      "amount": 6360,
+      "cost": 6000,
+      "inputVat": 360
+    },
+    {
+      "vatStatus": "registered",
+      "rate": 12,
+      "amount": 6720,
+      "cost": 6000,
+      "inputVat": 720
+    },
+    {
+      "threshold": {
+        "deduction": "full",
+        "amount": 6250,
+        "accepted": false
+      }
+    },
+    {
+      "threshold": {
+        "deduction": "full",
+        "amount": 6250.01,
+        "accepted": true
+      }
+    },
+    {
+      "threshold": {
+        "deduction": "none",
+        "amount": 5000,
+        "accepted": false
+      }
+    },
+    {
+      "threshold": {
+        "deduction": "none",
+        "amount": 5000.01,
+        "accepted": true
+      }
+    },
+    {
+      "unsupported": {
+        "payload": {
+          "prepayment_basis": null
+        }
+      },
+      "rejected": "Bekräfta att hela förskottet gäller en enda ännu inte påbörjad leverans nästa år. Delbetalningar, leasing, ränta och försäkring över två år stöds inte här. Granska på nytt."
+    },
+    {
+      "unsupported": {
+        "debit": "6310"
+      },
+      "rejected": "Detta konto kräver separat bedömning och stöds inte för automatiskt leverantörsförskott."
+    },
+    {
+      "unsupported": {
+        "debit": "8410"
+      },
+      "rejected": "Detta konto kräver separat bedömning och stöds inte för automatiskt leverantörsförskott."
+    },
+    {
+      "unsupported": {
+        "debit": "7010"
+      },
+      "rejected": "Detta konto kräver separat bedömning och stöds inte för automatiskt leverantörsförskott."
+    },
+    {
+      "unsupported": {
+        "payload": {
+          "future_date": "2028-01-01"
+        }
+      },
+      "rejected": "Välj den månad nästa räkenskapsår då den enskilda leveransen eller tjänsten börjar."
+    },
+    {
+      "unsupported": {
+        "payload": {
+          "future_date": "2027-01-15"
+        }
+      },
+      "rejected": "Välj den månad nästa räkenskapsår då den enskilda leveransen eller tjänsten börjar."
+    },
+    {
+      "paymentPeriod": "closed",
+      "blocked": true
+    },
+    {
+      "paymentPeriod": "declared",
+      "blocked": true
+    }
+  ],
+  "restored": true
+}

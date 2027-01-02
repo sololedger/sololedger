@@ -1,0 +1,13 @@
+{
+  "status": "PASS_READ_ONLY",
+  "approvedManifestUnchanged": true,
+  "productFiles": 7,
+  "supportFiles": 540,
+  "reviewFiles": 27,
+  "allBoundRawBytesUnchanged": true,
+  "registry": "EMPTY_EXACT_GIT_BYTES",
+  "candidateGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "ordinaryGate": "DENIED_PRODUCT_CHANGE",
+  "permanentRevisionStill": "b389bdd03d48516ac117f5b64995ca0fa8adb564",
+  "permanentProposalSha256": "a2d3e3ff98c54ff88af58925c264efde338717f2a34041b2b252f2ae0b3afc6f"
+}
