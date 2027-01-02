@@ -1,6 +1,6 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-162 lokal V3-verifiering klar, referens föreslagen
+## Aktuellt – KAN-162 permanent referens klar, Staging förbereds
 
 Arbete från godkänd checkpoint **c119d236cf74c2c6e4b57d6312a7c02108dd3486** på
 `codex/KAN-162-prepaid-costs`, endast aktiv checkout Sololedger-NY. Jira In Progress.
@@ -17,16 +17,21 @@ inom angiven omfattning. Produktcheckpoint **4fd6b1b4ebf7be7200c2ad376e1815678d0
 Exakt godkänd V3-kandidat verifierad: grind före/efter, KAN-141 och NE-prov PASS.
 Kandidaten återkallad; avslag verifierat och registret exakt tomt.
 [V3-kvitto, återanvändning och permanent referensförslag](docs/reviews/KAN-162/V3-AND-REFERENCE.md).
-Permanent referens är ännu inte aktiverad. Dokumentationscheckpoint sparar bara
-detta slutunderlag; produkt-/test-/migrationsbytes i 4fd6b1b är oförändrade.
+Exakt godkänd permanent referens aktiverad: **4fd6b1b**, manifest
+**bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654**,
+454 skyddade filer och 103 migrationer. Självtest och V2/V3:s logiska/fysiska
+prov PASS; 102 gamla migrationer och KAN-122/124/145 bevarade. Visuell acceptans
+godkänd; riktad scrollkontroll av båda konteringarna PASS på dator/mobil utan
+bokföringsanrop. [Referens-/scrollkvitto och Staging-gräns](docs/reviews/KAN-162/REFERENCE-AND-STAGING.md).
+Enbart godkända fasta pinnar/referenstext har ändrats; produktbytes är oförändrade.
 
 Jessikas användbara och korrekta bokföring samt arbetsprinciperna i AGENTS.md och
 KAN-156 gäller. KAN-168, övriga auditfynd, verkliga kunduppgifter och Kontrollcenter
 är orörda. Historiska journaler rättas inte automatiskt. Lokala syntetiska kohorter
 och äldre ospårat/ignorerat material bevaras; ingen cleanup eller worktreeändring.
-Fortsätt i **samma chatt** vid nästa kontrollpunkt: visuell acceptans från befintliga
-dator-/mobilbilder samt separat exakt permanent referensbeslut för det förberedda
-förslaget. Inga nya produktändringar eller ekonomiska omprov startas.
+Fortsätt i **samma chatt** vid nästa kontrollpunkt: separat exakt Staging-GO för
+förberedd releasecommit/migration. Inga nya produktändringar eller generella
+ekonomiska omprov startas. KAN-162 förblir separat produktrelease.
 Ingen Staging/Production, push eller deployment följer av detta uppdrag.
 
 ## Senast publicerat – KAN-161 slutgodkänt och avslutat

@@ -1,0 +1,67 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "migration": "supabase/migrations/20270102075647_kan162_prepaid_payment_date.sql",
+  "version": "20270102075647",
+  "sha256": "c7b57c1ff7d5e5f8e107d0336cbb21184499b608a0ec38e3753b7b0d8bb24f5c",
+  "functions": 2,
+  "topLevelStatements": 4,
+  "statementKinds": [
+    "DO preimage check",
+    "CREATE OR REPLACE FUNCTION"
+  ],
+  "topLevelDataChanges": false,
+  "newTables": false,
+  "grantChanges": false,
+  "rpcSignaturesChanged": false,
+  "reviewContractChanged": false,
+  "cli": {
+    "version": "2.120.0",
+    "binary": "C:/Users/Familjedator/AppData/Local/npm-cache/_npx/0e23c24576954b26/node_modules/@supabase/cli-windows-x64/bin/supabase.exe",
+    "versionRechecked": true,
+    "atomicityEvidence": "coverage/kan159-staging/cli-file.go:121-186",
+    "singlePgconnBatchIncludesMigrationLedger": true,
+    "noPipelineIncompatibleStatements": true,
+    "noExplicitTransactionControl": true,
+    "priorSuccessfulExecution": "docs/reviews/KAN-161/STAGING.md",
+    "upgradePlanned": false
+  },
+  "staging": {
+    "supabase": "fzxqiqenqjzhlyxxpvhg",
+    "branch": "staging",
+    "base": "34137b4ec5d07d2471d263435679ef588774cd3b",
+    "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+    "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+    "alias": "sololedger-git-staging-sololedger1.vercel.app",
+    "preserveAcceptedHistoryMarker": "20261205074651"
+  },
+  "productionMain": "8e121957da248bf3e74a5ddc91cdef865db5d4e8",
+  "preflightAtApprovedPublication": [
+    "Confirm quiet Staging app and no unresolved accounting attempts; preserve saved attempts",
+    "Recheck exact Git refs, target identity, ledger, two live preimages, related ACL/constraints/RLS/indexes",
+    "Official verified CLI dry-run exactly one new migration, zero roles/seeds; preserve accepted Staging marker without repair",
+    "Recheck before apply; atomic db push via verified TLS session pooler/PGPASSFILE; no credential reads"
+  ],
+  "syntheticStagingVerificationAfterSeparateGo": {
+    "scope": "Three new isolated synthetic users/cohorts, ROLLBACK only; no real user data and no committed fixtures",
+    "cases": [
+      "Annual VAT/full deduction: payment 7500 on 2026-09-15 -> bank -7500, 1790 +6000, 2641 +1500; cost 6000 next year, no repeated VAT or bank",
+      "Quarterly VAT/full deduction: September/Q3 +1500, Q4 zero; closed Q4 does not block September, closed payment period blocks with no journal",
+      "Monthly VAT/no deduction: September bank -7500 and 1790 +7500, no 2641; January cost +7500 and 1790 cleared; no new VAT or bank"
+    ],
+    "also": [
+      "idempotent replay and unchanged second booking count",
+      "foreign-owner denial",
+      "K1 threshold 5000 and unsupported/missing basis rejected without journals",
+      "exact function bodies/ACL and stored migration SQL",
+      "zero synthetic residual rows"
+    ],
+    "reuse": [
+      "local actual year lock and IB proof",
+      "all accepted local economic/browser evidence",
+      "unchanged lock/concurrency/correction/report contracts"
+    ]
+  },
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}

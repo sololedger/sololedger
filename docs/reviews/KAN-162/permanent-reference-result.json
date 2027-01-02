@@ -1,0 +1,141 @@
+{
+  "status": "PASS_PERMANENT_REFERENCE",
+  "at": "2027-01-02T08:43:42.992Z",
+  "approvedProposalSha256": "a2d3e3ff98c54ff88af58925c264efde338717f2a34041b2b252f2ae0b3afc6f",
+  "productCommit": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+  "productTree": "15c1c365156ef051f33d6a36fb86446fd0ea9583",
+  "manifestSha256": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+  "protectedFiles": 454,
+  "migrations": 103,
+  "oldProtectedPathsPreserved": 453,
+  "oldMigrationGitBytesPreserved": 102,
+  "onlyApprovedPinAndDocumentationChanges": true,
+  "productLogicChanged": false,
+  "registry": "EMPTY",
+  "checks": [
+    {
+      "file": "coverage/kan162-reference/ordinary-self-test.log",
+      "sha256": "6f0737582b5754ac43a3d508ccb8b9dcabd0ae92a37b2eff68146387e3a28adf",
+      "results": [
+        {
+          "status": "PASS",
+          "changedRejected": 454,
+          "missingRejected": 454,
+          "exactGitAccepted": true,
+          "crlfAccepted": 443,
+          "mixedRejected": 443,
+          "newPathRejected": 10,
+          "forgedBaselineRejected": true,
+          "incorrectPinsRejected": 3,
+          "requiredMigrationAccepted": true,
+          "requiredMigrationChangesRejected": 3,
+          "requiredMigrationMissingRejected": true,
+          "renamedMigrationRejectedBeforeRead": true,
+          "incorrectRequiredHashRejected": true,
+          "readOnly": true
+        },
+        {
+          "productionRevision": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+          "productionTree": "15c1c365156ef051f33d6a36fb86446fd0ea9583",
+          "manifestHash": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+          "protectedFiles": 454,
+          "approvedChanges": [],
+          "kan122Unchanged": true,
+          "kan124Unchanged": true,
+          "requiredMigration": {
+            "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+            "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+          }
+        }
+      ]
+    },
+    {
+      "file": "coverage/kan162-reference/v2-mechanism.log",
+      "sha256": "3d2cadfb7da588e92d6c1887995c71dee8c74fb4971f86f968bf8a114ad060ca",
+      "results": [
+        {
+          "status": "PASS",
+          "group": "all",
+          "candidateChecks": 145,
+          "versions": [
+            1,
+            2
+          ],
+          "strictChangedAndMissingRejected": 454,
+          "strictCrLfPreserved": true,
+          "permanentTransitionSimulated": true,
+          "physicalCanonicalAndJunctionChecks": true,
+          "ignoredSourceDetected": true,
+          "realCandidateExecuted": false,
+          "realApprovalCreated": false,
+          "network": false,
+          "syntheticFileWritesOnly": true
+        }
+      ]
+    },
+    {
+      "file": "coverage/kan162-reference/v3-mechanism.log",
+      "sha256": "004a298275557a2ee45e138a3ade8168a05df1c5bce933e3f4245dddce740e7c",
+      "results": [
+        {
+          "status": "PASS",
+          "group": "all",
+          "checks": 121,
+          "physicalEvidence": "coverage/kan153-9B/physical-1798879553786",
+          "versions": [
+            1,
+            2,
+            3
+          ],
+          "realApprovalCreated": false,
+          "realCandidateExecuted": false,
+          "productRegressionRun": false,
+          "databaseAccess": false,
+          "network": false
+        }
+      ]
+    }
+  ],
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false,
+  "historicalCandidateDenials": [
+    {
+      "path": "docs/reviews/KAN-162/candidate-manifest.json",
+      "status": "DENIED_AS_HISTORICAL",
+      "reason": "Candidate has no project-owner approval"
+    },
+    {
+      "path": "docs/reviews/KAN-161/candidate-manifest.json",
+      "status": "DENIED_AS_HISTORICAL",
+      "reason": "Candidate has no project-owner approval"
+    },
+    {
+      "path": "docs/reviews/KAN-159-160/candidate-manifest.json",
+      "status": "DENIED_AS_HISTORICAL",
+      "reason": "Candidate has no project-owner approval"
+    },
+    {
+      "path": "docs/reviews/KAN-158/candidate-manifest.json",
+      "status": "DENIED_AS_HISTORICAL",
+      "reason": "Candidate has no project-owner approval"
+    }
+  ],
+  "ordinaryGate": {
+    "productionRevision": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+    "productionTree": "15c1c365156ef051f33d6a36fb86446fd0ea9583",
+    "manifestHash": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+    "protectedFiles": 454,
+    "approvedChanges": [],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    }
+  },
+  "economicRegression": "REUSED_ACCEPTED_PASS",
+  "visualAcceptance": "PROJECT_LEADER_PASS",
+  "scrollBeforeBooking": "PASS_DESKTOP_MOBILE_NO_BOOKING_CALLS",
+  "completedAt": "2027-01-02T08:48:08.298Z"
+}
