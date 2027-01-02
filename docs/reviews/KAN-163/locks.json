@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "name": "SIE owner serialization",
+      "waitObserved": true,
+      "successAfterRelease": true
+    },
+    {
+      "name": "accounting year boundary",
+      "waitObserved": true,
+      "successAfterRelease": true
+    },
+    {
+      "name": "VAT December",
+      "waitObserved": true,
+      "successAfterRelease": true
+    },
+    {
+      "name": "other owner SIE lock",
+      "unblocked": true
+    }
+  ],
+  "rollbackUnchanged": true,
+  "scope": "Real candidate RPC waits on native serialization/VAT/year locks and continues after release. Both sessions ROLLBACK; no committed two-import race, hosted Auth/HTTP or throughput claim."
+}

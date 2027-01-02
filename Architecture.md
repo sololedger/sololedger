@@ -1,3 +1,15 @@
+## KAN-163 – lokal SIE-integritet, ej publicerad
+
+Parsern validerar decimaltext före konvertering och summerar i hela ören.
+Serveradaptern skickar SEK och kontraktet `sie-sek-ore-v2` i det ägarbundna
+importkvittot. Ny migration behåller importens lås/atomiska gräns och avvisar
+överlapp eller innehållskonflikt på företag/år/ursprunglig serie/nummer;
+lagrad journal/IB måste balansera exakt. Ingen automatisk sammanslagning.
+Exportens legacy-IB kräver även null i båda ursprungliga identitetsfälten;
+vanliga #VER med texten Öppningsbalans bevaras. Befintliga källor,
+rapportmotorer, ångringskärnor och historik är oförändrade.
+[Lokal verifiering, gränser och nästa integritetsbeslut](docs/reviews/KAN-163/README.md).
+
 ## KAN-159/160 – lokal momsrättning
 
 Momsrapporten använder fullständiga, ägarbundna journalverifikationer för

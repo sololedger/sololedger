@@ -4,6 +4,8 @@ import type { SieParseResult } from './sieParser'
 export async function buildSieImportPayload(parseResult: SieParseResult, filename: string) {
   const fileHash = await computeCanonicalHash(parseResult)
   const payload = {
+    import_contract: 'sie-sek-ore-v2',
+    currency: parseResult.currency,
     filename,
     file_hash: fileHash,
     company_name: parseResult.companyName,

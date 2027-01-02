@@ -1,0 +1,112 @@
+{
+  "baseRevision": "65e49d98031e562246f06c65b1e7acc4117ed308",
+  "status": "UNCHANGED_RELEVANT_DEPENDENCIES",
+  "unchanged": [
+    {
+      "path": "src/lib/vatReportService.ts",
+      "gitSha256": "58cf6634f45e33ea530ed3fede173a5b196d6faae5c5fb7429b650bc06e2e399",
+      "workingSha256": "58cf6634f45e33ea530ed3fede173a5b196d6faae5c5fb7429b650bc06e2e399"
+    },
+    {
+      "path": "src/lib/vatReportAggregation.ts",
+      "gitSha256": "f7fb030781b13b4166fc28581c0e56a23295877355d05b0166de1d200c27a6ef",
+      "workingSha256": "f7fb030781b13b4166fc28581c0e56a23295877355d05b0166de1d200c27a6ef"
+    },
+    {
+      "path": "src/lib/legacyVatInference.ts",
+      "gitSha256": "ee44109e65af78aa190ee0dc410661f8dd861d219c58596cbdd10b377bab23ba",
+      "workingSha256": "ac8777c331cca9016264094f6367bdbc842e6fecc0407b7f31d9c6e349fee558"
+    },
+    {
+      "path": "src/lib/vatOre.ts",
+      "gitSha256": "e09f4d9d13bb65b61317f1ec8c77fc5251dcc8f5bb64b579c5a531952a147203",
+      "workingSha256": "e09f4d9d13bb65b61317f1ec8c77fc5251dcc8f5bb64b579c5a531952a147203"
+    },
+    {
+      "path": "src/lib/neCalculation.ts",
+      "gitSha256": "e8ca4cd178b27ef2f23ace81da2b84aaaa736e84bbe4c08e8e81c0bfb77c7dbc",
+      "workingSha256": "794cc61c91d59c907f3a6bdcd875f883f16bcb443970485787aac5467f6d9f27"
+    },
+    {
+      "path": "src/lib/resultEngine.ts",
+      "gitSha256": "f164fd29f55691307a6e7ff38cb4e422cd0eded86b02e7e105a32185fe84fb52",
+      "workingSha256": "b165e54e57f73823075583d82a2d0693ca4d0199e7a516ecc616657a9789f8a2"
+    },
+    {
+      "path": "src/lib/calculations.ts",
+      "gitSha256": "a13434a58b84f69a1d3898045e8e714abcb67381afcf044d39fa92ba237120e6",
+      "workingSha256": "a13434a58b84f69a1d3898045e8e714abcb67381afcf044d39fa92ba237120e6"
+    },
+    {
+      "path": "src/lib/sieUndoReview.ts",
+      "gitSha256": "989c824585fb83cbe211a0c00b92957630f3bf7da892319da1bd8c856347eb1f",
+      "workingSha256": "989c824585fb83cbe211a0c00b92957630f3bf7da892319da1bd8c856347eb1f"
+    },
+    {
+      "path": "src/hooks/useSieUndoReview.ts",
+      "gitSha256": "2c43b140741689ac3e0aa679b1fb1e88a4af8c1ee86709e8e9501e46d3544455",
+      "workingSha256": "2c43b140741689ac3e0aa679b1fb1e88a4af8c1ee86709e8e9501e46d3544455"
+    },
+    {
+      "path": "src/lib/sieOpeningReview.ts",
+      "gitSha256": "e5da8bd034032d89322e4eaec7fd4d30d7e292dcc08281aa5540f14b7ff1be50",
+      "workingSha256": "e5da8bd034032d89322e4eaec7fd4d30d7e292dcc08281aa5540f14b7ff1be50"
+    },
+    {
+      "path": "supabase/migrations/20270101130000_kan159_vat_closing_rounding.sql",
+      "gitSha256": "99f359c299d1c9dc488d9670c44af1c55c43dbf9f77ff704d8703d5408eba1c6",
+      "workingSha256": "99f359c299d1c9dc488d9670c44af1c55c43dbf9f77ff704d8703d5408eba1c6"
+    },
+    {
+      "path": "supabase/migrations/20261228082131_kan153_sie_undo_review.sql",
+      "gitSha256": "8c49733c1dd1d1c0779864ce880b5ea18b64a95b9db23640a55e8be6f59e7d0a",
+      "workingSha256": "8c49733c1dd1d1c0779864ce880b5ea18b64a95b9db23640a55e8be6f59e7d0a"
+    },
+    {
+      "path": "supabase/migrations/20261228082406_kan153_sie_undo_plan_aliases.sql",
+      "gitSha256": "d0015382b3da428aae878ad1200857c4fc18b4fc8a53e2c4e7efbf6a67c98374",
+      "workingSha256": "d0015382b3da428aae878ad1200857c4fc18b4fc8a53e2c4e7efbf6a67c98374"
+    },
+    {
+      "path": "scripts/test-kan153-5v-review.mjs",
+      "gitSha256": "d04ba794a37b57492b8048649be375e3b3dbdd3ba2d40941efaa206758f33d99",
+      "workingSha256": "d04ba794a37b57492b8048649be375e3b3dbdd3ba2d40941efaa206758f33d99"
+    },
+    {
+      "path": "scripts/test-kan153-5v-concurrency.mjs",
+      "gitSha256": "d3bb3f7765ab8f71c2f8b9bcde67525d091ef4999eaabdd0d42a230bbeb16b29",
+      "workingSha256": "d3bb3f7765ab8f71c2f8b9bcde67525d091ef4999eaabdd0d42a230bbeb16b29"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/reviews/KAN-159-160/economic.json",
+      "sha256": "687263829c5fe047f93b3beae3ff67281e21d87df73dc10f809edf7df72b927c"
+    },
+    {
+      "path": "docs/reviews/KAN-159-160/verification.json",
+      "sha256": "1c2543dde1a65629cfe5d315f55b2f3a1e5c75e6a2abbdef836f0b96ff8bf421"
+    },
+    {
+      "path": "docs/reviews/KAN-159-160/final-acceptance.json",
+      "sha256": "c6421738500cd620fd65358b2ba7bf60aa09263575b4e0d5d9d30cc466cf15dc"
+    },
+    {
+      "path": "coverage/kan153-5V/review-bacd6ffa-e058-4768-bd6c-ca3e566d41b3/result.json",
+      "sha256": "47909c09437f4ecdec748fdd299b4db8b88fc9da09805e37af5e5dde6e9d14d5"
+    },
+    {
+      "path": "coverage/kan153-5V/concurrency-ee2fbf57-1bb7-4bf2-bb13-4763210e5130/result.json",
+      "sha256": "a6cf54deb25e4ca4eea52e22937918f699211e0f60baceb1518a0ab50ed24b8d"
+    },
+    {
+      "path": "coverage/kan153-5V/reference-a4c1c727-6091-4d88-bf2e-bd6d87c83b65/result.json",
+      "sha256": "b2c29440eb1b145959e3b68777a4a6493ef243f8fdfdd6b4731e998f0a2d3c8b"
+    }
+  ],
+  "scope": [
+    "KAN-159/160 report rules and server VAT close, including IB exclusion/history guard; no KAN-163 changes to these rules",
+    "KAN-153-5V native undo/replay and lock protocol on independently valid complete journals; not an approval of the modified import/parser"
+  ],
+  "changedDependencies": "Parser/payload/import/export and old fractional-ore expectations are not reused as PASS. Actual imports, journals, IB bridges, report adapters and round trips were verified again by current KAN-163 tests. Receipt contract fields do not enter native undo. Older test fixture decimals are now denied, historical evidence is retained."
+}

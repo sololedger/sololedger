@@ -1,0 +1,73 @@
+{
+  "status": "PASS_WITHIN_TARGETED_LOCAL_SCOPE",
+  "baseRevision": "65e49d98031e562246f06c65b1e7acc4117ed308",
+  "groups": [
+    {
+      "test": "node scripts/test-kan163-sie.mjs",
+      "groups": 30,
+      "evidence": "docs/reviews/KAN-163/economic.json"
+    },
+    {
+      "test": "node scripts/test-kan163-safety.mjs",
+      "groups": 13,
+      "evidence": "docs/reviews/KAN-163/safety.json"
+    },
+    {
+      "test": "node scripts/test-kan163-locks.mjs",
+      "groups": 4,
+      "evidence": "docs/reviews/KAN-163/locks.json"
+    },
+    {
+      "test": "node scripts/test-kan163-browser.mjs",
+      "groups": 10,
+      "evidence": "docs/reviews/KAN-163/browser.json"
+    },
+    {
+      "test": "node --experimental-vm-modules scripts/test-sie-import.mjs",
+      "status": "PASS actual server/parser/route/client, new cases and legacy hash"
+    },
+    {
+      "test": "node scripts/test-sie-export-completeness.ts",
+      "groups": 8,
+      "status": "PASS"
+    },
+    {
+      "test": "node scripts/test-sie-export-balances.mjs",
+      "groups": 22,
+      "status": "PASS"
+    },
+    {
+      "test": "node scripts/test-sie-vat-periods.ts",
+      "status": "PASS after compatible independent sales/purchase fixture update; initial old mixed fixture blocked correctly by KAN-159"
+    },
+    {
+      "test": "node scripts/test-sie-review.mjs",
+      "groups": 38,
+      "evidence": "coverage/kan153-5V/contract-4047b51b-4946-4c0e-bcb4-2e0d04dfef54/result.json"
+    },
+    {
+      "test": "node scripts/test-kan153-5v3-presentation.mjs",
+      "groups": 17,
+      "evidence": "coverage/kan153-5V3/presentation-1de83288-b213-415c-8b3a-1a236df79a5d/result.json"
+    },
+    {
+      "test": "npm run typecheck",
+      "status": "PASS"
+    },
+    {
+      "test": "npx eslint src/lib/sieParser.ts src/lib/sieImportPayload.ts src/lib/sieImportServer.ts src/lib/sieImport.ts src/lib/sieExport.ts",
+      "status": "PASS zero findings"
+    },
+    {
+      "test": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "notRun": [
+    "full system regression",
+    "build (no changed bundling or framework API)",
+    "hosted Auth/HTTP/write tests or migrations",
+    "older 5V opening DB script against a different local environment"
+  ],
+  "limitations": "Local rollback/synthetic evidence; native undo server evidence reused for unchanged valid journal protocol. No full two-committed-import race. No candidate activation, permanent reference transition, hosted writes or publication."
+}

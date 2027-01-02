@@ -1,6 +1,27 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-162 avslutat och slutgodkänt
+## Aktuellt – KAN-163 lokalt färdigt, integritetsbeslut återstår
+
+Produktmål/prioriteringar enligt [AGENTS.md](AGENTS.md) och KAN-156:
+Jessikas enkla, korrekta och spårbara bokföring först. Arbetsbranch
+`codex/KAN-163-sie-integrity`, arbetsbas `65e49d9`. Jira In Progress.
+157-04/05/07/08 är implementerade och riktat lokalt verifierade.
+[Leverans, verifieringar, begränsningar och nästa beslut](docs/reviews/KAN-163/README.md).
+
+Förberett V3-manifest enligt [förberedelsekvittot](docs/reviews/KAN-163/preparation.json).
+Ingen kandidataktivering eller permanent referensövergång. Senast godkända
+permanenta referens nedan gäller fortfarande. Ingen hosted migration,
+push/deployment eller kunddataändring. Kontrollcenter orört.
+Lokala prov återanvänder auditens identifierade databas, all ny DDL/data
+ROLLBACK; ingen bestående lokal installation. Äldre ospårat/ignorerat material
+och worktrees bevaras. Lokal checkpoint för denna leverans redovisas i chatten.
+
+Nästa steg: projektledarens granskning av lokalt resultat och exakt
+integritetsunderlag. **Fortsätt i samma chatt** när beslutet finns;
+upprepa inte giltiga prov. Ingen publicering är auktoriserad.
+Nedanstående KAN-162-avslut är senaste tidigare godkända releasehistorik.
+
+## Tidigare leverans – KAN-162 avslutat och slutgodkänt
 
 Projektledaren har slutgodkänt KAN-162 med **PASS inom verifierad omfattning**.
 Production och produktägarens visuella slutacceptans är godkända.
