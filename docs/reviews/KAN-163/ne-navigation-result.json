@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "status": "PASS",
+      "shortcuts": 4,
+      "threeSecondsAfterScroll": true,
+      "fullCardTint": true,
+      "repeatEnterSpace": true,
+      "noLayoutShift": true,
+      "noExternalRequests": true,
+      "noSaves": true
+    },
+    {
+      "width": 1440,
+      "reducedMotion": "reduce",
+      "status": "PASS",
+      "shortcuts": 4,
+      "threeSecondsAfterScroll": true,
+      "fullCardTint": true,
+      "repeatEnterSpace": true,
+      "noLayoutShift": true,
+      "noExternalRequests": true,
+      "noSaves": true
+    },
+    {
+      "width": 390,
+      "reducedMotion": "no-preference",
+      "status": "PASS",
+      "shortcuts": 4,
+      "threeSecondsAfterScroll": true,
+      "fullCardTint": true,
+      "repeatEnterSpace": true,
+      "noLayoutShift": true,
+      "noExternalRequests": true,
+      "noSaves": true
+    },
+    {
+      "width": 390,
+      "reducedMotion": "reduce",
+      "status": "PASS",
+      "shortcuts": 4,
+      "threeSecondsAfterScroll": true,
+      "fullCardTint": true,
+      "repeatEnterSpace": true,
+      "noLayoutShift": true,
+      "noExternalRequests": true,
+      "noSaves": true
+    },
+    {
+      "width": 320,
+      "reducedMotion": "no-preference",
+      "status": "PASS",
+      "shortcuts": 4,
+      "threeSecondsAfterScroll": true,
+      "fullCardTint": true,
+      "repeatEnterSpace": true,
+      "noLayoutShift": true,
+      "noExternalRequests": true,
+      "noSaves": true
+    },
+    {
+      "width": 320,
+      "reducedMotion": "reduce",
+      "status": "PASS",
+      "shortcuts": 4,
+      "threeSecondsAfterScroll": true,
+      "fullCardTint": true,
+      "repeatEnterSpace": true,
+      "noLayoutShift": true,
+      "noExternalRequests": true,
+      "noSaves": true
+    }
+  ]
+}

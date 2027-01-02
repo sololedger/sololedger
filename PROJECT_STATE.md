@@ -1,23 +1,27 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-163 lokalt färdigt, integritetsbeslut återstår
+## Aktuellt – KAN-163 V3 klar, permanent referensbeslut återstår
 
 Produktmål/prioriteringar enligt [AGENTS.md](AGENTS.md) och KAN-156:
 Jessikas enkla, korrekta och spårbara bokföring först. Arbetsbranch
 `codex/KAN-163-sie-integrity`, arbetsbas `65e49d9`. Jira In Progress.
-157-04/05/07/08 är implementerade och riktat lokalt verifierade.
-[Leverans, verifieringar, begränsningar och nästa beslut](docs/reviews/KAN-163/README.md).
+157-04/05/07/08 är implementerade och riktat lokalt verifierade samt godkända
+av projektledaren med PASS inom dokumenterad omfattning.
+[Godkännandekvitto, V3, referensförslag och bilder](docs/reviews/KAN-163/V3-AND-REFERENCE.md).
+[Ursprunglig lokal leverans och begränsningar](docs/reviews/KAN-163/README.md).
 
-Förberett V3-manifest enligt [förberedelsekvittot](docs/reviews/KAN-163/preparation.json).
-Ingen kandidataktivering eller permanent referensövergång. Senast godkända
-permanenta referens nedan gäller fortfarande. Ingen hosted migration,
+Exakt godkänd V3-kandidat aktiverad, verifierad och återkallad; registret exakt
+tomt och korrekta avslag verifierade. Inga bundna bytes ändrade.
+Permanent referens är endast föreslagen enligt [exakt förslag](docs/reviews/KAN-163/permanent-reference-proposal.json).
+Senast godkända permanenta referens nedan gäller fortfarande. Ingen hosted migration,
 push/deployment eller kunddataändring. Kontrollcenter orört.
 Lokala prov återanvänder auditens identifierade databas, all ny DDL/data
 ROLLBACK; ingen bestående lokal installation. Äldre ospårat/ignorerat material
-och worktrees bevaras. Lokal checkpoint för denna leverans redovisas i chatten.
+och worktrees bevaras. Produktcheckpoint `62e7848`; lokal dokumentationscheckpoint
+för V3/referensförslag redovisas i chatten.
 
-Nästa steg: projektledarens granskning av lokalt resultat och exakt
-integritetsunderlag. **Fortsätt i samma chatt** när beslutet finns;
+Nästa steg: visuell acceptans och projektledarens separata exakta
+referensbeslut enligt länkat underlag. **Fortsätt i samma chatt** när beslutet finns;
 upprepa inte giltiga prov. Ingen publicering är auktoriserad.
 Nedanstående KAN-162-avslut är senaste tidigare godkända releasehistorik.
 

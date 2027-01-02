@@ -1,0 +1,154 @@
+{
+  "status": "PROPOSED_NOT_ACTIVE",
+  "issue": "KAN-163",
+  "productCommit": "62e78482b6537348eaabca087a004662d31366d5",
+  "productTree": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+  "manifestSha256": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+  "protectedFiles": 455,
+  "migrations": 104,
+  "previous": {
+    "revision": "4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0",
+    "tree": "15c1c365156ef051f33d6a36fb86446fd0ea9583",
+    "manifestSha256": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+    "protectedFiles": 454,
+    "migrations": 103
+  },
+  "priorV3ManifestSha256": "264c73b89486e767bfc7e9ba267522e2e2f443dc7f299ebeeb1eac2cff9cdc4c",
+  "priorV3ManifestChanged": false,
+  "v3Gate": "PASS_ACTIVATE_VERIFY_REVOKE_DENY",
+  "oldProtectedPathsPreserved": 454,
+  "oldMigrationsPreserved": 103,
+  "workingByteNormalizations": [],
+  "gitRepresentations": [
+    {
+      "path": "src/lib/sieExport.ts",
+      "approvedWorkingSha256": "392a30534135d3d26a734a06cfccdc1a881721b99b12e455c5d51b10478864f5",
+      "gitSha256": "42386564d16d904bee3d9fd362bf52a495318cf1af70f99134613e2a00c31851",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    },
+    {
+      "path": "src/lib/sieImportPayload.ts",
+      "approvedWorkingSha256": "a6df62f71d5bf916732f1a3e72fdbb84c4362bdd30f8abc5b0194405f817db22",
+      "gitSha256": "215e09f86c3e4da501d3639633c0885312adda393d7839c74408e328ed7fe194",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    },
+    {
+      "path": "src/lib/sieImportServer.ts",
+      "approvedWorkingSha256": "dcb0b7c2b32bc94d8f47db643c05d4c9fd6015b94e0627e70bcabfb53561ad34",
+      "gitSha256": "fdd72eeab5928cc0a4edaed6eb9f5f2572711a3d8602c021683223d2b51c2c64",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    },
+    {
+      "path": "src/lib/sieParser.ts",
+      "approvedWorkingSha256": "0052eec6f56ff409b9a8eaa02312d8f7f68e3c03696434b0386ef65035a99f88",
+      "gitSha256": "9af3202d783eda64d85aacc05f832f7a9fc8ff3caa7c8d549ae5886cdeb8d49f",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    }
+  ],
+  "pinChanges": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "beforeSha256": "efe9cb9a0a335394ac9ddeddc5330866ca1f037da19bbe4911fbff900de7f4f6",
+      "afterSha256": "6b12d68d20060e80b77a1c2594e472bebbba71ca20a95a9804fa9fd9840f1465",
+      "replacements": [
+        {
+          "before": "productionRevision='4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0'",
+          "after": "productionRevision='62e78482b6537348eaabca087a004662d31366d5'",
+          "count": 1
+        },
+        {
+          "before": "productionTree='15c1c365156ef051f33d6a36fb86446fd0ea9583'",
+          "after": "productionTree='ad486fbb631af14f59d6a055ee2dc2a3e1dab415'",
+          "count": 1
+        },
+        {
+          "before": "manifestHash='bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654'",
+          "after": "manifestHash='8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545'",
+          "count": 1
+        },
+        {
+          "before": "protectedFileCount=454",
+          "after": "protectedFileCount=455",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "beforeSha256": "cadde081d2c157e7455b52607c27aa4987fa322aea2f4fc1102bdf7c33a094cc",
+      "afterSha256": "e1a3c1a555ab2be32de98f1fbb0bf51620235b0edc18bb8bd7fbaa21187e52ff",
+      "replacements": [
+        {
+          "before": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+          "after": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+          "count": 2
+        },
+        {
+          "before": "15c1c365156ef051f33d6a36fb86446fd0ea9583",
+          "after": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+          "count": 1
+        },
+        {
+          "before": "const protectedFileCount=454",
+          "after": "const protectedFileCount=455",
+          "count": 1
+        },
+        {
+          "before": "assert.equal(original.baselineFiles.size,454)",
+          "after": "assert.equal(original.baselineFiles.size,455)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "beforeSha256": "dd36768692b019f2728c93da47e6928217407121d670ab0f0f8118d2ef64d7b7",
+      "afterSha256": "22543dc85c52fde84f05216755e6fce2c452447713f0bb1fca4e996350dc8fbd",
+      "replacements": [
+        {
+          "before": "bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654",
+          "after": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "documentationChange": {
+    "path": "docs/PRODUCT-INTEGRITY.md",
+    "operation": "prepend_after_separate_reference_go",
+    "beforeSha256": "0c6233afe96a166f50d80a9475769ffaf5cb7a4b89a3c597e762b24da2a9c6e4",
+    "afterSha256": "e2b7aba3371c921937de02b1d356fdd60996b5d5fdc7a92bdda8c57e4c8536c8",
+    "prepend": "# Aktuell permanent integritetsreferens – KAN-163\n\nEfter separat exakt referens-GO: produktreferens `62e78482b6537348eaabca087a004662d31366d5`, träd `ad486fbb631af14f59d6a055ee2dc2a3e1dab415`, manifest `8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545`, **455 skyddade filer och 104 aktiva migrationer**. Lokal implementation och verifiering av SIE-import/export är accepterade inom dokumenterad omfattning. Exakt V3-grind, KAN-141 och NE-prov PASS; kandidaten återkallad och registret exakt tomt. Samtliga 454 tidigare skyddade sökvägar, 103 tidigare migrationer och KAN-122/124/145 bevaras. Enbart fasta kontroll-/testpinnar uppdateras; ingen produktlogik eller journalhistorik ändras i referensövergången. Fyra rena CRLF-arbetsfiler motsvarar LF i Git och accepteras av redan befintlig regel; inga arbetsbytes skrivs om. Befintliga bilder för dator/mobil länkas i KAN-163:s V3-underlag. Ingen hosted migration, push eller deployment följer av referensövergången.\n\nTidigare fasta referenser och kandidatunderlag är historik.\n\n"
+  },
+  "prerequisites": [
+    "Separate explicit GO for this exact reference proposal",
+    "Product-owner visual acceptance remains pending; existing desktop/mobile evidence supplied"
+  ],
+  "verificationAfterSeparateGo": [
+    "Verify exact commit/tree/manifest and preserved migration inventory",
+    "Apply only listed fixed pins and documentation; no product logic or working-byte changes",
+    "Run affected positive/negative reference and KAN-122/124/145 checks",
+    "Verify empty registry and rejection of historical candidate approvals; reuse accepted economic evidence"
+  ],
+  "economicRegression": "REUSE_ACCEPTED_PASS",
+  "activationAuthorized": false,
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}
