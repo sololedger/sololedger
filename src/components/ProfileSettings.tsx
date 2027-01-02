@@ -32,6 +32,7 @@ import { changeProfileDraft, clearSavedDraftFields, type ProfileDraftFields, typ
 import SwedishDateInput from './SwedishDateInput'
 import SieImportUndoAction from './SieImportUndoAction'
 import { parseSvDateToIso } from '@/lib/dateUi'
+import { buildProfilePatch, profileSaveBase, type ProfileColumn } from '@/lib/profileSettingsPatch'
 
 type PersistedDefaultDeductionEntitlement = Exclude<DeductionEntitlement, 'partial'>
 
@@ -98,7 +99,7 @@ export default function ProfileSettings({
   const setDraft = onDraftChange ?? setLocalDraft
   function draftField<K extends keyof ProfileDraftFields>(key: K, fallback: ProfileDraftFields[K]): [ProfileDraftFields[K], (value: ProfileDraftFields[K]) => void] {
     return [draft && draft.ownerId === user.id ? draft.fields[key] ?? fallback : fallback,
-      value => setDraft(current => changeProfileDraft(current, user.id, key, value))]
+      value => setDraft(current => changeProfileDraft(current, user.id, key, value, profileSaveBase(profile)))]
   }
   const [companyName, setCompanyName] = draftField('companyName', profile?.company_name || '')
   const [orgNr, setOrgNr] = draftField('orgNr', profile?.org_nr || '')
@@ -276,32 +277,33 @@ export default function ProfileSettings({
     }
 
     try {
+      if (!draft?.profileBase) throw new Error('Läs in profilen igen innan du sparar.')
+      const { patch, expected } = buildProfilePatch(submittedProfile, draft.profileBase, {
+        company_name: companyName, org_nr: orgNr, vat_number: vatNumberValidation.value,
+        ...vatSettings, ...vatV2ProfileSettings,
+      })
+      if (!Object.keys(patch).length) throw new Error('Profilen har ändrats sedan redigeringen började. Läs in sidan igen och kontrollera uppgifterna.')
       const token = await verifyProfile()
-      const { data, error } = await supabase
+      let request = supabase
         .from('profiles')
-        .update({
-          company_name: companyName,
-          org_nr: orgNr,
-          vat_number: vatNumberValidation.value,
-          ...vatSettings,
-          ...vatV2ProfileSettings,
-        })
+        .update(patch)
         .eq('id', user.id)
+      for (const column of Object.keys(expected) as ProfileColumn[]) {
+        const value = expected[column]!
+        request = value === null ? request.is(column, null) : request.eq(column, value)
+      }
+      const { data, error } = await request
         .select('id')
-        .single()
+        .maybeSingle()
         .setHeader('Authorization', `Bearer ${token}`)
 
       if (error) throw error
-      if (data?.id !== user.id) throw new Error('Profilen kunde inte sparas för rätt användare.')
+      if (data?.id !== user.id) throw new Error('Profiluppgifterna har ändrats i en annan vy. Dina ändringar har inte sparats. Läs in sidan igen och kontrollera de aktuella uppgifterna.')
       await verifyProfile()
 
       await onProfileUpdate({
         ...profile,
-        company_name: companyName,
-        org_nr: orgNr,
-        vat_number: vatNumberValidation.value,
-        ...vatSettings,
-        ...vatV2ProfileSettings,
+        ...patch,
       })
       setDraft(current => clearSavedDraftFields(current, user.id, submittedProfile))
       setProfileNotice({ type: 'success', text: 'Profilen är sparad.' })

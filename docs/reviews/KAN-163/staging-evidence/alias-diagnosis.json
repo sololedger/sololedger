@@ -1,0 +1,73 @@
+{
+  "status": "READONLY_MAPPING_CONFIRMED",
+  "aliasDeployment": "dpl_7E7y8XfNUhYjUbWdBicLzQvDyPAW",
+  "allOtherAliasesUnchanged": true,
+  "mapping": [
+    {
+      "alias": "sololedger-git-codex-kan-134-first-year-tax-help-sololedger1.vercel.app",
+      "deploymentId": "dpl_Dh22r5gzPcKWfg5DGspDcm2CqosH"
+    },
+    {
+      "alias": "sololedger-git-codex-kan-143-git-verification-sololedger1.vercel.app",
+      "deploymentId": "dpl_3NsQ3b1CAdSCFGnzzuqHkqpF3Jhn"
+    },
+    {
+      "alias": "sololedger-git-codex-kan-62-fixed-asset-vat-sololedger1.vercel.app",
+      "deploymentId": "dpl_WRLFQCJLpXWuFeKfDR142bi1qwxT"
+    },
+    {
+      "alias": "sololedger-git-codex-staging-alias-release-helper-sololedger1.vercel.app",
+      "deploymentId": "dpl_7JAdAmDq1agMjmRjGXPy5AcsgKrP"
+    },
+    {
+      "alias": "sololedger-git-main-sololedger1.vercel.app",
+      "deploymentId": "dpl_53hefiRNsfxvPXj2oZtbGH7D8Cwf"
+    },
+    {
+      "alias": "sololedger-git-staging-sololedger1.vercel.app",
+      "deploymentId": "dpl_7E7y8XfNUhYjUbWdBicLzQvDyPAW"
+    },
+    {
+      "alias": "sololedger-sololedger1.vercel.app",
+      "deploymentId": "dpl_53hefiRNsfxvPXj2oZtbGH7D8Cwf"
+    },
+    {
+      "alias": "sololedger.vercel.app",
+      "deploymentId": "dpl_53hefiRNsfxvPXj2oZtbGH7D8Cwf"
+    }
+  ],
+  "pages": [
+    {
+      "host": "sololedger-2uwml4z5k-sololedger1.vercel.app",
+      "htmlSha256": "23301b91fac88a2ec68c9e08fb70aafe5cee7925307ed767993cbeca69887def",
+      "assets": [
+        "/_next/static/immutable/chunks/1rgh21s5h5ufl.js",
+        "/_next/static/immutable/chunks/02oewut-5ky2s.js",
+        "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+        "/_next/static/immutable/chunks/3sav3yefleyvp.js",
+        "/_next/static/immutable/chunks/3xpio18arg8jt.js",
+        "/_next/static/immutable/chunks/1f_p8lr42ptik.js",
+        "/_next/static/immutable/chunks/0peid95y3q3aw.js",
+        "/_next/static/immutable/chunks/3tb_lnx8zg7yj.js",
+        "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+        "/_next/static/immutable/chunks/015sl44ysm24g.js"
+      ]
+    },
+    {
+      "host": "sololedger-git-staging-sololedger1.vercel.app",
+      "htmlSha256": "23301b91fac88a2ec68c9e08fb70aafe5cee7925307ed767993cbeca69887def",
+      "assets": [
+        "/_next/static/immutable/chunks/1rgh21s5h5ufl.js",
+        "/_next/static/immutable/chunks/02oewut-5ky2s.js",
+        "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+        "/_next/static/immutable/chunks/3sav3yefleyvp.js",
+        "/_next/static/immutable/chunks/3xpio18arg8jt.js",
+        "/_next/static/immutable/chunks/1f_p8lr42ptik.js",
+        "/_next/static/immutable/chunks/0peid95y3q3aw.js",
+        "/_next/static/immutable/chunks/3tb_lnx8zg7yj.js",
+        "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+        "/_next/static/immutable/chunks/015sl44ysm24g.js"
+      ]
+    }
+  ]
+}

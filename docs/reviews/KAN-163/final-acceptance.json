@@ -1,0 +1,51 @@
+{
+  "issue": "KAN-163",
+  "status": "FINAL_APPROVED_PASS_CLOSED",
+  "source": "Projektledarens uttryckliga slutgodkännande i denna chatt",
+  "leaderApproval": "PASS inom verifierad omfattning",
+  "productionAcceptance": "APPROVED",
+  "productOwnerPracticalFinalAcceptance": "APPROVED",
+  "findings": [
+    "157-04",
+    "157-05",
+    "157-07",
+    "157-08"
+  ],
+  "findingsAcceptedWithinDeliveredScope": true,
+  "documentedSIELimitations": "ACCEPTED",
+  "checkpointBeforeCloseout": "606517696230b94615ecbb2f71047c129797c0f4",
+  "productionCommit": "245c1f74876029310f22dc2dd4a186b09bd22fe3",
+  "approvedStaging": "39a0807ad919ddf4442d06c0941de76fb3f8353b",
+  "productionDeployment": "dpl_5QiBA5p5DbQSQfAvJpVGoNocAQxV",
+  "migration": "20270102125412_kan163_sie_integrity.sql",
+  "migrationSha256": "a4f6645c68ab2819848a723de71592736044fcf20481dd1db321afdadf2e4e74",
+  "permanentProductReference": "62e78482b6537348eaabca087a004662d31366d5",
+  "referenceManifestSha256": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+  "protectedFiles": 455,
+  "repositoryMigrations": 104,
+  "jira": {
+    "key": "KAN-163",
+    "issueId": "11275",
+    "status": "Done",
+    "statusId": "10007",
+    "resolution": "Done",
+    "resolutionId": "10000",
+    "transitionId": "41",
+    "commentId": "11817",
+    "commentUrl": "https://sololedger.atlassian.net/browse/KAN-163?focusedCommentId=11817",
+    "updated": "2027-01-02T15:29:49.927+0100"
+  },
+  "evidence": "Existing local, integrity, Staging, Production and visual evidence preserved and reused",
+  "closeout": {
+    "newImplementation": false,
+    "newTests": false,
+    "newDatabaseOrDeploymentInspection": false,
+    "push": false,
+    "deployment": false,
+    "customerDataChanged": false,
+    "controlCenterChanged": false,
+    "realVatClosingAuthorized": false,
+    "realYearLockAuthorized": false
+  },
+  "next": "Uppdraget avslutat. Nästa avgränsade uppdrag i ny chatt efter projektledarens beslut."
+}

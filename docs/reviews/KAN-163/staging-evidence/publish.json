@@ -1,0 +1,11 @@
+{
+  "status": "PUSHED_STAGING_DEPLOYMENT_PENDING",
+  "sha": "39a0807ad919ddf4442d06c0941de76fb3f8353b",
+  "base": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+  "mainUnchanged": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+  "activeCheckoutUnchanged": true,
+  "sqlVerifiedBeforePush": true,
+  "gitPreviewOnly": true,
+  "directDeploymentCreated": false,
+  "at": "2027-01-02T13:54:49.235Z"
+}

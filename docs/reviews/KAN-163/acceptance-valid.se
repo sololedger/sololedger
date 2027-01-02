@@ -1,0 +1,15 @@
+#FLAGGA 0
+#PROGRAM "SoloLedger syntetiskt acceptansprov" 1
+#FORMAT UTF-8
+#SIETYP 4
+#FNAMN "Syntetisk firma – ingen import ska bekräftas"
+#ORGNR 5561234567
+#RAR 0 20260101 20261231
+#VALUTA SEK
+#KONTO 1930 "Företagskonto"
+#KONTO 2018 "Egen insättning"
+#VER A 1 20260101 "Öppningsbalans"
+{
+#TRANS 1930 {} 50
+#TRANS 2018 {} -50
+}

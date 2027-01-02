@@ -1,0 +1,92 @@
+{
+  "manifestSha256": "36eef9e73d952db41828883baecb60b837ecd67e5ef5bd1e8a5103d44ad58b7d",
+  "productCheckpoint": "82fee4fa4e786ed3445f13282ccd7e07f8d017ae",
+  "approval": {
+    "manifestSha256": "36eef9e73d952db41828883baecb60b837ecd67e5ef5bd1e8a5103d44ad58b7d",
+    "approvedAt": "2027-01-02T21:00:00.000Z",
+    "expiresAt": "2027-01-03T01:00:00.000Z"
+  },
+  "startedAt": "2027-01-02T21:02:57.766Z",
+  "tests": [
+    {
+      "name": "kan141-client",
+      "exitCode": 0,
+      "log": "coverage/kan164-165-v3/kan141-client.log",
+      "sha256": "9c29a9468f170c9f5aeed8cc1384cd191db668692c10d1a0d263da68475a131f"
+    },
+    {
+      "name": "ne-navigation",
+      "exitCode": 0,
+      "log": "coverage/kan164-165-v3/ne-navigation.log",
+      "sha256": "ae7ba5067ec898eb83f8a244a40e18b3eb0022ce12507aa290ccf8b5ec88ddf0"
+    },
+    {
+      "name": "ne-ux",
+      "exitCode": 0,
+      "log": "coverage/kan164-165-v3/ne-ux.log",
+      "sha256": "db4f342c4a0cd2b0707ccc0aa05e9974e45a2681abde4bb614011cafc45de6ef"
+    }
+  ],
+  "execution": "Existing local PowerShell / Chromium outside sandbox; synthetic transports only",
+  "positiveGate": {
+    "productionRevision": "62e78482b6537348eaabca087a004662d31366d5",
+    "productionTree": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+    "manifestHash": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+    "protectedFiles": 456,
+    "approvedChanges": [
+      "package.json",
+      "src/app/page.tsx",
+      "src/components/ProfileSettings.tsx",
+      "src/hooks/useActionForms.ts",
+      "src/hooks/useAuth.ts",
+      "src/lib/profileSettingsDraft.ts",
+      "src/lib/profileSettingsPatch.ts"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-164-165",
+    "manifestSha256": "36eef9e73d952db41828883baecb60b837ecd67e5ef5bd1e8a5103d44ad58b7d",
+    "expiresAt": "2027-01-03T01:00:00.000Z"
+  },
+  "positiveGateAfter": {
+    "productionRevision": "62e78482b6537348eaabca087a004662d31366d5",
+    "productionTree": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+    "manifestHash": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+    "protectedFiles": 456,
+    "approvedChanges": [
+      "package.json",
+      "src/app/page.tsx",
+      "src/components/ProfileSettings.tsx",
+      "src/hooks/useActionForms.ts",
+      "src/hooks/useAuth.ts",
+      "src/lib/profileSettingsDraft.ts",
+      "src/lib/profileSettingsPatch.ts"
+    ],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    },
+    "mode": "candidate",
+    "issue": "KAN-164-165",
+    "manifestSha256": "36eef9e73d952db41828883baecb60b837ecd67e5ef5bd1e8a5103d44ad58b7d",
+    "expiresAt": "2027-01-03T01:00:00.000Z"
+  },
+  "status": "PASS_ACTIVATE_VERIFY_REVOKE_DENY",
+  "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+  "frozenFiles": 590,
+  "boundBytesUnchanged": true,
+  "candidateAfterRevocation": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "ordinaryAfter": "DENIED_PRODUCT_CHANGE",
+  "finishedAt": "2027-01-02T21:06:25.147Z",
+  "permanentReferenceChanged": false,
+  "migration": false,
+  "push": false,
+  "deployment": false
+}

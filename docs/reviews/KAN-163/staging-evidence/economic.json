@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "ref": "fzxqiqenqjzhlyxxpvhg",
+  "fixtures": [
+    "ef7b27fd-333b-4c67-921f-cda7e15ba0c7",
+    "c3355607-eb78-4d50-89da-52542d1b7fa2"
+  ],
+  "results": [
+    {
+      "kind": "A1/overlap/A2",
+      "owner": "ef7b27fd-333b-4c67-921f-cda7e15ba0c7",
+      "bank": 175,
+      "R11": 100,
+      "VAT05_10_49": [
+        100,
+        25,
+        25
+      ],
+      "historicalReviewRequired": false,
+      "exportedVerifications": 2,
+      "regularOpeningDescriptionPreserved": true,
+      "balancedStoredJournals": true
+    },
+    {
+      "kind": "IB with carried VAT",
+      "owner": "c3355607-eb78-4d50-89da-52542d1b7fa2",
+      "bank": 1300,
+      "R11": 0,
+      "VAT05_10_49": [
+        0,
+        0,
+        0
+      ],
+      "historicalReviewRequired": true,
+      "exportedVerifications": 1,
+      "regularOpeningDescriptionPreserved": true,
+      "balancedStoredJournals": true
+    }
+  ],
+  "guards": [
+    {
+      "code": "P2075",
+      "guard": "consumed receipt replay",
+      "unchangedCounts": true
+    },
+    {
+      "code": "23505",
+      "guard": "same file",
+      "unchangedCounts": true
+    },
+    {
+      "code": "P2164",
+      "guard": "overlapping A1+A2",
+      "unchangedCounts": true
+    },
+    {
+      "code": "P2165",
+      "guard": "same identity changed row date",
+      "unchangedCounts": true
+    },
+    {
+      "code": "P2163",
+      "guard": "fractional ore",
+      "unchangedCounts": true
+    },
+    {
+      "code": "P2075",
+      "guard": "foreign receipt",
+      "unchangedCounts": true
+    },
+    {
+      "code": "P2166",
+      "guard": "foreign currency",
+      "unchangedCounts": true
+    },
+    {
+      "code": "P2075",
+      "guard": "old receipt contract",
+      "unchangedCounts": true
+    }
+  ],
+  "residual": {
+    "auth.users": 0,
+    "public.accounts": 0,
+    "public.profiles": 0,
+    "public.vat_periods": 0,
+    "public.transactions": 0,
+    "public.import_batches": 0,
+    "public.journal_entries": 0,
+    "public.ver_nr_sequences": 0,
+    "public.sie_import_inputs": 0,
+    "public.ne_sales_classifications": 0,
+    "public.standard_booking_idempotency": 0,
+    "public.company_payment_account_roles": 0
+  },
+  "rollback": true,
+  "metadataUnchanged": true,
+  "scope": "hosted SQL/RPC with synthetic session identities, no full Auth/HTTP or two-committed-import concurrency claim",
+  "reused": "All accepted local year-lock/undo/concurrency and remaining economic evidence"
+}

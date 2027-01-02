@@ -1,4 +1,5 @@
 import type { DomesticSalesVatTreatment, ForeignPurchaseReporting } from './vatDomain'
+import { profileDraftColumns, type ProfileSaveBase } from './profileSettingsPatch.ts'
 
 export interface ProfileDraftFields {
   companyName: string
@@ -20,12 +21,15 @@ export interface ProfileDraftFields {
 export interface ProfileSettingsDraft {
   ownerId: string
   fields: Partial<ProfileDraftFields>
+  profileBase?: ProfileSaveBase
 }
 
 export function changeProfileDraft<K extends keyof ProfileDraftFields>(
-  current: ProfileSettingsDraft | null, ownerId: string, key: K, value: ProfileDraftFields[K]
+  current: ProfileSettingsDraft | null, ownerId: string, key: K, value: ProfileDraftFields[K], base?: ProfileSaveBase
 ): ProfileSettingsDraft {
-  return { ownerId, fields: { ...(current?.ownerId === ownerId ? current.fields : {}), [key]: value } }
+  const previous = current?.ownerId === ownerId ? current : null
+  const profileBase = previous?.profileBase ?? (key in profileDraftColumns ? base : undefined)
+  return { ownerId, fields: { ...previous?.fields, [key]: value }, ...(profileBase ? { profileBase } : {}) }
 }
 
 export function clearSavedDraftFields(
@@ -37,5 +41,6 @@ export function clearSavedDraftFields(
     // Edits made while save was in flight remain unsaved.
     if (fields[key] === submitted[key]) delete fields[key]
   }
-  return Object.keys(fields).length ? { ownerId, fields } : null
+  const profileBase = Object.keys(fields).some(key => key in profileDraftColumns) ? current.profileBase : undefined
+  return Object.keys(fields).length ? { ownerId, fields, ...(profileBase ? { profileBase } : {}) } : null
 }

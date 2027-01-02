@@ -1,4 +1,4 @@
-## KAN-163 – lokal SIE-integritet, ej publicerad
+## KAN-163 – SIE-integritet, slutgodkänd i Production
 
 Parsern validerar decimaltext före konvertering och summerar i hela ören.
 Serveradaptern skickar SEK och kontraktet `sie-sek-ore-v2` i det ägarbundna
@@ -8,7 +8,11 @@ lagrad journal/IB måste balansera exakt. Ingen automatisk sammanslagning.
 Exportens legacy-IB kräver även null i båda ursprungliga identitetsfälten;
 vanliga #VER med texten Öppningsbalans bevaras. Befintliga källor,
 rapportmotorer, ångringskärnor och historik är oförändrade.
-[Lokal verifiering, gränser och nästa integritetsbeslut](docs/reviews/KAN-163/README.md).
+[Lokal verifiering och gränser](docs/reviews/KAN-163/README.md).
+Staging och samtliga tre visuella SIE-fall är accepterade. SQL installerades
+före klienten även i Production. Production och produktägarens praktiska
+slutacceptans godkända med PASS inom verifierad omfattning; Jira Done.
+[Production-kvitto och slutacceptans](docs/reviews/KAN-163/PRODUCTION.md).
 
 ## KAN-159/160 – lokal momsrättning
 
@@ -222,6 +226,15 @@ lägger till granskning/bekräftelse). Skapandefel döljer inte läsbar historik
 `profileWriteGuard.ts` verifierar sessionens token med Auth och binder samma Authorization till profil-/bokningsbegäran. Formulär och asynkrona förberedelser kontrollerar sin fångade kontext; Home-utkast återanvänds inte vid användarbyte. Standardbokning, periodisering, VAT V2, fakturaunderlag och inventarieanskaffning behåller befintliga ekonomiska regler. Ingen migration. Bas, tester och publiceringsspärr: `docs/reviews/KAN-104-profile-context.md` och `PROJECT_STATE.md`.
 
 Profilens osparade fält hålls i `HomeSession` som `ProfileSettingsDraft`, separat från verifierad `profile`. Utkastet överlever intern navigation och samma användares profiluppdatering, även när formuläret monteras om. Sessionens ägarnyckel rensar minnet vid kontobyte/utloggning; ingen localStorage/sessionStorage används. Profil, betalningskonton och lösenord har fortsatt separata aktiva sparåtgärder. En avslutad sparning rensar bara inskickade fält som inte hunnit ändras igen. Bokföringspolicy läser enbart sparad profil och konfigurerade betalningsroller. `vatNetPresentation.ts` formaterar dashboardens signerade nettomoms utan att ändra beräkningar/rapporter. Lokal UX-verifiering: `docs/reviews/INVENTORY-UX-LOCAL-PASS.md`.
+
+KAN-164/165: Profilutkast bevarar även ursprungliga sparvärden i minnet.
+`profileSettingsPatch.ts` väljer avsedda ändringar; samma UPDATE jämför tidigare
+värden, med momsinställningarna som en sammanhållen konfliktgrupp. Ägarvillkor,
+verifierad bearer och RLS kvarstår. Utloggning spärrar omedelbart profilkontexten;
+en separat, icke-hemlig localStorage-markör hindrar återställning efter fel eller
+omladdning tills signOut och frånvaro av session har bekräftats. Inloggningsformen
+läser faktiska formulärvärden och kontrollerar även autofill utan input-händelser.
+Lokal omfattning/begränsningar: `docs/reviews/KAN-164-165/README.md`.
 
 
 ## KAN-80: beständiga bokningsförsök (endast lokal kandidat)

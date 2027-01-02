@@ -114,7 +114,7 @@ export default function Home() {
 function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   const {
     user, profile, authLoading, profileError, retryProfile,
-    authNotice, dismissAuthNotice, resetPassword, updatePassword,
+    authNotice, logoutBlocked, dismissAuthNotice, resetPassword, updatePassword,
     passwordRecoveryMode, exitPasswordRecoveryMode,
     handleAuth, handleLogout, setProfile, verifyProfile, profileContextKey, profileContextReady,
   } = auth
@@ -949,8 +949,18 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
     (!profile?.subscription_end || new Date(profile.subscription_end).getTime() > Date.now())
   const showFreeBanner = !hasActiveSubscription
 
-  const authAction = useActionForm('auth', { busyReason: showResetForm ? 'Skickar återställningslänken…' : 'Kontrollerar inloggningen…' })
+  const authAction = useActionForm('auth', { observeAutofill: !user && !showResetForm && !logoutBlocked, busyReason: showResetForm ? 'Skickar återställningslänken…' : 'Kontrollerar inloggningen…' })
   const recoveryAction = useActionForm('recovery', { busy: recoverySaving, busyReason: 'Uppdaterar lösenordet…', validationReason: passwordActionReason(recoveryPassword, recoveryPasswordConfirm) })
+
+  if (logoutBlocked) {
+    return <main className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+      <div className="bg-white rounded-2xl p-8 max-w-sm text-center">
+        <h1 className="font-bold mb-4">Åtkomsten är spärrad</h1>
+        <p role="alert" className="mb-4">{authNotice?.text ?? 'Utloggningen behöver bekräftas innan du kan fortsätta.'}</p>
+        <button type="button" className="bg-emerald-600 text-white rounded-xl p-3" onClick={handleLogout}>Försök logga ut igen</button>
+      </div>
+    </main>
+  }
 
   if (authLoading && !authAction.state.busy) {
     return <div className="min-h-screen bg-gray-50 flex items-center justify-center font-bold text-gray-400">Laddar...</div>
@@ -1104,12 +1114,13 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
               onSubmit={async e => {
                 e.preventDefault()
                 if (!authAction.begin(e.currentTarget)) return
-                try { await handleAuth(e, { email, password, isRegistering }) } finally { authAction.end() }
+                const values = new FormData(e.currentTarget)
+                try { await handleAuth(e, { email: String(values.get('email') ?? ''), password: String(values.get('password') ?? ''), isRegistering }) } finally { authAction.end() }
               }}
             >
               <label className="auth-label">E-postadress<input
                 type="email"
-                value={email}
+                name="email" defaultValue={email}
                 onChange={e => setEmail(e.target.value)}
                 autoComplete="email" placeholder="E-postadress"
                 className="w-full bg-gray-50 rounded-2xl p-4 mb-3 text-center font-bold outline-none text-sm border border-transparent focus:border-emerald-300"
@@ -1118,7 +1129,7 @@ function HomeSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
   
               <label className="auth-label">Lösenord<input
                 type="password"
-                value={password}
+                name="password" defaultValue={password}
                 onChange={e => setPassword(e.target.value)}
                 autoComplete={isRegistering ? 'new-password' : 'current-password'} placeholder="Lösenord"
                 className="w-full bg-gray-50 rounded-2xl p-4 mb-2 text-center font-bold outline-none text-sm border border-transparent focus:border-emerald-300"

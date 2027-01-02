@@ -6,6 +6,32 @@ Do not archive active work here prematurely. Current active work remains in `PRO
 
 ## Archived Workstreams
 
+## KAN-163 – SIE-integritet slutgodkänd 2027-01-02
+
+Projektledarens slutgodkännande **PASS inom verifierad omfattning** från
+checkpoint 6065176. Production och produktägarens praktiska slutacceptans
+godkända. Fynd 157-04/05/07/08 godkända inom levererad omfattning:
+exakta belopp/balans, överlapp/konflikter, explicit valuta och exportens IB.
+Dokumenterade SIE-begränsningar accepterade; inga historiska kundimporter
+rättas automatiskt. KAN-83 och övriga auditfynd ingår inte.
+
+Production/main 245c1f74876029310f22dc2dd4a186b09bd22fe3, READY
+dpl_5QiBA5p5DbQSQfAvJpVGoNocAQxV; exakt Staging-produktinnehåll 39a0807
+med Productions workflows bevarade. Migration 20270102125412 installerad
+före klienten i båda miljöerna; äldre migrationshistorik/lås och säkerhetsgränser
+bevarade. Permanent referens 62e7848, manifest
+8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545,
+455 skyddade filer och 104 repomigrationer; kandidatregister tomt vid leverans.
+
+Jira **Done / resolution Done**, [slutkommentar 11817](https://sololedger.atlassian.net/browse/KAN-163?focusedCommentId=11817).
+[Slutacceptans](docs/reviews/KAN-163/final-acceptance.json),
+[Production-bevis](docs/reviews/KAN-163/PRODUCTION.md). Lokala, integritets-,
+Staging-, Production- och dator-/mobilbevis bevaras och återanvänds.
+Ingen ny implementation, testkörning, drift-/DB-kontroll, push eller deployment
+vid avslutet. Kunduppgifter och Kontrollcenter orörda. **Verkligt momsavslut
+och årslåsning fortsatt NO-GO.** Produktmål/prioriteringar enligt AGENTS.md
+och KAN-156 gäller. Nästa avgränsade uppdrag i ny chatt efter projektledarbeslut.
+
 ## KAN-162 – förskottsbetalda kostnader slutgodkända 2027-01-02
 
 Projektledarens slutgodkännande **PASS inom verifierad omfattning**; Production

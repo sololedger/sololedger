@@ -63,6 +63,13 @@ async function fetchProfileWithTimeout(userId: string, timeoutMs: number) {
   } finally { clearTimeout(timer) }
 }
 
+// Non-secret origin-wide stop marker. Only verified logout clears it.
+const logoutStopKey = 'sololedger.logout-pending'
+function logoutStopped() {
+  try { return window.localStorage.getItem(logoutStopKey) !== null }
+  catch { return true }
+}
+
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null)
   const [profile, setProfile] = useState<AuthProfile>(null)
@@ -71,6 +78,9 @@ export function useAuth() {
   const [authNotice, setAuthNotice] = useState<AuthNotice>(null)
   const [passwordRecoveryMode, setPasswordRecoveryMode] = useState(false)
 
+  const [logoutBlocked, setLogoutBlocked] = useState(false)
+  const logoutRunning = useRef(false)
+  const logoutLocked = useRef(false)
   const ticketRef = useRef<ProfileTicket | null>(null)
   const [profileTicket, setProfileTicket] = useState<ProfileTicket | null>(null)
   const mounted = useRef(false)
@@ -118,6 +128,19 @@ export function useAuth() {
     mounted.current = true
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted.current) return
+      if (logoutLocked.current || logoutStopped()) {
+        logoutLocked.current = true
+        identitySequence.current++
+        verifiedProfile.current = null
+        ticketRef.current = beginProfileContext(null)
+        setProfileTicket(ticketRef.current)
+        setProfile(null)
+        setUser(null)
+        setPasswordRecoveryMode(false)
+        setLogoutBlocked(true)
+        setAuthLoading(false)
+        return
+      }
       const currentUser = session?.user ?? null
       const previousOwner = ticketRef.current?.userId
       const sameOwnerRefresh = Boolean(currentUser && previousOwner === currentUser.id &&
@@ -141,7 +164,23 @@ export function useAuth() {
       // Do not await Supabase work inside its auth callback/lock.
       if (currentUser) void startProfileLoad(ticket)
     })
+    const stopFromStorage = (event: StorageEvent) => {
+      if ((event.key === logoutStopKey || event.key === null) && logoutStopped()) {
+        logoutLocked.current = true
+        identitySequence.current++
+        verifiedProfile.current = null
+        ticketRef.current = beginProfileContext(null)
+        setProfileTicket(ticketRef.current)
+        setProfile(null)
+        setUser(null)
+        setPasswordRecoveryMode(false)
+        setLogoutBlocked(true)
+        setAuthLoading(false)
+      }
+    }
+    window.addEventListener('storage', stopFromStorage)
     return () => {
+      window.removeEventListener('storage', stopFromStorage)
       mounted.current = false
       loadSequence.current++
       identitySequence.current++
@@ -153,6 +192,7 @@ export function useAuth() {
 
   const handleAuth = useCallback(async (e: React.FormEvent, credentials: AuthCredentials) => {
     e.preventDefault()
+    if (logoutLocked.current || logoutStopped()) return
     setAuthLoading(true)
     setAuthNotice(null)
     try {
@@ -217,19 +257,33 @@ export function useAuth() {
   const exitPasswordRecoveryMode = useCallback(() => setPasswordRecoveryMode(false), [])
 
   const handleLogout = useCallback(async () => {
+    if (logoutRunning.current) return
+    logoutRunning.current = true
+    logoutLocked.current = true
+    setLogoutBlocked(true)
+    setAuthNotice(null)
     identitySequence.current++
+    loadSequence.current++
     verifiedProfile.current = null
     ticketRef.current = beginProfileContext(null)
+    setProfileTicket(ticketRef.current)
     setProfile(null)
     setUser(null)
+    setPasswordRecoveryMode(false)
+    setAuthLoading(false)
     try {
-      await supabase.auth.signOut()
-    } catch (err) {
-      console.error('Utloggning misslyckades:', err)
-    } finally {
-      setUser(null)
-      setProfile(null)
+      window.localStorage.setItem(logoutStopKey, '1')
+      const { error } = await supabase.auth.signOut()
+      if (error) throw error
+      const logoutIdentity = identitySequence.current
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession()
+      if (sessionError || session || logoutIdentity !== identitySequence.current) throw new Error('Sessionen finns kvar eller kunde inte kontrolleras.')
+      window.localStorage.removeItem(logoutStopKey)
       window.location.reload()
+    } catch {
+      setAuthNotice({ type: 'error', text: 'Utloggningen kunde inte bekräftas. Åtkomsten är spärrad. Försök logga ut igen innan du lämnar datorn.' })
+    } finally {
+      logoutRunning.current = false
     }
   }, [])
 
@@ -273,6 +327,7 @@ export function useAuth() {
     verifyProfile,
     retryProfile,
     authNotice,
+    logoutBlocked,
     dismissAuthNotice,
     resetPassword,
     updatePassword,

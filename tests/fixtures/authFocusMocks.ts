@@ -4,6 +4,13 @@ import { GoTrueClient } from '@supabase/auth-js'
 
 export const supabase = {
   ...profileClient,
+  auth: {
+    ...profileClient.auth,
+    async signInWithPassword(value: unknown) {
+      accounting.setOwner('A')
+      return profileClient.auth.signInWithPassword(value)
+    },
+  },
   from(table: string) { return table === 'profiles' ? profileClient.from(table) : accounting.supabase.from() },
 }
 export const focusControl = {

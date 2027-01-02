@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED_NOT_PUBLISHED",
+  "commit": "245c1f74876029310f22dc2dd4a186b09bd22fe3",
+  "tree": "412b1661ed2951d3719bcfb2dd357c6d255818ec",
+  "branch": "codex/KAN-163-production-release",
+  "parents": [
+    "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+    "39a0807ad919ddf4442d06c0941de76fb3f8353b"
+  ],
+  "mainBase": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+  "approvedStaging": "39a0807ad919ddf4442d06c0941de76fb3f8353b",
+  "productReference": "62e78482b6537348eaabca087a004662d31366d5",
+  "productManifest": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+  "protectedFiles": 455,
+  "migrations": 104,
+  "productTestAndControlBytesMatchAcceptedStaging": true,
+  "onlyProductDeltaFromOldProduction": [
+    "package.json",
+    "src/lib/sieExport.ts",
+    "src/lib/sieImport.ts",
+    "src/lib/sieImportPayload.ts",
+    "src/lib/sieImportServer.ts",
+    "src/lib/sieParser.ts",
+    "supabase/migrations/20270102125412_kan163_sie_integrity.sql"
+  ],
+  "productionGithubTreePreserved": true,
+  "productionWorkflowsPreserved": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "activeCheckoutUnchanged": true,
+  "worktreesCreated": 0,
+  "authorization": "Production-GO for exact accepted Staging product and migration; logout/app-closed reply confirmed",
+  "push": false,
+  "deployment": false
+}

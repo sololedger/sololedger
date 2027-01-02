@@ -1,0 +1,105 @@
+{
+  "status": "STAGING_TECHNICAL_PASS_ACCEPTANCE_PENDING",
+  "at": "2027-01-02T14:04:37.320Z",
+  "commit": "39a0807ad919ddf4442d06c0941de76fb3f8353b",
+  "migration": "20270102125412_kan163_sie_integrity.sql",
+  "migrationSha256": "a4f6645c68ab2819848a723de71592736044fcf20481dd1db321afdadf2e4e74",
+  "supabase": "fzxqiqenqjzhlyxxpvhg",
+  "deployment": "dpl_7E7y8XfNUhYjUbWdBicLzQvDyPAW",
+  "environment": "preview",
+  "project": "prj_chkSdedE06ppK2PlsqdtOhZfAKpT",
+  "team": "team_0Mrj7LMvSEfpbV8y5juQ5IiL",
+  "alias": "https://sololedger-git-staging-sololedger1.vercel.app",
+  "aliasChanged": true,
+  "previousAliasDeployment": "dpl_4cM72g35C58vGHM5FRb5Nh1c5M3H",
+  "previousAliasSha": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+  "allOtherAliasesUnchanged": true,
+  "productionAlias": {
+    "alias": "sololedger.vercel.app",
+    "deploymentId": "dpl_53hefiRNsfxvPXj2oZtbGH7D8Cwf"
+  },
+  "mainUnchanged": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+  "quietAppConfirmedByApprovedStagingGo": true,
+  "sqlBeforeClient": true,
+  "ledgerBefore": 104,
+  "ledgerAfter": 105,
+  "oldLedgerPreserved": true,
+  "syntheticCohorts": 2,
+  "rollback": true,
+  "syntheticResiduals": {
+    "auth.users": 0,
+    "public.accounts": 0,
+    "public.profiles": 0,
+    "public.vat_periods": 0,
+    "public.transactions": 0,
+    "public.import_batches": 0,
+    "public.journal_entries": 0,
+    "public.ver_nr_sequences": 0,
+    "public.sie_import_inputs": 0,
+    "public.ne_sales_classifications": 0,
+    "public.standard_booking_idempotency": 0,
+    "public.company_payment_account_roles": 0
+  },
+  "publicReadOnlySmoke": {
+    "passed": 3,
+    "unexpected": 0,
+    "runAfterSuccessfulClientVerification": true
+  },
+  "initialAliasFailure": "Delivered JavaScript comparison failed after alias switch. Release verification stopped; actual mapping/unchanged other aliases and identical HTML were then read-only verified. One bounded read-only full client comparison passed without another alias mutation. Exact cause of initial delivery difference was not established.",
+  "initialSmoke": "Three preliminary public tests passed before completed alias/client verification; retained but not counted as exact-release evidence. Final three tests passed after the verified precondition.",
+  "economicReuse": "All accepted local year lock/IB/concurrency/undo and remaining economic proof unchanged; no full regression",
+  "limitations": "Hosted SQL/RPC with synthetic identities, not new full hosted Auth/HTTP/session lifecycle or two-committed-import concurrency verification. Historical journal corrections remain a separate decision.",
+  "productionPublication": false,
+  "realCustomerDataChanged": false,
+  "controlCenterChanged": false,
+  "evidence": [
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/database-before.json",
+      "sha256": "ef5eedc7d550f4ec427288156bc260cfa1b74b7425fe391e6087a586ee1533f8"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/cli-plan.json",
+      "sha256": "e1164b4c570a24182188440d0e4d13c5a5df0b5d05dffbf584c39ef1c17cbd65"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/cli-install.json",
+      "sha256": "f64813d03f38ec0fc1856e73c051ad91021cac312ff1508b08f6a833a4c094bd"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/publish.json",
+      "sha256": "74d3dd9921c5ba6513c3aa387ad7a52c0fb87c9510fca3b9c0c772f846c50bf7"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/economic.json",
+      "sha256": "b4d3d107d19043e83c4470062d6c8d82200be773ff961442ddb0ea41c6c2636b"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/deployment-verification.json",
+      "sha256": "0741738b52a69d3cfe7d495e0f4f06c346610241bab9ce2c59b1814ca11feeb4"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/alias-result.json",
+      "sha256": "4420dd804000d2da739c80cc45fce8c8f883bed129028239189192e59248556f"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/alias-failure.json",
+      "sha256": "4c5c5664624e5323ed2c254d4dd093512e16038aa9c16353c4f916f504c71ad2"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/alias-diagnosis.json",
+      "sha256": "59fc75eda53ce71d868c846bb283b18a92f041d27765923364f999b64d3dc1e7"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/smoke-initial-status.json",
+      "sha256": "50ee3d528c9a08cb217ebe86e21d2246027d85159391dee7e27f1262d0789662"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/smoke-results.json",
+      "sha256": "8b833c229f519fe2d68a72365fbb74ca7313cac4f5cd2d803d5c23f56714902c"
+    },
+    {
+      "path": "docs/reviews/KAN-163/staging-evidence/smoke-verified-results.json",
+      "sha256": "0f08b931eb5f0ed09c72f6cf09a174fd635c559ec6af841361aba4786c730bb7"
+    }
+  ]
+}

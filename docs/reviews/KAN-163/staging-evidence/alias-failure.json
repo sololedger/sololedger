@@ -1,0 +1,6 @@
+{
+  "status": "FAILED_DELIVERED_CLIENT_COMPARISON",
+  "message": "Staging-aliaset levererar andra JavaScript-filer än den godkända deploymenten.",
+  "releaseVerification": "STOPPED_PENDING_READONLY_DIAGNOSIS",
+  "smoke": "Initial public read-only smoke is PASS but not accepted as exact-client evidence because alias/client verification failed"
+}

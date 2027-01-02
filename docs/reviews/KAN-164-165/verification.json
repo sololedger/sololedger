@@ -1,0 +1,185 @@
+{
+  "scope": "LOCAL_SYNTHETIC_ONLY",
+  "base": "dabae2fc0f0c122175d9b08ea982f7c678096849",
+  "node": "v24.15.0",
+  "groups": [
+    {
+      "test": "test-profile-context.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-profile-context.mjs.log",
+      "sha256": "48733db86dc19c19b2dc0aa9468004778a58a6ac481ec936afbef0f0d6f4e243"
+    },
+    {
+      "test": "test-profile-drafts.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-profile-drafts.mjs.log",
+      "sha256": "786fb692e4bf7ca5e03e69a8e9982a8f41f69b67c045d01320664a731080916f"
+    },
+    {
+      "test": "test-auth-focus.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-auth-focus.mjs.log",
+      "sha256": "2da62ba8c733280e7033409a4105985b9c3d06f57c587e8bd231ccfd30c6e536"
+    },
+    {
+      "test": "test-kan164-165-profile.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-kan164-165-profile.mjs.log",
+      "sha256": "3db3f867f72611762a8e891cc8e80d89ad69ef3c1d1dd791387818f31b115145"
+    },
+    {
+      "test": "test-kan164-165-auth.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-kan164-165-auth.mjs.log",
+      "sha256": "f42c90f5c2c1303332a09ad523d59bd589ccec559710138d988cdb9e26fa2bf2"
+    },
+    {
+      "test": "test-kan165-patch.ts",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-kan165-patch.ts.log",
+      "sha256": "3f4f4503f5507ddacbf1dbbbeddac94f1bf8edab93c9be4856d94f2952d1e129"
+    },
+    {
+      "test": "test-profile-draft-domain.ts",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-profile-draft-domain.ts.log",
+      "sha256": "f1b91858e3904b906679afa600f3a339a1f4c427003c4de994b98d95e9babc7b"
+    },
+    {
+      "test": "test-company-profile.ts",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-company-profile.ts.log",
+      "sha256": "3d65f8771392e26deccaf160d9069b932245375e8f2516751f02e61a60502d8c"
+    },
+    {
+      "test": "test-vat-profile-adapter.ts",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-vat-profile-adapter.ts.log",
+      "sha256": "20bf24b56631dc8d1262a889b2e1c2e8790f04fef12af7b38afeeb34dfc79000"
+    },
+    {
+      "test": "test-domestic-sales-vat-policy.ts",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-domestic-sales-vat-policy.ts.log",
+      "sha256": "25e297eaa3c17bc1893c12cc93f08925ec5f11336e3f2aa1e37d02facd058cab"
+    },
+    {
+      "test": "test-vat-treatment-decision.ts",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-vat-treatment-decision.ts.log",
+      "sha256": "975829e841f386fe76f00245f189b34a22794377a6a65eed10f5ddc699820fd4"
+    },
+    {
+      "test": "test-action-availability-model.mjs",
+      "status": "PASS",
+      "exit": 0,
+      "evidence": "coverage/kan164-165/test-action-availability-model.mjs.log",
+      "sha256": "8de18ca6d9a8333479ad8dbfa1dc772522c34ce107cbb515222f05b4bf9b25d8"
+    }
+  ],
+  "typecheck": {
+    "status": "PASS",
+    "command": "npm run typecheck",
+    "exitCode": 0
+  },
+  "lint": {
+    "status": "NO_NEW_FINDINGS",
+    "existingErrors": 14,
+    "evidence": "coverage/kan164-165/lint.json",
+    "sha256": "31c6fbd3c45ba91e15663edd0cdf03cf021666ad37f7fd62d159b5b85bbc855a"
+  },
+  "liveSchema": {
+    "status": "PASS_READ_ONLY_METADATA",
+    "projects": [
+      "fzxqiqenqjzhlyxxpvhg",
+      "wbaxmuvudpnkvuliicuy"
+    ],
+    "evidence": "docs/reviews/KAN-164-165/live-profile-schema.json"
+  },
+  "files": [
+    {
+      "path": "package.json",
+      "sha256": "33c5398a7390c4546a1fb110fd0abaf89ec3ba3d5ff1a4845320aa55666b5f61"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "2e453318737110cfa72d6e29e680cd3890111f296afe8ea463feae21ce78f4e6"
+    },
+    {
+      "path": "src/components/ProfileSettings.tsx",
+      "sha256": "c2705d6cd067e85aff2a9a6a98e27a375a19537f48a4b67ade69256aa755166d"
+    },
+    {
+      "path": "src/hooks/useAuth.ts",
+      "sha256": "379c3b839ab2f54a8dcf7261b58cb752b83cfc256ceca1f5decd1aee1ab1f08d"
+    },
+    {
+      "path": "src/hooks/useActionForms.ts",
+      "sha256": "0b96ebe925d63a174beabb13aac4693ca1594f87f191bf5986469a2498c014ed"
+    },
+    {
+      "path": "src/lib/profileSettingsDraft.ts",
+      "sha256": "44ce3249e292d48139c5becea746ac51c8cd33cad11b23d2ab5209e4d293cd89"
+    },
+    {
+      "path": "src/lib/profileSettingsPatch.ts",
+      "sha256": "b555c357aff41ec770551b91da6447db2c77ca3dad7be1d91cbf8f646d052926"
+    },
+    {
+      "path": "tests/fixtures/profileContextMocks.ts",
+      "sha256": "7dce13879a24019b201f08457a3fb996101dedd2898b15b42a78fbd81e3a288a"
+    },
+    {
+      "path": "tests/fixtures/authFocusMocks.ts",
+      "sha256": "538ddd08e43ec9891b78f4839178e51c522d5336f6241fcb353437295a09e69f"
+    },
+    {
+      "path": "tests/fixtures/authFocusHarness.tsx",
+      "sha256": "555e1590f95374f26619a09172e727b9f4fad91df65d13c71b190b0b70538fca"
+    },
+    {
+      "path": "scripts/test-kan164-165-auth.mjs",
+      "sha256": "9c3ed3bb34b0799064023f4937f054518e4ea48a4185728962d56d42e9e5c066"
+    },
+    {
+      "path": "scripts/test-kan164-165-profile.mjs",
+      "sha256": "dc1155f60549bc3a3f31433f9e23db7dc0896be0b5454e3407058bd98665a6ab"
+    },
+    {
+      "path": "scripts/test-kan165-patch.ts",
+      "sha256": "fb779a43fa8141ba0e079bd373a1cdf8228676506bbf92be3177c8c052e88d8b"
+    },
+    {
+      "path": "scripts/test-profile-context.mjs",
+      "sha256": "48dba884768292367458f48ab082c9ca7a0596597de8f4d2f868db882d21fa9f"
+    }
+  ],
+  "limitations": [
+    "Built-in Chrome password-manager autofill not tested; silent native DOM changes tested in Chromium.",
+    "Browser transport is synthetic. No hosted Auth/PostgREST write or database concurrency test performed.",
+    "No candidate activation, full regression, Next build, migration or deployment."
+  ],
+  "reuse": {
+    "scope": "Earlier PASS groups in this assignment only",
+    "reason": "The last fixture edit adds an opt-in changed-during-check mode. Only the auth test enables it; all other transports and expected behavior are unchanged. Re-ran auth after that edit. Last production changes add a logout sequence check and empty-patch conflict message; both affected browser groups rerun. Domain algorithms unchanged."
+  },
+  "before": {
+    "profile": {
+      "command": "node scripts/test-kan164-165-profile.mjs --before",
+      "evidence": "coverage/kan164-165/profile-before.log",
+      "sha256": "a3a0fac8ce5fcd859570b2301a9994b5b29720c92b09be3deba3b34599d92877"
+    },
+    "logout": "docs/reviews/KAN-164-165/logout-before.json"
+  }
+}

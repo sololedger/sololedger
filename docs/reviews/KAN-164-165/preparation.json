@@ -1,0 +1,21 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "version": 3,
+  "manifest": "docs/reviews/KAN-164-165/candidate-manifest.json",
+  "manifestSha256": "36eef9e73d952db41828883baecb60b837ecd67e5ef5bd1e8a5103d44ad58b7d",
+  "baseRevision": "dabae2fc0f0c122175d9b08ea982f7c678096849",
+  "baseTree": "709e4b4d2763cde20038cdf422facad938bbff51",
+  "integrityTree": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+  "integrityManifestSha256": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+  "productFiles": 7,
+  "supportFiles": 548,
+  "reviewFiles": 34,
+  "protectedFiles": 456,
+  "migrations": 104,
+  "newMigrations": 0,
+  "registry": "EMPTY",
+  "ordinaryGate": "DENIED_PRODUCT_CHANGE",
+  "candidateGate": "DENIED_NO_PROJECT_OWNER_APPROVAL",
+  "permanentReferenceChanged": false,
+  "candidateActivated": false
+}

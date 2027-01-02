@@ -1,0 +1,54 @@
+{
+  "status": "PASS_READ_ONLY",
+  "proposalSha256": "821d20f0300ae6b41a9a67052b0e9e87013fd0cf3875ac21551e7cd30c211964",
+  "productCommit": "82fee4fa4e786ed3445f13282ccd7e07f8d017ae",
+  "productTree": "516eee86750cfe35653ac232c9b7f227858f9a40",
+  "referenceManifestSha256": "9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1",
+  "protectedFiles": 456,
+  "migrations": 104,
+  "oldProtectedPathsPreserved": 455,
+  "oldMigrationsPreserved": 104,
+  "approvedCandidateRawBytes": true,
+  "approvedCandidateGitExactOrWholeFileCrLf": true,
+  "gitRepresentations": [
+    {
+      "path": "src/lib/profileSettingsDraft.ts",
+      "approvedWorkingSha256": "44ce3249e292d48139c5becea746ac51c8cd33cad11b23d2ab5209e4d293cd89",
+      "gitSha256": "0849ece1c6f59a19f2b03e725a62f980f1f6baee1ff4c38227caf5685b189299",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    }
+  ],
+  "pinEdits": "EXACT_VIRTUAL_ONLY",
+  "negativeChecks": [
+    {
+      "name": "changed source",
+      "rejected": true
+    },
+    {
+      "name": "missing source",
+      "rejected": true
+    },
+    {
+      "name": "unknown source",
+      "rejected": true
+    },
+    {
+      "name": "KAN122 changed",
+      "rejected": true
+    },
+    {
+      "name": "KAN124 changed",
+      "rejected": true
+    },
+    {
+      "name": "KAN145 changed",
+      "rejected": true
+    }
+  ],
+  "permanentActivation": false,
+  "registry": "EMPTY"
+}

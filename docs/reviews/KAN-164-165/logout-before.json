@@ -1,0 +1,7 @@
+{
+  "baseRevision": "dabae2fc0f0c122175d9b08ea982f7c678096849",
+  "audit": "157-16",
+  "returnedSignOutError": true,
+  "reloads": 1,
+  "verdict": "REPRODUCED"
+}

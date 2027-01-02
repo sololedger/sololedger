@@ -4,8 +4,8 @@ import { formActionReason } from '@/lib/actionAvailability'
 import { actionAvailability, type ActionConditions } from '@/lib/actionAvailability'
 
 // Reuse native validity and the module's existing validator for display and submit.
-export function useActionForm(id: string, conditions: ActionConditions & { formValidationReason?: (form: HTMLFormElement) => string | null }) {
-  const forms = useActionForms(conditions.formValidationReason)
+export function useActionForm(id: string, conditions: ActionConditions & { observeAutofill?: boolean; formValidationReason?: (form: HTMLFormElement) => string | null }) {
+  const forms = useActionForms(conditions.formValidationReason, conditions.observeAutofill)
   const pending = useRef(false)
   const [running, setRunning] = useState(false)
   const state = actionAvailability({ ...conditions, busy: conditions.busy || running,
@@ -25,7 +25,7 @@ export function useActionForm(id: string, conditions: ActionConditions & { formV
 
 // Multiple native forms can share one observer (e.g. supplier invoice rows).
 // No business validation is reproduced here; visible date-input validity is read.
-export function useActionForms(validate?: (form: HTMLFormElement) => string | null) {
+export function useActionForms(validate?: (form: HTMLFormElement) => string | null, observeAutofill = false) {
   const root = useRef<HTMLElement | null>(null)
   const frame = useRef<number | null>(null)
   const [reasons, setReasons] = useState<Record<string, string | null>>({})
@@ -44,6 +44,13 @@ export function useActionForms(validate?: (form: HTMLFormElement) => string | nu
     refresh()
     return () => { if (frame.current !== null) cancelAnimationFrame(frame.current) }
   })
+  // Password managers may change native values without input/change events.
+  // Only the signed-out auth form opts in; submit still checks native validity.
+  useEffect(() => {
+    if (!observeAutofill) return
+    const timer = window.setInterval(refresh, 500)
+    return () => window.clearInterval(timer)
+  }, [observeAutofill, refresh])
   return { connect: useCallback((element: HTMLElement | null) => { root.current = element }, []), observe: refresh,
     reason: (id: string) => id in reasons ? reasons[id] : 'Kontrollerar uppgifterna…' }
 }

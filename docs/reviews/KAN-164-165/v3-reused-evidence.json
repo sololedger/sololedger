@@ -1,0 +1,39 @@
+{
+  "status": "REUSED_VERIFIED_PASS",
+  "economic": "Accepted KAN-164/165 focused synthetic browser/domain/static evidence only; no hosted server or PostgreSQL concurrency PASS claimed. Exact candidate bindings unchanged before/after gated run",
+  "mechanism": [
+    {
+      "file": "coverage/kan163-reference/ordinary-self-test.log",
+      "sha256": "bd2d1e66df2031b81bc4b0a19b858fae00c54b8858ea773d6aaeffab3838e334",
+      "status": "REUSED_VERIFIED_PASS"
+    },
+    {
+      "file": "coverage/kan163-reference/v2-mechanism.log",
+      "sha256": "439ec37811164a5a8f3cbdd44c4be190e1acb0e517495dfd0379f173e14bc9c2",
+      "status": "REUSED_VERIFIED_PASS"
+    },
+    {
+      "file": "coverage/kan163-reference/v3-mechanism.log",
+      "sha256": "2d2d9943ac9a7bb8b98d0de2393948044f83f6de17d99a88e6eb72fa9cce52f6",
+      "status": "REUSED_VERIFIED_PASS"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "sha256": "6b12d68d20060e80b77a1c2594e472bebbba71ca20a95a9804fa9fd9840f1465"
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "sha256": "e1a3c1a555ab2be32de98f1fbb0bf51620235b0edc18bb8bd7fbaa21187e52ff"
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "sha256": "22543dc85c52fde84f05216755e6fce2c452447713f0bb1fca4e996350dc8fbd"
+    }
+  ],
+  "runtime": "v24.15.0",
+  "reason": "Current fixed control/test source hashes equal the previously verified KAN-163 after-pins; prior log hashes and PASS records verified. Lock/config and dependency/runtime installation unchanged. package.json differs only in unrelated test script commands; direct mechanism invocations unchanged. Candidate product behavior is tested by current gates and previously accepted focused tests.",
+  "newMechanismRuns": 0,
+  "permanentReferenceChanged": false
+}

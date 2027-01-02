@@ -1,0 +1,124 @@
+{
+  "status": "PROPOSED_NOT_ACTIVE",
+  "issue": "KAN-164-165",
+  "productCommit": "82fee4fa4e786ed3445f13282ccd7e07f8d017ae",
+  "productTree": "516eee86750cfe35653ac232c9b7f227858f9a40",
+  "manifestSha256": "9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1",
+  "protectedFiles": 456,
+  "migrations": 104,
+  "previous": {
+    "revision": "62e78482b6537348eaabca087a004662d31366d5",
+    "tree": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+    "manifestSha256": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+    "protectedFiles": 455,
+    "migrations": 104
+  },
+  "priorV3ManifestSha256": "36eef9e73d952db41828883baecb60b837ecd67e5ef5bd1e8a5103d44ad58b7d",
+  "priorV3ManifestChanged": false,
+  "v3Gate": "PASS_ACTIVATE_VERIFY_REVOKE_DENY",
+  "oldProtectedPathsPreserved": 455,
+  "oldMigrationsPreserved": 104,
+  "workingByteNormalizations": [],
+  "gitRepresentations": [
+    {
+      "path": "src/lib/profileSettingsDraft.ts",
+      "approvedWorkingSha256": "44ce3249e292d48139c5becea746ac51c8cd33cad11b23d2ab5209e4d293cd89",
+      "gitSha256": "0849ece1c6f59a19f2b03e725a62f980f1f6baee1ff4c38227caf5685b189299",
+      "difference": "whole-file CRLF working / LF Git",
+      "sameText": true,
+      "identicalTranspiledProgram": true,
+      "workingBytesChanged": false,
+      "acceptedByExistingPermanentRule": true
+    }
+  ],
+  "pinChanges": [
+    {
+      "path": "scripts/check-kan124-product-integrity.mjs",
+      "beforeSha256": "6b12d68d20060e80b77a1c2594e472bebbba71ca20a95a9804fa9fd9840f1465",
+      "afterSha256": "d265f86ebdfd56f8b21756f1851b5bcc3650467f9d8574a79a3e69cc20b89d7b",
+      "replacements": [
+        {
+          "before": "productionRevision='62e78482b6537348eaabca087a004662d31366d5'",
+          "after": "productionRevision='82fee4fa4e786ed3445f13282ccd7e07f8d017ae'",
+          "count": 1
+        },
+        {
+          "before": "productionTree='ad486fbb631af14f59d6a055ee2dc2a3e1dab415'",
+          "after": "productionTree='516eee86750cfe35653ac232c9b7f227858f9a40'",
+          "count": 1
+        },
+        {
+          "before": "manifestHash='8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545'",
+          "after": "manifestHash='9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1'",
+          "count": 1
+        },
+        {
+          "before": "protectedFileCount=455",
+          "after": "protectedFileCount=456",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-candidate-integrity.mjs",
+      "beforeSha256": "e1a3c1a555ab2be32de98f1fbb0bf51620235b0edc18bb8bd7fbaa21187e52ff",
+      "afterSha256": "336c215fef7f2255f38d4cc9ceab85c7e56583ef488c83b450b8f6890f5d1f1b",
+      "replacements": [
+        {
+          "before": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+          "after": "9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1",
+          "count": 2
+        },
+        {
+          "before": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+          "after": "516eee86750cfe35653ac232c9b7f227858f9a40",
+          "count": 1
+        },
+        {
+          "before": "const protectedFileCount=455",
+          "after": "const protectedFileCount=456",
+          "count": 1
+        },
+        {
+          "before": "assert.equal(original.baselineFiles.size,455)",
+          "after": "assert.equal(original.baselineFiles.size,456)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/test-product-server-candidate-integrity.mjs",
+      "beforeSha256": "22543dc85c52fde84f05216755e6fce2c452447713f0bb1fca4e996350dc8fbd",
+      "afterSha256": "fafe286fdaadd029f40efe4c9aa4435d84d8685b9600e24a0c340bc6fcc60063",
+      "replacements": [
+        {
+          "before": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+          "after": "9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "documentationChange": {
+    "path": "docs/PRODUCT-INTEGRITY.md",
+    "operation": "prepend_after_separate_reference_go",
+    "beforeSha256": "e2b7aba3371c921937de02b1d356fdd60996b5d5fdc7a92bdda8c57e4c8536c8",
+    "afterSha256": "f98c76edb3067274443163b382a7fb646afbf512a3c573826f87143362a483d1",
+    "prepend": "# Aktuell permanent integritetsreferens – KAN-164/165\n\nEfter separat exakt referens-GO: produktreferens 82fee4fa4e786ed3445f13282ccd7e07f8d017ae, träd 516eee86750cfe35653ac232c9b7f227858f9a40, manifest 9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1, **456 skyddade filer och 104 aktiva migrationer**. Lokal implementation/verifiering av säker utloggning, profilkonflikter och inloggningens autofill är accepterad inom dokumenterad lokal omfattning. Exakt V3-grind, KAN-141 och NE-prov PASS; kandidaten återkallad och registret exakt tomt. Samtliga 455 tidigare skyddade sökvägar, 104 befintliga migrationer och KAN-122/124/145 bevaras. Enbart fasta kontroll-/testpinnar uppdateras; ingen produktlogik eller journalhistorik ändras i referensövergången. Verklig Chrome-autofill och riktade Auth-/profilprov mot faktisk servermiljö hanteras senare i Staging enligt projektledarens beslut. Ingen migration, push eller deployment följer av referensövergången.\n\nTidigare fasta referenser och kandidatunderlag är historik.\n\n"
+  },
+  "prerequisites": [
+    "Separate explicit GO for this exact reference proposal",
+    "Chrome autofill and hosted Auth/profile acceptance explicitly deferred to Staging by project leader; local scope accepted"
+  ],
+  "verificationAfterSeparateGo": [
+    "Verify exact commit/tree/manifest and preserved migration inventory",
+    "Apply only listed fixed pins and documentation; no product logic or working-byte changes",
+    "Run affected positive/negative reference and KAN-122/124/145 checks",
+    "Verify empty registry and rejection of historical candidate approvals; reuse accepted focused evidence within documented local scope"
+  ],
+  "economicRegression": "REUSE_ACCEPTED_LOCAL_SCOPE_ONLY",
+  "activationAuthorized": false,
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}

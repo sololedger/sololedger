@@ -1,4 +1,15 @@
-# KAN-163 – SIE-import och export, lokal leverans
+# KAN-163 – SIE-import och export, slutgodkänt
+
+Projektledaren har slutgodkänt KAN-163 med **PASS inom verifierad omfattning**.
+Production och produktägarens praktiska slutacceptans är godkända, liksom
+157-04/05/07/08 inom levererad omfattning. Dokumenterade SIE-begränsningar
+accepteras. Jira **Done / resolution Done**, slutkommentar [11817](https://sololedger.atlassian.net/browse/KAN-163?focusedCommentId=11817).
+[Slutacceptans och Jira-kvitto](final-acceptance.json). Befintliga bevis bevaras;
+ingen ny implementation, testkörning, push eller deployment vid avslutet.
+Kunduppgifter och Kontrollcenter orörda. **Verkligt momsavslut och årslåsning
+fortsatt NO-GO.** Uppdraget avslutat; nästa avgränsade uppdrag i ny chatt.
+
+## Bevarat lokalt leveransunderlag
 
 Utgångspunkt `65e49d98031e562246f06c65b1e7acc4117ed308`, branch
 `codex/KAN-163-sie-integrity`. Jira verifierat In Progress, övergång 21.

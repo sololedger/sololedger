@@ -1,0 +1,640 @@
+{
+  "status": "PASS_PERMANENT_REFERENCE",
+  "proposalSha256": "821d20f0300ae6b41a9a67052b0e9e87013fd0cf3875ac21551e7cd30c211964",
+  "approvedCheckpoint": "fbda53f8706cae1e05bee5330036081e7a13981c",
+  "priorV3ManifestSha256": "36eef9e73d952db41828883baecb60b837ecd67e5ef5bd1e8a5103d44ad58b7d",
+  "frozenCandidateBytesVerified": true,
+  "productCommit": "82fee4fa4e786ed3445f13282ccd7e07f8d017ae",
+  "productTree": "516eee86750cfe35653ac232c9b7f227858f9a40",
+  "protectedFiles": 456,
+  "migrations": 104,
+  "oldProtectedPathsPreserved": 455,
+  "oldMigrationsPreserved": 104,
+  "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+  "at": "2027-01-02T21:18:18.607Z",
+  "onlyApprovedPinAndDocumentationChanges": true,
+  "productWorkingBytesChanged": false,
+  "productLogicChanged": false,
+  "crlfLfHandlingUnchanged": true,
+  "checks": [
+    {
+      "file": "coverage/kan164-165-reference/ordinary-self-test.log",
+      "sha256": "b55a4352eb4010abee73ead878249a4a31244b7601974ef8c9f9423336243a9b",
+      "exitCode": 0,
+      "results": [
+        {
+          "status": "PASS",
+          "changedRejected": 456,
+          "missingRejected": 456,
+          "exactGitAccepted": true,
+          "crlfAccepted": 445,
+          "mixedRejected": 445,
+          "newPathRejected": 10,
+          "forgedBaselineRejected": true,
+          "incorrectPinsRejected": 3,
+          "requiredMigrationAccepted": true,
+          "requiredMigrationChangesRejected": 3,
+          "requiredMigrationMissingRejected": true,
+          "renamedMigrationRejectedBeforeRead": true,
+          "incorrectRequiredHashRejected": true,
+          "readOnly": true
+        },
+        {
+          "productionRevision": "82fee4fa4e786ed3445f13282ccd7e07f8d017ae",
+          "productionTree": "516eee86750cfe35653ac232c9b7f227858f9a40",
+          "manifestHash": "9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1",
+          "protectedFiles": 456,
+          "approvedChanges": [],
+          "kan122Unchanged": true,
+          "kan124Unchanged": true,
+          "requiredMigration": {
+            "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+            "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+          }
+        }
+      ]
+    },
+    {
+      "file": "coverage/kan164-165-reference/v2-mechanism.log",
+      "sha256": "94d546038b36e9795d76a6842ed95d7f47ee0b3a1e950a7bf600b0e8897e3072",
+      "exitCode": 0,
+      "results": [
+        {
+          "status": "PASS",
+          "group": "all",
+          "candidateChecks": 145,
+          "versions": [
+            1,
+            2
+          ],
+          "strictChangedAndMissingRejected": 456,
+          "strictCrLfPreserved": true,
+          "permanentTransitionSimulated": true,
+          "physicalCanonicalAndJunctionChecks": true,
+          "ignoredSourceDetected": true,
+          "realCandidateExecuted": false,
+          "realApprovalCreated": false,
+          "network": false,
+          "syntheticFileWritesOnly": true
+        }
+      ]
+    },
+    {
+      "file": "coverage/kan164-165-reference/v3-mechanism.log",
+      "sha256": "161d9aaef3092fe5600c1b323cd109427422df27289158579b073ff34c01b2d3",
+      "exitCode": 0,
+      "results": [
+        {
+          "status": "PASS",
+          "group": "all",
+          "checks": 121,
+          "results": [
+            {
+              "label": "v3 exact mixed client/config/SQL/Edge candidate accepted",
+              "status": "PASS"
+            },
+            {
+              "label": "real empty registry denies synthetic candidate",
+              "status": "PASS"
+            },
+            {
+              "label": "ordinary mode remains strict",
+              "status": "PASS"
+            },
+            {
+              "label": "v1 does not inherit server scope",
+              "status": "PASS"
+            },
+            {
+              "label": "v2 does not inherit server scope",
+              "status": "PASS"
+            },
+            {
+              "label": "forged integrityRevision",
+              "status": "PASS"
+            },
+            {
+              "label": "missing integrityRevision",
+              "status": "PASS"
+            },
+            {
+              "label": "forged integrityTree",
+              "status": "PASS"
+            },
+            {
+              "label": "missing integrityTree",
+              "status": "PASS"
+            },
+            {
+              "label": "forged integrityManifestSha256",
+              "status": "PASS"
+            },
+            {
+              "label": "missing integrityManifestSha256",
+              "status": "PASS"
+            },
+            {
+              "label": "forged baseTree",
+              "status": "PASS"
+            },
+            {
+              "label": "missing baseTree",
+              "status": "PASS"
+            },
+            {
+              "label": "forged baseRevision",
+              "status": "PASS"
+            },
+            {
+              "label": "missing baseRevision",
+              "status": "PASS"
+            },
+            {
+              "label": "non-commit work base HEAD",
+              "status": "PASS"
+            },
+            {
+              "label": "non-commit work base 516eee86750cfe35653ac232c9b7f227858f9a40",
+              "status": "PASS"
+            },
+            {
+              "label": "non-commit work base 79df21ad1a010a52e1265cb3941376962401dc50",
+              "status": "PASS"
+            },
+            {
+              "label": "forged fixed baseline",
+              "status": "PASS"
+            },
+            {
+              "label": "unlisted server diff supabase/migrations/20990101000000_synthetic_a.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "missing server bytes supabase/migrations/20990101000000_synthetic_a.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "tampered server bytes supabase/migrations/20990101000000_synthetic_a.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "server file missing inventory supabase/migrations/20990101000000_synthetic_a.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "raw CRLF change supabase/migrations/20990101000000_synthetic_a.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "raw mixed change supabase/migrations/20990101000000_synthetic_a.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "raw lone CR change supabase/migrations/20990101000000_synthetic_a.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "unlisted server diff supabase/migrations/20990101000001_synthetic_b.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "missing server bytes supabase/migrations/20990101000001_synthetic_b.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "tampered server bytes supabase/migrations/20990101000001_synthetic_b.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "server file missing inventory supabase/migrations/20990101000001_synthetic_b.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "raw CRLF change supabase/migrations/20990101000001_synthetic_b.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "raw mixed change supabase/migrations/20990101000001_synthetic_b.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "raw lone CR change supabase/migrations/20990101000001_synthetic_b.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "unlisted server diff supabase/functions/delete-user/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "missing server bytes supabase/functions/delete-user/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "tampered server bytes supabase/functions/delete-user/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "server file missing inventory supabase/functions/delete-user/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "raw CRLF change supabase/functions/delete-user/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "raw mixed change supabase/functions/delete-user/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "raw lone CR change supabase/functions/delete-user/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "unlisted server diff supabase/functions/delete-user/synthetic-protocol.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "missing server bytes supabase/functions/delete-user/synthetic-protocol.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "tampered server bytes supabase/functions/delete-user/synthetic-protocol.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "server file missing inventory supabase/functions/delete-user/synthetic-protocol.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "raw CRLF change supabase/functions/delete-user/synthetic-protocol.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "raw mixed change supabase/functions/delete-user/synthetic-protocol.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "raw lone CR change supabase/functions/delete-user/synthetic-protocol.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "wrong Edge before hash",
+              "status": "PASS"
+            },
+            {
+              "label": "separately rebound exact CRLF candidate accepted",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration cannot be listed supabase/migrations/20261031133758_kan122_closed_year_boundary.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration cannot be added supabase/migrations/20261031133758_kan122_closed_year_boundary.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration tamper supabase/migrations/20261031133758_kan122_closed_year_boundary.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration missing supabase/migrations/20261031133758_kan122_closed_year_boundary.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration cannot be listed supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration cannot be added supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration tamper supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration missing supabase/migrations/20261031204304_kan124_generic_vat_correction_guard.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration cannot be listed supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration cannot be added supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration tamper supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "locked migration missing supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "other historical migration cannot be modified",
+              "status": "PASS"
+            },
+            {
+              "label": "required KAN145 LF remains exact",
+              "status": "PASS"
+            },
+            {
+              "label": "v3 raw order binds unchanged migration line endings",
+              "status": "PASS"
+            },
+            {
+              "label": "missing order",
+              "status": "PASS"
+            },
+            {
+              "label": "reverse order",
+              "status": "PASS"
+            },
+            {
+              "label": "missing old migration",
+              "status": "PASS"
+            },
+            {
+              "label": "missing new migration",
+              "status": "PASS"
+            },
+            {
+              "label": "duplicate order entry",
+              "status": "PASS"
+            },
+            {
+              "label": "wrong raw SQL hash",
+              "status": "PASS"
+            },
+            {
+              "label": "duplicate version denied",
+              "status": "PASS"
+            },
+            {
+              "label": "backdated migration denied",
+              "status": "PASS"
+            },
+            {
+              "label": "malformed migration name denied",
+              "status": "PASS"
+            },
+            {
+              "label": "unlisted server addition",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid server scope supabase/config.toml",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid server scope supabase/functions/deno.json",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid server scope supabase/migration_archive/new.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid server scope supabase/functions/delete-user/.env.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid server scope supabase/functions/delete-user/index.ts:stream",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid server scope supabase/functions/delete-user/../index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid server scope supabase/functions/Delete-user/new.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid server scope supabase\\functions\\delete-user\\new.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "case alias duplicate",
+              "status": "PASS"
+            },
+            {
+              "label": "unsupported server operation delete",
+              "status": "PASS"
+            },
+            {
+              "label": "unsupported server operation rename",
+              "status": "PASS"
+            },
+            {
+              "label": "support hash changed scripts/check-kan124-product-integrity.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support file missing scripts/check-kan124-product-integrity.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support hash changed scripts/test-ne-ux.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support file missing scripts/test-ne-ux.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support hash changed scripts/test-product-candidate-integrity.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support file missing scripts/test-product-candidate-integrity.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support hash changed scripts/test-product-server-candidate-integrity.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support file missing scripts/test-product-server-candidate-integrity.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support hash changed tests/fixtures/syntheticServer.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "support file missing tests/fixtures/syntheticServer.mjs",
+              "status": "PASS"
+            },
+            {
+              "label": "complete support inventory required",
+              "status": "PASS"
+            },
+            {
+              "label": "server mechanism test binding mandatory",
+              "status": "PASS"
+            },
+            {
+              "label": "registry cannot bind itself",
+              "status": "PASS"
+            },
+            {
+              "label": "v3 decision binding mandatory",
+              "status": "PASS"
+            },
+            {
+              "label": "v3 rules cannot be excluded",
+              "status": "PASS"
+            },
+            {
+              "label": "v3 decision bytes changed",
+              "status": "PASS"
+            },
+            {
+              "label": "expired",
+              "status": "PASS"
+            },
+            {
+              "label": "longer than 24h",
+              "status": "PASS"
+            },
+            {
+              "label": "future start",
+              "status": "PASS"
+            },
+            {
+              "label": "missing start",
+              "status": "PASS"
+            },
+            {
+              "label": "missing expiry",
+              "status": "PASS"
+            },
+            {
+              "label": "non UTC",
+              "status": "PASS"
+            },
+            {
+              "label": "invalid date",
+              "status": "PASS"
+            },
+            {
+              "label": "wrong approved digest",
+              "status": "PASS"
+            },
+            {
+              "label": "exact 24-hour approval accepted",
+              "status": "PASS"
+            },
+            {
+              "label": "same-process revocation re-read",
+              "status": "PASS"
+            },
+            {
+              "label": "manifest manipulation fails approved digest",
+              "status": "PASS"
+            },
+            {
+              "label": "manifest raw line ending change fails approval",
+              "status": "PASS"
+            },
+            {
+              "label": "approval denied at exact expiry in same process",
+              "status": "PASS"
+            },
+            {
+              "label": "ignored server source detected and denied supabase/functions/delete-user/ignored-synthetic.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "ignored server source detected and denied supabase/migrations/20990101000002_ignored_synthetic.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "physical canonical server path accepted supabase/migrations/20990101000000_synthetic.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "physical server case alias denied supabase/migrations/20990101000000_synthetic.sql",
+              "status": "PASS"
+            },
+            {
+              "label": "physical canonical server path accepted supabase/functions/synthetic/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "physical server case alias denied supabase/functions/synthetic/index.ts",
+              "status": "PASS"
+            },
+            {
+              "label": "physical Edge junction denied",
+              "status": "PASS"
+            }
+          ],
+          "physicalEvidence": "coverage/kan153-9B/physical-1798924698503",
+          "versions": [
+            1,
+            2,
+            3
+          ],
+          "realApprovalCreated": false,
+          "realCandidateExecuted": false,
+          "productRegressionRun": false,
+          "databaseAccess": false,
+          "network": false
+        }
+      ]
+    }
+  ],
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false,
+  "approvedProposalSha256": "821d20f0300ae6b41a9a67052b0e9e87013fd0cf3875ac21551e7cd30c211964",
+  "manifestSha256": "9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1",
+  "ordinary": {
+    "productionRevision": "82fee4fa4e786ed3445f13282ccd7e07f8d017ae",
+    "productionTree": "516eee86750cfe35653ac232c9b7f227858f9a40",
+    "manifestHash": "9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1",
+    "protectedFiles": 456,
+    "approvedChanges": [],
+    "kan122Unchanged": true,
+    "kan124Unchanged": true,
+    "requiredMigration": {
+      "file": "supabase/migrations/20261201072934_kan145_revoke_public_execute_metadata_dependencies.sql",
+      "sha256": "1e3d75e7578d6d5e8a60bb725d27b5e8b97c156806d467b03235cfe4f501c64d"
+    }
+  },
+  "candidateRejections": [
+    {
+      "file": "docs/reviews/KAN-164-165/candidate-manifest.json",
+      "rejected": true
+    },
+    {
+      "file": "docs/reviews/KAN-163/candidate-manifest.json",
+      "rejected": true
+    },
+    {
+      "file": "docs/reviews/KAN-162/candidate-manifest.json",
+      "rejected": true
+    },
+    {
+      "file": "docs/reviews/KAN-161/candidate-manifest.json",
+      "rejected": true
+    },
+    {
+      "file": "docs/reviews/KAN-159-160/candidate-manifest.json",
+      "rejected": true
+    },
+    {
+      "file": "docs/reviews/KAN-158/candidate-manifest.json",
+      "rejected": true
+    }
+  ],
+  "approvedPinAndDocumentBytes": true,
+  "approvedProductWorkingBytesUnchanged": true,
+  "migrationRawBytesUnchanged": true,
+  "permanentReferenceApplied": true
+}

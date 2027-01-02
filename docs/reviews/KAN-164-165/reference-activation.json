@@ -1,0 +1,23 @@
+{
+  "status": "APPLIED_EXACT_APPROVED_REFERENCE",
+  "proposalSha256": "821d20f0300ae6b41a9a67052b0e9e87013fd0cf3875ac21551e7cd30c211964",
+  "approvedCheckpoint": "fbda53f8706cae1e05bee5330036081e7a13981c",
+  "priorV3ManifestSha256": "36eef9e73d952db41828883baecb60b837ecd67e5ef5bd1e8a5103d44ad58b7d",
+  "frozenCandidateBytesVerified": true,
+  "productCommit": "82fee4fa4e786ed3445f13282ccd7e07f8d017ae",
+  "productTree": "516eee86750cfe35653ac232c9b7f227858f9a40",
+  "protectedFiles": 456,
+  "migrations": 104,
+  "oldProtectedPathsPreserved": 455,
+  "oldMigrationsPreserved": 104,
+  "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+  "at": "2027-01-02T21:14:07.868Z",
+  "onlyApprovedPinAndDocumentationChanges": true,
+  "productWorkingBytesChanged": false,
+  "productLogicChanged": false,
+  "crlfLfHandlingUnchanged": true,
+  "checks": "PENDING",
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}

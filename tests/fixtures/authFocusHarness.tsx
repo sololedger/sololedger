@@ -20,6 +20,9 @@ function Harness() {
       finishAccounting: accounting.finish,
       withdrawal: withdrawalMock,
       canWrite: () => { try { requireProfileContext(); return true } catch { return false } },
+      logoutMode: focusControl.logoutMode,
+      loginFailure: focusControl.loginFailure,
+      loginCalls: () => focusControl.loginCalls,
     } })
   }, [])
   return <Home />

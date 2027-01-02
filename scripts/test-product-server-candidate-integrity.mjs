@@ -30,7 +30,7 @@ const baseTree=execFileSync('git',['rev-parse',productionRevision+'^{tree}'],{en
 const order=bytes=>[...bytes].filter(([p])=>p.startsWith('supabase/migrations/')).sort(([a],[b])=>a.localeCompare(b)).map(([path,b])=>({path,sha256:hash(b)}))
 const reviewBytes=new Map(['AGENTS.md','docs/PRODUCT-INTEGRITY.md'].map(p=>[p,Buffer.from('synthetic rule '+p)]))
 const candidate={reviewFiles:bindCandidateReview([...reviewBytes.keys()],p=>reviewBytes.get(p)),version:3,issue:'SYNTHETIC-153-9B',baseRevision:productionRevision,baseTree,integrityRevision:productionRevision,integrityTree:baseTree,
- integrityManifestSha256:'8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545',
+ integrityManifestSha256:'9f67454f23abfc602c302beaf7578720a28ffded2ad5ce380dea6cd9fad831e1',
  files:[edge,'src/app/page.tsx','package.json',extraEdge,sqlA,sqlB].map(path=>({path,operation:baseBytes.has(path)?'modify':'add',beforeSha256:baseBytes.has(path)?hash(baseBytes.get(path)):null,afterSha256:hash(workBytes.get(path))})),
  migrationOrder:order(workBytes),supportFiles:[...support].map(([path,b])=>({path,sha256:hash(b)}))}
 const context={...original,currentFiles:new Set(workBytes.keys()),supportPaths:new Set(support.keys()),readWorkingFile:p=>{assert(workBytes.has(p),'Missing synthetic file');return workBytes.get(p)},readSupportFile:p=>{assert(support.has(p)||reviewBytes.has(p),'Missing synthetic support');return support.get(p)??reviewBytes.get(p)}}

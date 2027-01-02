@@ -12,6 +12,10 @@ const pending: { id: string; resolve: (value: unknown) => void }[] = []
 const writes: { id: string; patch: Row }[] = []
 const bookings: { owner: string; inputVat: number; args: unknown }[] = []
 let wrongIdentity = false
+let logoutMode = 'ok'
+let loginFailure = true
+const loginCalls: unknown[] = []
+let server: ((request: unknown) => Promise<unknown>) | null = null
 export const control = {
   event(id: string | null, event = id ? 'SIGNED_IN' : 'SIGNED_OUT') { owner = id; callback(event, id ? { user: { id, email: `${id}@example.invalid` } } : null) },
   pending: () => pending.map(p => p.id),
@@ -20,6 +24,10 @@ export const control = {
     request.resolve(error ? { data: null, error: { message: 'Synthetic profile failure' } } : { data: row ?? { ...profiles[request.id] }, error: null })
   },
   profiles, writes, bookings,
+  loginCalls,
+  server(value: typeof server) { server = value },
+  logoutMode(value: string) { logoutMode = value },
+  loginFailure(value: boolean) { loginFailure = value },
   silentOwner(id: string) { owner = id },
   identityMismatch(value: boolean) { wrongIdentity = value },
 }
@@ -39,19 +47,40 @@ function rpc(name: string, args?: unknown) {
 export const supabase = {
   auth: {
     onAuthStateChange(cb: typeof callback) { callback = cb; return { data: { subscription: { unsubscribe() {} } } } },
-    getSession: async () => ({ data: { session: owner ? { access_token: 'synthetic-token:' + owner } : null }, error: null }),
+    getSession: async () => {
+      const session = owner ? { access_token: 'synthetic-token:' + owner } : null
+      if (logoutMode === 'changed-during-check') control.event('B')
+      return { data: { session }, error: logoutMode === 'session-error' ? new Error('Synthetic session error') : null }
+    },
+    async signOut() {
+      if (logoutMode === 'throw') throw new Error('Synthetic thrown failure')
+      if (logoutMode === 'error') return { error: new Error('Synthetic returned failure') }
+      if (logoutMode !== 'retained' && logoutMode !== 'session-error') control.event(null)
+      return { error: null }
+    },
+    async signInWithPassword(value: unknown) {
+      loginCalls.push(value)
+      if (loginFailure) return { error: new Error('Invalid login credentials') }
+      control.event('A')
+      return { error: null }
+    },
     getUser: async (token?: string) => ({ data: { user: { id: wrongIdentity ? 'other' : token?.replace('synthetic-token:', '') ?? owner } }, error: null }),
   },
   rpc,
   from(table: string) {
     let id = '', patch: Row | null = null
+    let token = owner
+    const filters: [string, unknown][] = []
     const query = {
-      select() { return query }, eq(_key: string, value: string) { id = value; return query },
+      select() { return query }, eq(key: string, value: unknown) { if (key === 'id') id = String(value); else filters.push([key, value]); return query },
+      is(key: string, value: unknown) { filters.push([key, value]); return query },
       abortSignal() { return query }, single() { return query }, maybeSingle() { return query }, order() { return query },
-      setHeader() { return query }, update(value: Row) { patch = value; return query },
+      setHeader(_key: string, value: string) { token = value.replace('Bearer synthetic-token:', ''); return query }, update(value: Row) { patch = value; return query },
       then(resolve: (value: unknown) => void) {
         if (table !== 'profiles') return Promise.resolve({ data: [], error: null }).then(resolve)
+        if (server) return server({ id, patch, filters, token }).then(resolve)
         if (patch) {
+          if (filters.some(([key, value]) => profiles[id][key] !== value)) return Promise.resolve({ data: null, error: null }).then(resolve)
           writes.push({ id, patch }); Object.assign(profiles[id], patch)
           return Promise.resolve({ data: { id }, error: null }).then(resolve)
         }

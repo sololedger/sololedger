@@ -1,0 +1,47 @@
+{
+  "status": "PREPARED_NOT_PUBLISHED",
+  "commit": "39a0807ad919ddf4442d06c0941de76fb3f8353b",
+  "tree": "f68f6a5a7652eb7b1b2d2b58e08d942db632d13f",
+  "branch": "codex/KAN-163-staging-release",
+  "parents": [
+    "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+    "38520e9578cbd14e74bf72de97225bfb1feafc1e"
+  ],
+  "sourceWorkCommit": "38520e9578cbd14e74bf72de97225bfb1feafc1e",
+  "productReference": "62e78482b6537348eaabca087a004662d31366d5",
+  "productManifestSha256": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+  "protectedFiles": 455,
+  "migrations": 104,
+  "productFilesExactlyMatchAcceptedReference": true,
+  "productDelta": [
+    "package.json",
+    "src/lib/sieExport.ts",
+    "src/lib/sieImport.ts",
+    "src/lib/sieImportPayload.ts",
+    "src/lib/sieImportServer.ts",
+    "src/lib/sieParser.ts",
+    "supabase/migrations/20270102125412_kan163_sie_integrity.sql"
+  ],
+  "productionOnlyWorkflowsExcluded": [
+    ".github/workflows/kan126-isolated-schema-replay.yml",
+    ".github/workflows/npm-security-audit.yml"
+  ],
+  "stagingGithubTreePreserved": true,
+  "stagingBase": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+  "mainUnchanged": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+  "activeCheckoutUnchanged": true,
+  "worktreesCreated": 0,
+  "migration": "supabase/migrations/20270102125412_kan163_sie_integrity.sql",
+  "migrationVersion": "20270102125412",
+  "migrationSha256": "a4f6645c68ab2819848a723de71592736044fcf20481dd1db321afdadf2e4e74",
+  "originReadOnlyVerification": {
+    "method": "git -c credential.https://github.com.username=sololedger ls-remote --heads origin main staging",
+    "main": "d9f13eda76e73fab1a459a7d8f67474f36661e40",
+    "staging": "f89a6abb2b3b4e94410efc5aa9244f8b502987b7",
+    "matchedLocalRefs": true,
+    "recheckRequiredBeforePublication": true
+  },
+  "push": false,
+  "deployment": false,
+  "hostedMigration": false
+}

@@ -1,0 +1,499 @@
+{
+  "scope": "Read-only catalog only, no customer rows",
+  "projects": [
+    {
+      "project": "fzxqiqenqjzhlyxxpvhg",
+      "metadata": {
+        "rls": {
+          "enabled": true,
+          "forced": false
+        },
+        "policies": [
+          {
+            "policyname": "admin_read_all_profiles",
+            "cmd": "SELECT",
+            "roles": [
+              "authenticated"
+            ],
+            "qual": "((auth.uid() = id) OR is_admin())",
+            "with_check": null
+          },
+          {
+            "policyname": "profiles_self_access",
+            "cmd": "ALL",
+            "roles": [
+              "public"
+            ],
+            "qual": "(id = auth.uid())",
+            "with_check": "(id = auth.uid())"
+          },
+          {
+            "policyname": "kan145_business_allow",
+            "cmd": "SELECT",
+            "roles": [
+              "kan145_business_owner"
+            ],
+            "qual": "(EXISTS ( SELECT 1\n   FROM kan145_business.approved_account a\n  WHERE (a.account_id = profiles.id)))",
+            "with_check": null
+          },
+          {
+            "policyname": "kan145_business_scope",
+            "cmd": "SELECT",
+            "roles": [
+              "kan145_business_owner"
+            ],
+            "qual": "(EXISTS ( SELECT 1\n   FROM kan145_business.approved_account a\n  WHERE (a.account_id = profiles.id)))",
+            "with_check": null
+          }
+        ],
+        "columns": [
+          {
+            "column_name": "id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "subscription_type",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "stripe_customer_id",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "stripe_subscription_id",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "subscription_end",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "company_name",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "org_nr",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "role",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "email",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "vat_status",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "vat_period_type",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "vat_management_from",
+            "data_type": "date",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "domestic_sales_vat_treatment",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "foreign_purchase_reporting",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "default_deduction_entitlement",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "vat_number",
+            "data_type": "text",
+            "is_nullable": "YES"
+          }
+        ],
+        "triggers": null,
+        "constraints": [
+          "CHECK ((default_deduction_entitlement = ANY (ARRAY['full'::text, 'none'::text, 'unknown'::text])))",
+          "CHECK ((domestic_sales_vat_treatment = ANY (ARRAY['taxable'::text, 'small_business_exempt'::text, 'mixed'::text, 'exempt_other'::text, 'unknown'::text])))",
+          "CHECK ((foreign_purchase_reporting = ANY (ARRAY['required'::text, 'not_required'::text, 'unknown'::text])))",
+          "CHECK (((foreign_purchase_reporting <> 'required'::text) OR (vat_status = 'registered'::text)))",
+          "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "PRIMARY KEY (id)",
+          "CHECK (((vat_number IS NULL) OR (vat_number ~ '^SE[0-9]{12}$'::text)))",
+          "CHECK (((vat_period_type IS NULL) OR (vat_period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text]))))",
+          "CHECK ((((vat_status = 'registered'::text) AND (vat_period_type IS NOT NULL) AND (vat_management_from IS NOT NULL)) OR ((vat_status = ANY (ARRAY['not_registered'::text, 'unknown'::text])) AND (vat_period_type IS NULL) AND (vat_management_from IS NULL))))",
+          "CHECK ((vat_status = ANY (ARRAY['registered'::text, 'not_registered'::text, 'unknown'::text])))"
+        ],
+        "indexes": [
+          "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+        ],
+        "grants": [
+          {
+            "column_name": "company_name",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "company_name",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "default_deduction_entitlement",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "default_deduction_entitlement",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "domestic_sales_vat_treatment",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "domestic_sales_vat_treatment",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "email",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "foreign_purchase_reporting",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "foreign_purchase_reporting",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "id",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "org_nr",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "org_nr",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "role",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "stripe_customer_id",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "stripe_subscription_id",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "subscription_end",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "subscription_type",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_management_from",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_management_from",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "vat_number",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_number",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "vat_period_type",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_period_type",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "vat_status",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_status",
+            "privilege_type": "UPDATE"
+          }
+        ]
+      }
+    },
+    {
+      "project": "wbaxmuvudpnkvuliicuy",
+      "metadata": {
+        "rls": {
+          "enabled": true,
+          "forced": false
+        },
+        "policies": [
+          {
+            "policyname": "admin_read_all_profiles",
+            "cmd": "SELECT",
+            "roles": [
+              "authenticated"
+            ],
+            "qual": "((auth.uid() = id) OR is_admin())",
+            "with_check": null
+          },
+          {
+            "policyname": "kan145_business_allow",
+            "cmd": "SELECT",
+            "roles": [
+              "kan145_business_owner"
+            ],
+            "qual": "true",
+            "with_check": null
+          },
+          {
+            "policyname": "kan145_business_scope",
+            "cmd": "SELECT",
+            "roles": [
+              "kan145_business_owner"
+            ],
+            "qual": "true",
+            "with_check": null
+          },
+          {
+            "policyname": "profiles_self_access",
+            "cmd": "ALL",
+            "roles": [
+              "public"
+            ],
+            "qual": "(id = auth.uid())",
+            "with_check": "(id = auth.uid())"
+          }
+        ],
+        "columns": [
+          {
+            "column_name": "id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "subscription_type",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "stripe_customer_id",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "stripe_subscription_id",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "subscription_end",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "company_name",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "org_nr",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "role",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "email",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "vat_status",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "vat_period_type",
+            "data_type": "text",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "vat_management_from",
+            "data_type": "date",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "domestic_sales_vat_treatment",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "foreign_purchase_reporting",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "default_deduction_entitlement",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "vat_number",
+            "data_type": "text",
+            "is_nullable": "YES"
+          }
+        ],
+        "triggers": null,
+        "constraints": [
+          "CHECK ((default_deduction_entitlement = ANY (ARRAY['full'::text, 'none'::text, 'unknown'::text])))",
+          "CHECK ((domestic_sales_vat_treatment = ANY (ARRAY['taxable'::text, 'small_business_exempt'::text, 'mixed'::text, 'exempt_other'::text, 'unknown'::text])))",
+          "CHECK ((foreign_purchase_reporting = ANY (ARRAY['required'::text, 'not_required'::text, 'unknown'::text])))",
+          "CHECK (((foreign_purchase_reporting <> 'required'::text) OR (vat_status = 'registered'::text)))",
+          "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "PRIMARY KEY (id)",
+          "CHECK (((vat_number IS NULL) OR (vat_number ~ '^SE[0-9]{12}$'::text)))",
+          "CHECK (((vat_period_type IS NULL) OR (vat_period_type = ANY (ARRAY['month'::text, 'quarter'::text, 'year'::text]))))",
+          "CHECK ((((vat_status = 'registered'::text) AND (vat_period_type IS NOT NULL) AND (vat_management_from IS NOT NULL)) OR ((vat_status = ANY (ARRAY['not_registered'::text, 'unknown'::text])) AND (vat_period_type IS NULL) AND (vat_management_from IS NULL))))",
+          "CHECK ((vat_status = ANY (ARRAY['registered'::text, 'not_registered'::text, 'unknown'::text])))"
+        ],
+        "indexes": [
+          "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+        ],
+        "grants": [
+          {
+            "column_name": "company_name",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "company_name",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "default_deduction_entitlement",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "default_deduction_entitlement",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "domestic_sales_vat_treatment",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "domestic_sales_vat_treatment",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "email",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "foreign_purchase_reporting",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "foreign_purchase_reporting",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "id",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "org_nr",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "org_nr",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "role",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "stripe_customer_id",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "stripe_subscription_id",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "subscription_end",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "subscription_type",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_management_from",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_management_from",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "vat_number",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_number",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "vat_period_type",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_period_type",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "column_name": "vat_status",
+            "privilege_type": "SELECT"
+          },
+          {
+            "column_name": "vat_status",
+            "privilege_type": "UPDATE"
+          }
+        ]
+      }
+    }
+  ]
+}

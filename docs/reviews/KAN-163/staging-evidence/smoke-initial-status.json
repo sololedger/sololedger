@@ -1,0 +1,5 @@
+{
+  "status": "PRELIMINARY_PASS_NOT_USED_AS_EXACT_RELEASE_PROOF",
+  "passed": 3,
+  "reason": "Initial public smoke started before successful full alias/client verification. Retained separately; final release proof must be obtained after that precondition passes."
+}
