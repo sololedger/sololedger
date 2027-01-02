@@ -1,6 +1,6 @@
 # SoloLedger Project State
 
-## Aktuellt – KAN-163 V3 klar, permanent referensbeslut återstår
+## Aktuellt – KAN-163 permanent referens klar, Staging förbereds
 
 Produktmål/prioriteringar enligt [AGENTS.md](AGENTS.md) och KAN-156:
 Jessikas enkla, korrekta och spårbara bokföring först. Arbetsbranch
@@ -10,18 +10,20 @@ av projektledaren med PASS inom dokumenterad omfattning.
 [Godkännandekvitto, V3, referensförslag och bilder](docs/reviews/KAN-163/V3-AND-REFERENCE.md).
 [Ursprunglig lokal leverans och begränsningar](docs/reviews/KAN-163/README.md).
 
-Exakt godkänd V3-kandidat aktiverad, verifierad och återkallad; registret exakt
-tomt och korrekta avslag verifierade. Inga bundna bytes ändrade.
-Permanent referens är endast föreslagen enligt [exakt förslag](docs/reviews/KAN-163/permanent-reference-proposal.json).
-Senast godkända permanenta referens nedan gäller fortfarande. Ingen hosted migration,
+V3 och visuellt underlag godkända. Exakt referensövergång och obligatoriska
+integritetsprov PASS; registret exakt tomt och historiska kandidater nekas.
+Aktuell permanent produktreferens **62e78482b6537348eaabca087a004662d31366d5**,
+manifest **8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545**,
+455 skyddade filer/104 repomigrationer. [Referens/PASS och Staging-plan](docs/reviews/KAN-163/REFERENCE-AND-STAGING.md).
+Produkt-/migrationsarbetsbytes och CRLF/LF är oförändrade. Ingen hosted migration,
 push/deployment eller kunddataändring. Kontrollcenter orört.
 Lokala prov återanvänder auditens identifierade databas, all ny DDL/data
 ROLLBACK; ingen bestående lokal installation. Äldre ospårat/ignorerat material
 och worktrees bevaras. Produktcheckpoint `62e7848`; lokal dokumentationscheckpoint
-för V3/referensförslag redovisas i chatten.
+för permanent referens/Staging-förberedelse redovisas i chatten.
 
-Nästa steg: visuell acceptans och projektledarens separata exakta
-referensbeslut enligt länkat underlag. **Fortsätt i samma chatt** när beslutet finns;
+Nästa steg: projektledarens separata exakta Staging-GO enligt förberett
+underlag. **Fortsätt i samma chatt** när beslutet finns;
 upprepa inte giltiga prov. Ingen publicering är auktoriserad.
 Nedanstående KAN-162-avslut är senaste tidigare godkända releasehistorik.
 
@@ -54,7 +56,7 @@ Kunduppgifter och Kontrollcenter orörda.
   Production bevarar sina två befintliga GitHub-workflows.
 - Migration **20270102075647_kan162_prepaid_payment_date.sql** installerad
   och verifierad i båda miljöerna. [Publiceringsbevis](docs/reviews/KAN-162/PRODUCTION.md).
-- Nuvarande permanent produktreferens **4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0**,
+- KAN-162:s permanenta produktreferens vid avslut **4fd6b1b4ebf7be7200c2ad376e1815678d00a8c0**,
   manifest **bc1379db3c070fc5f56771ff98b6abdc1a3f206b19b72c8e3619b13357003654**,
   454 skyddade filer och 103 repomigrationer; migrationslås bevarade och register
   tomt enligt [godkänt kvitto](docs/reviews/KAN-162/permanent-reference-result.json).

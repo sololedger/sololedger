@@ -1,0 +1,21 @@
+{
+  "status": "APPLIED_EXACT_APPROVED_REFERENCE",
+  "at": "2027-01-02T13:41:06.904Z",
+  "approvedProposalSha256": "8f5f9f28ff40c0e62d32bbefb010027fc2e38b20a8116edb42f86053e5120be1",
+  "productCommit": "62e78482b6537348eaabca087a004662d31366d5",
+  "productTree": "ad486fbb631af14f59d6a055ee2dc2a3e1dab415",
+  "manifestSha256": "8b62b9e298f20c3b6a6456631ef3b42a898aa14c12e857c5a02cdab7f913c545",
+  "protectedFiles": 455,
+  "migrations": 104,
+  "oldProtectedPathsPreserved": 454,
+  "oldMigrationGitBytesPreserved": 103,
+  "onlyApprovedPinAndDocumentationChanges": true,
+  "productWorkingBytesChanged": false,
+  "productLogicChanged": false,
+  "crlfLfHandlingUnchanged": true,
+  "registry": "EMPTY_EXACT_ORIGINAL_BYTES",
+  "checks": "PENDING",
+  "hostedMigration": false,
+  "push": false,
+  "deployment": false
+}
