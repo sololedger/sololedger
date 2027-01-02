@@ -24,6 +24,10 @@ prov PASS; 102 gamla migrationer och KAN-122/124/145 bevarade. Visuell acceptans
 godkänd; riktad scrollkontroll av båda konteringarna PASS på dator/mobil utan
 bokföringsanrop. [Referens-/scrollkvitto och Staging-gräns](docs/reviews/KAN-162/REFERENCE-AND-STAGING.md).
 Enbart godkända fasta pinnar/referenstext har ändrats; produktbytes är oförändrade.
+Referenscheckpoint **06123b2**. Exakt lokal Staging-releasekandidat
+**f89a6abb2b3b4e94410efc5aa9244f8b502987b7** på `codex/KAN-162-staging-release`.
+[Samlat Staging-GO och verifieringsplan](docs/reviews/KAN-162/STAGING-GO.md).
+Ingen publicering har verkställts; main/staging och Stagings GitHub-träd är bevarade.
 
 Jessikas användbara och korrekta bokföring samt arbetsprinciperna i AGENTS.md och
 KAN-156 gäller. KAN-168, övriga auditfynd, verkliga kunduppgifter och Kontrollcenter
